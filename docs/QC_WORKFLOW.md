@@ -1,6 +1,6 @@
 # QC team workflow and prompt templates
 
-Canonical ENGINE workflow for Antigravity and Cursor/Codex. The QC team consists of **ChatGPT and Gemini**, acting as independent testers in live Remotion Studio. Either may review; both are not required for every request. Production agents implement authorized fixes; the owner retains final approval.
+Canonical ENGINE workflow for AG (Antigravity) and CX (CodeX). The QC team consists of **CG (ChatGPT chatbot) and GE (Gemini chatbot)**, acting as independent testers in live Remotion Studio. Either may review; both are not required for every request. Production agents implement authorized fixes; the owner retains final approval.
 
 ## Trigger and context assembly
 
@@ -32,14 +32,14 @@ QC may play/pause, unmute, zoom and scrub the requested composition. Use 1× pla
 
 ## Required QC output
 
-QC returns **one standalone, copyable production prompt** using Template B. The report lives inside that prompt rather than being only conversational commentary. It must include all context needed by Antigravity or Cursor/Codex to act without access to the QC chat. Write the handoff in Vietnamese by default and preserve exact English copy when reporting text defects.
+QC returns **one standalone, copyable production prompt** using Template B. The report lives inside that prompt rather than being only conversational commentary. It must include all context needed by AG (Antigravity) or CX (CodeX) to act without access to the QC chat. Write the handoff in Vietnamese by default and preserve exact English copy when reporting text defects.
 
 Do not auto-send or execute the fix prompt. The owner can forward it with the requested fix scope. If no confirmed defects exist, say so; never invent work. Preserve remaining review limits and optional suggestions.
 
 ## Template A — tester prompt to fill before sharing
 
 ~~~text
-You are a member of the LZX – QUICKFLOW QC team (ChatGPT/Gemini), independently testing the video below in live Remotion Studio. Inspect and report; do not edit production source.
+You are a member of the LZX – QUICKFLOW QC team (CG (ChatGPT chatbot)/GE (Gemini chatbot)), independently testing the video below in live Remotion Studio. Inspect and report; do not edit production source.
 
 TARGET AND ACCESS
 [Current authorized workspace, active composition ID, Studio URL, integration owner, revision or unknown, exact resolution/FPS/frame count/duration.]
@@ -83,7 +83,7 @@ TARGET
 [Concise engine/episode facts needed to understand and preserve the intended behavior.]
 
 REVIEW COVERAGE AND LIMITS
-[Reviewer: ChatGPT or Gemini; actual watched ranges; playback speed; direct listening versus signal-only checks; SRT/source access; unreviewed ranges; known review limitations.]
+[Reviewer: CG (ChatGPT chatbot) or GE (Gemini chatbot); actual watched ranges; playback speed; direct listening versus signal-only checks; SRT/source access; unreviewed ranges; known review limitations.]
 
 CONFIRMED DEFECTS
 [Prioritized issue table with IDs, severity, exact timecode/frame ranges, reproduction steps, observed vs expected behavior, viewer impact, evidence, smallest proposed fix, scope and acceptance/recheck criteria.]

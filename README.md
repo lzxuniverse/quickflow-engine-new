@@ -2,7 +2,15 @@
 
 Active episode: **qf2 — How Systems Know a Webhook Is Real**. One narrated composition, 1920 × 1080, 30 fps, 23,190 frames (**12:53**). Superseded webhook prototypes remain on disk, unregistered. The independent Style2MotionLab remains under Engine-labs.
 
-From E:\Media\quickflow-engine-new, open Studio:
+## Agent workspaces
+
+GE = Gemini chatbot and CG = ChatGPT chatbot handle research and independent QC. AG = Antigravity agent and CX = CodeX agent build Remotion videos. CX replaces CU; AG replaces AN. The canonical roles, ownership and integration rules are in [AGENTS.md](AGENTS.md#agent-names-and-worktrees).
+
+- Shared baseline: `E:\Media\quickflow-engine-new` on `main`.
+- CX: `E:\Media\wt-codex` on `codex`.
+- AG: `E:\Media\wt-ag` on `ag`.
+
+Open the assigned worktree in the agent's IDE. On first use, run `npm ci` there. From that worktree, open Studio:
 
 ~~~powershell
 npm run dev -- --port=3000

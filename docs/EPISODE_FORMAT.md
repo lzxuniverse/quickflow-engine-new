@@ -1,6 +1,6 @@
 # QuickFlow Episode Format
 
-Canonical editorial standard for every official LZX – QUICKFLOW long-form episode, shared by Antigravity and Cursor/Codex. Existing Studio pilots, prototypes, labs and short tests are exempt; preserve existing compositions and episode files.
+Canonical editorial standard for every official LZX – QUICKFLOW long-form episode, shared by AG (Antigravity) and CX (CodeX). Existing Studio pilots, prototypes, labs and short tests are exempt; preserve existing compositions and episode files.
 
 ## Six chapter roles, in order
 

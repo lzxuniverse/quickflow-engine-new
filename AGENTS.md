@@ -1,10 +1,31 @@
 # QuickFlow prototype
 
-Work only in `E:\Media\quickflow-engine-new`. Preserve the existing Git repository.
+The authoritative repository is `E:\Media\quickflow-engine-new` with remote `https://github.com/lzxuniverse/quickflow-engine-new.git`. Preserve its Git history. Production edits belong in the assigned linked worktree below; verify the worktree root and branch before writes. This owner-authorized setup replaces the former CU/cursor workspace restriction for this repository. Do not use production source from other repositories.
+
+## Agent names and worktrees
+
+These names and responsibilities are canonical ENGINE rules for both production agents:
+
+| Code | Identity | Responsibility |
+| --- | --- | --- |
+| GE | Gemini chatbot | Research and independent QC |
+| CG | ChatGPT chatbot | Research and independent QC |
+| AG | Antigravity agent | Build and revise Remotion videos, P04-P06 |
+| CX | CodeX agent | Build and revise Remotion videos, P04-P06 |
+
+Use CX instead of the former CU, and AG instead of the former AN. GE and CG provide research and QC handoffs; AG and CX integrate authorized work and build the videos. The owner retains final visual approval.
+
+| Workspace | Branch | Owner/use |
+| --- | --- | --- |
+| `E:\Media\quickflow-engine-new` | `main` | Shared reviewed baseline and integration |
+| `E:\Media\wt-codex` | `codex` | CX production work |
+| `E:\Media\wt-ag` | `ag` | AG production work |
+
+CX works in `wt-codex`; AG works in `wt-ag`. Do not edit another agent's worktree. Install dependencies locally in each worktree as needed. Integrate reviewed ENGINE changes into `main`, then update each clean agent branch from `main` before depending on them. Keep EPISODE changes scoped to the assigned video and follow the scope workflow below. Never reset or overwrite another agent's uncommitted work.
 
 ## Parallel production and ownership
 
-- Antigravity and Cursor/Codex are both active production agents. Either may build or revise a QuickFlow video; the task assignment defines ownership of each deliverable. Neither agent is backup-only.
+- AG (Antigravity) and CX (CodeX) are both active production agents. Either may build or revise a QuickFlow video; the task assignment defines ownership of each deliverable. Neither agent is backup-only.
 - Run agents in parallel on different videos or explicitly assigned parts with separate file or asset ownership.
 - Give each video exactly one active composition with a stable ID. Update it in place and use Git history for prior revisions.
 - Give each active composition one integration owner. For concurrent work on the same video, assign separate files or assets: for example, one agent prepares narration assets while the integration owner updates the composition and integrates audio.
@@ -13,7 +34,7 @@ Work only in `E:\Media\quickflow-engine-new`. Preserve the existing Git reposito
 
 ## Change scopes and independent integration
 
-This is the single authoritative scope workflow for Antigravity and Cursor/Codex. Apply it automatically to every production task. Any separate agent or IDE instruction entry point must link here rather than copy this rule.
+This is the single authoritative scope workflow for AG (Antigravity) and CX (CodeX). Apply it automatically to every production task. Any separate agent or IDE instruction entry point must link here rather than copy this rule.
 
 Before editing, identify the scope by impact. Reclassify a change when inspection shows a different impact, including when one file contains more than one scope:
 
@@ -21,7 +42,7 @@ Before editing, identify the scope by impact. Reclassify a change when inspectio
 - **EPISODE:** story, scene layout, labels, choreography, audio assets, captions or timing specific to one video. Update that video's existing active composition in place.
 - **AGENT:** prompts, preferences, launch settings or tool configuration needed by only one agent or IDE. Keep local-only settings out of shared changes; put versioned agent-specific settings in their designated location.
 
-For example, improving default anchor behavior in a shared diagram component is ENGINE; moving qf2's rejection label to a custom position is EPISODE; a Cursor-only launch setting is AGENT. File location alone does not determine scope.
+For example, improving default anchor behavior in a shared diagram component is ENGINE; moving qf2's rejection label to a custom position is EPISODE; a CX-only launch setting is AGENT. File location alone does not determine scope.
 
 ### Keep shared work independently mergeable
 
@@ -47,15 +68,15 @@ At handoff, list only scopes actually touched. For each, give the changed files,
 
 ## QC team and prompt handoff
 
-The QC team is ChatGPT and Gemini, acting as independent Studio testers. When the owner asks for a QC prompt, automatically follow [the canonical QC workflow and two prompt templates](docs/QC_WORKFLOW.md): provide current engine and episode context, then require QC to return one standalone production fix/improvement prompt with observed evidence. This is ENGINE guidance for both Antigravity and Cursor/Codex. Do not launch a QC pass automatically, modify a video while preparing its prompt, or replace owner approval with a QC result.
+The QC team is CG (ChatGPT chatbot) and GE (Gemini chatbot), acting as independent Studio testers. When the owner asks for a QC prompt, automatically follow [the canonical QC workflow and two prompt templates](docs/QC_WORKFLOW.md): provide current engine and episode context, then require QC to return one standalone production fix/improvement prompt with observed evidence. This is ENGINE guidance for both AG (Antigravity) and CX (CodeX). Do not launch a QC pass automatically, modify a video while preparing its prompt, or replace owner approval with a QC result.
 
 ## Canonical editorial format
 
-Both Antigravity and Cursor/Codex must use [QuickFlow Episode Format](docs/EPISODE_FORMAT.md) for every official long-form episode. It defines the six ordered chapter roles, conditional Build It With AI segment, and reusable Chapter Outline, Script and publication-handoff templates. Existing Studio pilots and prototypes are preserved.
+Both AG (Antigravity) and CX (CodeX) must use [QuickFlow Episode Format](docs/EPISODE_FORMAT.md) for every official long-form episode. It defines the six ordered chapter roles, conditional Build It With AI segment, and reusable Chapter Outline, Script and publication-handoff templates. Existing Studio pilots and prototypes are preserved.
 
 ## Production readiness
 
-Both Antigravity and Cursor/Codex must apply the canonical [production readiness checklist and duration policy](docs/VISUAL_DNA.md#production-readiness-checklist) during scripting/storyboarding and before declaring an official episode production-ready. Keep the authoritative policy there. Official episode naming is defined once in the [canonical composition naming rule](docs/VISUAL_DNA.md#official-composition-naming).
+Both AG (Antigravity) and CX (CodeX) must apply the canonical [production readiness checklist and duration policy](docs/VISUAL_DNA.md#production-readiness-checklist) during scripting/storyboarding and before declaring an official episode production-ready. Keep the authoritative policy there. Official episode naming is defined once in the [canonical composition naming rule](docs/VISUAL_DNA.md#official-composition-naming).
 
 ## Canonical visual direction
 
@@ -69,7 +90,7 @@ New scenes must use bounds-based node labels, anchored packet/port outcome badge
 
 ## Permanent rule: NEVER AUTO RENDER
 
-Antigravity and Cursor/Codex must never initiate rendering or exporting on their own. Build, preview, QA, and bug-fix requests authorize source changes and live Remotion Studio preview only. Never invoke video renders, still exports, frame-sequence exports, or indirect rendering through scripts, CI, other agents, or external services. Rendering requires a separate explicit request from the project owner for a named composition. Development and validation commands must not render or export media.
+AG (Antigravity) and CX (CodeX) must never initiate rendering or exporting on their own. Build, preview, QA, and bug-fix requests authorize source changes and live Remotion Studio preview only. Never invoke video renders, still exports, frame-sequence exports, or indirect rendering through scripts, CI, other agents, or external services. Rendering requires a separate explicit request from the project owner for a named composition. Development and validation commands must not render or export media.
 
 Standalone voiceover asset generation is allowed when requested. This does not authorize exporting a Remotion composition as audio or any other media. Never connect generation or export to Studio startup or routine checks.
 

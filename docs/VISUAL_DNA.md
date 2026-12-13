@@ -4,11 +4,11 @@ Style 2 is the canonical production direction. `qf2` is the sole active producti
 
 ## Production ownership and routine workflow
 
-Follow the canonical [parallel-production and low-overhead rules in AGENTS.md](../AGENTS.md#parallel-production-and-ownership). Antigravity and Cursor/Codex are both active production agents; task assignments define deliverables, separate file/asset ownership and one integration owner per active composition. Concurrent repository work uses separate Git worktrees and branches. Coordinate shared engine changes through one designated owner. Both agents use this Visual DNA, shared brand tokens, fixed narrator and production rules. Keep routine work local, verify the affected result, and stop when verified; broaden checks only for shared changes or required repository checks. Preserve the one-active-composition and never-auto-render rules below.
+Follow the canonical [parallel-production and low-overhead rules in AGENTS.md](../AGENTS.md#parallel-production-and-ownership). AG (Antigravity) and CX (CodeX) are both active production agents; task assignments define deliverables, separate file/asset ownership and one integration owner per active composition. Concurrent repository work uses separate Git worktrees and branches. Coordinate shared engine changes through one designated owner. Both agents use this Visual DNA, shared brand tokens, fixed narrator and production rules. Keep routine work local, verify the affected result, and stop when verified; broaden checks only for shared changes or required repository checks. Preserve the one-active-composition and never-auto-render rules below.
 
 ## Independent QC handoff
 
-On owner request, prepare the independent ChatGPT/Gemini tester prompt using [QC_WORKFLOW.md](QC_WORKFLOW.md). That document is authoritative for QC roles, current-context packaging, Studio review scope and the returned production fix/improvement prompt. Production checks remain scoped and do not become an automatic visual review-fix-repeat loop.
+On owner request, prepare the independent CG (ChatGPT chatbot)/GE (Gemini chatbot) tester prompt using [QC_WORKFLOW.md](QC_WORKFLOW.md). That document is authoritative for QC roles, current-context packaging, Studio review scope and the returned production fix/improvement prompt. Production checks remain scoped and do not become an automatic visual review-fix-repeat loop.
 
 ## Editorial standard
 
@@ -28,7 +28,7 @@ Official video composition IDs use lowercase qf followed by the positive episode
 
 ## Separate English caption delivery
 
-This is the authoritative caption policy for Antigravity and Cursor/Codex. Every official long-form QuickFlow episode delivers a separate, timed English `.srt` file for the owner to upload manually to YouTube Studio. Viewers choose whether to enable captions.
+This is the authoritative caption policy for AG (Antigravity) and CX (CodeX). Every official long-form QuickFlow episode delivers a separate, timed English `.srt` file for the owner to upload manually to YouTube Studio. Viewers choose whether to enable captions.
 
 Keep narration subtitles out of the production picture and the default Studio preview. Do not mount a narration subtitle overlay in the production composition. Preserve intentional headings, node labels, diagram annotations, code snippets and takeaway cards; they are graphic content, not narration subtitles.
 
@@ -36,7 +36,7 @@ Use the final narration text and measured word timings, not outline estimates. R
 
 ## Production readiness checklist
 
-This is the authoritative long-form duration policy for both Antigravity and Cursor/Codex.
+This is the authoritative long-form duration policy for both AG (Antigravity) and CX (CodeX).
 
 - [ ] Prepare the Chapter Outline, Script and final-timeline publication handoff using [QuickFlow Episode Format](EPISODE_FORMAT.md), including its conditional implementation segment when applicable.
 - [ ] Deliver and verify the separate English SRT under the [caption policy](#separate-english-caption-delivery); confirm the default production preview has no narration subtitle overlay while intentional graphic text remains.
