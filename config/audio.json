@@ -1,0 +1,9 @@
+{
+  "provider": "edge-tts",
+  "englishVoice": "en-US-GuyNeural",
+  "locale": "en-US",
+  "rate": "+0%",
+  "volume": "+0%",
+  "pitch": "+0Hz",
+  "captions": false
+}

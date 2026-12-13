@@ -1,0 +1,1711 @@
+{
+  "id": "qf2",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "durationInFrames": 23190,
+  "voice": "en-US-GuyNeural",
+  "chapters": [
+    {
+      "role": "Hook",
+      "title": "Two messages. One decision.",
+      "estimate": "00:00–00:40",
+      "objective": "Make the trust question concrete.",
+      "from": 0
+    },
+    {
+      "role": "The Real-World Setup",
+      "title": "A booking becomes a notification",
+      "estimate": "00:40–01:55",
+      "objective": "Separate the booking event, delivery and hotel decision.",
+      "from": 1356
+    },
+    {
+      "role": "Follow the Flow",
+      "title": "Follow message A",
+      "estimate": "01:55–03:30",
+      "objective": "Track the same message to the verification boundary.",
+      "from": 4164
+    },
+    {
+      "role": "Under the Hood",
+      "title": "The signature check, unpacked",
+      "estimate": "03:30–06:45",
+      "objective": "Explain sender HMAC, original signed bytes and receiver comparison.",
+      "from": 7619
+    },
+    {
+      "role": "When Things Go Wrong",
+      "title": "Valid does not mean new",
+      "estimate": "06:45–08:45",
+      "objective": "Distinguish integrity failure, freshness and duplicate processing.",
+      "from": 14762
+    },
+    {
+      "role": "Takeaways",
+      "title": "Check before you act",
+      "estimate": "08:45–10:30",
+      "objective": "Reconnect the result and mechanism, then offer a defensive implementation prompt.",
+      "from": 19187
+    }
+  ],
+  "segments": [
+    {
+      "id": "two-messages",
+      "chapter": 0,
+      "from": 0,
+      "durationInFrames": 657,
+      "audioFrom": 12,
+      "audioDurationSeconds": 20.976,
+      "asset": "audio/qf2/two-messages.mp3",
+      "sha256": "aa65db29d69b7d8a0c6fd9e42de63187368b7bd13d4b4cf37726d98322b8c759",
+      "cues": {
+        "send": 15,
+        "arrival": 247
+      }
+    },
+    {
+      "id": "hook-payoff",
+      "chapter": 0,
+      "from": 657,
+      "durationInFrames": 699,
+      "audioFrom": 669,
+      "audioDurationSeconds": 22.368,
+      "asset": "audio/qf2/hook-payoff.mp3",
+      "sha256": "106718ba0543a2e6250dbab88c7c0e9b6aa9a04447cb3179da6a5cd4128be7bf",
+      "cues": {
+        "match": 104,
+        "mismatch": 183,
+        "move": 244
+      }
+    },
+    {
+      "id": "guest-books",
+      "chapter": 1,
+      "from": 1356,
+      "durationInFrames": 686,
+      "audioFrom": 1368,
+      "audioDurationSeconds": 21.936,
+      "asset": "audio/qf2/guest-books.mp3",
+      "sha256": "ecde37858adf23b2f6f521c8969ead2bca8ca7ace4f44c4267702057ee472679",
+      "cues": {
+        "send": 176
+      }
+    },
+    {
+      "id": "notification",
+      "chapter": 1,
+      "from": 2042,
+      "durationInFrames": 652,
+      "audioFrom": 2054,
+      "audioDurationSeconds": 20.808,
+      "asset": "audio/qf2/notification.mp3",
+      "sha256": "b5acd91fad93237538d75a5ee6d5d5b287dc79bb62ce9db78a15c2d180c202dc",
+      "cues": {
+        "send": 122,
+        "arrival": 479
+      }
+    },
+    {
+      "id": "contract",
+      "chapter": 1,
+      "from": 2694,
+      "durationInFrames": 706,
+      "audioFrom": 2706,
+      "audioDurationSeconds": 22.632,
+      "asset": "audio/qf2/contract.mp3",
+      "sha256": "8a87eb27b7433d49881e310335539fccf702d8735d831f49840254e4c77bcb39",
+      "cues": {
+        "send": 492
+      }
+    },
+    {
+      "id": "two-questions",
+      "chapter": 1,
+      "from": 3400,
+      "durationInFrames": 764,
+      "audioFrom": 3412,
+      "audioDurationSeconds": 24.552,
+      "asset": "audio/qf2/two-questions.mp3",
+      "sha256": "6f5f8baab5395f63f3372644512af9f54259e475de6addd9d0ea79698548f105",
+      "cues": {
+        "move": 213
+      }
+    },
+    {
+      "id": "follow-a",
+      "chapter": 2,
+      "from": 4164,
+      "durationInFrames": 628,
+      "audioFrom": 4176,
+      "audioDurationSeconds": 20.016,
+      "asset": "audio/qf2/follow-a.mp3",
+      "sha256": "37c35b5ab2db6f706773a703b80e6c7885aac16dec3e9f72325be4ee550d3180",
+      "cues": {
+        "send": 83,
+        "arrival": 370
+      }
+    },
+    {
+      "id": "envelope-a",
+      "chapter": 2,
+      "from": 4792,
+      "durationInFrames": 742,
+      "audioFrom": 4804,
+      "audioDurationSeconds": 23.832,
+      "asset": "audio/qf2/envelope-a.mp3",
+      "sha256": "6138e9fe4ad311fa08612d6c96dda04468d90683ff1dd7b159f939b5e89ef537",
+      "cues": {
+        "send": 132
+      }
+    },
+    {
+      "id": "separate-b",
+      "chapter": 2,
+      "from": 5534,
+      "durationInFrames": 675,
+      "audioFrom": 5546,
+      "audioDurationSeconds": 21.6,
+      "asset": "audio/qf2/separate-b.mp3",
+      "sha256": "edb8fd425efae62fad8e2a89cf6e0c74874a9146c33dbec51891007766d083d7",
+      "cues": {
+        "send": 15,
+        "arrival": 234
+      }
+    },
+    {
+      "id": "before-effects",
+      "chapter": 2,
+      "from": 6209,
+      "durationInFrames": 704,
+      "audioFrom": 6221,
+      "audioDurationSeconds": 22.536,
+      "asset": "audio/qf2/before-effects.mp3",
+      "sha256": "f9e22e5fa2e004694ae7d9bd7da5603150dc50a2ebf9fb4eab451b046bbb20bd",
+      "cues": {
+        "move": 221
+      }
+    },
+    {
+      "id": "travel-and-store",
+      "chapter": 2,
+      "from": 6913,
+      "durationInFrames": 706,
+      "audioFrom": 6925,
+      "audioDurationSeconds": 22.608,
+      "asset": "audio/qf2/travel-and-store.mp3",
+      "sha256": "ad3844d388c64408f02e322de2650922f1a634dac2f80db8bace2154c0e20458",
+      "cues": {
+        "send": 209
+      }
+    },
+    {
+      "id": "hmac-name",
+      "chapter": 3,
+      "from": 7619,
+      "durationInFrames": 668,
+      "audioFrom": 7631,
+      "audioDurationSeconds": 21.36,
+      "asset": "audio/qf2/hmac-name.mp3",
+      "sha256": "55920c9d3278373123512792e173833672ecd262ebecda360dcc49f60c2924c0",
+      "cues": {
+        "process": 521
+      }
+    },
+    {
+      "id": "sender-signs",
+      "chapter": 3,
+      "from": 8287,
+      "durationInFrames": 672,
+      "audioFrom": 8299,
+      "audioDurationSeconds": 21.48,
+      "asset": "audio/qf2/sender-signs.mp3",
+      "sha256": "dfc51f6b491ae96fa2d909f14cb3a3c4c8ef9d50ead0ec8c7238108123abcd9f",
+      "cues": {
+        "process": 172,
+        "send": 219
+      }
+    },
+    {
+      "id": "signed-input",
+      "chapter": 3,
+      "from": 8959,
+      "durationInFrames": 714,
+      "audioFrom": 8971,
+      "audioDurationSeconds": 22.872,
+      "asset": "audio/qf2/signed-input.mp3",
+      "sha256": "fcdafd3ee8f7549bf5c2e54d4fcda46aa62e8ba5de336d49e6f30fdc7744bdde",
+      "cues": {
+        "process": 112
+      }
+    },
+    {
+      "id": "original-bytes",
+      "chapter": 3,
+      "from": 9673,
+      "durationInFrames": 672,
+      "audioFrom": 9685,
+      "audioDurationSeconds": 21.48,
+      "asset": "audio/qf2/original-bytes.mp3",
+      "sha256": "b62197d31fa315c2ebc3f14241d9a65e060296a51df3aa7ffe35f6873c585ba8",
+      "cues": {
+        "process": 192
+      }
+    },
+    {
+      "id": "receiver-recomputes",
+      "chapter": 3,
+      "from": 10345,
+      "durationInFrames": 685,
+      "audioFrom": 10357,
+      "audioDurationSeconds": 21.912,
+      "asset": "audio/qf2/receiver-recomputes.mp3",
+      "sha256": "6f2d70a9f7e7f0f444b45b6129ddcc8179c692738e515296a5428e0fca8d4ed6",
+      "cues": {
+        "process": 272
+      }
+    },
+    {
+      "id": "compare-a",
+      "chapter": 3,
+      "from": 11030,
+      "durationInFrames": 742,
+      "audioFrom": 11042,
+      "audioDurationSeconds": 23.808,
+      "asset": "audio/qf2/compare-a.mp3",
+      "sha256": "b01039ea66ca7f20d0f03a637694f7f095aefd59d6cd55b988759cbf44e3e0e3",
+      "cues": {
+        "process": 15,
+        "match": 359
+      }
+    },
+    {
+      "id": "compare-b",
+      "chapter": 3,
+      "from": 11772,
+      "durationInFrames": 733,
+      "audioFrom": 11784,
+      "audioDurationSeconds": 23.52,
+      "asset": "audio/qf2/compare-b.mp3",
+      "sha256": "e2037dd990a7ee8974012125272c6ce904ed79c16a7b42e572afb54fdb478567",
+      "cues": {
+        "process": 31,
+        "mismatch": 248
+      }
+    },
+    {
+      "id": "safe-compare",
+      "chapter": 3,
+      "from": 12505,
+      "durationInFrames": 818,
+      "audioFrom": 12517,
+      "audioDurationSeconds": 26.352,
+      "asset": "audio/qf2/safe-compare.mp3",
+      "sha256": "e32ae2450040103e8e0a6982ef01380de41c379ad7c68f06487fc67ee74944be",
+      "cues": {
+        "process": 409
+      }
+    },
+    {
+      "id": "what-it-proves",
+      "chapter": 3,
+      "from": 13323,
+      "durationInFrames": 719,
+      "audioFrom": 13335,
+      "audioDurationSeconds": 23.064,
+      "asset": "audio/qf2/what-it-proves.mp3",
+      "sha256": "a078b0197e1750f82a817820911e2762ec624589a067d209e16b530ecfd07fbe",
+      "cues": {
+        "process": 312
+      }
+    },
+    {
+      "id": "verified-next",
+      "chapter": 3,
+      "from": 14042,
+      "durationInFrames": 720,
+      "audioFrom": 14054,
+      "audioDurationSeconds": 23.088,
+      "asset": "audio/qf2/verified-next.mp3",
+      "sha256": "0ab5ba147acd831381d0793d85479b08fdeb1ac935cc6744d717decfbe0caf50",
+      "cues": {
+        "move": 65,
+        "arrival": 182,
+        "mismatch": 243
+      }
+    },
+    {
+      "id": "failure-detail",
+      "chapter": 4,
+      "from": 14762,
+      "durationInFrames": 729,
+      "audioFrom": 14774,
+      "audioDurationSeconds": 23.4,
+      "asset": "audio/qf2/failure-detail.mp3",
+      "sha256": "c419430adcdf2c9952ae7d08864b23fd18fb17506fd87c409445e2d99d62af13",
+      "cues": {
+        "process": 120,
+        "mismatch": 442
+      }
+    },
+    {
+      "id": "missing-and-debug",
+      "chapter": 4,
+      "from": 15491,
+      "durationInFrames": 741,
+      "audioFrom": 15503,
+      "audioDurationSeconds": 23.784,
+      "asset": "audio/qf2/missing-and-debug.mp3",
+      "sha256": "6e34b203207f7e43f3a269e311010649bfecb1d25bc65b457aae3e3da5d93b83",
+      "cues": {
+        "mismatch": 75
+      }
+    },
+    {
+      "id": "replay",
+      "chapter": 4,
+      "from": 16232,
+      "durationInFrames": 671,
+      "audioFrom": 16244,
+      "audioDurationSeconds": 21.456,
+      "asset": "audio/qf2/replay.mp3",
+      "sha256": "9b254d86a79b7d459475ac95abcba3298dd211a540b1f69c741ac4a231e35ec5",
+      "cues": {
+        "process": 122,
+        "match": 245
+      }
+    },
+    {
+      "id": "timestamp",
+      "chapter": 4,
+      "from": 16903,
+      "durationInFrames": 737,
+      "audioFrom": 16915,
+      "audioDurationSeconds": 23.64,
+      "asset": "audio/qf2/timestamp.mp3",
+      "sha256": "f66bb8fa5fcc7599a7bc7405b922f05cb48d57a6edf1ca73ff423dc46adb679b",
+      "cues": {
+        "process": 163,
+        "mismatch": 346
+      }
+    },
+    {
+      "id": "duplicate",
+      "chapter": 4,
+      "from": 17640,
+      "durationInFrames": 783,
+      "audioFrom": 17652,
+      "audioDurationSeconds": 25.2,
+      "asset": "audio/qf2/duplicate.mp3",
+      "sha256": "0a2a32a68cbd95655e77e0043fb45fad59bd82000aba8080fae7cc55d6ff6522",
+      "cues": {
+        "process": 220,
+        "duplicate": 359
+      }
+    },
+    {
+      "id": "atomic-and-order",
+      "chapter": 4,
+      "from": 18423,
+      "durationInFrames": 764,
+      "audioFrom": 18435,
+      "audioDurationSeconds": 24.552,
+      "asset": "audio/qf2/atomic-and-order.mp3",
+      "sha256": "dac2ab2efd50f6fbf7ca5f16fc81bd9c04d04ae7b98a06002d853f2f8fb3a8fd",
+      "cues": {
+        "process": 223,
+        "duplicate": 617
+      }
+    },
+    {
+      "id": "recap",
+      "chapter": 5,
+      "from": 19187,
+      "durationInFrames": 732,
+      "audioFrom": 19199,
+      "audioDurationSeconds": 23.496,
+      "asset": "audio/qf2/recap.mp3",
+      "sha256": "7f1234e94e0671aa5a85f8fc4cb9246a97b88c90377a33f2e6f75d7e887ca88a",
+      "cues": {
+        "match": 389,
+        "mismatch": 439,
+        "move": 492
+      }
+    },
+    {
+      "id": "layers",
+      "chapter": 5,
+      "from": 19919,
+      "durationInFrames": 843,
+      "audioFrom": 19931,
+      "audioDurationSeconds": 27.192,
+      "asset": "audio/qf2/layers.mp3",
+      "sha256": "687efce52496cda57175e34317d0c3839b831801398ab2d596a9b33ad8ef7e0d",
+      "cues": {
+        "process": 15
+      }
+    },
+    {
+      "id": "build-goal",
+      "chapter": 5,
+      "from": 20762,
+      "durationInFrames": 784,
+      "audioFrom": 20774,
+      "audioDurationSeconds": 25.224,
+      "asset": "audio/qf2/build-goal.mp3",
+      "sha256": "7eec2bf4c2f8686ed70dc182ec49e1412f364ca146f084c6cc960b64758548a2",
+      "cues": {
+        "process": 165
+      }
+    },
+    {
+      "id": "build-tests",
+      "chapter": 5,
+      "from": 21546,
+      "durationInFrames": 876,
+      "audioFrom": 21558,
+      "audioDurationSeconds": 28.272,
+      "asset": "audio/qf2/build-tests.mp3",
+      "sha256": "e5a4eb693ae6585f136096aaa5456a54d86dc4e746ddd967f32518b6f47ad220",
+      "cues": {
+        "process": 47
+      }
+    },
+    {
+      "id": "closing",
+      "chapter": 5,
+      "from": 22422,
+      "durationInFrames": 768,
+      "audioFrom": 22434,
+      "audioDurationSeconds": 24.672,
+      "asset": "audio/qf2/closing.mp3",
+      "sha256": "96f5e9d6d038288a065c9a81da1b9f28d021e119443cb942fc1b4d8eb749c739",
+      "cues": {
+        "match": 231,
+        "move": 597
+      }
+    }
+  ],
+  "captions": [
+    {
+      "from": 15,
+      "to": 96,
+      "text": "Two messages arrive at a hotel's booking system."
+    },
+    {
+      "from": 121,
+      "to": 221,
+      "text": "Both look like ordinary notifications from a travel agency."
+    },
+    {
+      "from": 247,
+      "to": 337,
+      "text": "Both mention a room, a guest, and a booking reference."
+    },
+    {
+      "from": 362,
+      "to": 426,
+      "text": "But a convincing message is not proof."
+    },
+    {
+      "from": 451,
+      "to": 554,
+      "text": "If the hotel acts on appearance alone, someone else's request could"
+    },
+    {
+      "from": 554,
+      "to": 615,
+      "text": "become a change to a real reservation."
+    },
+    {
+      "from": 672,
+      "to": 735,
+      "text": "Watch the decision at the entry point."
+    },
+    {
+      "from": 761,
+      "to": 814,
+      "text": "A passes the signature check."
+    },
+    {
+      "from": 839,
+      "to": 875,
+      "text": "B is rejected."
+    },
+    {
+      "from": 901,
+      "to": 968,
+      "text": "Only A moves toward booking validation."
+    },
+    {
+      "from": 994,
+      "to": 1058,
+      "text": "Nothing has been confirmed by this gate."
+    },
+    {
+      "from": 1083,
+      "to": 1158,
+      "text": "How does the hotel know which message to trust?"
+    },
+    {
+      "from": 1184,
+      "to": 1272,
+      "text": "The answer is a check that connects the message to a secret the"
+    },
+    {
+      "from": 1272,
+      "to": 1314,
+      "text": "systems already share."
+    },
+    {
+      "from": 1371,
+      "to": 1465,
+      "text": "Start with Maya, a fictional guest booking two nights through an"
+    },
+    {
+      "from": 1465,
+      "to": 1506,
+      "text": "online travel agency."
+    },
+    {
+      "from": 1532,
+      "to": 1615,
+      "text": "The agency records the event in its own system."
+    },
+    {
+      "from": 1640,
+      "to": 1735,
+      "text": "The hotel uses a separate property management system, or"
+    },
+    {
+      "from": 1735,
+      "to": 1802,
+      "text": "PMS, to manage its operations."
+    },
+    {
+      "from": 1827,
+      "to": 1928,
+      "text": "These systems need to exchange information, but they do not share"
+    },
+    {
+      "from": 1928,
+      "to": 2000,
+      "text": "one database or one moment of execution."
+    },
+    {
+      "from": 2057,
+      "to": 2158,
+      "text": "Instead of making the hotel repeatedly ask whether anything changed,"
+    },
+    {
+      "from": 2163,
+      "to": 2246,
+      "text": "the agency sends a notification when the event happens."
+    },
+    {
+      "from": 2271,
+      "to": 2336,
+      "text": "That notification is called a webhook."
+    },
+    {
+      "from": 2361,
+      "to": 2465,
+      "text": "Here, it says booking created, with the fictional reference B K"
+    },
+    {
+      "from": 2465,
+      "to": 2495,
+      "text": "two zero four."
+    },
+    {
+      "from": 2520,
+      "to": 2619,
+      "text": "The receiving hotel still has work to do before applying the message"
+    },
+    {
+      "from": 2619,
+      "to": 2651,
+      "text": "to its own records."
+    },
+    {
+      "from": 2709,
+      "to": 2816,
+      "text": "This is an illustrative integration, not a claim about every travel"
+    },
+    {
+      "from": 2816,
+      "to": 2865,
+      "text": "agency or hotel product."
+    },
+    {
+      "from": 2890,
+      "to": 2979,
+      "text": "Real providers define their own delivery contracts."
+    },
+    {
+      "from": 3004,
+      "to": 3105,
+      "text": "Our example agrees on a message format, a signing rule, and a"
+    },
+    {
+      "from": 3105,
+      "to": 3160,
+      "text": "shared secret provisioned separately."
+    },
+    {
+      "from": 3186,
+      "to": 3255,
+      "text": "The signature travels with each delivery."
+    },
+    {
+      "from": 3280,
+      "to": 3359,
+      "text": "The secret does not travel with the notification."
+    },
+    {
+      "from": 3415,
+      "to": 3465,
+      "text": "Keep two questions separate."
+    },
+    {
+      "from": 3490,
+      "to": 3588,
+      "text": "First, is this message authentic under our signing contract?"
+    },
+    {
+      "from": 3613,
+      "to": 3720,
+      "text": "Second, does the requested booking change make sense for the hotel?"
+    },
+    {
+      "from": 3745,
+      "to": 3854,
+      "text": "A genuine notification might contain an unknown property, invalid"
+    },
+    {
+      "from": 3854,
+      "to": 3910,
+      "text": "dates, or an unsupported event."
+    },
+    {
+      "from": 3935,
+      "to": 4009,
+      "text": "Signature verification is an entry check."
+    },
+    {
+      "from": 4035,
+      "to": 4122,
+      "text": "It is not permission to skip normal booking validation."
+    },
+    {
+      "from": 4179,
+      "to": 4221,
+      "text": "Now follow message A."
+    },
+    {
+      "from": 4246,
+      "to": 4346,
+      "text": "It starts at the agency's output port and travels along the visible"
+    },
+    {
+      "from": 4346,
+      "to": 4378,
+      "text": "route to the hotel."
+    },
+    {
+      "from": 4404,
+      "to": 4508,
+      "text": "The letter A stays attached so we can track this one notification."
+    },
+    {
+      "from": 4534,
+      "to": 4615,
+      "text": "When it reaches the hotel entry, the port reacts."
+    },
+    {
+      "from": 4640,
+      "to": 4743,
+      "text": "Arrival means the bytes were received, not that the hotel trusts"
+    },
+    {
+      "from": 4743,
+      "to": 4750,
+      "text": "them."
+    },
+    {
+      "from": 4807,
+      "to": 4898,
+      "text": "Think of the delivery as an envelope with distinct parts."
+    },
+    {
+      "from": 4924,
+      "to": 5022,
+      "text": "The body contains the event identifier and booking details."
+    },
+    {
+      "from": 5047,
+      "to": 5151,
+      "text": "The request also carries a signature value and, in this example,"
+    },
+    {
+      "from": 5157,
+      "to": 5195,
+      "text": "a delivery timestamp."
+    },
+    {
+      "from": 5220,
+      "to": 5306,
+      "text": "We can inspect those parts without treating their contents as"
+    },
+    {
+      "from": 5306,
+      "to": 5343,
+      "text": "trusted instructions."
+    },
+    {
+      "from": 5368,
+      "to": 5477,
+      "text": "In particular, a familiar booking reference cannot authenticate the"
+    },
+    {
+      "from": 5477,
+      "to": 5493,
+      "text": "message."
+    },
+    {
+      "from": 5549,
+      "to": 5649,
+      "text": "A second message, B, approaches from a separate source."
+    },
+    {
+      "from": 5675,
+      "to": 5741,
+      "text": "It may claim to describe the same booking."
+    },
+    {
+      "from": 5767,
+      "to": 5869,
+      "text": "The routes join at the same hotel boundary, and both messages face"
+    },
+    {
+      "from": 5869,
+      "to": 5916,
+      "text": "the same verification rule."
+    },
+    {
+      "from": 5941,
+      "to": 6001,
+      "text": "We keep both packets neutral here."
+    },
+    {
+      "from": 6027,
+      "to": 6132,
+      "text": "A sender's claim, a source label, or a plausible payload is not"
+    },
+    {
+      "from": 6132,
+      "to": 6168,
+      "text": "the receiver's decision."
+    },
+    {
+      "from": 6224,
+      "to": 6260,
+      "text": "The order matters."
+    },
+    {
+      "from": 6285,
+      "to": 6385,
+      "text": "Receive the request, preserve the bytes needed for verification,"
+    },
+    {
+      "from": 6391,
+      "to": 6474,
+      "text": "and run the signature check before any booking mutation."
+    },
+    {
+      "from": 6500,
+      "to": 6603,
+      "text": "Do not create a provisional reservation and promise to check later."
+    },
+    {
+      "from": 6629,
+      "to": 6735,
+      "text": "If the request fails authentication, the business action must never"
+    },
+    {
+      "from": 6735,
+      "to": 6755,
+      "text": "have happened."
+    },
+    {
+      "from": 6780,
+      "to": 6871,
+      "text": "That boundary is what the gate in our diagram represents."
+    },
+    {
+      "from": 6928,
+      "to": 7030,
+      "text": "Before we open the mechanism, notice what crosses the connector."
+    },
+    {
+      "from": 7056,
+      "to": 7150,
+      "text": "The notification body and its signature cross the network."
+    },
+    {
+      "from": 7176,
+      "to": 7280,
+      "text": "Each system keeps its own local copy of the same shared secret."
+    },
+    {
+      "from": 7306,
+      "to": 7397,
+      "text": "The receiver does not ask the incoming message to supply that"
+    },
+    {
+      "from": 7397,
+      "to": 7412,
+      "text": "secret."
+    },
+    {
+      "from": 7438,
+      "to": 7538,
+      "text": "Otherwise, an untrusted sender could choose the very key used to"
+    },
+    {
+      "from": 7538,
+      "to": 7577,
+      "text": "judge its own request."
+    },
+    {
+      "from": 7634,
+      "to": 7742,
+      "text": "The mechanism is called H M A C, a message authentication code"
+    },
+    {
+      "from": 7742,
+      "to": 7805,
+      "text": "built with a shared secret and a hash function."
+    },
+    {
+      "from": 7830,
+      "to": 7915,
+      "text": "Our example uses SHA two fifty six."
+    },
+    {
+      "from": 7941,
+      "to": 8013,
+      "text": "You do not need to invent the cryptography."
+    },
+    {
+      "from": 8039,
+      "to": 8129,
+      "text": "The important relationship is that the agreed message bytes and the"
+    },
+    {
+      "from": 8129,
+      "to": 8225,
+      "text": "secret together produce a value the receiver can independently"
+    },
+    {
+      "from": 8225,
+      "to": 8246,
+      "text": "calculate."
+    },
+    {
+      "from": 8302,
+      "to": 8402,
+      "text": "On the sending side, the agency takes the agreed signed bytes and"
+    },
+    {
+      "from": 8402,
+      "to": 8433,
+      "text": "its local secret."
+    },
+    {
+      "from": 8459,
+      "to": 8552,
+      "text": "It computes a signature, then attaches that result to the"
+    },
+    {
+      "from": 8552,
+      "to": 8571,
+      "text": "delivery."
+    },
+    {
+      "from": 8596,
+      "to": 8674,
+      "text": "The secret remains inside the agency system."
+    },
+    {
+      "from": 8700,
+      "to": 8808,
+      "text": "The packet carries the result of using the key, not the key itself."
+    },
+    {
+      "from": 8834,
+      "to": 8917,
+      "text": "That difference is essential to the trust relationship."
+    },
+    {
+      "from": 8974,
+      "to": 9074,
+      "text": "For this illustrative version one contract, the signed input is the"
+    },
+    {
+      "from": 9074,
+      "to": 9183,
+      "text": "timestamp text, a dot separator, and the original body bytes."
+    },
+    {
+      "from": 9208,
+      "to": 9304,
+      "text": "Both sides must agree on that exact construction, including"
+    },
+    {
+      "from": 9304,
+      "to": 9321,
+      "text": "encoding."
+    },
+    {
+      "from": 9346,
+      "to": 9433,
+      "text": "The timestamp is therefore covered by the signature too."
+    },
+    {
+      "from": 9459,
+      "to": 9566,
+      "text": "This is our example contract; an actual integration must follow"
+    },
+    {
+      "from": 9566,
+      "to": 9631,
+      "text": "its provider's documented rule instead."
+    },
+    {
+      "from": 9688,
+      "to": 9758,
+      "text": "Here is an easy implementation mistake."
+    },
+    {
+      "from": 9783,
+      "to": 9875,
+      "text": "Two JSON objects can mean the same thing while using different"
+    },
+    {
+      "from": 9875,
+      "to": 9889,
+      "text": "bytes."
+    },
+    {
+      "from": 9915,
+      "to": 10001,
+      "text": "A parser might change whitespace or the order of fields when it"
+    },
+    {
+      "from": 10001,
+      "to": 10044,
+      "text": "writes the object back out."
+    },
+    {
+      "from": 10069,
+      "to": 10174,
+      "text": "If the contract signs the raw body, that rewritten JSON is not"
+    },
+    {
+      "from": 10174,
+      "to": 10201,
+      "text": "the signed input."
+    },
+    {
+      "from": 10226,
+      "to": 10303,
+      "text": "Preserve the original bytes for verification."
+    },
+    {
+      "from": 10360,
+      "to": 10468,
+      "text": "At the hotel, the verifier uses the received original body, the"
+    },
+    {
+      "from": 10468,
+      "to": 10567,
+      "text": "agreed timestamp representation, and the hotel's own copy of the"
+    },
+    {
+      "from": 10567,
+      "to": 10591,
+      "text": "shared secret."
+    },
+    {
+      "from": 10617,
+      "to": 10693,
+      "text": "It computes the expected signature locally."
+    },
+    {
+      "from": 10719,
+      "to": 10827,
+      "text": "Nothing asks the agency to reveal its secret during this delivery."
+    },
+    {
+      "from": 10853,
+      "to": 10944,
+      "text": "The two sides can reach the same result because they began with the"
+    },
+    {
+      "from": 10944,
+      "to": 10989,
+      "text": "same key and signed bytes."
+    },
+    {
+      "from": 11045,
+      "to": 11143,
+      "text": "Now compare the received signature with the expected signature."
+    },
+    {
+      "from": 11169,
+      "to": 11262,
+      "text": "These short marks stand in for full values; they are not real"
+    },
+    {
+      "from": 11262,
+      "to": 11284,
+      "text": "credentials."
+    },
+    {
+      "from": 11309,
+      "to": 11363,
+      "text": "For A, both sides agree."
+    },
+    {
+      "from": 11388,
+      "to": 11413,
+      "text": "A matches."
+    },
+    {
+      "from": 11438,
+      "to": 11514,
+      "text": "The verifier can mark this message verified."
+    },
+    {
+      "from": 11540,
+      "to": 11638,
+      "text": "That result says the signed input passed the shared secret check."
+    },
+    {
+      "from": 11664,
+      "to": 11730,
+      "text": "It does not say that a room has been booked."
+    },
+    {
+      "from": 11787,
+      "to": 11844,
+      "text": "Apply the same procedure to B."
+    },
+    {
+      "from": 11869,
+      "to": 11973,
+      "text": "The received signature differs from the expected value computed at"
+    },
+    {
+      "from": 11973,
+      "to": 11994,
+      "text": "the hotel."
+    },
+    {
+      "from": 12020,
+      "to": 12056,
+      "text": "B does not match."
+    },
+    {
+      "from": 12081,
+      "to": 12188,
+      "text": "The receiver rejects it and stops processing before booking changes."
+    },
+    {
+      "from": 12214,
+      "to": 12313,
+      "text": "We do not need to guess whether a field was modified, the wrong key"
+    },
+    {
+      "from": 12313,
+      "to": 12385,
+      "text": "was used, or the sender was unauthorized."
+    },
+    {
+      "from": 12410,
+      "to": 12464,
+      "text": "A failed check is enough to stop."
+    },
+    {
+      "from": 12520,
+      "to": 12625,
+      "text": "In application code, use the provider's verification library"
+    },
+    {
+      "from": 12625,
+      "to": 12689,
+      "text": "or supported cryptographic APIs."
+    },
+    {
+      "from": 12715,
+      "to": 12804,
+      "text": "Validate the signature format and decode it correctly."
+    },
+    {
+      "from": 12830,
+      "to": 12935,
+      "text": "Where you compare values yourself, use the platform's constant time"
+    },
+    {
+      "from": 12935,
+      "to": 12999,
+      "text": "comparison with the required length checks."
+    },
+    {
+      "from": 13024,
+      "to": 13119,
+      "text": "A safe comparison routine does not automatically make every"
+    },
+    {
+      "from": 13119,
+      "to": 13155,
+      "text": "surrounding line safe."
+    },
+    {
+      "from": 13181,
+      "to": 13281,
+      "text": "Keep the whole verification path consistent with the contract."
+    },
+    {
+      "from": 13338,
+      "to": 13398,
+      "text": "Be precise about what this proves."
+    },
+    {
+      "from": 13423,
+      "to": 13521,
+      "text": "H M A C authenticates the signed message under the shared key"
+    },
+    {
+      "from": 13521,
+      "to": 13604,
+      "text": "relationship and detects modification of that input."
+    },
+    {
+      "from": 13629,
+      "to": 13692,
+      "text": "It does not encrypt the booking details."
+    },
+    {
+      "from": 13718,
+      "to": 13821,
+      "text": "Anyone holding the secret can produce valid signatures, so key"
+    },
+    {
+      "from": 13821,
+      "to": 13853,
+      "text": "protection matters."
+    },
+    {
+      "from": 13878,
+      "to": 13971,
+      "text": "And a matching signature alone cannot tell us when a delivery was"
+    },
+    {
+      "from": 13971,
+      "to": 14001,
+      "text": "received before."
+    },
+    {
+      "from": 14057,
+      "to": 14155,
+      "text": "With the comparison complete, A moves to booking validation."
+    },
+    {
+      "from": 14181,
+      "to": 14260,
+      "text": "The receiving port lights up when the packet arrives."
+    },
+    {
+      "from": 14285,
+      "to": 14351,
+      "text": "B stays at the verifier's stop point."
+    },
+    {
+      "from": 14377,
+      "to": 14482,
+      "text": "The hotel can now evaluate the verified event against its business"
+    },
+    {
+      "from": 14482,
+      "to": 14495,
+      "text": "rules."
+    },
+    {
+      "from": 14520,
+      "to": 14616,
+      "text": "A notification about a real event can still be unsuitable for the"
+    },
+    {
+      "from": 14616,
+      "to": 14720,
+      "text": "requested change, so this next node remains a separate decision."
+    },
+    {
+      "from": 14777,
+      "to": 14882,
+      "text": "Imagine the body originally said two nights, but the delivered body"
+    },
+    {
+      "from": 14882,
+      "to": 14910,
+      "text": "now says three."
+    },
+    {
+      "from": 14936,
+      "to": 14996,
+      "text": "The old signature is still attached."
+    },
+    {
+      "from": 15021,
+      "to": 15128,
+      "text": "The receiver recomputes over the bytes it actually received, so the"
+    },
+    {
+      "from": 15128,
+      "to": 15173,
+      "text": "expected value changes."
+    },
+    {
+      "from": 15198,
+      "to": 15243,
+      "text": "The comparison fails."
+    },
+    {
+      "from": 15269,
+      "to": 15358,
+      "text": "The useful outcome is not a warning after a booking update."
+    },
+    {
+      "from": 15383,
+      "to": 15450,
+      "text": "It is that the booking update never runs."
+    },
+    {
+      "from": 15506,
+      "to": 15599,
+      "text": "A missing or malformed signature also stops the request."
+    },
+    {
+      "from": 15624,
+      "to": 15725,
+      "text": "During integration, a mismatch may be a configuration error"
+    },
+    {
+      "from": 15725,
+      "to": 15756,
+      "text": "rather than an attack."
+    },
+    {
+      "from": 15781,
+      "to": 15885,
+      "text": "Check the configured endpoint secret, byte handling, and provider"
+    },
+    {
+      "from": 15885,
+      "to": 15935,
+      "text": "contract in a controlled test."
+    },
+    {
+      "from": 15961,
+      "to": 16056,
+      "text": "Do not fix an error by disabling verification in the production"
+    },
+    {
+      "from": 16056,
+      "to": 16156,
+      "text": "path, and do not put secrets or sensitive booking payloads into"
+    },
+    {
+      "from": 16156,
+      "to": 16190,
+      "text": "diagnostic logs."
+    },
+    {
+      "from": 16247,
+      "to": 16302,
+      "text": "Now consider a different problem."
+    },
+    {
+      "from": 16327,
+      "to": 16423,
+      "text": "Someone sends an old signed delivery again without changing any"
+    },
+    {
+      "from": 16423,
+      "to": 16446,
+      "text": "signed bytes."
+    },
+    {
+      "from": 16472,
+      "to": 16522,
+      "text": "The signature can still match."
+    },
+    {
+      "from": 16547,
+      "to": 16643,
+      "text": "H M A C has no memory of previous deliveries and does not"
+    },
+    {
+      "from": 16643,
+      "to": 16694,
+      "text": "establish freshness by itself."
+    },
+    {
+      "from": 16720,
+      "to": 16815,
+      "text": "We need a distinct freshness rule, not a different color for the"
+    },
+    {
+      "from": 16815,
+      "to": 16861,
+      "text": "same signature comparison."
+    },
+    {
+      "from": 16918,
+      "to": 17022,
+      "text": "In our example, first verify the signature covering the timestamp"
+    },
+    {
+      "from": 17022,
+      "to": 17040,
+      "text": "and body."
+    },
+    {
+      "from": 17065,
+      "to": 17161,
+      "text": "Then compare that authenticated timestamp with the receiver's clock"
+    },
+    {
+      "from": 17161,
+      "to": 17205,
+      "text": "using the agreed tolerance."
+    },
+    {
+      "from": 17230,
+      "to": 17326,
+      "text": "A delivery outside that window is too old, or too far in the"
+    },
+    {
+      "from": 17326,
+      "to": 17342,
+      "text": "future."
+    },
+    {
+      "from": 17368,
+      "to": 17456,
+      "text": "Changing the timestamp to now would change the signed input and"
+    },
+    {
+      "from": 17456,
+      "to": 17506,
+      "text": "require a new valid signature."
+    },
+    {
+      "from": 17531,
+      "to": 17598,
+      "text": "Clock management is part of this policy."
+    },
+    {
+      "from": 17655,
+      "to": 17712,
+      "text": "Freshness is not deduplication."
+    },
+    {
+      "from": 17738,
+      "to": 17835,
+      "text": "A legitimate retry can arrive within the allowed window after the"
+    },
+    {
+      "from": 17835,
+      "to": 17892,
+      "text": "first delivery already succeeded."
+    },
+    {
+      "from": 17918,
+      "to": 18018,
+      "text": "Use the provider's documented event identity to recognize"
+    },
+    {
+      "from": 18018,
+      "to": 18044,
+      "text": "repeated work."
+    },
+    {
+      "from": 18069,
+      "to": 18170,
+      "text": "Idempotent business processing makes that repetition safe."
+    },
+    {
+      "from": 18195,
+      "to": 18298,
+      "text": "In our example, event two zero four must not create two booking"
+    },
+    {
+      "from": 18298,
+      "to": 18382,
+      "text": "mutations simply because the network delivered it twice."
+    },
+    {
+      "from": 18438,
+      "to": 18528,
+      "text": "Be careful with the gap between marking an event processed and"
+    },
+    {
+      "from": 18528,
+      "to": 18558,
+      "text": "changing the booking."
+    },
+    {
+      "from": 18583,
+      "to": 18688,
+      "text": "A crash in that gap can lose work, and simultaneous retries can"
+    },
+    {
+      "from": 18688,
+      "to": 18701,
+      "text": "race."
+    },
+    {
+      "from": 18727,
+      "to": 18819,
+      "text": "Coordinate deduplication with durable processing using the"
+    },
+    {
+      "from": 18819,
+      "to": 18904,
+      "text": "application's established transaction or queue pattern."
+    },
+    {
+      "from": 18930,
+      "to": 19035,
+      "text": "The order is deliberate: authenticate, apply freshness policy,"
+    },
+    {
+      "from": 19039,
+      "to": 19145,
+      "text": "handle repeated work, and still validate the booking change itself."
+    },
+    {
+      "from": 19202,
+      "to": 19267,
+      "text": "Return to the two plausible messages."
+    },
+    {
+      "from": 19292,
+      "to": 19373,
+      "text": "The hotel does not trust A because of its appearance."
+    },
+    {
+      "from": 19398,
+      "to": 19500,
+      "text": "It checks the signature against the expected value computed from the"
+    },
+    {
+      "from": 19500,
+      "to": 19550,
+      "text": "agreed bytes and local secret."
+    },
+    {
+      "from": 19576,
+      "to": 19600,
+      "text": "A matches."
+    },
+    {
+      "from": 19626,
+      "to": 19653,
+      "text": "B fails."
+    },
+    {
+      "from": 19679,
+      "to": 19777,
+      "text": "A moves toward booking validation, while B stops at the gate."
+    },
+    {
+      "from": 19802,
+      "to": 19877,
+      "text": "That is the answer to the question we started with."
+    },
+    {
+      "from": 19934,
+      "to": 19972,
+      "text": "Remember the layers."
+    },
+    {
+      "from": 19998,
+      "to": 20090,
+      "text": "The signature asks whether this signed message is authentic under"
+    },
+    {
+      "from": 20090,
+      "to": 20130,
+      "text": "the shared key contract."
+    },
+    {
+      "from": 20156,
+      "to": 20257,
+      "text": "Freshness asks whether its authenticated time is acceptable."
+    },
+    {
+      "from": 20283,
+      "to": 20386,
+      "text": "Deduplication and idempotency address repeated processing."
+    },
+    {
+      "from": 20412,
+      "to": 20519,
+      "text": "Booking validation asks whether this change is valid for the hotel."
+    },
+    {
+      "from": 20545,
+      "to": 20638,
+      "text": "Passing one layer never erases the purpose of the next."
+    },
+    {
+      "from": 20663,
+      "to": 20720,
+      "text": "Check a message before acting on it."
+    },
+    {
+      "from": 20777,
+      "to": 20881,
+      "text": "You can apply this to your own application with an A I coding agent."
+    },
+    {
+      "from": 20906,
+      "to": 21004,
+      "text": "The goal is a webhook handler that verifies before business side"
+    },
+    {
+      "from": 21004,
+      "to": 21020,
+      "text": "effects."
+    },
+    {
+      "from": 21045,
+      "to": 21138,
+      "text": "Ask the agent to inspect your existing handler and provider"
+    },
+    {
+      "from": 21138,
+      "to": 21169,
+      "text": "contract first."
+    },
+    {
+      "from": 21194,
+      "to": 21298,
+      "text": "Use the project's established verification library or supported"
+    },
+    {
+      "from": 21298,
+      "to": 21344,
+      "text": "cryptographic APIs."
+    },
+    {
+      "from": 21370,
+      "to": 21475,
+      "text": "The complete copyable prompt is in the description, ready to adapt"
+    },
+    {
+      "from": 21475,
+      "to": 21505,
+      "text": "to your codebase."
+    },
+    {
+      "from": 21561,
+      "to": 21652,
+      "text": "The prompt asks for local tests that prove the boundary."
+    },
+    {
+      "from": 21678,
+      "to": 21764,
+      "text": "A valid message can reach normal booking validation."
+    },
+    {
+      "from": 21790,
+      "to": 21891,
+      "text": "An invalid or missing signature cannot reach booking mutations."
+    },
+    {
+      "from": 21916,
+      "to": 22016,
+      "text": "Add altered byte tests and, where the provider contract supports"
+    },
+    {
+      "from": 22016,
+      "to": 22101,
+      "text": "them, stale timestamp and duplicate delivery tests."
+    },
+    {
+      "from": 22126,
+      "to": 22218,
+      "text": "Make repeated deliveries safe without quietly discarding"
+    },
+    {
+      "from": 22218,
+      "to": 22250,
+      "text": "recoverable work."
+    },
+    {
+      "from": 22276,
+      "to": 22380,
+      "text": "Report the verification results, not just the code changes."
+    },
+    {
+      "from": 22437,
+      "to": 22483,
+      "text": "Keep the principle simple."
+    },
+    {
+      "from": 22508,
+      "to": 22552,
+      "text": "Preserve what was signed."
+    },
+    {
+      "from": 22577,
+      "to": 22627,
+      "text": "Keep the shared secret local."
+    },
+    {
+      "from": 22652,
+      "to": 22755,
+      "text": "Verify before you act, then give freshness, repeated delivery,"
+    },
+    {
+      "from": 22759,
+      "to": 22819,
+      "text": "and business validation their own jobs."
+    },
+    {
+      "from": 22845,
+      "to": 22940,
+      "text": "That is how a small check at a system boundary can protect a much"
+    },
+    {
+      "from": 22940,
+      "to": 22970,
+      "text": "larger workflow."
+    },
+    {
+      "from": 22996,
+      "to": 23055,
+      "text": "The signature opens the next check."
+    },
+    {
+      "from": 23080,
+      "to": 23148,
+      "text": "It never confirms a booking on its own."
+    }
+  ]
+}

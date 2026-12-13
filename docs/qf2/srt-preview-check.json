@@ -1,0 +1,46 @@
+{
+  "composition": "qf2",
+  "durationInFrames": 23190,
+  "fps": 30,
+  "frames": [
+    {
+      "label": "Clean picture requested",
+      "frame": 1842,
+      "beat": "guest-books",
+      "subtitleOverlay": false,
+      "sidecarText": "These systems need to exchange information, but they do not share"
+    },
+    {
+      "label": "Later narration beat",
+      "frame": 11389,
+      "beat": "compare-a",
+      "subtitleOverlay": false,
+      "sidecarText": "A matches."
+    }
+  ],
+  "playback": [
+    {
+      "asset": "audio/qf2/guest-books.mp3",
+      "frame": 1945,
+      "rms": 0.20441640629639757,
+      "muted": false,
+      "volume": 1,
+      "paused": false,
+      "syncErrorSeconds": 0.0019103333333347905
+    },
+    {
+      "asset": "audio/qf2/compare-a.mp3",
+      "frame": 11485,
+      "rms": 0.2337160531226264,
+      "muted": false,
+      "volume": 1,
+      "paused": false,
+      "syncErrorSeconds": 0.011990333333333325
+    }
+  ],
+  "errors": [],
+  "exports": false,
+  "directListening": "pending",
+  "ownerVisualReview": "pending",
+  "status": "passed"
+}

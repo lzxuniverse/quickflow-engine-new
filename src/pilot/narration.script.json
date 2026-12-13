@@ -1,0 +1,10 @@
+{
+  "compositionId": "QuickFlowWorkflowPilot60",
+  "fps": 30,
+  "segments": [
+    {"id":"context","startFrame":0,"windowFrames":360,"text":"A guest books through an online travel agency. The agency sends the hotel a booking notification called a webhook. How does the hotel know it can trust that message?"},
+    {"id":"routes","startFrame":360,"windowFrames":450,"text":"Two messages arrive from different sources. Both reach the same entry point. Before either message can move on to booking validation, the hotel checks its signature."},
+    {"id":"signature","startFrame":810,"windowFrames":540,"text":"The hotel uses the original message bytes and its copy of a shared secret to calculate the expected signature. It compares that value with the signature that arrived. A matches. B doesn’t."},
+    {"id":"outcomes","startFrame":1350,"windowFrames":450,"text":"A passes the signature check and moves on to booking validation. B stops here. Passing the signature check lets a message continue to the next step. The booking still has to be validated."}
+  ]
+}

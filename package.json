@@ -1,0 +1,25 @@
+{
+  "name": "quickflow-webhook-prototype",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "audio:generate": "python scripts/generate-qf2.py",
+    "dev": "remotion studio src/index.tsx",
+    "check": "tsc --noEmit && npm test",
+    "test": "tsx --test src/qf2/qf2.test.ts"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.549",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.549"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "playwright-core": "1.66.0",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2"
+  }
+}

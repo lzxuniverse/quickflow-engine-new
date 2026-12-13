@@ -1,0 +1,106 @@
+{
+  "composition": "qf2",
+  "durationInFrames": 23190,
+  "fps": 30,
+  "frames": [
+    {
+      "label": "Hook payoff",
+      "frame": 961,
+      "beat": "hook-payoff",
+      "caption": "Only A moves toward booking validation."
+    },
+    {
+      "label": "Incoming route",
+      "frame": 4287,
+      "beat": "follow-a",
+      "caption": "It starts at the agency's output port and travels along the visible"
+    },
+    {
+      "label": "Sender signing",
+      "frame": 8509,
+      "beat": "sender-signs",
+      "caption": "It computes a signature, then attaches that result to the"
+    },
+    {
+      "label": "Original bytes",
+      "frame": 9885,
+      "beat": "original-bytes",
+      "caption": "bytes."
+    },
+    {
+      "label": "Signature A",
+      "frame": 11389,
+      "beat": "compare-a",
+      "caption": "A matches."
+    },
+    {
+      "label": "Rejection B",
+      "frame": 12020,
+      "beat": "compare-b",
+      "caption": "B does not match."
+    },
+    {
+      "label": "Replay",
+      "frame": 16477,
+      "beat": "replay",
+      "caption": "The signature can still match."
+    },
+    {
+      "label": "Freshness rejection",
+      "frame": 17249,
+      "beat": "timestamp",
+      "caption": "A delivery outside that window is too old, or too far in the"
+    },
+    {
+      "label": "Duplicate handling",
+      "frame": 17999,
+      "beat": "duplicate",
+      "caption": "Use the provider's documented event identity to recognize"
+    },
+    {
+      "label": "Final recap",
+      "frame": 19769,
+      "beat": "recap",
+      "caption": "A moves toward booking validation, while B stops at the gate."
+    },
+    {
+      "label": "Build It With AI",
+      "frame": 20947,
+      "beat": "build-goal",
+      "caption": "The goal is a webhook handler that verifies before business side"
+    },
+    {
+      "label": "Final hold",
+      "frame": 23189,
+      "beat": "closing",
+      "caption": null
+    }
+  ],
+  "playback": [
+    {
+      "asset": "audio/qf2/compare-a.mp3",
+      "frame": 11483,
+      "rms": 0.2289526082791174,
+      "muted": false,
+      "volume": 1,
+      "paused": false,
+      "syncErrorSeconds": 0.0001270000000008764,
+      "caption": "The verifier can mark this message verified."
+    },
+    {
+      "asset": "audio/qf2/verified-next.mp3",
+      "frame": 14208,
+      "rms": 0.22333743052448382,
+      "muted": false,
+      "volume": 1,
+      "paused": false,
+      "syncErrorSeconds": 0.044671666666666,
+      "caption": "The receiving port lights up when the packet arrives."
+    }
+  ],
+  "errors": [],
+  "exports": false,
+  "directListening": "pending",
+  "ownerVisualReview": "pending",
+  "status": "passed"
+}

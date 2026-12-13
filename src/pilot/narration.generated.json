@@ -1,0 +1,719 @@
+{
+  "compositionId": "QuickFlowWorkflowPilot60",
+  "voice": "en-US-GuyNeural",
+  "fps": 30,
+  "captions": false,
+  "segments": [
+    {
+      "id": "context",
+      "startFrame": 0,
+      "windowFrames": 360,
+      "text": "A guest books through an online travel agency. The agency sends the hotel a booking notification called a webhook. How does the hotel know it can trust that message?",
+      "asset": "audio/pilot/context.mp3",
+      "voice": "en-US-GuyNeural",
+      "rate": "+0%",
+      "audioDurationSeconds": 11.4,
+      "sha256": "a8b69258971addc2ae5e945d0925feb6dd0063e568878466b5f83cb05d475e24",
+      "words": [
+        {
+          "text": "A",
+          "startSeconds": 0.1,
+          "endSeconds": 0.25
+        },
+        {
+          "text": "guest",
+          "startSeconds": 0.275,
+          "endSeconds": 0.5625
+        },
+        {
+          "text": "books",
+          "startSeconds": 0.575,
+          "endSeconds": 0.8374999999999999
+        },
+        {
+          "text": "through",
+          "startSeconds": 0.8625,
+          "endSeconds": 1.0625
+        },
+        {
+          "text": "an",
+          "startSeconds": 1.0875,
+          "endSeconds": 1.2
+        },
+        {
+          "text": "online",
+          "startSeconds": 1.225,
+          "endSeconds": 1.6375000000000002
+        },
+        {
+          "text": "travel",
+          "startSeconds": 1.6625,
+          "endSeconds": 2.0375
+        },
+        {
+          "text": "agency",
+          "startSeconds": 2.0625,
+          "endSeconds": 2.6375
+        },
+        {
+          "text": "The",
+          "startSeconds": 3.525,
+          "endSeconds": 3.6625
+        },
+        {
+          "text": "agency",
+          "startSeconds": 3.6875,
+          "endSeconds": 4.15
+        },
+        {
+          "text": "sends",
+          "startSeconds": 4.175,
+          "endSeconds": 4.4624999999999995
+        },
+        {
+          "text": "the",
+          "startSeconds": 4.4875,
+          "endSeconds": 4.5874999999999995
+        },
+        {
+          "text": "hotel",
+          "startSeconds": 4.6125,
+          "endSeconds": 5.0249999999999995
+        },
+        {
+          "text": "a",
+          "startSeconds": 5.05,
+          "endSeconds": 5.1125
+        },
+        {
+          "text": "booking",
+          "startSeconds": 5.1375,
+          "endSeconds": 5.5125
+        },
+        {
+          "text": "notification",
+          "startSeconds": 5.5375,
+          "endSeconds": 6.2749999999999995
+        },
+        {
+          "text": "called",
+          "startSeconds": 6.3,
+          "endSeconds": 6.5249999999999995
+        },
+        {
+          "text": "a",
+          "startSeconds": 6.55,
+          "endSeconds": 6.6125
+        },
+        {
+          "text": "webhook",
+          "startSeconds": 6.625,
+          "endSeconds": 7.15
+        },
+        {
+          "text": "How",
+          "startSeconds": 8.025,
+          "endSeconds": 8.200000000000001
+        },
+        {
+          "text": "does",
+          "startSeconds": 8.225,
+          "endSeconds": 8.4
+        },
+        {
+          "text": "the",
+          "startSeconds": 8.425,
+          "endSeconds": 8.525
+        },
+        {
+          "text": "hotel",
+          "startSeconds": 8.55,
+          "endSeconds": 9.037500000000001
+        },
+        {
+          "text": "know",
+          "startSeconds": 9.0625,
+          "endSeconds": 9.2125
+        },
+        {
+          "text": "it",
+          "startSeconds": 9.225,
+          "endSeconds": 9.3125
+        },
+        {
+          "text": "can",
+          "startSeconds": 9.3375,
+          "endSeconds": 9.475
+        },
+        {
+          "text": "trust",
+          "startSeconds": 9.4875,
+          "endSeconds": 9.787500000000001
+        },
+        {
+          "text": "that",
+          "startSeconds": 9.8125,
+          "endSeconds": 9.975
+        },
+        {
+          "text": "message",
+          "startSeconds": 9.9875,
+          "endSeconds": 10.512500000000001
+        }
+      ],
+      "inputSettings": {
+        "provider": "edge-tts",
+        "englishVoice": "en-US-GuyNeural",
+        "locale": "en-US",
+        "rate": "+0%",
+        "volume": "+0%",
+        "pitch": "+0Hz",
+        "captions": false
+      }
+    },
+    {
+      "id": "routes",
+      "startFrame": 360,
+      "windowFrames": 450,
+      "text": "Two messages arrive from different sources. Both reach the same entry point. Before either message can move on to booking validation, the hotel checks its signature.",
+      "asset": "audio/pilot/routes.mp3",
+      "voice": "en-US-GuyNeural",
+      "rate": "+0%",
+      "inputSettings": {
+        "provider": "edge-tts",
+        "englishVoice": "en-US-GuyNeural",
+        "locale": "en-US",
+        "rate": "+0%",
+        "volume": "+0%",
+        "pitch": "+0Hz",
+        "captions": false
+      },
+      "audioDurationSeconds": 11.256,
+      "sha256": "c0f3a0eaa874896c7aa089f5456e431b2663c0eae7b50079de91bc38b13deb45",
+      "words": [
+        {
+          "text": "Two",
+          "startSeconds": 0.1,
+          "endSeconds": 0.30000000000000004
+        },
+        {
+          "text": "messages",
+          "startSeconds": 0.3125,
+          "endSeconds": 0.8375
+        },
+        {
+          "text": "arrive",
+          "startSeconds": 0.8625,
+          "endSeconds": 1.1875
+        },
+        {
+          "text": "from",
+          "startSeconds": 1.2125,
+          "endSeconds": 1.4124999999999999
+        },
+        {
+          "text": "different",
+          "startSeconds": 1.4375,
+          "endSeconds": 1.775
+        },
+        {
+          "text": "sources",
+          "startSeconds": 1.7875,
+          "endSeconds": 2.3375000000000004
+        },
+        {
+          "text": "Both",
+          "startSeconds": 3.225,
+          "endSeconds": 3.5
+        },
+        {
+          "text": "reach",
+          "startSeconds": 3.525,
+          "endSeconds": 3.8
+        },
+        {
+          "text": "the",
+          "startSeconds": 3.825,
+          "endSeconds": 3.95
+        },
+        {
+          "text": "same",
+          "startSeconds": 3.9625,
+          "endSeconds": 4.2625
+        },
+        {
+          "text": "entry",
+          "startSeconds": 4.2875,
+          "endSeconds": 4.6125
+        },
+        {
+          "text": "point",
+          "startSeconds": 4.6375,
+          "endSeconds": 5.05
+        },
+        {
+          "text": "Before",
+          "startSeconds": 5.925,
+          "endSeconds": 6.3
+        },
+        {
+          "text": "either",
+          "startSeconds": 6.325,
+          "endSeconds": 6.5375000000000005
+        },
+        {
+          "text": "message",
+          "startSeconds": 6.55,
+          "endSeconds": 6.875
+        },
+        {
+          "text": "can",
+          "startSeconds": 6.9,
+          "endSeconds": 7.050000000000001
+        },
+        {
+          "text": "move",
+          "startSeconds": 7.075,
+          "endSeconds": 7.2875000000000005
+        },
+        {
+          "text": "on",
+          "startSeconds": 7.3125,
+          "endSeconds": 7.4375
+        },
+        {
+          "text": "to",
+          "startSeconds": 7.45,
+          "endSeconds": 7.55
+        },
+        {
+          "text": "booking",
+          "startSeconds": 7.575,
+          "endSeconds": 7.9125000000000005
+        },
+        {
+          "text": "validation",
+          "startSeconds": 7.9375,
+          "endSeconds": 8.55
+        },
+        {
+          "text": "the",
+          "startSeconds": 8.775,
+          "endSeconds": 8.887500000000001
+        },
+        {
+          "text": "hotel",
+          "startSeconds": 8.9125,
+          "endSeconds": 9.3125
+        },
+        {
+          "text": "checks",
+          "startSeconds": 9.325,
+          "endSeconds": 9.587499999999999
+        },
+        {
+          "text": "its",
+          "startSeconds": 9.6125,
+          "endSeconds": 9.762500000000001
+        },
+        {
+          "text": "signature",
+          "startSeconds": 9.7875,
+          "endSeconds": 10.362499999999999
+        }
+      ]
+    },
+    {
+      "id": "signature",
+      "startFrame": 810,
+      "windowFrames": 540,
+      "text": "The hotel uses the original message bytes and its copy of a shared secret to calculate the expected signature. It compares that value with the signature that arrived. A matches. B doesn’t.",
+      "asset": "audio/pilot/signature.mp3",
+      "voice": "en-US-GuyNeural",
+      "rate": "+0%",
+      "inputSettings": {
+        "provider": "edge-tts",
+        "englishVoice": "en-US-GuyNeural",
+        "locale": "en-US",
+        "rate": "+0%",
+        "volume": "+0%",
+        "pitch": "+0Hz",
+        "captions": false
+      },
+      "audioDurationSeconds": 13.68,
+      "sha256": "cc20e4dfac064364b27ccff3c291a0318de150aca9aa4bff153746095856031a",
+      "words": [
+        {
+          "text": "The",
+          "startSeconds": 0.1,
+          "endSeconds": 0.225
+        },
+        {
+          "text": "hotel",
+          "startSeconds": 0.25,
+          "endSeconds": 0.6625
+        },
+        {
+          "text": "uses",
+          "startSeconds": 0.6875,
+          "endSeconds": 1.0125
+        },
+        {
+          "text": "the",
+          "startSeconds": 1.0375,
+          "endSeconds": 1.125
+        },
+        {
+          "text": "original",
+          "startSeconds": 1.15,
+          "endSeconds": 1.625
+        },
+        {
+          "text": "message",
+          "startSeconds": 1.65,
+          "endSeconds": 2.0
+        },
+        {
+          "text": "bytes",
+          "startSeconds": 2.025,
+          "endSeconds": 2.3249999999999997
+        },
+        {
+          "text": "and",
+          "startSeconds": 2.3375,
+          "endSeconds": 2.425
+        },
+        {
+          "text": "its",
+          "startSeconds": 2.45,
+          "endSeconds": 2.5875000000000004
+        },
+        {
+          "text": "copy",
+          "startSeconds": 2.6125,
+          "endSeconds": 2.925
+        },
+        {
+          "text": "of",
+          "startSeconds": 2.95,
+          "endSeconds": 3.0125
+        },
+        {
+          "text": "a",
+          "startSeconds": 3.025,
+          "endSeconds": 3.0749999999999997
+        },
+        {
+          "text": "shared",
+          "startSeconds": 3.1,
+          "endSeconds": 3.4250000000000003
+        },
+        {
+          "text": "secret",
+          "startSeconds": 3.45,
+          "endSeconds": 3.8000000000000003
+        },
+        {
+          "text": "to",
+          "startSeconds": 3.825,
+          "endSeconds": 3.9375
+        },
+        {
+          "text": "calculate",
+          "startSeconds": 3.9625,
+          "endSeconds": 4.5375
+        },
+        {
+          "text": "the",
+          "startSeconds": 4.5625,
+          "endSeconds": 4.65
+        },
+        {
+          "text": "expected",
+          "startSeconds": 4.675,
+          "endSeconds": 5.175
+        },
+        {
+          "text": "signature",
+          "startSeconds": 5.2,
+          "endSeconds": 5.7875000000000005
+        },
+        {
+          "text": "It",
+          "startSeconds": 6.675,
+          "endSeconds": 6.8625
+        },
+        {
+          "text": "compares",
+          "startSeconds": 6.8875,
+          "endSeconds": 7.3500000000000005
+        },
+        {
+          "text": "that",
+          "startSeconds": 7.375,
+          "endSeconds": 7.5375
+        },
+        {
+          "text": "value",
+          "startSeconds": 7.55,
+          "endSeconds": 7.925
+        },
+        {
+          "text": "with",
+          "startSeconds": 7.95,
+          "endSeconds": 8.075
+        },
+        {
+          "text": "the",
+          "startSeconds": 8.1,
+          "endSeconds": 8.2
+        },
+        {
+          "text": "signature",
+          "startSeconds": 8.225,
+          "endSeconds": 8.7625
+        },
+        {
+          "text": "that",
+          "startSeconds": 8.7875,
+          "endSeconds": 8.924999999999999
+        },
+        {
+          "text": "arrived",
+          "startSeconds": 8.95,
+          "endSeconds": 9.45
+        },
+        {
+          "text": "A",
+          "startSeconds": 10.3125,
+          "endSeconds": 10.425
+        },
+        {
+          "text": "matches",
+          "startSeconds": 10.4375,
+          "endSeconds": 11.1
+        },
+        {
+          "text": "B",
+          "startSeconds": 11.975,
+          "endSeconds": 12.237499999999999
+        },
+        {
+          "text": "doesn’t",
+          "startSeconds": 12.25,
+          "endSeconds": 12.8
+        }
+      ]
+    },
+    {
+      "id": "outcomes",
+      "startFrame": 1350,
+      "windowFrames": 450,
+      "text": "A passes the signature check and moves on to booking validation. B stops here. Passing the signature check lets a message continue to the next step. The booking still has to be validated.",
+      "asset": "audio/pilot/outcomes.mp3",
+      "voice": "en-US-GuyNeural",
+      "rate": "+0%",
+      "inputSettings": {
+        "provider": "edge-tts",
+        "englishVoice": "en-US-GuyNeural",
+        "locale": "en-US",
+        "rate": "+0%",
+        "volume": "+0%",
+        "pitch": "+0Hz",
+        "captions": false
+      },
+      "audioDurationSeconds": 13.584,
+      "sha256": "d2c9e616e2483dd93f8f766930e2b3b4ad423a5fbb06c43591b9d62e00ae1899",
+      "words": [
+        {
+          "text": "A",
+          "startSeconds": 0.1,
+          "endSeconds": 0.225
+        },
+        {
+          "text": "passes",
+          "startSeconds": 0.25,
+          "endSeconds": 0.625
+        },
+        {
+          "text": "the",
+          "startSeconds": 0.65,
+          "endSeconds": 0.7625000000000001
+        },
+        {
+          "text": "signature",
+          "startSeconds": 0.7875,
+          "endSeconds": 1.2999999999999998
+        },
+        {
+          "text": "check",
+          "startSeconds": 1.3125,
+          "endSeconds": 1.625
+        },
+        {
+          "text": "and",
+          "startSeconds": 1.6375,
+          "endSeconds": 1.7249999999999999
+        },
+        {
+          "text": "moves",
+          "startSeconds": 1.75,
+          "endSeconds": 2.0625
+        },
+        {
+          "text": "on",
+          "startSeconds": 2.0875,
+          "endSeconds": 2.225
+        },
+        {
+          "text": "to",
+          "startSeconds": 2.2375,
+          "endSeconds": 2.3499999999999996
+        },
+        {
+          "text": "booking",
+          "startSeconds": 2.3625,
+          "endSeconds": 2.6999999999999997
+        },
+        {
+          "text": "validation",
+          "startSeconds": 2.7125,
+          "endSeconds": 3.4375
+        },
+        {
+          "text": "B",
+          "startSeconds": 4.325,
+          "endSeconds": 4.525
+        },
+        {
+          "text": "stops",
+          "startSeconds": 4.55,
+          "endSeconds": 4.9624999999999995
+        },
+        {
+          "text": "here",
+          "startSeconds": 4.975,
+          "endSeconds": 5.387499999999999
+        },
+        {
+          "text": "Passing",
+          "startSeconds": 6.2625,
+          "endSeconds": 6.65
+        },
+        {
+          "text": "the",
+          "startSeconds": 6.675,
+          "endSeconds": 6.7749999999999995
+        },
+        {
+          "text": "signature",
+          "startSeconds": 6.8,
+          "endSeconds": 7.325
+        },
+        {
+          "text": "check",
+          "startSeconds": 7.3375,
+          "endSeconds": 7.612500000000001
+        },
+        {
+          "text": "lets",
+          "startSeconds": 7.6375,
+          "endSeconds": 7.825
+        },
+        {
+          "text": "a",
+          "startSeconds": 7.85,
+          "endSeconds": 7.9125
+        },
+        {
+          "text": "message",
+          "startSeconds": 7.9375,
+          "endSeconds": 8.3125
+        },
+        {
+          "text": "continue",
+          "startSeconds": 8.3375,
+          "endSeconds": 8.8625
+        },
+        {
+          "text": "to",
+          "startSeconds": 8.8875,
+          "endSeconds": 8.987499999999999
+        },
+        {
+          "text": "the",
+          "startSeconds": 9.0,
+          "endSeconds": 9.0875
+        },
+        {
+          "text": "next",
+          "startSeconds": 9.1,
+          "endSeconds": 9.35
+        },
+        {
+          "text": "step",
+          "startSeconds": 9.375,
+          "endSeconds": 9.7375
+        },
+        {
+          "text": "The",
+          "startSeconds": 10.625,
+          "endSeconds": 10.775
+        },
+        {
+          "text": "booking",
+          "startSeconds": 10.8,
+          "endSeconds": 11.175
+        },
+        {
+          "text": "still",
+          "startSeconds": 11.2,
+          "endSeconds": 11.5
+        },
+        {
+          "text": "has",
+          "startSeconds": 11.5125,
+          "endSeconds": 11.725
+        },
+        {
+          "text": "to",
+          "startSeconds": 11.75,
+          "endSeconds": 11.8375
+        },
+        {
+          "text": "be",
+          "startSeconds": 11.85,
+          "endSeconds": 11.975
+        },
+        {
+          "text": "validated",
+          "startSeconds": 11.9875,
+          "endSeconds": 12.7125
+        }
+      ]
+    }
+  ],
+  "cues": {
+    "context": {
+      "send": 125
+    },
+    "routes": {
+      "startA": 3,
+      "startB": 43,
+      "arrivalA": 106,
+      "arrivalB": 152
+    },
+    "signature": {
+      "compareStart": 200,
+      "match": 313,
+      "mismatch": 368,
+      "processEnd": 384,
+      "settled": 396
+    },
+    "outcomes": {
+      "move": 53,
+      "arrival": 103,
+      "reject": 137
+    }
+  }
+}

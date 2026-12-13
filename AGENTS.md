@@ -1,0 +1,90 @@
+# QuickFlow prototype
+
+Work only in `E:\Media\quickflow-engine-new`. Preserve the existing Git repository.
+
+## Parallel production and ownership
+
+- Antigravity and Cursor/Codex are both active production agents. Either may build or revise a QuickFlow video; the task assignment defines ownership of each deliverable. Neither agent is backup-only.
+- Run agents in parallel on different videos or explicitly assigned parts with separate file or asset ownership.
+- Give each video exactly one active composition with a stable ID. Update it in place and use Git history for prior revisions.
+- Give each active composition one integration owner. For concurrent work on the same video, assign separate files or assets: for example, one agent prepares narration assets while the integration owner updates the composition and integrates audio.
+- Concurrent agents in this repository must use separate Git worktrees on separate branches. Keep episode changes scoped to the assigned video. Designate one owner for shared engine changes and coordinate them before another task depends on them.
+- Both agents follow the same canonical Visual DNA, brand tokens, fixed English narrator and production rules. Extend the existing shared system when explicitly required by the task or when a confirmed defect originates there.
+
+## Change scopes and independent integration
+
+This is the single authoritative scope workflow for Antigravity and Cursor/Codex. Apply it automatically to every production task. Any separate agent or IDE instruction entry point must link here rather than copy this rule.
+
+Before editing, identify the scope by impact. Reclassify a change when inspection shows a different impact, including when one file contains more than one scope:
+
+- **ENGINE:** reusable behavior, shared component defaults, design tokens, channel voice, editorial or production rules, and functionality intended for both agents or multiple episodes.
+- **EPISODE:** story, scene layout, labels, choreography, audio assets, captions or timing specific to one video. Update that video's existing active composition in place.
+- **AGENT:** prompts, preferences, launch settings or tool configuration needed by only one agent or IDE. Keep local-only settings out of shared changes; put versioned agent-specific settings in their designated location.
+
+For example, improving default anchor behavior in a shared diagram component is ENGINE; moving qf2's rejection label to a custom position is EPISODE; a Cursor-only launch setting is AGENT. File location alone does not determine scope.
+
+### Keep shared work independently mergeable
+
+- Keep episode-only tasks EPISODE. Promote a fix to ENGINE when it corrects a shared default or the owner explicitly requests a reusable improvement.
+- When a task legitimately spans scopes, separate the changes as you work. Split mixed-file hunks or narrowly refactor the boundary when needed. Keep unrelated user changes out of the patch.
+- Make ENGINE changes independently usable. Shared code must not import episode assets or depend on a specific episode's labels, coordinates or timing. State any EPISODE dependency on ENGINE and its integration order.
+- When committing is authorized, use separate commits or PRs per scope. Otherwise provide a short split plan listing the relevant files or hunks and integration order. Never move a mixed branch into main merely to share one fix.
+- Use reviewed changes on main as the shared baseline and follow the repository's existing review and merge process. After an ENGINE change reaches main, the other agent can update its separate worktree to inherit it.
+
+### Verify and hand off by scope
+
+Use checks proportional to the scope: an affected scene or timestamp for an episode fix, and the affected shared behavior in a representative consumer for an engine fix. Instruction-only setup needs a rules diff review, not production checks. Do not start an automatic review-fix-repeat loop.
+
+At handoff, list only scopes actually touched. For each, give the changed files, why the change belongs to that scope, verification actually completed, and any dependency or commit ready for review. When commits are not authorized, include the split/integration plan instead of creating commits. Preserve the permanent NEVER AUTO RENDER rule below; live Studio preview and non-exporting checks do not authorize composition exports.
+
+## Low-overhead routine work
+
+- Start at the assigned composition, scene or file. Read direct dependencies as needed; broaden the search only when evidence points outside that scope.
+- Make the smallest complete change. Keep routine label, timing, layout and narration edits local unless a shared dependency actually needs to change.
+- Verify the changed result at the relevant Studio moment or with an existing check. Add broader checks when shared behavior changes or repository rules require them. Skip retired prototypes and unrelated videos.
+- Stop when the requested result is verified. Investigate a failed check directly. Handoff only what changed, what was verified and any blocker. If a run was unusually slow, identify the slowest observed step.
+- NEVER AUTO RENDER. Use live Studio preview and non-exporting checks. Standalone voiceover generation is allowed when requested. Composition rendering requires separate explicit authorization from the owner.
+
+## QC team and prompt handoff
+
+The QC team is ChatGPT and Gemini, acting as independent Studio testers. When the owner asks for a QC prompt, automatically follow [the canonical QC workflow and two prompt templates](docs/QC_WORKFLOW.md): provide current engine and episode context, then require QC to return one standalone production fix/improvement prompt with observed evidence. This is ENGINE guidance for both Antigravity and Cursor/Codex. Do not launch a QC pass automatically, modify a video while preparing its prompt, or replace owner approval with a QC result.
+
+## Canonical editorial format
+
+Both Antigravity and Cursor/Codex must use [QuickFlow Episode Format](docs/EPISODE_FORMAT.md) for every official long-form episode. It defines the six ordered chapter roles, conditional Build It With AI segment, and reusable Chapter Outline, Script and publication-handoff templates. Existing Studio pilots and prototypes are preserved.
+
+## Production readiness
+
+Both Antigravity and Cursor/Codex must apply the canonical [production readiness checklist and duration policy](docs/VISUAL_DNA.md#production-readiness-checklist) during scripting/storyboarding and before declaring an official episode production-ready. Keep the authoritative policy there. Official episode naming is defined once in the [canonical composition naming rule](docs/VISUAL_DNA.md#official-composition-naming).
+
+## Canonical visual direction
+
+Style 2 is the engine default for future QuickFlow compositions. Read [docs/VISUAL_DNA.md](docs/VISUAL_DNA.md) before production work. Reuse its tokens, frame-based motion helpers and typed SVG diagram components; keep episode content and timing in the composition. `qf2` is the active production webhook episode. Its prototype sources remain on disk, unregistered.
+
+Shared defaults include filled face lighting, bevel/contact/occlusion shadows, bounded idle/receiving/processing/resolved/rejected transitions, and path-following highlights. Identity materials, labels, topology and shot timing belong to episodes. `Style2MotionLab` is the independent preview for shared behavior, with grayscale and glow/outline-off inspection options.
+
+Use the same `IsoNode` for hero and compact treatments. Derive connector endpoints from node port definitions; use shared edge-label placement and nested `SystemBoundary` groups when they clarify ownership. Keep inactive branches visible and arrows readable. `Style2MotionLab` is an independent engine example under `Engine-labs`, not a revision or QA variant of the webhook video.
+
+New scenes must use bounds-based node labels, anchored packet/port outcome badges, fitted group bounds including bases/shadows, and reserved heading/diagram/explanation regions. Clip operation effects away from labels and group titles. `QuickFlowWorkflowPilot60` is the four-scene reference for these placement rules and scene-local editing; see the canonical Visual DNA for the scoped Studio checks.
+
+## Permanent rule: NEVER AUTO RENDER
+
+Antigravity and Cursor/Codex must never initiate rendering or exporting on their own. Build, preview, QA, and bug-fix requests authorize source changes and live Remotion Studio preview only. Never invoke video renders, still exports, frame-sequence exports, or indirect rendering through scripts, CI, other agents, or external services. Rendering requires a separate explicit request from the project owner for a named composition. Development and validation commands must not render or export media.
+
+Standalone voiceover asset generation is allowed when requested. This does not authorize exporting a Remotion composition as audio or any other media. Never connect generation or export to Studio startup or routine checks.
+
+## One active composition per video
+
+- Every video has exactly one active Remotion composition with a stable ID.
+- Apply visual, timing, audio, caption and QA fixes directly to that composition.
+- Never create duplicate compositions for revisions, audio variants or QA. Use Git history to review or recover previous versions.
+- QA targets the active composition and the affected scene or time range.
+- The sole active production composition for webhook episode 2 is `qf2`. `QuickFlowWorkflowPilot60` and `QuickFlowWebhookStyleTest` are superseded, unregistered prototypes; preserve their source, durations and shared dependencies, but do not route production checks to them.
+
+## Fixed English narrator
+
+Use Edge TTS voice **`en-US-GuyNeural`** for all English LZX – QUICKFLOW narration. The single shared setting is [config/audio.json](config/audio.json); `src/audio/config.ts` exposes it to the project. Do not silently substitute another voice. If unavailable, retain the ID and report the actual provider/environment blocker.
+
+`scripts/generate-narration.py` uses the installed Edge TTS client and FFmpeg to create/check standalone scene assets, cache verified checkpoints, and preserve word timings. Narration, audio-window fitting, and cue alignment happen inside the existing active composition. qf2 reuses this source workflow through `scripts/generate-qf2.py`. Both agents must follow the canonical [separate English caption delivery policy](docs/VISUAL_DNA.md#separate-english-caption-delivery); shared word-timing/SRT helpers live in `scripts/captions.py`. No music or sound effects are added.
+
+Future videos inherit Style 2 and the fixed English narrator without inheriting this episode's duration/content. Keep animation deterministic and frame-based. No publishing or uploads.
