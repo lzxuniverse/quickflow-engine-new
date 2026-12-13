@@ -7,7 +7,7 @@ Active episode: **qf2 — How Systems Know a Webhook Is Real**. One narrated com
 GE = Gemini chatbot and CG = ChatGPT chatbot handle research and independent QC. AG = Antigravity agent and CX = CodeX agent build Remotion videos. CX replaces CU; AG replaces AN. The canonical roles, ownership and integration rules are in [AGENTS.md](AGENTS.md#agent-names-and-worktrees).
 
 - Shared baseline: `E:\Media\quickflow-engine-new` on `main`.
-- CX: `E:\Media\wt-codex` on `codex`.
+- CX: `E:\Media\wt-cx` on `codex`.
 - AG: `E:\Media\wt-ag` on `ag`.
 
 Open the assigned worktree in the agent's IDE. On first use, run `npm ci` there. From that worktree, open Studio:

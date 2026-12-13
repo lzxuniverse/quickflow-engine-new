@@ -18,10 +18,10 @@ Use CX instead of the former CU, and AG instead of the former AN. GE and CG prov
 | Workspace | Branch | Owner/use |
 | --- | --- | --- |
 | `E:\Media\quickflow-engine-new` | `main` | Shared reviewed baseline and integration |
-| `E:\Media\wt-codex` | `codex` | CX production work |
+| `E:\Media\wt-cx` | `codex` | CX production work |
 | `E:\Media\wt-ag` | `ag` | AG production work |
 
-CX works in `wt-codex`; AG works in `wt-ag`. Do not edit another agent's worktree. Install dependencies locally in each worktree as needed. Integrate reviewed ENGINE changes into `main`, then update each clean agent branch from `main` before depending on them. Keep EPISODE changes scoped to the assigned video and follow the scope workflow below. Never reset or overwrite another agent's uncommitted work.
+CX works in `wt-cx`; AG works in `wt-ag`. Do not edit another agent's worktree. Install dependencies locally in each worktree as needed. Integrate reviewed ENGINE changes into `main`, then update each clean agent branch from `main` before depending on them. Keep EPISODE changes scoped to the assigned video and follow the scope workflow below. Never reset or overwrite another agent's uncommitted work.
 
 ## Parallel production and ownership
 
@@ -68,7 +68,7 @@ At handoff, list only scopes actually touched. For each, give the changed files,
 
 ## QC team and prompt handoff
 
-The QC team is CG (ChatGPT chatbot) and GE (Gemini chatbot), acting as independent Studio testers. When the owner asks for a QC prompt, automatically follow [the canonical QC workflow and two prompt templates](docs/QC_WORKFLOW.md): provide current engine and episode context, then require QC to return one standalone production fix/improvement prompt with observed evidence. This is ENGINE guidance for both AG (Antigravity) and CX (CodeX). Do not launch a QC pass automatically, modify a video while preparing its prompt, or replace owner approval with a QC result.
+The QC team is CG (ChatGPT chatbot) and GE (Gemini chatbot), acting as independent Studio testers. When the owner asks for a QC prompt, automatically follow [the canonical QC workflow and two prompt templates](docs/QC_WORKFLOW.md): provide current engine and episode context, then require QC to return exactly two sections: a Vietnamese list of items to fix/improve, and one standalone copyable prompt for CodeX/Antigravity to implement. Evidence and review limits belong inside that implementation prompt; use the canonical workflow for the exact output contract. This is ENGINE guidance for both AG (Antigravity) and CX (CodeX). Do not launch a QC pass automatically, modify a video while preparing its prompt, or replace owner approval with a QC result.
 
 ## Canonical editorial format
 

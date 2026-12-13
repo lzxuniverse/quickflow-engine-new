@@ -32,7 +32,12 @@ QC may play/pause, unmute, zoom and scrub the requested composition. Use 1× pla
 
 ## Required QC output
 
-QC returns **one standalone, copyable production prompt** using Template B. The report lives inside that prompt rather than being only conversational commentary. It must include all context needed by AG (Antigravity) or CX (CodeX) to act without access to the QC chat. Write the handoff in Vietnamese by default and preserve exact English copy when reporting text defects.
+After review, QC returns **exactly two sections, with no introduction, separate report, conclusion or follow-up offer**:
+
+1. **Danh sách cần fix/improve** — a concise Vietnamese list of confirmed fixes and optional improvements, clearly distinguished. Include issue IDs, priority, timestamps and viewer impact. If there is nothing to fix or improve, say so. Do not present unverified suspicions as required work.
+2. **Prompt gửi CodeX/Antigravity implement** — one standalone, copyable code block using Template B. Include the full evidence, review coverage/access limits, unverified suspicions and production instructions inside this prompt, not as additional response sections. It must contain all context needed by CX (CodeX) or AG (Antigravity) to act without access to the QC chat.
+
+Write both sections in Vietnamese, preserving exact English copy when reporting text defects. Template B's internal headings are inside section 2's code block; they do not create additional response sections. Put any accurate render-status statement inside that block.
 
 Do not auto-send or execute the fix prompt. The owner can forward it with the requested fix scope. If no confirmed defects exist, say so; never invent work. Preserve remaining review limits and optional suggestions.
 
@@ -61,16 +66,22 @@ Use the player controls directly. Use 1× playback for pacing/sync assessment. F
 Check content accuracy, visual hierarchy, label/node/route collisions, packet continuity, decision-before-movement order, port reactions, focus, transitions, narration and sync. Check the absence of burned-in narration captions while keeping graphic text. Check SRT if accessible.
 Record exact timestamps, reproduction steps, observed/expected behavior and viewer impact. Do not infer a shared-engine cause without evidence. Separate confirmed defects, unverified suspicions and optional polish.
 
-RETURN ONE COPYABLE FIX/IMPROVEMENT PROMPT
-Write in Vietnamese, preserving English copy verbatim. Include:
+RETURN EXACTLY TWO SECTIONS AFTER REVIEW
+No introduction, separate QC report, conclusion, follow-up offer or third section. Use these two headings:
+
+1. Danh sách cần fix/improve
+Write a concise Vietnamese list. For each item include ID, confirmed fix or optional improvement, priority, timestamp and viewer impact. Distinguish optional suggestions from required fixes. If there are no items, say so; do not invent work. Keep unverified suspicions inside the implementation prompt rather than listing them as required fixes.
+
+2. Prompt gửi CodeX/Antigravity implement
+Show exactly one copyable code block containing the complete standalone Template B, written in Vietnamese while preserving exact English copy. Inside this block include:
 - Target, reviewer/revision, actual watched ranges, audio/SRT/source access and unreviewed limits.
-- A prioritized issue table: ID | P0/P1/P2 | timestamp/frame range | reproduction | observed vs expected | viewer impact | proposed minimum fix | scope/evidence | acceptance and recheck range.
+- A prioritized issue table matching section 1's IDs: ID | P0/P1/P2 | timestamp/frame range | reproduction | observed vs expected | viewer impact | proposed minimum fix | scope/evidence | acceptance and recheck range.
 - Optional improvements separately, with reasons and no implied authorization.
 - Unverified suspicions separately, with the evidence needed to resolve them.
-- Standalone production instructions using the supplied Template B.
+- Standalone production instructions using the supplied Template B. If no confirmed fixes exist, state that clearly and do not instruct production to invent changes.
 [Embed Template B below in full, filled with known target/context; ask QC to fill findings. Do not merely link it if the tester cannot read local files.]
 
-NEVER AUTO RENDER. Do not press Render, export media, edit source, create duplicate compositions, upload or publish. Do not execute or auto-send your fix prompt. End with RENDER EXECUTED: NO only if accurate.
+NEVER AUTO RENDER. Do not press Render, export media, edit source, create duplicate compositions, upload or publish. Do not execute or auto-send your fix prompt. Put RENDER EXECUTED: NO at the end inside section 2's code block only if accurate; add nothing after the block.
 ~~~
 
 ## Template B — QC's returned production prompt
