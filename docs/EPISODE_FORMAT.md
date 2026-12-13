@@ -2,6 +2,23 @@
 
 Canonical editorial standard for every official LZX – QUICKFLOW long-form episode, shared by AG (Antigravity) and CX (CodeX). Existing Studio pilots, prototypes, labs and short tests are exempt; preserve existing compositions and episode files.
 
+## Production phases P01-P06
+
+This is the canonical ENGINE definition of the six production phases for CX (CodeX) and AG (Antigravity). Phase codes describe the work used to make a video; the six chapter roles below describe the viewer-facing story. They are different sequences, not a one-to-one mapping.
+
+| Phase | Canonical name | Purpose and completion evidence |
+| --- | --- | --- |
+| P01 | Research & Topic Definition — Nghiên cứu và xác định chủ đề | Define the audience, concrete problem, viewer question, learning objectives and scope. Gather authoritative sources and distinguish verified facts from illustrative examples. Output: topic brief and source notes. |
+| P02 | Chapter Outline & Script — Dàn ý chương và kịch bản | Develop the six chapter roles, complete English narration and exact intended graphic copy. Check content against the topic and sources; plan substantive runtime and the conditional Build It With AI segment. Output: Chapter Outline and Script. |
+| P03 | Storyboard & Creative Handoff — Storyboard và bàn giao sáng tạo | Specify scene layouts, actors/packet identities, routes, mechanism states, visual direction and speech-linked event anchors. Identify required assets and preserve the thumbnail prompt without generating a thumbnail. Output: implementable creative package with estimated timing and source references; estimates are not measured audio timings. |
+| P04 | Audio & Timeline — Voiceover và timeline | Validate/reuse the creative package, generate narration only when authorized, verify final source audio and word timings, and construct measured scene/audio windows. Use the fixed narrator, prepare timed English cues and Vietnamese Studio review text during production, and deliver the configured multilingual SRT package under the canonical caption policy. Output: verified audio assets, measured timeline/cues and SRT; final timing replaces estimates. |
+| P05 | Remotion Motion Graphics & Audio-Visual Synchronization — Hình ảnh, animation và đồng bộ hình–tiếng | Implement the existing active composition using shared Style 2 components. Build readable diagrams, deterministic motion and correct causal order; run proportional non-exporting technical checks. Derive cues from measured audio and verify affected behavior under the [scoped synchronization rules](VISUAL_DNA.md#audio-visual-synchronization-check). Output: implemented composition and concise actual checks; no separate automatic QA/audit pass. |
+| P06 | Delivery — Hoàn thiện và bàn giao | Apply the canonical readiness checklist, confirm content matches the topic, and review the actual scoped P05 checks and known issues. Deliver the project, separate SRT, final chapter timestamps, description/implementation prompt when applicable, and handoff with checks, limits and remaining blockers. Output: a render-ready project only when all required checks pass; no automatic render, export, upload or publication. |
+
+GE/CG provide research and independent QC handoffs according to the task assignment. CX/AG integrate compatible creative inputs and own P04-P06 for their assigned video, including routine repairs and verification. The phase table does not authorize launching extra agents or an automatic QC pass. Keep one integration owner and one active composition per video; the owner retains final visual approval.
+
+For an authorized build, progress through the required production work without waiting for a separate request for each routine phase or check. Revisions return to the affected phase and update downstream dependencies; unchanged verified work can be reused. Do not restart research or regenerate audio for a local label fix. Follow the canonical synchronization recheck policy after audio/timing/choreography changes. Phase completion records must state what was actually verified, not infer completion from the presence of files.
+
 ## Six chapter roles, in order
 
 Keep these internal roles and their order. Adapt audience-facing titles and pacing to the topic. A chapter may contain multiple scenes; there are no fixed chapter lengths.
@@ -35,6 +52,7 @@ On screen, show the implementation goal and a short instruction such as “Copy 
 3. Plan substantive content at outline stage to satisfy the existing [production duration policy](VISUAL_DNA.md#production-readiness-checklist): at least 10:00 for official long-form episodes, with longer runtime when needed. Do not pad. Studio-only pilots, prototypes and short tests remain exempt.
 4. Prepare YouTube Chapters from actual chapter start times in the final active composition timeline, not outline estimates. Use audience-facing titles and preserve role order. Record frame starts and FPS so timestamps can be traced to the timeline.
 5. Keep one active composition with its stable ID. Follow shared visual, voice, ownership and readiness rules. These documents authorize no render, export or publication.
+6. Integrate [scoped synchronization verification](VISUAL_DNA.md#audio-visual-synchronization-check) into P04/P05 construction and revisions. Handoff records actual checks and known issues; P06 does not trigger a new full-video audit or require a separate QA report.
 
 Official IDs in every template follow the [canonical composition naming rule](VISUAL_DNA.md#official-composition-naming).
 
@@ -76,10 +94,15 @@ For Takeaways, explicitly script the answer to the Hook question, short visual r
 
 ## Reusable publication-handoff template
 
+Audio–visual synchronization: [briefly state timing source, affected cues/ranges checked, reused valid results and any known mismatch/limit; link existing evidence if available. Do not launch an audit or create a new dossier just to fill this field].
+
+Vietnamese Studio preview: [shared reviewer panel mounted, default CC on / vi / 1x from config/captions.json; episode review data path, source freshness and any untranslated production ranges; never burned into the video].
+
 Episode title: [final audience-facing title]  
 Active composition ID / integration owner: [assigned official ID / owner]  
 Final timeline: [actual frame count] / [FPS] = [seconds]  
 English SRT delivery: [exact path to the verified standalone .en.srt file for owner upload]  
+Multilingual SRT delivery: [paths for every language in config/captions.json; reused/updated translation status and any missing/stale file; follow the canonical multilingual policy, with one lightweight structure/timestamp check and no video QA]
 Caption verification: [full narration coverage, phrase breaks, ordered non-overlapping final timings, beginning/middle/end spot checks; clean default Studio picture]  
 Readiness: [canonical duration check and relevant verification actually performed]  
 Blockers or unverified items: [specific items, or none]

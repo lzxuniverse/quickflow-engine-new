@@ -1,0 +1,7 @@
+# Install into a worktree-local virtual environment; standalone analysis only.
+faster-whisper==1.2.1
+av==16.1.0
+transformers==4.57.1
+huggingface-hub==0.36.2
+# Install the free CPU build of torch separately from https://download.pytorch.org/whl/cpu
+# Verified environment: torch 2.15.0+cpu. No GPU or paid service is required.

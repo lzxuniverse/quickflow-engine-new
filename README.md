@@ -7,7 +7,7 @@ Active episode: **qf2 — How Systems Know a Webhook Is Real**. One narrated com
 GE = Gemini chatbot and CG = ChatGPT chatbot handle research and independent QC. AG = Antigravity agent and CX = CodeX agent build Remotion videos. CX replaces CU; AG replaces AN. The canonical roles, ownership and integration rules are in [AGENTS.md](AGENTS.md#agent-names-and-worktrees).
 
 - Shared baseline: `E:\Media\quickflow-engine-new` on `main`.
-- CX: `E:\Media\wt-cx` on `codex`.
+- CX: `E:\Media\wt-cx` on `cx`.
 - AG: `E:\Media\wt-ag` on `ag`.
 
 Open the assigned worktree in the agent's IDE. On first use, run `npm ci` there. From that worktree, open Studio:
@@ -30,7 +30,7 @@ The episode lives in src/qf2. Its script, measured timeline and captions stay se
 
 ## Narration and captions
 
-The fixed English narrator is Edge TTS **en-US-GuyNeural**, shared in config/audio.json and exposed by src/audio/config.ts. There is no fallback voice. qf2 has 32 standalone MP3 source assets in public/audio/qf2 and 221 standalone English SRT cues derived from measured word boundaries with script punctuation restored. Download [qf2.en.srt](docs/qf2/qf2.en.srt) for manual upload; the default Studio picture has no narration subtitle overlay.
+The fixed English narrator is Edge TTS **en-US-GuyNeural**, shared in config/audio.json and exposed by src/audio/config.ts. There is no fallback voice. qf2 has 32 standalone MP3 source assets in public/audio/qf2 and 220 standalone English SRT cues derived from measured word boundaries with script punctuation restored. Download [qf2.en.srt](docs/qf2/qf2.en.srt) for manual upload; the default Studio picture has no narration subtitle overlay.
 
 The existing Python Edge TTS / FFmpeg workflow is reused by scripts/generate-qf2.py. Install its client dependency only if needed with python -m pip install -r scripts/requirements-audio.txt. Standalone narration generation, when requested:
 

@@ -20,6 +20,8 @@ QC may play/pause, unmute, zoom and scrub the requested composition. Use 1× pla
 
 ## Review and evidence rules
 
+- CX/AG owns construction-time [scoped audio-visual synchronization](VISUAL_DNA.md#audio-visual-synchronization-check). CG/GE are browser-extension reviewers: timeline control or clicking Unmute does not prove audio access. State whether actual audio can be consumed or only picture, clocks and timing records are accessible. Include the production synchronization status/evidence in the tester context when available; never substitute browser QC for the integration owner's check. Missing QC audio access is a review limit, not a reason to transfer production verification to the owner.
+
 - For a full review, watch the entire requested video, then confirm suspected faults locally. Report actual watched ranges and unreviewed gaps if interrupted or limited. Never claim full coverage from sample frames alone.
 - Check clarity and technical meaning; readable labels, clipping and collisions; connector/port attachment, direction and contrast; packet identity, continuity and receiver decisions; local reaction/focus timing; transitions, pacing and holds; narration intelligibility and synchronization.
 - Check the clean picture without narration subtitles while preserving intentional graphic text. If accessible, inspect the separate SRT near beginning/middle/end for text coverage, technical terms and timing.

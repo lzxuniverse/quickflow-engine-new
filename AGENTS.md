@@ -18,7 +18,7 @@ Use CX instead of the former CU, and AG instead of the former AN. GE and CG prov
 | Workspace | Branch | Owner/use |
 | --- | --- | --- |
 | `E:\Media\quickflow-engine-new` | `main` | Shared reviewed baseline and integration |
-| `E:\Media\wt-cx` | `codex` | CX production work |
+| `E:\Media\wt-cx` | `cx` | CX production work |
 | `E:\Media\wt-ag` | `ag` | AG production work |
 
 CX works in `wt-cx`; AG works in `wt-ag`. Do not edit another agent's worktree. Install dependencies locally in each worktree as needed. Integrate reviewed ENGINE changes into `main`, then update each clean agent branch from `main` before depending on them. Keep EPISODE changes scoped to the assigned video and follow the scope workflow below. Never reset or overwrite another agent's uncommitted work.
@@ -74,9 +74,13 @@ The QC team is CG (ChatGPT chatbot) and GE (Gemini chatbot), acting as independe
 
 Both AG (Antigravity) and CX (CodeX) must use [QuickFlow Episode Format](docs/EPISODE_FORMAT.md) for every official long-form episode. It defines the six ordered chapter roles, conditional Build It With AI segment, and reusable Chapter Outline, Script and publication-handoff templates. Existing Studio pilots and prototypes are preserved.
 
+The canonical [production phases P01-P06](docs/EPISODE_FORMAT.md#production-phases-p01-p06) define each phase's name, responsibilities and completion evidence for both CX/AG. Use those definitions when planning, implementing and handing off; production phases are distinct from the video's six chapter roles. CX/AG own the required P04-P06 work for their assigned video and perform routine checks autonomously within build/fix authorization.
+
 ## Production readiness
 
 Both AG (Antigravity) and CX (CodeX) must apply the canonical [production readiness checklist and duration policy](docs/VISUAL_DNA.md#production-readiness-checklist) during scripting/storyboarding and before declaring an official episode production-ready. Keep the authoritative policy there. Official episode naming is defined once in the [canonical composition naming rule](docs/VISUAL_DNA.md#official-composition-naming).
+
+CX/AG owns [audio-visual synchronization during construction](docs/VISUAL_DNA.md#audio-visual-synchronization-check). Use measured timing and existing fast deterministic checks; verify only affected cues after revisions. Do not add a separate mandatory QA gate, full-video ASR/alignment/playback audit, heavy tool installation or review-fix-repeat loop to routine build/fix/delivery. Full audits require an explicit owner request. Preserve existing valid timing and corrections; report known defects and actual verification limits. These cost/scope constraints apply equally to CX and AG.
 
 ## Canonical visual direction
 
@@ -109,3 +113,9 @@ Use Edge TTS voice **`en-US-GuyNeural`** for all English LZX – QUICKFLOW narra
 `scripts/generate-narration.py` uses the installed Edge TTS client and FFmpeg to create/check standalone scene assets, cache verified checkpoints, and preserve word timings. Narration, audio-window fitting, and cue alignment happen inside the existing active composition. qf2 reuses this source workflow through `scripts/generate-qf2.py`. Both agents must follow the canonical [separate English caption delivery policy](docs/VISUAL_DNA.md#separate-english-caption-delivery); shared word-timing/SRT helpers live in `scripts/captions.py`. No music or sound effects are added.
 
 Future videos inherit Style 2 and the fixed English narrator without inheriting this episode's duration/content. Keep animation deterministic and frame-based. No publishing or uploads.
+
+## Default subtitle languages
+
+For subtitle build/update/delivery tasks, CX/AG automatically supplies the full language set in [config/captions.json](config/captions.json), following the canonical [multilingual subtitle policy](docs/VISUAL_DNA.md#default-multilingual-subtitle-package). Keep English as the source; reuse unchanged translations and copy timing changes without retranslating. Use one lightweight SRT structure/timestamp check, with no video QA, ASR, back-translation or review loop. Do not trigger subtitle work for unrelated video edits. Owner overrides take precedence.
+
+Every narrated production video must include the shared [Vietnamese Studio review panel](docs/VISUAL_DNA.md#vietnamese-studio-preview) during production: default CC on, Vietnamese selected, normal 1x playback, with owner controls. These defaults come from `config/captions.json`, not episode-specific settings. CX/AG maintains the review translation as the script/timing changes, reusing unaffected passages. The panel must remain outside the composition DOM and disabled in all rendering contexts. Preparing this reading aid does not trigger video QA, audio analysis or the full publication-language package.
