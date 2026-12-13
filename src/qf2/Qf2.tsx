@@ -4,12 +4,14 @@ import {SceneCanvas} from '../style2/scene';
 import {IsoNode,Connector,Packet,RoutePulse,OutcomeBadge,SystemBoundary,ComparisonPanel,SignatureMarks} from '../diagram';
 import {palette as C,type Point} from '../style2/tokens';
 import {activityAt,receiveAt} from '../style2/activity';
-import {fitBoundary,labeledNodeBounds,sceneRegions} from '../style2/layout';
-import {pointOnRoute,reveal} from '../style2/motion';
+import {fitBoundary,labeledNodeBounds,nodeLabelAnchor,sceneRegions} from '../style2/layout';
+import {pointOnRoute,reveal,routeLength} from '../style2/motion';
 import {webhookMaterials as M} from '../webhook/materials';
 import {VerifierFace} from '../webhook/VerifierFace';
 import {expected,receivedB} from '../webhook/signatures';
 import {audioConfig} from '../audio/config';
+import {StudioReviewCaptions} from '../studio/ReviewCaptions';
+import reviewCaptions from './review-captions.generated.json';
 import {beatAt,comparisonState,cue,dockA,dockB,incomingA,incomingB,nodes,outgoing,overviewState,routes,script,timeline,type Beat,type Timing} from './model';
 
 type SceneProps={beat:Beat;timing:Timing;f:number};
@@ -23,8 +25,13 @@ const Card:React.FC<{x:number;y:number;width:number;title:string;lines:readonly 
 
 const Overview:React.FC<SceneProps>=({beat,timing,f})=>{
   const s=overviewState(beat,timing,f);
-  const hotel=fitBoundary([labeledNodeBounds(nodes.gate,'Signature verifier'),labeledNodeBounds(nodes.pms,'Booking validation')],24);
+  const hotel=fitBoundary([labeledNodeBounds(nodes.gate,'Signature verifier'),labeledNodeBounds(nodes.checks,'Freshness + dedupe'),labeledNodeBounds(nodes.pms,'Booking validation')],24);
   const state=activityAt(f,{arrivals:[s.incomingArrival],resolvedAt:Number.isFinite(cue(timing,'match'))?cue(timing,'match')+20:undefined});
+  const checkFraction=(routeLength(outgoing)-routeLength(routes.toBooking)-(nodes.checks.width))/routeLength(outgoing);
+  const move=cue(timing,'move');
+  // Invert the shared smoothstep so the port reacts when A reaches it.
+  const checkTime=0.5-Math.sin(Math.asin(1-2*checkFraction)/3);
+  const checksArrival=Number.isFinite(move)?move+Math.max(40,s.arrival-move)*checkTime:Infinity;
   const inReceive=receiveAt(f,s.incomingArrival),outReceive=receiveAt(f,s.arrival);
   return <g data-layout="overview" data-a-outcome={s.aOutcome} data-b-outcome={s.bOutcome}>
     <SystemBoundary id="qf2-hotel" {...hotel} label="Hotel system · entry checks before business logic"/>
@@ -33,16 +40,18 @@ const Overview:React.FC<SceneProps>=({beat,timing,f})=>{
     <IsoNode id="qf2-gate" role="verifier" {...nodes.gate} ports={nodes.gate.ports.map(p=>({...p,receive:p.direction==='in'?inReceive:undefined,outcome:p.id==='b-in'?s.bOutcome:undefined,stopSymbol:false}))} label="Signature verifier" accent={C.amber} material={M.verifier} state={state} attention={s.moving?0.3:1}>
       <VerifierFace width={nodes.gate.width} a={s.aOutcome} b={s.bOutcome} showIds/>
     </IsoNode>
+    <IsoNode id="qf2-checks" role="verifier" {...nodes.checks} label="Freshness + dedupe" accent={C.amber} material={M.verifier} ports={nodes.checks.ports.map(p=>({...p,receive:p.direction==='in'?receiveAt(f,checksArrival):undefined}))} state={activityAt(f,{arrivals:[checksArrival],resolvedAt:checksArrival+12})}/>
     <IsoNode id="qf2-pms" role="server" {...nodes.pms} ports={nodes.pms.ports.map(p=>({...p,receive:outReceive}))} label="Booking validation" accent={C.violet} material={M.server} state={activityAt(f,{arrivals:[s.arrival]})}/>
     <Connector id="qf2-in-a" points={routes.a} quiet/>
     <Connector id="qf2-in-b" points={routes.b} quiet blocked={s.bOutcome==='rejected'}/>
-    <Connector id="qf2-out" points={routes.out} quiet activeProgress={s.progress} activeOutcome="verified"/>
+    <Connector id="qf2-to-checks" points={routes.toChecks} quiet activeProgress={Math.min(1,s.progress/checkFraction)} activeOutcome="verified"/>
+    <Connector id="qf2-to-booking" points={routes.toBooking} quiet activeProgress={Math.max(0,(s.progress-(1-routeLength(routes.toBooking)/routeLength(outgoing)))/(routeLength(routes.toBooking)/routeLength(outgoing)))} activeOutcome="verified"/>
     <RoutePulse id="in-A" points={incomingA} progress={s.aProgress} moving={s.aMoving} outcome="pending"/>
     <RoutePulse id="in-B" points={incomingB} progress={s.bProgress} moving={s.bMoving} outcome="pending"/>
     <RoutePulse id="out-A" points={outgoing} progress={s.progress} moving={s.moving} outcome="verified"/>
     <Packet id="A" {...s.a} outcome={s.aOutcome}/>
     <Packet id="B" {...s.b} outcome={s.bOutcome} showOutcomeMark={false}/>
-    {s.aOutcome==='verified'&&<OutcomeBadge id="qf2-verified" anchor={{x:1365,y:520}} offset={{x:0,y:-55}} label="Verified" outcome="verified"/>}
+    {s.aOutcome==='verified'&&<OutcomeBadge id="qf2-verified" anchor={nodeLabelAnchor(nodes.gate)} offset={{x:0,y:78}} label="Signature match" outcome="verified"/>}
     {s.bOutcome==='rejected'&&<OutcomeBadge id="qf2-rejected" anchor={dockB} offset={{x:-130,y:75}} label="Rejected" outcome="rejected"/>}
     {beat.id==='follow-a'&&text('A · BK-204 · unverified',440,350,30,C.neutral)}
   </g>;
@@ -102,10 +111,15 @@ const Bytes:React.FC<SceneProps>=({beat,timing,f})=>{
   const exact=beat.id==='signed-input',active=f>=cue(timing,'process');
   return <g data-layout="bytes">
     <Card x={120} y={340} width={1660} title={exact?'Illustrative v1 signed input':'Same JSON meaning does not imply the same bytes'} lines={exact?['UTF-8(timestamp)  +  "."  +  ORIGINAL RAW BODY','HMAC-SHA256(K, signed input) → signature header','Timestamp and raw body are both authenticated']:['Original:     {"nights":2,"ref":"BK-204"}','Reserialized: {"ref":"BK-204", "nights":2}','Whitespace / key order change → different signed bytes']} accent={C.amber} active={active}/>
-    <g data-testid="byte-strip">{Array.from({length:24},(_,i)=><g key={i}>
-      <rect x={145+i*68} y={660} width="53" height="55" rx="6" fill={active&&i>10?C.amber:C.front} fillOpacity={active&&i>10?0.8:1}/>
-      <text x={171+i*68} y={695} textAnchor="middle" fill={active&&i>10?C.panel:C.text} fontSize="22">{['7B','22','6E','22','3A','32'][i%6]}</text>
-    </g>)}</g>
+    {!exact&&<g data-testid="byte-strip">
+      {['Original UTF-8','Reserialized UTF-8'].map((label,row)=><g key={label}>
+        {text(label,170,690+row*72,30,C.muted)}
+        {(row===0?['7B','22','6E','69','67','68']:['7B','22','72','65','66','22']).map((hex,i)=><g key={i}>
+          <rect x={570+i*150} y={650+row*72} width="120" height="55" rx="6" fill={i===2?C.amber:C.front}/>
+          <text x={630+i*150} y={688+row*72} textAnchor="middle" fill={i===2?C.panel:C.text} fontSize="34" fontWeight={i===2?700:400}>{hex}</text>
+        </g>)}
+      </g>)}
+    </g>}
     {text(exact?'Same construction at both ends. Follow your provider contract.':'Preserve the agreed raw input. Parse for business logic after authentication.',170,810,32,C.muted)}
   </g>;
 };
@@ -116,7 +130,7 @@ const Compare:React.FC<SceneProps>=({beat,timing,f})=>{
   const boundary=fitBoundary([labeledNodeBounds(gate,'Signature verifier')],24);
   return <g data-layout="comparison" data-a-outcome={s.a} data-b-outcome={s.b}>
     <SystemBoundary id="qf2-comparison" {...boundary} label="Inside hotel system"/>
-    <IsoNode id="comparison-gate" {...gate} role="verifier" label="Signature verifier" material={M.verifier} accent={C.amber} state={activityAt(f,{process:{from:s.process,to:Number.isFinite(s.decision)?s.decision:s.process+75},resolvedAt:Number.isFinite(s.decision)?s.decision+12:s.process+87})} ports={gate.ports.map(p=>({...p,outcome:p.id==='check-b'?s.b:undefined,stopSymbol:false}))}>
+    <IsoNode id="comparison-gate" {...gate} role="verifier" label="Signature verifier" material={M.verifier} accent={C.amber} state={activityAt(f,{process:s.decision>s.process?{from:s.process,to:Number.isFinite(s.decision)?s.decision:s.process+75}:undefined,resolvedAt:Number.isFinite(s.decision)?s.decision+12:s.process+87})} ports={gate.ports.map(p=>({...p,outcome:p.id==='check-b'?s.b:undefined,stopSymbol:false}))}>
       <VerifierFace width={gate.width} a={s.a} b={s.b} showIds/>
     </IsoNode>
     <Connector id="a-dock" points={[{x:326,y:480},{x:370,y:480}]} quiet/>
@@ -184,6 +198,7 @@ export const Qf2:React.FC=()=>{
       <path d="M72 905 H1848" stroke={C.edge} opacity="0.5"/>
       {timeline.chapters.map((ch,i)=><rect key={ch.role} x={72+i*296} y={904} width={i<beat.chapter?280:i===beat.chapter?280*reveal(frame,ch.from,(timeline.chapters[i+1]?.from??timeline.durationInFrames)-ch.from):0} height="4" rx="2" fill={C.cyan}/>)}
     </SceneCanvas>
+    <StudioReviewCaptions cues={reviewCaptions.cues}/>
     {timeline.segments.map(s=><Sequence key={s.id} from={s.audioFrom} durationInFrames={Math.ceil(s.audioDurationSeconds*30)} layout="none" name={`Guy · ${s.id}`}><Audio src={staticFile(s.asset)} volume={1}/></Sequence>)}
   </>;
 };

@@ -1,0 +1,1325 @@
+{
+  "sourceEnglishSha256": "2f81c92baf34764f0665e9d11e77ecb6d1581af7ebfd4a7d6f9aa41a7de2058f",
+  "cues": [
+    {
+      "fromMs": 600,
+      "toMs": 3167,
+      "en": "Two messages arrive at a hotel's booking system.",
+      "vi": "Hai thông điệp đến hệ thống đặt phòng của khách sạn."
+    },
+    {
+      "fromMs": 4133,
+      "toMs": 7333,
+      "en": "Both look like ordinary notifications from a travel agency.",
+      "vi": "Cả hai trông như thông báo bình thường từ một đại lý du lịch."
+    },
+    {
+      "fromMs": 8333,
+      "toMs": 11200,
+      "en": "Both mention a room, a guest, and a booking reference.",
+      "vi": "Cả hai đều nhắc đến phòng, khách và mã đặt phòng."
+    },
+    {
+      "fromMs": 12133,
+      "toMs": 14100,
+      "en": "But a convincing message is not proof.",
+      "vi": "Nhưng thông điệp có vẻ thuyết phục chưa phải là bằng chứng."
+    },
+    {
+      "fromMs": 15167,
+      "toMs": 18533,
+      "en": "If the hotel acts on appearance alone, someone else's request could",
+      "vi": "Nếu chỉ nhìn vẻ ngoài mà hành động, yêu cầu của người khác có thể"
+    },
+    {
+      "fromMs": 18533,
+      "toMs": 20500,
+      "en": "become a change to a real reservation.",
+      "vi": "làm thay đổi một đặt phòng thật."
+    },
+    {
+      "fromMs": 22500,
+      "toMs": 24467,
+      "en": "Watch the decision at the entry point.",
+      "vi": "Hãy xem quyết định tại điểm tiếp nhận."
+    },
+    {
+      "fromMs": 25467,
+      "toMs": 27100,
+      "en": "A passes the signature check.",
+      "vi": "A vượt qua bước kiểm tra chữ ký."
+    },
+    {
+      "fromMs": 28067,
+      "toMs": 29133,
+      "en": "B is rejected.",
+      "vi": "B bị từ chối."
+    },
+    {
+      "fromMs": 30100,
+      "toMs": 32267,
+      "en": "Only A moves toward booking validation.",
+      "vi": "Chỉ A tiếp tục đến bước kiểm tra nghiệp vụ đặt phòng."
+    },
+    {
+      "fromMs": 33233,
+      "toMs": 35233,
+      "en": "Nothing has been confirmed by this gate.",
+      "vi": "Cổng này chưa xác nhận bất kỳ đặt phòng nào."
+    },
+    {
+      "fromMs": 36200,
+      "toMs": 38567,
+      "en": "How does the hotel know which message to trust?",
+      "vi": "Làm sao khách sạn biết thông điệp nào đáng tin?"
+    },
+    {
+      "fromMs": 39567,
+      "toMs": 42467,
+      "en": "The answer is a check that connects the message to a secret the",
+      "vi": "Câu trả lời là phép kiểm tra liên kết thông điệp với bí mật"
+    },
+    {
+      "fromMs": 42467,
+      "toMs": 43733,
+      "en": "systems already share.",
+      "vi": "mà hai hệ thống đã cùng nắm giữ."
+    },
+    {
+      "fromMs": 45800,
+      "toMs": 48900,
+      "en": "Start with Maya, a fictional guest booking two nights through an",
+      "vi": "Bắt đầu với Maya, một khách giả định đặt hai đêm qua"
+    },
+    {
+      "fromMs": 48900,
+      "toMs": 50167,
+      "en": "online travel agency.",
+      "vi": "một đại lý du lịch trực tuyến."
+    },
+    {
+      "fromMs": 51167,
+      "toMs": 53800,
+      "en": "The agency records the event in its own system.",
+      "vi": "Đại lý ghi nhận sự kiện trong hệ thống của mình."
+    },
+    {
+      "fromMs": 54767,
+      "toMs": 57867,
+      "en": "The hotel uses a separate property management system, or",
+      "vi": "Khách sạn dùng một hệ thống quản lý cơ sở lưu trú riêng, gọi là"
+    },
+    {
+      "fromMs": 57867,
+      "toMs": 60033,
+      "en": "PMS, to manage its operations.",
+      "vi": "PMS, để quản lý hoạt động."
+    },
+    {
+      "fromMs": 61033,
+      "toMs": 64367,
+      "en": "These systems need to exchange information, but they do not share",
+      "vi": "Hai hệ thống cần trao đổi thông tin, nhưng không dùng chung"
+    },
+    {
+      "fromMs": 64367,
+      "toMs": 66667,
+      "en": "one database or one moment of execution.",
+      "vi": "cơ sở dữ liệu hay cùng một thời điểm thực thi."
+    },
+    {
+      "fromMs": 68633,
+      "toMs": 72000,
+      "en": "Instead of making the hotel repeatedly ask whether anything changed,",
+      "vi": "Thay vì để khách sạn liên tục hỏi xem có gì thay đổi,"
+    },
+    {
+      "fromMs": 72200,
+      "toMs": 74800,
+      "en": "the agency sends a notification when the event happens.",
+      "vi": "đại lý gửi thông báo khi sự kiện xảy ra."
+    },
+    {
+      "fromMs": 75800,
+      "toMs": 77833,
+      "en": "That notification is called a webhook.",
+      "vi": "Thông báo đó được gọi là webhook."
+    },
+    {
+      "fromMs": 78800,
+      "toMs": 82133,
+      "en": "Here, it says booking created, with the fictional reference B K",
+      "vi": "Ở đây, thông báo ghi nhận đặt phòng được tạo, với mã giả định BK-"
+    },
+    {
+      "fromMs": 82267,
+      "toMs": 83100,
+      "en": "two zero four.",
+      "vi": "204."
+    },
+    {
+      "fromMs": 84067,
+      "toMs": 87367,
+      "en": "The receiving hotel still has work to do before applying the message",
+      "vi": "Khách sạn nhận tin vẫn phải xử lý thêm trước khi áp dụng thông điệp"
+    },
+    {
+      "fromMs": 87367,
+      "toMs": 88367,
+      "en": "to its own records.",
+      "vi": "vào hồ sơ của mình."
+    },
+    {
+      "fromMs": 90367,
+      "toMs": 93900,
+      "en": "This is an illustrative integration, not a claim about every travel",
+      "vi": "Đây là ví dụ tích hợp minh họa, không đại diện cho mọi sản phẩm"
+    },
+    {
+      "fromMs": 93900,
+      "toMs": 95467,
+      "en": "agency or hotel product.",
+      "vi": "của đại lý du lịch hay khách sạn."
+    },
+    {
+      "fromMs": 96433,
+      "toMs": 99267,
+      "en": "Real providers define their own delivery contracts.",
+      "vi": "Mỗi nhà cung cấp quy định giao thức gửi thông điệp riêng."
+    },
+    {
+      "fromMs": 100233,
+      "toMs": 103600,
+      "en": "Our example agrees on a message format, a signing rule, and a",
+      "vi": "Ví dụ này thống nhất định dạng thông điệp, quy tắc ký và"
+    },
+    {
+      "fromMs": 103600,
+      "toMs": 105333,
+      "en": "shared secret provisioned separately.",
+      "vi": "một bí mật dùng chung được cấp riêng."
+    },
+    {
+      "fromMs": 106300,
+      "toMs": 108467,
+      "en": "The signature travels with each delivery.",
+      "vi": "Chữ ký đi kèm mỗi lần gửi."
+    },
+    {
+      "fromMs": 109467,
+      "toMs": 111933,
+      "en": "The secret does not travel with the notification.",
+      "vi": "Bí mật không đi cùng thông báo."
+    },
+    {
+      "fromMs": 113867,
+      "toMs": 115467,
+      "en": "Keep two questions separate.",
+      "vi": "Cần tách biệt hai câu hỏi."
+    },
+    {
+      "fromMs": 116467,
+      "toMs": 119567,
+      "en": "First, is this message authentic under our signing contract?",
+      "vi": "Thứ nhất, thông điệp có xác thực theo quy tắc ký đã thống nhất không?"
+    },
+    {
+      "fromMs": 120533,
+      "toMs": 123933,
+      "en": "Second, does the requested booking change make sense for the hotel?",
+      "vi": "Thứ hai, thay đổi đặt phòng được yêu cầu có hợp lệ với khách sạn không?"
+    },
+    {
+      "fromMs": 124933,
+      "toMs": 128500,
+      "en": "A genuine notification might contain an unknown property, invalid",
+      "vi": "Một thông báo xác thực vẫn có thể chứa mã cơ sở không xác định, ngày"
+    },
+    {
+      "fromMs": 128500,
+      "toMs": 130300,
+      "en": "dates, or an unsupported event.",
+      "vi": "không hợp lệ hoặc sự kiện không được hỗ trợ."
+    },
+    {
+      "fromMs": 131300,
+      "toMs": 133633,
+      "en": "Signature verification is an entry check.",
+      "vi": "Xác minh chữ ký là bước kiểm tra đầu vào."
+    },
+    {
+      "fromMs": 134600,
+      "toMs": 137433,
+      "en": "It is not permission to skip normal booking validation.",
+      "vi": "Nó không cho phép bỏ qua kiểm tra nghiệp vụ đặt phòng thông thường."
+    },
+    {
+      "fromMs": 139400,
+      "toMs": 140633,
+      "en": "Now follow message A.",
+      "vi": "Giờ hãy theo dõi thông điệp A."
+    },
+    {
+      "fromMs": 141633,
+      "toMs": 144900,
+      "en": "It starts at the agency's output port and travels along the visible",
+      "vi": "A rời cổng đầu ra của đại lý rồi đi theo tuyến hiển thị"
+    },
+    {
+      "fromMs": 144900,
+      "toMs": 145900,
+      "en": "route to the hotel.",
+      "vi": "đến khách sạn."
+    },
+    {
+      "fromMs": 146833,
+      "toMs": 150267,
+      "en": "The letter A stays attached so we can track this one notification.",
+      "vi": "Nhãn A luôn đi cùng để ta theo dõi đúng thông báo này."
+    },
+    {
+      "fromMs": 151233,
+      "toMs": 153800,
+      "en": "When it reaches the hotel entry, the port reacts.",
+      "vi": "Khi A đến đầu vào khách sạn, cổng sẽ phản ứng."
+    },
+    {
+      "fromMs": 154767,
+      "toMs": 158367,
+      "en": "Arrival means the bytes were received, not that the hotel trusts them.",
+      "vi": "Đến nơi chỉ có nghĩa là đã nhận byte, chưa có nghĩa là khách sạn tin chúng."
+    },
+    {
+      "fromMs": 160367,
+      "toMs": 163233,
+      "en": "Think of the delivery as an envelope with distinct parts.",
+      "vi": "Hãy hình dung thông điệp như phong bì gồm các phần riêng biệt."
+    },
+    {
+      "fromMs": 164167,
+      "toMs": 167367,
+      "en": "The body contains the event identifier and booking details.",
+      "vi": "Phần thân chứa mã sự kiện và chi tiết đặt phòng."
+    },
+    {
+      "fromMs": 168300,
+      "toMs": 171767,
+      "en": "The request also carries a signature value and, in this example,",
+      "vi": "Yêu cầu còn mang giá trị chữ ký và, trong ví dụ này,"
+    },
+    {
+      "fromMs": 171900,
+      "toMs": 173133,
+      "en": "a delivery timestamp.",
+      "vi": "một dấu thời gian của lần gửi."
+    },
+    {
+      "fromMs": 174100,
+      "toMs": 176933,
+      "en": "We can inspect those parts without treating their contents as",
+      "vi": "Ta có thể xem các phần đó mà chưa coi nội dung của chúng là"
+    },
+    {
+      "fromMs": 176933,
+      "toMs": 178033,
+      "en": "trusted instructions.",
+      "vi": "chỉ thị đáng tin cậy."
+    },
+    {
+      "fromMs": 179033,
+      "toMs": 183067,
+      "en": "In particular, a familiar booking reference cannot authenticate the message.",
+      "vi": "Cụ thể, một mã đặt phòng quen thuộc không thể xác thực thông điệp."
+    },
+    {
+      "fromMs": 185033,
+      "toMs": 188267,
+      "en": "A second message, B, approaches from a separate source.",
+      "vi": "Thông điệp thứ hai, B, đi đến từ một nguồn riêng."
+    },
+    {
+      "fromMs": 189267,
+      "toMs": 191400,
+      "en": "It may claim to describe the same booking.",
+      "vi": "Nó có thể tự nhận là nói về cùng một đặt phòng."
+    },
+    {
+      "fromMs": 192300,
+      "toMs": 195700,
+      "en": "The routes join at the same hotel boundary, and both messages face",
+      "vi": "Các tuyến cùng đến ranh giới hệ thống khách sạn, và cả hai thông điệp phải chịu"
+    },
+    {
+      "fromMs": 195700,
+      "toMs": 197200,
+      "en": "the same verification rule.",
+      "vi": "cùng một quy tắc xác minh."
+    },
+    {
+      "fromMs": 198167,
+      "toMs": 199967,
+      "en": "We keep both packets neutral here.",
+      "vi": "Ở đây, cả hai gói tin đều giữ trạng thái chưa xác minh."
+    },
+    {
+      "fromMs": 200967,
+      "toMs": 204433,
+      "en": "A sender's claim, a source label, or a plausible payload is not",
+      "vi": "Lời tự nhận của bên gửi, nhãn nguồn hay dữ liệu có vẻ hợp lý không phải là"
+    },
+    {
+      "fromMs": 204433,
+      "toMs": 205633,
+      "en": "the receiver's decision.",
+      "vi": "quyết định của bên nhận."
+    },
+    {
+      "fromMs": 207533,
+      "toMs": 208600,
+      "en": "The order matters.",
+      "vi": "Thứ tự xử lý rất quan trọng."
+    },
+    {
+      "fromMs": 209600,
+      "toMs": 212867,
+      "en": "Receive the request, preserve the bytes needed for verification,",
+      "vi": "Nhận yêu cầu, giữ nguyên các byte cần để xác minh,"
+    },
+    {
+      "fromMs": 213067,
+      "toMs": 215800,
+      "en": "and run the signature check before any booking mutation.",
+      "vi": "rồi kiểm tra chữ ký trước mọi thay đổi dữ liệu đặt phòng."
+    },
+    {
+      "fromMs": 216767,
+      "toMs": 220067,
+      "en": "Do not create a provisional reservation and promise to check later.",
+      "vi": "Không tạo đặt phòng tạm rồi hẹn kiểm tra sau."
+    },
+    {
+      "fromMs": 221067,
+      "toMs": 225167,
+      "en": "If the request fails authentication, the business action must never have happened.",
+      "vi": "Nếu yêu cầu không qua xác thực, hành động nghiệp vụ tuyệt đối không được xảy ra."
+    },
+    {
+      "fromMs": 226100,
+      "toMs": 228967,
+      "en": "That boundary is what the gate in our diagram represents.",
+      "vi": "Cổng trong sơ đồ biểu thị chính ranh giới đó."
+    },
+    {
+      "fromMs": 230967,
+      "toMs": 234300,
+      "en": "Before we open the mechanism, notice what crosses the connector.",
+      "vi": "Trước khi xem cơ chế bên trong, hãy chú ý thứ gì đi qua đường nối."
+    },
+    {
+      "fromMs": 235300,
+      "toMs": 238300,
+      "en": "The notification body and its signature cross the network.",
+      "vi": "Phần thân thông báo và chữ ký của nó đi qua mạng."
+    },
+    {
+      "fromMs": 239300,
+      "toMs": 242633,
+      "en": "Each system keeps its own local copy of the same shared secret.",
+      "vi": "Mỗi hệ thống giữ một bản sao cục bộ của cùng bí mật dùng chung."
+    },
+    {
+      "fromMs": 243567,
+      "toMs": 247067,
+      "en": "The receiver does not ask the incoming message to supply that secret.",
+      "vi": "Bên nhận không yêu cầu thông điệp đến cung cấp bí mật đó."
+    },
+    {
+      "fromMs": 248067,
+      "toMs": 251333,
+      "en": "Otherwise, an untrusted sender could choose the very key used to",
+      "vi": "Nếu không, bên gửi không đáng tin có thể tự chọn khóa dùng để"
+    },
+    {
+      "fromMs": 251333,
+      "toMs": 252533,
+      "en": "judge its own request.",
+      "vi": "đánh giá chính yêu cầu của mình."
+    },
+    {
+      "fromMs": 254500,
+      "toMs": 258067,
+      "en": "The mechanism is called H M A C, a message authentication code",
+      "vi": "Cơ chế này gọi là HMAC, mã xác thực thông điệp"
+    },
+    {
+      "fromMs": 258067,
+      "toMs": 260167,
+      "en": "built with a shared secret and a hash function.",
+      "vi": "được tạo bằng bí mật dùng chung và hàm băm."
+    },
+    {
+      "fromMs": 261133,
+      "toMs": 263700,
+      "en": "Our example uses SHA two fifty six.",
+      "vi": "Ví dụ của chúng ta dùng SHA-256."
+    },
+    {
+      "fromMs": 264800,
+      "toMs": 267100,
+      "en": "You do not need to invent the cryptography.",
+      "vi": "Bạn không cần tự sáng tạo thuật toán mật mã."
+    },
+    {
+      "fromMs": 268067,
+      "toMs": 271000,
+      "en": "The important relationship is that the agreed message bytes and the",
+      "vi": "Điểm cốt lõi là chuỗi byte đã thống nhất của thông điệp và"
+    },
+    {
+      "fromMs": 271000,
+      "toMs": 274900,
+      "en": "secret together produce a value the receiver can independently calculate.",
+      "vi": "bí mật cùng tạo ra giá trị mà bên nhận có thể tự tính lại."
+    },
+    {
+      "fromMs": 276833,
+      "toMs": 280100,
+      "en": "On the sending side, the agency takes the agreed signed bytes and",
+      "vi": "Ở phía gửi, đại lý lấy chuỗi byte cần ký đã thống nhất cùng"
+    },
+    {
+      "fromMs": 280100,
+      "toMs": 281067,
+      "en": "its local secret.",
+      "vi": "bí mật cục bộ của mình."
+    },
+    {
+      "fromMs": 282067,
+      "toMs": 285667,
+      "en": "It computes a signature, then attaches that result to the delivery.",
+      "vi": "Đại lý tính chữ ký rồi đính kèm kết quả vào thông điệp gửi đi."
+    },
+    {
+      "fromMs": 286600,
+      "toMs": 289133,
+      "en": "The secret remains inside the agency system.",
+      "vi": "Bí mật vẫn nằm trong hệ thống của đại lý."
+    },
+    {
+      "fromMs": 290100,
+      "toMs": 293533,
+      "en": "The packet carries the result of using the key, not the key itself.",
+      "vi": "Gói tin mang kết quả sử dụng khóa, không mang chính khóa đó."
+    },
+    {
+      "fromMs": 294567,
+      "toMs": 297233,
+      "en": "That difference is essential to the trust relationship.",
+      "vi": "Sự khác biệt ấy là nền tảng của quan hệ tin cậy."
+    },
+    {
+      "fromMs": 299233,
+      "toMs": 302533,
+      "en": "For this illustrative version one contract, the signed input is the",
+      "vi": "Trong quy tắc phiên bản một dùng để minh họa, đầu vào được ký gồm"
+    },
+    {
+      "fromMs": 302533,
+      "toMs": 306067,
+      "en": "timestamp text, a dot separator, and the original body bytes.",
+      "vi": "chuỗi dấu thời gian, dấu chấm phân cách và các byte thân gốc."
+    },
+    {
+      "fromMs": 307033,
+      "toMs": 310700,
+      "en": "Both sides must agree on that exact construction, including encoding.",
+      "vi": "Hai bên phải thống nhất chính xác cách ghép này, kể cả cách mã hóa."
+    },
+    {
+      "fromMs": 311633,
+      "toMs": 314367,
+      "en": "The timestamp is therefore covered by the signature too.",
+      "vi": "Vì thế, dấu thời gian cũng được chữ ký bảo vệ."
+    },
+    {
+      "fromMs": 315400,
+      "toMs": 318933,
+      "en": "This is our example contract; an actual integration must follow",
+      "vi": "Đây là quy tắc của ví dụ; tích hợp thực tế phải tuân theo"
+    },
+    {
+      "fromMs": 318933,
+      "toMs": 321000,
+      "en": "its provider's documented rule instead.",
+      "vi": "quy định được nhà cung cấp công bố."
+    },
+    {
+      "fromMs": 323033,
+      "toMs": 325233,
+      "en": "Here is an easy implementation mistake.",
+      "vi": "Đây là một lỗi triển khai dễ mắc."
+    },
+    {
+      "fromMs": 326167,
+      "toMs": 329600,
+      "en": "Two JSON objects can mean the same thing while using different bytes.",
+      "vi": "Hai đối tượng JSON có thể cùng ý nghĩa nhưng khác chuỗi byte."
+    },
+    {
+      "fromMs": 330600,
+      "toMs": 333400,
+      "en": "A parser might change whitespace or the order of fields when it",
+      "vi": "Bộ phân tích có thể thay khoảng trắng hoặc thứ tự trường khi"
+    },
+    {
+      "fromMs": 333400,
+      "toMs": 334767,
+      "en": "writes the object back out.",
+      "vi": "ghi đối tượng trở lại thành văn bản."
+    },
+    {
+      "fromMs": 335733,
+      "toMs": 340033,
+      "en": "If the contract signs the raw body, that rewritten JSON is not the signed input.",
+      "vi": "Nếu quy tắc ký thân thô, JSON viết lại không còn là đầu vào đã được ký."
+    },
+    {
+      "fromMs": 340967,
+      "toMs": 343433,
+      "en": "Preserve the original bytes for verification.",
+      "vi": "Hãy giữ nguyên các byte gốc để xác minh."
+    },
+    {
+      "fromMs": 345433,
+      "toMs": 348967,
+      "en": "At the hotel, the verifier uses the received original body, the",
+      "vi": "Tại khách sạn, bộ xác minh dùng phần thân gốc đã nhận,"
+    },
+    {
+      "fromMs": 348967,
+      "toMs": 353000,
+      "en": "agreed timestamp representation, and the hotel's own copy of the shared secret.",
+      "vi": "cách biểu diễn dấu thời gian đã thống nhất và bản sao bí mật cục bộ của khách sạn."
+    },
+    {
+      "fromMs": 354000,
+      "toMs": 356400,
+      "en": "It computes the expected signature locally.",
+      "vi": "Nó tự tính chữ ký kỳ vọng ngay trong hệ thống."
+    },
+    {
+      "fromMs": 357400,
+      "toMs": 360867,
+      "en": "Nothing asks the agency to reveal its secret during this delivery.",
+      "vi": "Không có bước nào yêu cầu đại lý tiết lộ bí mật trong lần gửi này."
+    },
+    {
+      "fromMs": 361833,
+      "toMs": 364900,
+      "en": "The two sides can reach the same result because they began with the",
+      "vi": "Hai bên tính được cùng kết quả vì ban đầu dùng"
+    },
+    {
+      "fromMs": 364900,
+      "toMs": 366267,
+      "en": "same key and signed bytes.",
+      "vi": "cùng khóa và cùng chuỗi byte được ký."
+    },
+    {
+      "fromMs": 368233,
+      "toMs": 371433,
+      "en": "Now compare the received signature with the expected signature.",
+      "vi": "Giờ so sánh chữ ký nhận được với chữ ký kỳ vọng."
+    },
+    {
+      "fromMs": 372400,
+      "toMs": 376100,
+      "en": "These short marks stand in for full values; they are not real credentials.",
+      "vi": "Các ký hiệu ngắn đại diện cho giá trị đầy đủ, không phải thông tin xác thực thật."
+    },
+    {
+      "fromMs": 377100,
+      "toMs": 378700,
+      "en": "For A, both sides agree.",
+      "vi": "Với A, hai giá trị trùng nhau."
+    },
+    {
+      "fromMs": 379700,
+      "toMs": 380333,
+      "en": "A matches.",
+      "vi": "A khớp."
+    },
+    {
+      "fromMs": 381367,
+      "toMs": 383800,
+      "en": "The verifier can mark this message verified.",
+      "vi": "Bộ xác minh có thể đánh dấu thông điệp này đã được xác minh."
+    },
+    {
+      "fromMs": 384767,
+      "toMs": 387900,
+      "en": "That result says the signed input passed the shared secret check.",
+      "vi": "Kết quả đó cho biết đầu vào đã ký vượt qua phép kiểm tra bằng bí mật dùng chung."
+    },
+    {
+      "fromMs": 388900,
+      "toMs": 391000,
+      "en": "It does not say that a room has been booked.",
+      "vi": "Nó không có nghĩa là phòng đã được đặt."
+    },
+    {
+      "fromMs": 393000,
+      "toMs": 394600,
+      "en": "Apply the same procedure to B.",
+      "vi": "Áp dụng cùng quy trình cho B."
+    },
+    {
+      "fromMs": 395700,
+      "toMs": 399767,
+      "en": "The received signature differs from the expected value computed at the hotel.",
+      "vi": "Chữ ký nhận được khác giá trị kỳ vọng mà khách sạn tự tính."
+    },
+    {
+      "fromMs": 400767,
+      "toMs": 401800,
+      "en": "B does not match.",
+      "vi": "B không khớp."
+    },
+    {
+      "fromMs": 402767,
+      "toMs": 406233,
+      "en": "The receiver rejects it and stops processing before booking changes.",
+      "vi": "Bên nhận từ chối và dừng xử lý trước khi thay đổi dữ liệu đặt phòng."
+    },
+    {
+      "fromMs": 407233,
+      "toMs": 410500,
+      "en": "We do not need to guess whether a field was modified, the wrong key",
+      "vi": "Không cần đoán liệu một trường đã bị sửa, khóa sai"
+    },
+    {
+      "fromMs": 410500,
+      "toMs": 412833,
+      "en": "was used, or the sender was unauthorized.",
+      "vi": "đã được dùng hay bên gửi không có quyền."
+    },
+    {
+      "fromMs": 413767,
+      "toMs": 415433,
+      "en": "A failed check is enough to stop.",
+      "vi": "Kiểm tra thất bại là đủ để dừng."
+    },
+    {
+      "fromMs": 417400,
+      "toMs": 420900,
+      "en": "In application code, use the provider's verification library",
+      "vi": "Trong mã ứng dụng, hãy dùng thư viện xác minh của nhà cung cấp"
+    },
+    {
+      "fromMs": 420933,
+      "toMs": 422900,
+      "en": "or supported cryptographic APIs.",
+      "vi": "hoặc API mật mã được hỗ trợ."
+    },
+    {
+      "fromMs": 423900,
+      "toMs": 426767,
+      "en": "Validate the signature format and decode it correctly.",
+      "vi": "Kiểm tra định dạng chữ ký và giải mã đúng cách."
+    },
+    {
+      "fromMs": 427700,
+      "toMs": 431233,
+      "en": "Where you compare values yourself, use the platform's constant time",
+      "vi": "Nếu tự so sánh các giá trị, hãy dùng phép so sánh thời gian hằng định"
+    },
+    {
+      "fromMs": 431233,
+      "toMs": 433267,
+      "en": "comparison with the required length checks.",
+      "vi": "của nền tảng và kiểm tra độ dài theo yêu cầu."
+    },
+    {
+      "fromMs": 434233,
+      "toMs": 437333,
+      "en": "A safe comparison routine does not automatically make every",
+      "vi": "Một hàm so sánh an toàn không tự động khiến mọi"
+    },
+    {
+      "fromMs": 437333,
+      "toMs": 438500,
+      "en": "surrounding line safe.",
+      "vi": "dòng mã xung quanh cũng an toàn."
+    },
+    {
+      "fromMs": 439467,
+      "toMs": 442667,
+      "en": "Keep the whole verification path consistent with the contract.",
+      "vi": "Toàn bộ luồng xác minh phải nhất quán với quy tắc đã thống nhất."
+    },
+    {
+      "fromMs": 444700,
+      "toMs": 446567,
+      "en": "Be precise about what this proves.",
+      "vi": "Cần hiểu chính xác phép kiểm tra chứng minh điều gì."
+    },
+    {
+      "fromMs": 447567,
+      "toMs": 450733,
+      "en": "H M A C authenticates the signed message under the shared key",
+      "vi": "HMAC xác thực thông điệp đã ký theo quan hệ khóa dùng chung"
+    },
+    {
+      "fromMs": 450733,
+      "toMs": 453467,
+      "en": "relationship and detects modification of that input.",
+      "vi": "và phát hiện thay đổi ở đầu vào đó."
+    },
+    {
+      "fromMs": 454400,
+      "toMs": 456367,
+      "en": "It does not encrypt the booking details.",
+      "vi": "Nó không mã hóa chi tiết đặt phòng."
+    },
+    {
+      "fromMs": 457367,
+      "toMs": 460800,
+      "en": "Anyone holding the secret can produce valid signatures, so key",
+      "vi": "Bất kỳ ai giữ bí mật đều tạo được chữ ký hợp lệ, nên việc"
+    },
+    {
+      "fromMs": 460800,
+      "toMs": 461733,
+      "en": "protection matters.",
+      "vi": "bảo vệ khóa rất quan trọng."
+    },
+    {
+      "fromMs": 462700,
+      "toMs": 466733,
+      "en": "And a matching signature alone cannot tell us when a delivery was received before.",
+      "vi": "Chỉ một chữ ký khớp không thể cho biết thông điệp đã từng được nhận trước đó hay chưa."
+    },
+    {
+      "fromMs": 468633,
+      "toMs": 471833,
+      "en": "With the comparison complete, A moves to booking validation.",
+      "vi": "Sau khi so sánh xong, A tiến đến bước kiểm tra nghiệp vụ đặt phòng."
+    },
+    {
+      "fromMs": 472767,
+      "toMs": 475267,
+      "en": "The receiving port lights up when the packet arrives.",
+      "vi": "Cổng nhận sáng lên khi gói tin đến."
+    },
+    {
+      "fromMs": 476200,
+      "toMs": 478333,
+      "en": "B stays at the verifier's stop point.",
+      "vi": "B ở lại điểm dừng của bộ xác minh."
+    },
+    {
+      "fromMs": 479267,
+      "toMs": 483133,
+      "en": "The hotel can now evaluate the verified event against its business rules.",
+      "vi": "Khách sạn có thể đánh giá sự kiện đã xác minh theo các quy tắc nghiệp vụ."
+    },
+    {
+      "fromMs": 484133,
+      "toMs": 487267,
+      "en": "A notification about a real event can still be unsuitable for the",
+      "vi": "Thông báo về một sự kiện thật vẫn có thể không phù hợp với"
+    },
+    {
+      "fromMs": 487267,
+      "toMs": 490700,
+      "en": "requested change, so this next node remains a separate decision.",
+      "vi": "thay đổi được yêu cầu, nên nút tiếp theo vẫn là một quyết định riêng."
+    },
+    {
+      "fromMs": 492667,
+      "toMs": 496100,
+      "en": "Imagine the body originally said two nights, but the delivered body",
+      "vi": "Giả sử thân gốc ghi hai đêm, nhưng phần thân nhận được"
+    },
+    {
+      "fromMs": 496100,
+      "toMs": 496933,
+      "en": "now says three.",
+      "vi": "giờ lại ghi ba đêm."
+    },
+    {
+      "fromMs": 497967,
+      "toMs": 499833,
+      "en": "The old signature is still attached.",
+      "vi": "Chữ ký cũ vẫn được đính kèm."
+    },
+    {
+      "fromMs": 500767,
+      "toMs": 504233,
+      "en": "The receiver recomputes over the bytes it actually received, so",
+      "vi": "Bên nhận tính lại từ đúng các byte thực nhận, nên"
+    },
+    {
+      "fromMs": 504233,
+      "toMs": 505700,
+      "en": "the expected value changes.",
+      "vi": "giá trị kỳ vọng thay đổi."
+    },
+    {
+      "fromMs": 506700,
+      "toMs": 508033,
+      "en": "The comparison fails.",
+      "vi": "Phép so sánh thất bại."
+    },
+    {
+      "fromMs": 509067,
+      "toMs": 511933,
+      "en": "The useful outcome is not a warning after a booking update.",
+      "vi": "Kết quả hữu ích không phải cảnh báo sau khi cập nhật đặt phòng."
+    },
+    {
+      "fromMs": 512867,
+      "toMs": 515000,
+      "en": "It is that the booking update never runs.",
+      "vi": "Mà là việc cập nhật đặt phòng không hề được thực thi."
+    },
+    {
+      "fromMs": 516967,
+      "toMs": 519900,
+      "en": "A missing or malformed signature also stops the request.",
+      "vi": "Chữ ký bị thiếu hoặc sai định dạng cũng khiến yêu cầu bị chặn."
+    },
+    {
+      "fromMs": 520867,
+      "toMs": 524200,
+      "en": "During integration, a mismatch may be a configuration error",
+      "vi": "Trong quá trình tích hợp, không khớp có thể do cấu hình sai"
+    },
+    {
+      "fromMs": 524200,
+      "toMs": 525200,
+      "en": "rather than an attack.",
+      "vi": "chứ không phải một cuộc tấn công."
+    },
+    {
+      "fromMs": 526133,
+      "toMs": 529533,
+      "en": "Check the configured endpoint secret, byte handling, and provider",
+      "vi": "Hãy kiểm tra bí mật của endpoint, cách xử lý byte và quy tắc"
+    },
+    {
+      "fromMs": 529533,
+      "toMs": 531133,
+      "en": "contract in a controlled test.",
+      "vi": "của nhà cung cấp trong môi trường kiểm thử có kiểm soát."
+    },
+    {
+      "fromMs": 532133,
+      "toMs": 535233,
+      "en": "Do not fix an error by disabling verification in the production",
+      "vi": "Đừng sửa lỗi bằng cách tắt xác minh trên luồng"
+    },
+    {
+      "fromMs": 535233,
+      "toMs": 539667,
+      "en": "path, and do not put secrets or sensitive booking payloads into diagnostic logs.",
+      "vi": "production, và đừng ghi bí mật hay dữ liệu đặt phòng nhạy cảm vào log chẩn đoán."
+    },
+    {
+      "fromMs": 541667,
+      "toMs": 543400,
+      "en": "Now consider a different problem.",
+      "vi": "Giờ hãy xét một vấn đề khác."
+    },
+    {
+      "fromMs": 544367,
+      "toMs": 548167,
+      "en": "Someone sends an old signed delivery again without changing any signed bytes.",
+      "vi": "Ai đó gửi lại một thông điệp cũ đã ký mà không đổi bất kỳ byte được ký nào."
+    },
+    {
+      "fromMs": 549167,
+      "toMs": 550700,
+      "en": "The signature can still match.",
+      "vi": "Chữ ký vẫn có thể khớp."
+    },
+    {
+      "fromMs": 551667,
+      "toMs": 554833,
+      "en": "H M A C has no memory of previous deliveries and does not",
+      "vi": "HMAC không ghi nhớ các lần gửi trước và không tự"
+    },
+    {
+      "fromMs": 554833,
+      "toMs": 556400,
+      "en": "establish freshness by itself.",
+      "vi": "chứng minh thông điệp còn mới về thời gian."
+    },
+    {
+      "fromMs": 557433,
+      "toMs": 560567,
+      "en": "We need a distinct freshness rule, not a different color for the",
+      "vi": "Cần một quy tắc kiểm tra thời gian riêng, không phải chỉ đổi màu cho"
+    },
+    {
+      "fromMs": 560567,
+      "toMs": 562067,
+      "en": "same signature comparison.",
+      "vi": "cùng phép so sánh chữ ký."
+    },
+    {
+      "fromMs": 564000,
+      "toMs": 567933,
+      "en": "In our example, first verify the signature covering the timestamp and body.",
+      "vi": "Trong ví dụ này, trước hết xác minh chữ ký bao phủ dấu thời gian và phần thân."
+    },
+    {
+      "fromMs": 568933,
+      "toMs": 572100,
+      "en": "Then compare that authenticated timestamp with the receiver's clock",
+      "vi": "Sau đó so sánh dấu thời gian đã được xác thực với đồng hồ bên nhận"
+    },
+    {
+      "fromMs": 572133,
+      "toMs": 573433,
+      "en": "using the agreed tolerance.",
+      "vi": "theo sai lệch cho phép đã thống nhất."
+    },
+    {
+      "fromMs": 574433,
+      "toMs": 578033,
+      "en": "A delivery outside that window is too old, or too far in the future.",
+      "vi": "Thông điệp ngoài cửa sổ đó là quá cũ hoặc có thời gian quá xa trong tương lai."
+    },
+    {
+      "fromMs": 579033,
+      "toMs": 581933,
+      "en": "Changing the timestamp to now would change the signed input and",
+      "vi": "Đổi dấu thời gian thành hiện tại sẽ đổi đầu vào đã ký và"
+    },
+    {
+      "fromMs": 581933,
+      "toMs": 583500,
+      "en": "require a new valid signature.",
+      "vi": "đòi hỏi một chữ ký hợp lệ mới."
+    },
+    {
+      "fromMs": 584467,
+      "toMs": 586667,
+      "en": "Clock management is part of this policy.",
+      "vi": "Quản lý đồng hồ là một phần của chính sách này."
+    },
+    {
+      "fromMs": 588600,
+      "toMs": 590400,
+      "en": "Freshness is not deduplication.",
+      "vi": "Kiểm tra thời gian không phải là khử trùng lặp."
+    },
+    {
+      "fromMs": 591367,
+      "toMs": 594567,
+      "en": "A legitimate retry can arrive within the allowed window after the",
+      "vi": "Một lần gửi lại hợp lệ có thể đến trong cửa sổ thời gian cho phép sau khi"
+    },
+    {
+      "fromMs": 594567,
+      "toMs": 596400,
+      "en": "first delivery already succeeded.",
+      "vi": "lần xử lý đầu đã thành công."
+    },
+    {
+      "fromMs": 597367,
+      "toMs": 601433,
+      "en": "Use the provider's documented event identity to recognize repeated work.",
+      "vi": "Dùng mã định danh sự kiện theo tài liệu nhà cung cấp để nhận biết công việc lặp lại."
+    },
+    {
+      "fromMs": 602400,
+      "toMs": 605633,
+      "en": "Idempotent business processing makes that repetition safe.",
+      "vi": "Xử lý nghiệp vụ có tính idempotent giúp việc lặp lại không gây tác động thêm."
+    },
+    {
+      "fromMs": 606600,
+      "toMs": 609967,
+      "en": "In our example, event two zero four must not create two booking",
+      "vi": "Trong ví dụ này, sự kiện 204 không được tạo ra hai lần thay đổi"
+    },
+    {
+      "fromMs": 609967,
+      "toMs": 612700,
+      "en": "mutations simply because the network delivered it twice.",
+      "vi": "dữ liệu đặt phòng chỉ vì mạng gửi nó hai lần."
+    },
+    {
+      "fromMs": 614633,
+      "toMs": 617633,
+      "en": "Be careful with the gap between marking an event processed and",
+      "vi": "Hãy cẩn thận với khoảng hở giữa việc đánh dấu sự kiện đã xử lý và"
+    },
+    {
+      "fromMs": 617633,
+      "toMs": 618600,
+      "en": "changing the booking.",
+      "vi": "thay đổi dữ liệu đặt phòng."
+    },
+    {
+      "fromMs": 619533,
+      "toMs": 623333,
+      "en": "A crash in that gap can lose work, and simultaneous retries can race.",
+      "vi": "Sự cố trong khoảng hở đó có thể làm mất công việc; các lần gửi lại đồng thời có thể tranh chấp."
+    },
+    {
+      "fromMs": 624267,
+      "toMs": 627367,
+      "en": "Coordinate deduplication with durable processing using the",
+      "vi": "Phối hợp khử trùng lặp với trạng thái xử lý lưu bền vững, dùng"
+    },
+    {
+      "fromMs": 627367,
+      "toMs": 630133,
+      "en": "application's established transaction or queue pattern.",
+      "vi": "mô hình giao dịch hoặc hàng đợi sẵn có của ứng dụng."
+    },
+    {
+      "fromMs": 631067,
+      "toMs": 634533,
+      "en": "The order is deliberate: authenticate, apply freshness policy,",
+      "vi": "Thứ tự có chủ đích: xác thực, áp dụng chính sách thời gian,"
+    },
+    {
+      "fromMs": 634667,
+      "toMs": 638100,
+      "en": "handle repeated work, and still validate the booking change itself.",
+      "vi": "xử lý công việc lặp và vẫn kiểm tra tính hợp lệ của thay đổi đặt phòng."
+    },
+    {
+      "fromMs": 640133,
+      "toMs": 642133,
+      "en": "Return to the two plausible messages.",
+      "vi": "Quay lại hai thông điệp có vẻ hợp lý lúc đầu."
+    },
+    {
+      "fromMs": 643133,
+      "toMs": 645733,
+      "en": "The hotel does not trust A because of its appearance.",
+      "vi": "Khách sạn không tin A chỉ vì vẻ ngoài của nó."
+    },
+    {
+      "fromMs": 646700,
+      "toMs": 650067,
+      "en": "It checks the signature against the expected value computed from the",
+      "vi": "Khách sạn so chữ ký với giá trị kỳ vọng được tính từ"
+    },
+    {
+      "fromMs": 650067,
+      "toMs": 651667,
+      "en": "agreed bytes and local secret.",
+      "vi": "chuỗi byte đã thống nhất và bí mật cục bộ."
+    },
+    {
+      "fromMs": 652600,
+      "toMs": 653233,
+      "en": "A matches.",
+      "vi": "A khớp."
+    },
+    {
+      "fromMs": 654300,
+      "toMs": 655000,
+      "en": "B fails.",
+      "vi": "B thất bại."
+    },
+    {
+      "fromMs": 656067,
+      "toMs": 659233,
+      "en": "A moves toward booking validation, while B stops at the gate.",
+      "vi": "A tiến đến kiểm tra nghiệp vụ đặt phòng, còn B dừng tại cổng."
+    },
+    {
+      "fromMs": 660167,
+      "toMs": 662567,
+      "en": "That is the answer to the question we started with.",
+      "vi": "Đó là câu trả lời cho câu hỏi ban đầu."
+    },
+    {
+      "fromMs": 664567,
+      "toMs": 665667,
+      "en": "Remember the layers.",
+      "vi": "Hãy nhớ các lớp kiểm tra."
+    },
+    {
+      "fromMs": 666667,
+      "toMs": 669733,
+      "en": "The signature asks whether this signed message is authentic under",
+      "vi": "Chữ ký trả lời liệu thông điệp đã ký có xác thực theo"
+    },
+    {
+      "fromMs": 669733,
+      "toMs": 670967,
+      "en": "the shared key contract.",
+      "vi": "quy tắc khóa dùng chung hay không."
+    },
+    {
+      "fromMs": 672000,
+      "toMs": 675200,
+      "en": "Freshness asks whether its authenticated time is acceptable.",
+      "vi": "Kiểm tra thời gian trả lời liệu thời điểm đã xác thực có chấp nhận được không."
+    },
+    {
+      "fromMs": 676200,
+      "toMs": 679567,
+      "en": "Deduplication and idempotency address repeated processing.",
+      "vi": "Khử trùng lặp và tính idempotent xử lý việc thực thi lặp lại."
+    },
+    {
+      "fromMs": 680500,
+      "toMs": 683933,
+      "en": "Booking validation asks whether this change is valid for the hotel.",
+      "vi": "Kiểm tra nghiệp vụ xác định thay đổi có hợp lệ với khách sạn không."
+    },
+    {
+      "fromMs": 684933,
+      "toMs": 687867,
+      "en": "Passing one layer never erases the purpose of the next.",
+      "vi": "Vượt qua một lớp không làm mất vai trò của lớp tiếp theo."
+    },
+    {
+      "fromMs": 688867,
+      "toMs": 690700,
+      "en": "Check a message before acting on it.",
+      "vi": "Kiểm tra thông điệp trước khi hành động theo nó."
+    },
+    {
+      "fromMs": 692667,
+      "toMs": 696000,
+      "en": "You can apply this to your own application with an A I coding agent.",
+      "vi": "Bạn có thể áp dụng vào ứng dụng của mình với một AI coding agent."
+    },
+    {
+      "fromMs": 696900,
+      "toMs": 700633,
+      "en": "The goal is a webhook handler that verifies before business side effects.",
+      "vi": "Mục tiêu là trình xử lý webhook xác minh trước khi tạo tác động nghiệp vụ."
+    },
+    {
+      "fromMs": 701600,
+      "toMs": 705600,
+      "en": "Ask the agent to inspect your existing handler and provider contract first.",
+      "vi": "Yêu cầu agent kiểm tra handler hiện có và quy tắc của nhà cung cấp trước."
+    },
+    {
+      "fromMs": 706600,
+      "toMs": 711433,
+      "en": "Use the project's established verification library or supported cryptographic APIs.",
+      "vi": "Dùng thư viện xác minh có sẵn của dự án hoặc API mật mã được hỗ trợ."
+    },
+    {
+      "fromMs": 712433,
+      "toMs": 715900,
+      "en": "The complete copyable prompt is in the description, ready to adapt",
+      "vi": "Prompt đầy đủ, có thể sao chép nằm trong mô tả, sẵn sàng điều chỉnh"
+    },
+    {
+      "fromMs": 715900,
+      "toMs": 716800,
+      "en": "to your codebase.",
+      "vi": "cho codebase của bạn."
+    },
+    {
+      "fromMs": 718733,
+      "toMs": 721700,
+      "en": "The prompt asks for local tests that prove the boundary.",
+      "vi": "Prompt yêu cầu kiểm thử cục bộ để chứng minh ranh giới bảo vệ."
+    },
+    {
+      "fromMs": 722700,
+      "toMs": 725467,
+      "en": "A valid message can reach normal booking validation.",
+      "vi": "Thông điệp hợp lệ có thể đến bước kiểm tra nghiệp vụ thông thường."
+    },
+    {
+      "fromMs": 726433,
+      "toMs": 729667,
+      "en": "An invalid or missing signature cannot reach booking mutations.",
+      "vi": "Chữ ký thiếu hoặc không hợp lệ không được dẫn đến thay đổi dữ liệu đặt phòng."
+    },
+    {
+      "fromMs": 730633,
+      "toMs": 733900,
+      "en": "Add altered byte tests and, where the provider contract supports",
+      "vi": "Thêm kiểm thử byte bị sửa và, nếu quy tắc nhà cung cấp hỗ trợ,"
+    },
+    {
+      "fromMs": 733900,
+      "toMs": 736667,
+      "en": "them, stale timestamp and duplicate delivery tests.",
+      "vi": "kiểm thử dấu thời gian cũ và thông điệp gửi trùng."
+    },
+    {
+      "fromMs": 737633,
+      "toMs": 741633,
+      "en": "Make repeated deliveries safe without quietly discarding recoverable work.",
+      "vi": "Cho phép gửi lại an toàn mà không âm thầm bỏ mất công việc có thể khôi phục."
+    },
+    {
+      "fromMs": 742600,
+      "toMs": 746000,
+      "en": "Report the verification results, not just the code changes.",
+      "vi": "Báo cáo kết quả xác minh, không chỉ các thay đổi mã."
+    },
+    {
+      "fromMs": 747933,
+      "toMs": 749367,
+      "en": "Keep the principle simple.",
+      "vi": "Giữ nguyên tắc thật đơn giản."
+    },
+    {
+      "fromMs": 750400,
+      "toMs": 751733,
+      "en": "Preserve what was signed.",
+      "vi": "Bảo toàn dữ liệu đã được ký."
+    },
+    {
+      "fromMs": 752667,
+      "toMs": 754167,
+      "en": "Keep the shared secret local.",
+      "vi": "Giữ bí mật dùng chung ở cục bộ."
+    },
+    {
+      "fromMs": 755167,
+      "toMs": 758533,
+      "en": "Verify before you act, then give freshness, repeated delivery,",
+      "vi": "Xác minh trước khi hành động, rồi để kiểm tra thời gian, xử lý gửi lặp"
+    },
+    {
+      "fromMs": 758700,
+      "toMs": 760600,
+      "en": "and business validation their own jobs.",
+      "vi": "và kiểm tra nghiệp vụ đảm nhiệm đúng vai trò riêng."
+    },
+    {
+      "fromMs": 761600,
+      "toMs": 764767,
+      "en": "That is how a small check at a system boundary can protect a much",
+      "vi": "Một phép kiểm tra nhỏ ở ranh giới hệ thống có thể bảo vệ một"
+    },
+    {
+      "fromMs": 764767,
+      "toMs": 765700,
+      "en": "larger workflow.",
+      "vi": "quy trình lớn hơn nhiều như vậy."
+    },
+    {
+      "fromMs": 766633,
+      "toMs": 768467,
+      "en": "The signature opens the next check.",
+      "vi": "Chữ ký mở đường đến bước kiểm tra tiếp theo."
+    },
+    {
+      "fromMs": 769433,
+      "toMs": 771567,
+      "en": "It never confirms a booking on its own.",
+      "vi": "Một mình nó không bao giờ xác nhận đặt phòng."
+    }
+  ]
+}

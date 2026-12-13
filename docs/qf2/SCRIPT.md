@@ -1,6 +1,6 @@
 # qf2 Script and measured scene cues
 
-Canonical source: src/qf2/script.json. Audio and caption timing: src/qf2/timeline.generated.json. Voice: shared en-US-GuyNeural, +0% rate. Chapters may contain multiple visual beats. Narration captions are delivered in qf2.en.srt for manual YouTube upload; the production picture has no narration overlay. Diagram content and layout remain unchanged.
+Canonical source: src/qf2/script.json. Audio and caption timing: src/qf2/timeline.generated.json; hash-bound acoustic word alignment: src/qf2/audio.alignment.json. Voice: shared en-US-GuyNeural, +0% rate. Chapters may contain multiple visual beats. Narration captions are delivered in qf2.en.srt for manual YouTube upload; the production picture has no narration overlay. Diagram content and layout remain unchanged.
 
 Each scene has a 12-frame visual lead and a 15-frame hold after its measured source audio ends. Source files contain natural speech pauses. All times below are final timeline positions, not outline estimates.
 
@@ -17,7 +17,7 @@ Narration: Two messages arrive at a hotel's booking system. Both look like ordin
 
 Visual direction: Keep OTA, verifier and PMS together. Neutral A/B enter separate visible routes; receiver decisions precede A movement and B stop. Green means signature-verified, not booking-confirmed.
 
-Measured cues: send 00:00.15, arrival 00:08.07.
+Measured cues: send 00:00.18, arrival 00:08.10.
 
 ## 00:21 | hook-payoff
 
@@ -32,7 +32,7 @@ Narration: Watch the decision at the entry point. A passes the signature check. 
 
 Visual direction: Keep OTA, verifier and PMS together. Neutral A/B enter separate visible routes; receiver decisions precede A movement and B stop. Green means signature-verified, not booking-confirmed.
 
-Measured cues: match 00:25.11, mismatch 00:28.00, move 00:30.01.
+Measured cues: match 00:25.14, mismatch 00:28.03, move 00:30.04.
 
 ## 00:45 | guest-books
 
@@ -47,7 +47,7 @@ Narration: Start with Maya, a fictional guest booking two nights through an onli
 
 Visual direction: Connect the guest booking event to agency notification and hotel reception without equating notification with reservation confirmation.
 
-Measured cues: send 00:51.02.
+Measured cues: send 00:51.06.
 
 ## 01:08 | notification
 
@@ -62,7 +62,7 @@ Narration: Instead of making the hotel repeatedly ask whether anything changed, 
 
 Visual direction: Connect the guest booking event to agency notification and hotel reception without equating notification with reservation confirmation.
 
-Measured cues: send 01:12.04, arrival 01:24.01.
+Measured cues: send 01:12.06, arrival 01:24.03.
 
 ## 01:29 | contract
 
@@ -77,7 +77,7 @@ Narration: This is an illustrative integration, not a claim about every travel a
 
 Visual direction: Separate delivery contents from local-only secrets and show an explicit A identity.
 
-Measured cues: send 01:46.06.
+Measured cues: send 01:46.09.
 
 ## 01:53 | two-questions
 
@@ -92,7 +92,7 @@ Narration: Keep two questions separate. First, is this message authentic under o
 
 Visual direction: Show successive checks with distinct purposes. No signature step changes a booking.
 
-Measured cues: move 02:00.13.
+Measured cues: move 02:00.17.
 
 ## 02:18 | follow-a
 
@@ -107,7 +107,7 @@ Narration: Now follow message A. It starts at the agency's output port and trave
 
 Visual direction: Track packet A or B with a short path highlight; react at the receiving port only on arrival. Both stay neutral before verification.
 
-Measured cues: send 02:21.17, arrival 02:31.04.
+Measured cues: send 02:21.20, arrival 02:31.07.
 
 ## 02:39 | envelope-a
 
@@ -122,7 +122,7 @@ Narration: Think of the delivery as an envelope with distinct parts. The body co
 
 Visual direction: Separate delivery contents from local-only secrets and show an explicit A identity.
 
-Measured cues: send 02:44.04.
+Measured cues: send 02:44.06.
 
 ## 03:04 | separate-b
 
@@ -137,7 +137,7 @@ Narration: A second message, B, approaches from a separate source. It may claim 
 
 Visual direction: Track packet A or B with a short path highlight; react at the receiving port only on arrival. Both stay neutral before verification.
 
-Measured cues: send 03:04.29, arrival 03:12.08.
+Measured cues: send 03:05.02, arrival 03:12.09.
 
 ## 03:26 | before-effects
 
@@ -152,7 +152,7 @@ Narration: The order matters. Receive the request, preserve the bytes needed for
 
 Visual direction: Show successive checks with distinct purposes. No signature step changes a booking.
 
-Measured cues: move 03:34.10.
+Measured cues: move 03:34.12.
 
 ## 03:50 | travel-and-store
 
@@ -167,7 +167,7 @@ Narration: Before we open the mechanism, notice what crosses the connector. The 
 
 Visual direction: Separate delivery contents from local-only secrets and show an explicit A identity.
 
-Measured cues: send 03:57.12.
+Measured cues: send 03:57.13.
 
 ## 04:13 | hmac-name
 
@@ -182,7 +182,7 @@ Narration: The mechanism is called H M A C, a message authentication code built 
 
 Visual direction: Show agreed bytes entering HMAC-SHA256, local secret inside the system, and the signature result. Distinguish sender signing from receiver recomputation.
 
-Measured cues: process 04:31.10.
+Measured cues: process 04:31.11.
 
 ## 04:36 | sender-signs
 
@@ -197,7 +197,7 @@ Narration: On the sending side, the agency takes the agreed signed bytes and its
 
 Visual direction: Show agreed bytes entering HMAC-SHA256, local secret inside the system, and the signature result. Distinguish sender signing from receiver recomputation.
 
-Measured cues: process 04:41.29, send 04:43.16.
+Measured cues: process 04:42.02, send 04:43.18.
 
 ## 04:58 | signed-input
 
@@ -212,7 +212,7 @@ Narration: For this illustrative version one contract, the signed input is the t
 
 Visual direction: Use readable raw input and rewritten JSON or explicit signed-input construction; highlight byte differences.
 
-Measured cues: process 05:02.11.
+Measured cues: process 05:02.12.
 
 ## 05:22 | original-bytes
 
@@ -227,7 +227,7 @@ Narration: Here is an easy implementation mistake. Two JSON objects can mean the
 
 Visual direction: Use readable raw input and rewritten JSON or explicit signed-input construction; highlight byte differences.
 
-Measured cues: process 05:28.25.
+Measured cues: process 05:28.26.
 
 ## 05:44 | receiver-recomputes
 
@@ -242,7 +242,7 @@ Narration: At the hotel, the verifier uses the received original body, the agree
 
 Visual direction: Show agreed bytes entering HMAC-SHA256, local secret inside the system, and the signature result. Distinguish sender signing from receiver recomputation.
 
-Measured cues: process 05:53.27.
+Measured cues: process 05:54.00.
 
 ## 06:07 | compare-a
 
@@ -257,7 +257,7 @@ Narration: Now compare the received signature with the expected signature. These
 
 Visual direction: Verifier and Received/Expected panel share a close-up. Emphasize the active row, reveal the result at its spoken cue, keep packets docked.
 
-Measured cues: process 06:08.05, match 06:19.19.
+Measured cues: process 06:08.08, match 06:19.22.
 
 ## 06:32 | compare-b
 
@@ -272,7 +272,7 @@ Narration: Apply the same procedure to B. The received signature differs from th
 
 Visual direction: Verifier and Received/Expected panel share a close-up. Emphasize the active row, reveal the result at its spoken cue, keep packets docked.
 
-Measured cues: process 06:33.13, mismatch 06:40.20.
+Measured cues: process 06:33.14, mismatch 06:40.24.
 
 ## 06:56 | safe-compare
 
@@ -287,7 +287,7 @@ Narration: In application code, use the provider's verification library or suppo
 
 Visual direction: Verifier and Received/Expected panel share a close-up. Emphasize the active row, reveal the result at its spoken cue, keep packets docked.
 
-Measured cues: process 07:10.14.
+Measured cues: process 07:10.16.
 
 ## 07:24 | what-it-proves
 
@@ -302,12 +302,12 @@ Narration: Be precise about what this proves. H M A C authenticates the signed m
 
 Visual direction: Separate delivery contents from local-only secrets and show an explicit A identity.
 
-Measured cues: process 07:34.15.
+Measured cues: process 07:34.16.
 
 ## 07:48 | verified-next
 
 Chapter: Under the Hood  
-Heading: Verified → booking validation next.  
+Heading: Signature → freshness + dedupe → booking rules.
 Visual layout: overview  
 On-screen context: Signature success is not reservation confirmation  
 On-screen details: A moves to the receiving port; B remains stopped at the verifier; Booking rules still apply  
@@ -317,7 +317,7 @@ Narration: With the comparison complete, A moves to booking validation. The rece
 
 Visual direction: Keep OTA, verifier and PMS together. Neutral A/B enter separate visible routes; receiver decisions precede A movement and B stop. Green means signature-verified, not booking-confirmed.
 
-Measured cues: move 07:50.07, arrival 07:54.04, mismatch 07:56.05.
+Measured cues: move 07:50.08, arrival 07:54.04, mismatch 07:56.07.
 
 ## 08:12 | failure-detail
 
@@ -332,7 +332,7 @@ Narration: Imagine the body originally said two nights, but the delivered body n
 
 Visual direction: Verifier and Received/Expected panel share a close-up. Emphasize the active row, reveal the result at its spoken cue, keep packets docked.
 
-Measured cues: process 08:16.02, mismatch 08:26.24.
+Measured cues: process 08:16.04, mismatch 08:26.26.
 
 ## 08:36 | missing-and-debug
 
@@ -347,7 +347,7 @@ Narration: A missing or malformed signature also stops the request. During integ
 
 Visual direction: Verifier and Received/Expected panel share a close-up. Emphasize the active row, reveal the result at its spoken cue, keep packets docked.
 
-Measured cues: mismatch 08:38.26.
+Measured cues: mismatch 08:38.28.
 
 ## 09:01 | replay
 
@@ -362,7 +362,7 @@ Narration: Now consider a different problem. Someone sends an old signed deliver
 
 Visual direction: Show a valid old delivery and a separate clock check on the authenticated timestamp. Do not merge freshness with HMAC or deduplication.
 
-Measured cues: process 09:05.04, match 09:09.07.
+Measured cues: process 09:05.06, match 09:09.09.
 
 ## 09:23 | timestamp
 
@@ -377,7 +377,7 @@ Narration: In our example, first verify the signature covering the timestamp and
 
 Visual direction: Show a valid old delivery and a separate clock check on the authenticated timestamp. Do not merge freshness with HMAC or deduplication.
 
-Measured cues: process 09:28.26, mismatch 09:34.29.
+Measured cues: process 09:28.29, mismatch 09:35.01.
 
 ## 09:48 | duplicate
 
@@ -392,7 +392,7 @@ Narration: Freshness is not deduplication. A legitimate retry can arrive within 
 
 Visual direction: Show valid/fresh retry, durable event record and prevented second mutation. Coordinate work claims with effects.
 
-Measured cues: process 09:55.10, duplicate 09:59.29.
+Measured cues: process 09:55.13, duplicate 10:00.02.
 
 ## 10:14 | atomic-and-order
 
@@ -407,7 +407,7 @@ Narration: Be careful with the gap between marking an event processed and changi
 
 Visual direction: Show valid/fresh retry, durable event record and prevented second mutation. Coordinate work claims with effects.
 
-Measured cues: process 10:21.16, duplicate 10:34.20.
+Measured cues: process 10:21.18, duplicate 10:34.20.
 
 ## 10:39 | recap
 
@@ -415,14 +415,14 @@ Chapter: Takeaways
 Heading: Return to the two messages.  
 Visual layout: overview  
 On-screen context: One verified path · one clear stop point  
-On-screen details: A · Verified → Booking validation; B · Rejected at verifier; Check the message before acting on it  
+On-screen details: A · Signature → Freshness + dedupe → Booking validation; B · Rejected at verifier; Check the message before acting on it
 Window: 10:39.17 to 11:03.29; narration 23.496s.
 
 Narration: Return to the two plausible messages. The hotel does not trust A because of its appearance. It checks the signature against the expected value computed from the agreed bytes and local secret. A matches. B fails. A moves toward booking validation, while B stops at the gate. That is the answer to the question we started with.
 
 Visual direction: Keep OTA, verifier and PMS together. Neutral A/B enter separate visible routes; receiver decisions precede A movement and B stop. Green means signature-verified, not booking-confirmed.
 
-Measured cues: match 10:52.16, mismatch 10:54.06, move 10:55.29.
+Measured cues: match 10:52.19, mismatch 10:54.10, move 10:56.02.
 
 ## 11:03 | layers
 
@@ -437,14 +437,14 @@ Narration: Remember the layers. The signature asks whether this signed message i
 
 Visual direction: Show successive checks with distinct purposes. No signature step changes a booking.
 
-Measured cues: process 11:04.14.
+Measured cues: process 11:04.17.
 
 ## 11:32 | build-goal
 
 Chapter: Takeaways  
 Heading: Build It With AI  
 Visual layout: implementation  
-On-screen context: Copy the full prompt from the description.  
+On-screen context: Adapt verification to your provider contract.
 On-screen details: Goal: verify your webhook before side effects; Inspect your handler + provider contract first; Use established libraries and project conventions  
 Window: 11:32.02 to 11:58.06; narration 25.224s.
 
@@ -452,7 +452,7 @@ Narration: You can apply this to your own application with an A I coding agent. 
 
 Visual direction: Show the implementation goal, acceptance checks and instruction to copy the complete prompt from the description.
 
-Measured cues: process 11:37.17.
+Measured cues: process 11:37.18.
 
 ## 11:58 | build-tests
 
@@ -467,7 +467,7 @@ Narration: The prompt asks for local tests that prove the boundary. A valid mess
 
 Visual direction: Show the implementation goal, acceptance checks and instruction to copy the complete prompt from the description.
 
-Measured cues: process 11:59.23.
+Measured cues: process 11:59.25.
 
 ## 12:27 | closing
 
@@ -482,4 +482,4 @@ Narration: Keep the principle simple. Preserve what was signed. Keep the shared 
 
 Visual direction: Keep OTA, verifier and PMS together. Neutral A/B enter separate visible routes; receiver decisions precede A movement and B stop. Green means signature-verified, not booking-confirmed.
 
-Measured cues: match 12:35.03, move 12:47.09.
+Measured cues: match 12:35.05, move 12:47.11.

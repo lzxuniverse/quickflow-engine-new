@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
-import {beatAt,comparisonState,cue,nodes,overviewState,qf2Spec,script,timeline} from './model';
+import {beatAt,comparisonState,cue,nodes,outgoing,overviewState,qf2Spec,script,timeline} from './model';
 import {audioConfig} from '../audio/config';
 import {portPoint} from '../style2/routing';
 
@@ -46,6 +46,9 @@ test('receiver decisions follow the spoken comparison and precede packet movemen
   assert.ok(cue(timing,'match')<cue(timing,'move'));assert.ok(cue(timing,'mismatch')<cue(timing,'move'));
   const before=overviewState(beat,timing,cue(timing,'match')-1);assert.equal(before.aOutcome,'pending');
   assert.deepEqual(overviewState(beat,timing,timing.durationInFrames-1).a,portPoint(nodes.pms,'in'));
+  const checksIndex=outgoing.findIndex(p=>p.x===portPoint(nodes.checks,'in').x&&p.y===portPoint(nodes.checks,'in').y);
+  assert.ok(checksIndex>0&&checksIndex<outgoing.length-1,'A visits freshness/dedupe before booking validation');
+  const complete=beatAt(12570);assert.equal(comparisonState(complete.beat,complete.timing,complete.local).decision,0);
   assert.deepEqual(before,overviewState(beat,timing,cue(timing,'match')-1));
 });
 

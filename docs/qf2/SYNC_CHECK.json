@@ -1,0 +1,52 @@
+{
+  "status": "HISTORICAL: 50ms playback tolerance superseded after owner-reported stutter; source alignment evidence retained, clock pass is not current playback approval",
+  "workspace": "E:\\Media\\wt-cx",
+  "branch": "cx",
+  "baseRevision": "38e24a68633e7dc66dce8bd80b14cf1efb120fff",
+  "dirtySourceHashes": {
+    "src/qf2/Qf2.tsx": "37eec5ba968987b72747dd43de82041ef932d7f5b8ed1dbacda2a1e8f6e20a37",
+    "src/qf2/model.ts": "d764a95fbb78a24891316855f92d52a7860418296b06478fb03838c5c85bd59f",
+    "src/qf2/script.json": "92e617bb6e46daf8a0fbca767b8af9d37e8a1dbf85ad778960aa354d0a237a81",
+    "src/qf2/timeline.generated.json": "a6f2a2431dd0f9002b8c5a7e9acaf1f119a24f10555b839c2b7bce8965b234af"
+  },
+  "composition": "qf2",
+  "fps": 30,
+  "durationInFrames": 23190,
+  "assetCount": 32,
+  "audioAssetsReplaced": false,
+  "narrationChanged": false,
+  "sceneWindowsChanged": false,
+  "cueCount": 51,
+  "activeSpeechLinkedEvents": 50,
+  "carriedStateCue": "verified-next/mismatch describes B already rejected; no new rejection is timed to the ambiguous spoken letter",
+  "correctedCues": 49,
+  "maxCueCorrectionFrames": 4,
+  "anchorMethods": {
+    "acoustic onset after silence": 27,
+    "CTC boundary estimate": 23
+  },
+  "maxAnchorQuantizationSeconds": 0.016666666666667496,
+  "estimatedAcousticBoundaryUncertaintySeconds": 0.06,
+  "cueToleranceSeconds": 0.1,
+  "playbackToleranceSeconds": 0.1,
+  "playbackSampleCount": 480,
+  "maxPlaybackClockErrorSeconds": 0.0816426666666672,
+  "joinsChecked": 31,
+  "reverseSeekCueChecks": 51,
+  "fullVideoContinuousListening": false,
+  "directListening": false,
+  "exports": false,
+  "limits": [
+    "Acoustic boundary uncertainty is an engineering estimate, not guaranteed phoneme/sample accuracy.",
+    "ASR spelling/letter-name ambiguities remain, notably B stays at verified-next and an earlier A mention in recap. These are not independently confirmed mispronunciations. Active decision anchors use confident recognition; the uncertain B mention carries an already-rejected state.",
+    "This verifies technical synchronization and source decoding, not subjective pronunciation or visual quality. Playback is sampled at start/middle/end of every segment, not a continuous full-video listen."
+  ],
+  "evidence": [
+    "sync-audio-evidence.json",
+    "sync-ctc-evidence.json",
+    "sync-context-recognition.json",
+    "sync-studio-evidence.json",
+    "../../src/qf2/audio.alignment.json"
+  ],
+  "supersededPlaybackSetting": "Removed acceptableTimeShiftInSeconds=0.05; restored Remotion defaults. See HANDOFF.md playback regression correction."
+}
