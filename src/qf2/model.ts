@@ -14,20 +14,24 @@ export const beatAt=(frame:number)=>{
 };
 export const cue=(timing:Timing,name:string)=> (timing.cues as Record<string,number|undefined>)[name]??Number.POSITIVE_INFINITY;
 export const nodes={
-  ota:{x:140,y:350,width:180,height:145,ports:[{id:'out',x:180,y:70,direction:'out'}]},
-  source:{x:140,y:660,width:150,height:90,treatment:'compact',ports:[{id:'out',x:150,y:45,direction:'out'}]},
-  gate:{x:1000,y:440,width:230,height:210,ports:[{id:'a-in',x:0,y:80,direction:'in'},{id:'b-in',x:0,y:150,direction:'in'},{id:'out',x:230,y:80,direction:'out'}]},
-  pms:{x:1530,y:420,width:160,height:90,treatment:'compact',ports:[{id:'in',x:0,y:20,direction:'in'}]},
+  ota:{x:170,y:355,width:135,height:112,ports:[{id:'out',x:135,y:55,direction:'out'}]},
+  source:{x:170,y:710,width:125,height:82,treatment:'compact',ports:[{id:'out',x:125,y:40,direction:'out'}]},
+  gate:{x:820,y:440,width:235,height:255,ports:[{id:'a-in',x:0,y:70,direction:'in'},{id:'b-in',x:0,y:165,direction:'in'},{id:'out',x:235,y:118,direction:'out'}]},
+  checks:{x:1260,y:510,width:100,height:105,treatment:'compact',ports:[{id:'in',x:0,y:48,direction:'in'},{id:'out',x:100,y:48,direction:'out'}]},
+  pms:{x:1600,y:495,width:120,height:125,treatment:'compact',ports:[{id:'in',x:0,y:63,direction:'in'}]},
 } as const;
 export const routes={
-  a:attachedRoute({node:nodes.ota,port:'out'},{node:nodes.gate,port:'a-in'},[{x:700,y:420},{x:700,y:520}]),
-  b:attachedRoute({node:nodes.source,port:'out'},{node:nodes.gate,port:'b-in'},[{x:760,y:705},{x:760,y:590}]),
-  out:attachedRoute({node:nodes.gate,port:'out'},{node:nodes.pms,port:'in'},[{x:1450,y:520},{x:1450,y:440}]),
+  a:attachedRoute({node:nodes.ota,port:'out'},{node:nodes.gate,port:'a-in'},[{x:600,y:410},{x:600,y:510}]),
+  b:attachedRoute({node:nodes.source,port:'out'},{node:nodes.gate,port:'b-in'},[{x:600,y:750},{x:600,y:605}]),
+  toChecks:attachedRoute({node:nodes.gate,port:'out'},{node:nodes.checks,port:'in'}),
+  toBooking:attachedRoute({node:nodes.checks,port:'out'},{node:nodes.pms,port:'in'}),
 };
-const dockTrack=(points:typeof routes.a)=>routeSegment(points,0,(routeLength(points)-44)/routeLength(points));
+// The envelope nose reaches its port; its center stays on the actual route.
+const dockTrack=(points:readonly {x:number;y:number}[])=>routeSegment(points,0,(routeLength(points)-22)/routeLength(points));
 export const incomingA=dockTrack(routes.a),incomingB=dockTrack(routes.b);
 export const dockA=pointOnRoute(incomingA,1),dockB=pointOnRoute(incomingB,1);
-export const outgoing=[dockA,portPoint(nodes.gate,'out'),...routes.out.slice(1)];
+export const bookingTrack=dockTrack(routes.toBooking),bookingDock=pointOnRoute(bookingTrack,1);
+export const outgoing=[dockA,portPoint(nodes.gate,'a-in'),{x:nodes.gate.x+nodes.gate.width/2,y:nodes.gate.y+70},{x:nodes.gate.x+nodes.gate.width/2,y:nodes.gate.y+118},...routes.toChecks,portPoint(nodes.checks,'out'),...bookingTrack.slice(1)];
 export const overviewState=(beat:Beat,timing:Timing,f:number)=>{
   const incoming=['two-messages','follow-a','separate-b'].includes(beat.id);
   const both=beat.id==='two-messages';
@@ -41,7 +45,7 @@ export const overviewState=(beat:Beat,timing:Timing,f:number)=>{
   const move=cue(timing,'move');
   const arrive=Number.isFinite(cue(timing,'arrival'))?cue(timing,'arrival'):move+80;
   const progress=Number.isFinite(move)?reveal(f,move,Math.max(40,arrive-move)):0;
-  return {aOutcome,bOutcome,a:aOutcome==='verified'?pointOnRoute(outgoing,progress):pointOnRoute(incomingA,aProgress),
+  return {aOutcome,bOutcome,a:aOutcome==='verified'&&f>=move?pointOnRoute(outgoing,progress):pointOnRoute(incomingA,aProgress),
     b:pointOnRoute(incomingB,bProgress),aProgress,bProgress,progress,
     aMoving:incoming&&beat.id!=='separate-b'&&f>=send&&f<arrival,bMoving:incoming&&(both||beat.id==='separate-b')&&f>=startB&&f<arrival,
     moving:aOutcome==='verified'&&f>=move&&progress<1,arrival:arrive,incomingArrival:arrival};
@@ -49,5 +53,5 @@ export const overviewState=(beat:Beat,timing:Timing,f:number)=>{
 export const comparisonState=(beat:Beat,timing:Timing,f:number)=>{
   const a:Outcome=['compare-b','safe-compare'].includes(beat.id)||f>=cue(timing,'match')?'verified':'pending';
   const b:Outcome=beat.id==='safe-compare'||f>=cue(timing,'mismatch')?'rejected':'pending';
-  return {a,b,active:beat.id==='compare-a'?'A':'B',process:cue(timing,'process'),decision:Math.min(cue(timing,'match'),cue(timing,'mismatch'))};
+  return {a,b,active:beat.id==='compare-a'?'A':'B',process:cue(timing,'process'),decision:beat.id==='safe-compare'?0:Math.min(cue(timing,'match'),cue(timing,'mismatch'))};
 };

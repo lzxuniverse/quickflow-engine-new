@@ -1,0 +1,9 @@
+{
+  "sourceLanguage": "en",
+  "deliveryLanguages": ["en", "vi", "es", "fr", "de", "pt-BR"],
+  "studioPreview": {
+    "enabled": true,
+    "language": "vi",
+    "playbackRate": 1
+  }
+}

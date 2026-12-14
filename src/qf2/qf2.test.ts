@@ -2,9 +2,12 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
-import {beatAt,comparisonState,cue,nodes,overviewState,qf2Spec,script,timeline} from './model';
+import {beatAt,bookingDock,comparisonState,cue,nodes,outgoing,overviewState,qf2Spec,script,timeline} from './model';
 import {audioConfig} from '../audio/config';
 import {portPoint} from '../style2/routing';
+import {wrapPrompt} from '../style2/presentation';
+import implementationPrompt from './implementation-prompt.json';
+import transitionConfig from '../../config/transitions.json';
 
 test('qf2 has one official ID, six ordered chapters and a substantive measured production timeline',()=>{
   assert.match(qf2Spec.id,/^qf[1-9][0-9]*$/);assert.equal(qf2Spec.id,'qf2');
@@ -45,7 +48,10 @@ test('receiver decisions follow the spoken comparison and precede packet movemen
   const timing=timeline.segments.find(s=>s.id==='recap')!,beat=script.segments.find(b=>b.id==='recap')!;
   assert.ok(cue(timing,'match')<cue(timing,'move'));assert.ok(cue(timing,'mismatch')<cue(timing,'move'));
   const before=overviewState(beat,timing,cue(timing,'match')-1);assert.equal(before.aOutcome,'pending');
-  assert.deepEqual(overviewState(beat,timing,timing.durationInFrames-1).a,portPoint(nodes.pms,'in'));
+  assert.deepEqual(overviewState(beat,timing,timing.durationInFrames-1).a,bookingDock);
+  const checksIndex=outgoing.findIndex(p=>p.x===portPoint(nodes.checks,'in').x&&p.y===portPoint(nodes.checks,'in').y);
+  assert.ok(checksIndex>0&&checksIndex<outgoing.length-1,'A visits freshness/dedupe before booking validation');
+  const complete=beatAt(12570);assert.equal(comparisonState(complete.beat,complete.timing,complete.local).decision,0);
   assert.deepEqual(before,overviewState(beat,timing,cue(timing,'match')-1));
 });
 
@@ -54,6 +60,28 @@ test('only qf2 remains active for this webhook episode; prototypes stay on disk'
   assert.equal((registry.match(/id="qf2"/g)??[]).length,1);
   assert.ok(!registry.includes('QuickFlowWorkflowPilot60'));assert.ok(!registry.includes('QuickFlowWebhookStyleTest'));
   assert.ok(readFileSync(new URL('../pilot/WorkflowPilot.tsx',import.meta.url),'utf8').length>0);
+});
+
+test('the complete on-screen prompt matches the description and fits three readable columns',()=>{
+  const description=readFileSync(new URL('../../docs/qf2/YOUTUBE_DESCRIPTION.md',import.meta.url),'utf8').replace(/\r\n/g,'\n');
+  const prompt=description.split('~~~text\n')[1].split('\n~~~')[0];
+  assert.equal(implementationPrompt.prompt,prompt);
+  const lines=wrapPrompt(prompt,532,22),perColumn=Math.ceil(lines.length/3);
+  assert.equal(lines.filter(Boolean).join(' '),prompt.replace(/\s+/g,' ').trim());
+  assert.ok(100+(perColumn-1)*26<=674,'prompt must fit without clipping or reducing readable text');
+});
+
+test('mechanical source SFX stays in existing narration gaps without altering voice assets',()=>{
+  const wav=readFileSync(new URL(`../../public/${transitionConfig.asset}`,import.meta.url));
+  assert.equal(wav.toString('ascii',0,4),'RIFF');assert.equal(wav.readUInt32LE(24),48000);
+  assert.equal(wav.readUInt32LE(40)/wav.readUInt32LE(28),0.8);
+  for(let i=1;i<timeline.segments.length;i++){
+    const next=timeline.segments[i],previous=timeline.segments[i-1];
+    const from=next.from-transitionConfig.leadFrames;
+    assert.ok(previous.audioFrom+Math.ceil(previous.audioDurationSeconds*30)<=from);
+    assert.ok(from+transitionConfig.durationFrames<=next.audioFrom);
+  }
+  assert.ok(transitionConfig.volume<transitionConfig.chapterVolume&&transitionConfig.chapterVolume<=0.25);
 });
 
 test('standalone SRT covers the final script and timings; production picture has no narration overlay',()=>{

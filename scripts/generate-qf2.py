@@ -19,6 +19,20 @@ audio.ASSETS = ROOT / "public/audio/qf2"
 audio.MANIFEST = ROOT / "src/qf2/narration.sources.json"
 
 
+def measured_words(source):
+    """Preserve validated acoustic timing across caption/pipeline reruns."""
+    path = ROOT / "src/qf2/audio.alignment.json"
+    if not path.exists():
+        return source["words"]
+    data = json.loads(path.read_text(encoding="utf-8"))
+    aligned = next((s for s in data["segments"] if s["id"] == source["id"]), None)
+    if aligned is None or aligned["sha256"] != source["sha256"]:
+        raise RuntimeError("Audio changed; revalidate acoustic alignment before replacing measured cues")
+    if [w["text"] for w in aligned["words"]] != [w["text"] for w in source["words"]]:
+        raise RuntimeError("Acoustic alignment text is stale")
+    return aligned["words"]
+
+
 def deliver_captions(manifest):
     delivery = ROOT / "docs/qf2/qf2.en.srt"
     delivery.write_text(srt_text(manifest["captions"], manifest["fps"], manifest["durationInFrames"]), encoding="utf-8")
@@ -34,7 +48,7 @@ def captions_only():
             raise RuntimeError("Final narration/script mismatch; do not generate stale subtitles")
         if hashlib.sha256((ROOT / "public" / timing["asset"]).read_bytes()).hexdigest() != timing["sha256"]:
             raise RuntimeError("Final narration asset changed; remeasure before generating subtitles")
-        cues.extend(captions(source["words"], timing["audioFrom"], content["narration"]))
+        cues.extend(captions(measured_words(source), timing["audioFrom"], content["narration"]))
     if cues != manifest["captions"]:
         raise RuntimeError("Final timing metadata changed; inspect before replacing captions")
     deliver_captions(manifest)
@@ -59,9 +73,10 @@ async def main():
     for content, source in zip(script["segments"], results):
         duration = 12 + math.ceil(source["audioDurationSeconds"]*30) + 15
         offset = cursor + 12
-        cues = {c["name"]:12 + math.floor(audio.phrase(source["words"], c["phrase"])["startSeconds"]*30+0.5) for c in content["cues"]}
+        words = measured_words(source)
+        cues = {c["name"]:12 + math.floor(audio.phrase(words, c["phrase"])["startSeconds"]*30+0.5) for c in content["cues"]}
         segments.append({"id":content["id"],"chapter":content["chapter"],"from":cursor,"durationInFrames":duration,"audioFrom":offset,"audioDurationSeconds":source["audioDurationSeconds"],"asset":source["asset"],"sha256":source["sha256"],"cues":cues})
-        all_captions.extend(captions(source["words"],offset,content["narration"]))
+        all_captions.extend(captions(words,offset,content["narration"]))
         cursor += duration
     chapters = [{**chapter,"from":next(s["from"] for s in segments if s["chapter"]==i)} for i, chapter in enumerate(script["chapters"])]
     manifest={"id":"qf2","width":1920,"height":1080,"fps":30,"durationInFrames":cursor,"voice":audio.CONFIG["englishVoice"],"chapters":chapters,"segments":segments,"captions":all_captions}

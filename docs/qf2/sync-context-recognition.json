@@ -1,0 +1,711 @@
+{
+  "method": "independent recognition with diagram terminology only, not the narration script",
+  "segments": [
+    {
+      "id": "verified-next",
+      "words": [
+        {
+          "text": " With",
+          "start": 0.0,
+          "end": 0.28,
+          "probability": 0.7748597860336304
+        },
+        {
+          "text": " the",
+          "start": 0.28,
+          "end": 0.44,
+          "probability": 0.9952736496925354
+        },
+        {
+          "text": " comparison",
+          "start": 0.44,
+          "end": 0.82,
+          "probability": 0.9918841123580933
+        },
+        {
+          "text": " complete,",
+          "start": 0.82,
+          "end": 1.42,
+          "probability": 0.9968602657318115
+        },
+        {
+          "text": " a",
+          "start": 1.78,
+          "end": 1.82,
+          "probability": 0.9623173475265503
+        },
+        {
+          "text": " moves",
+          "start": 1.82,
+          "end": 2.02,
+          "probability": 0.6920398473739624
+        },
+        {
+          "text": " to",
+          "start": 2.02,
+          "end": 2.28,
+          "probability": 0.8804211616516113
+        },
+        {
+          "text": " booking",
+          "start": 2.28,
+          "end": 2.5,
+          "probability": 0.9939456582069397
+        },
+        {
+          "text": " validation.",
+          "start": 2.5,
+          "end": 2.98,
+          "probability": 0.9878615140914917
+        },
+        {
+          "text": " The",
+          "start": 4.32,
+          "end": 4.38,
+          "probability": 0.98264080286026
+        },
+        {
+          "text": " receiving",
+          "start": 4.38,
+          "end": 4.66,
+          "probability": 0.9837774038314819
+        },
+        {
+          "text": " port",
+          "start": 4.66,
+          "end": 5.06,
+          "probability": 0.9873687624931335
+        },
+        {
+          "text": " lights",
+          "start": 5.06,
+          "end": 5.34,
+          "probability": 0.9981895089149475
+        },
+        {
+          "text": " up",
+          "start": 5.34,
+          "end": 5.6,
+          "probability": 0.9979866743087769
+        },
+        {
+          "text": " when",
+          "start": 5.6,
+          "end": 5.8,
+          "probability": 0.9986717700958252
+        },
+        {
+          "text": " the",
+          "start": 5.8,
+          "end": 5.92,
+          "probability": 0.9986746311187744
+        },
+        {
+          "text": " packet",
+          "start": 5.92,
+          "end": 6.14,
+          "probability": 0.9926332831382751
+        },
+        {
+          "text": " arrives.",
+          "start": 6.14,
+          "end": 6.54,
+          "probability": 0.9991835951805115
+        },
+        {
+          "text": " These",
+          "start": 7.78,
+          "end": 7.86,
+          "probability": 0.9266658425331116
+        },
+        {
+          "text": " days",
+          "start": 7.86,
+          "end": 8.16,
+          "probability": 0.5677510499954224
+        },
+        {
+          "text": " at",
+          "start": 8.16,
+          "end": 8.38,
+          "probability": 0.9965049028396606
+        },
+        {
+          "text": " the",
+          "start": 8.38,
+          "end": 8.5,
+          "probability": 0.9901354908943176
+        },
+        {
+          "text": " verifier's",
+          "start": 8.5,
+          "end": 9.2,
+          "probability": 0.5065112113952637
+        },
+        {
+          "text": " stop",
+          "start": 9.2,
+          "end": 9.36,
+          "probability": 0.9643959403038025
+        },
+        {
+          "text": " point.",
+          "start": 9.36,
+          "end": 9.72,
+          "probability": 0.9559236764907837
+        },
+        {
+          "text": " The",
+          "start": 10.84,
+          "end": 10.92,
+          "probability": 0.9907124638557434
+        },
+        {
+          "text": " hotel",
+          "start": 10.92,
+          "end": 11.1,
+          "probability": 0.9847702980041504
+        },
+        {
+          "text": " can",
+          "start": 11.1,
+          "end": 11.52,
+          "probability": 0.9994951486587524
+        },
+        {
+          "text": " now",
+          "start": 11.52,
+          "end": 11.74,
+          "probability": 0.9987418055534363
+        },
+        {
+          "text": " evaluate",
+          "start": 11.74,
+          "end": 11.92,
+          "probability": 0.9991255402565002
+        },
+        {
+          "text": " the",
+          "start": 11.92,
+          "end": 12.5,
+          "probability": 0.9991470575332642
+        },
+        {
+          "text": " verified",
+          "start": 12.5,
+          "end": 12.74,
+          "probability": 0.888945996761322
+        },
+        {
+          "text": " event",
+          "start": 12.74,
+          "end": 13.22,
+          "probability": 0.9980722665786743
+        },
+        {
+          "text": " against",
+          "start": 13.22,
+          "end": 13.52,
+          "probability": 0.9995658993721008
+        },
+        {
+          "text": " its",
+          "start": 13.52,
+          "end": 13.8,
+          "probability": 0.9740152359008789
+        },
+        {
+          "text": " business",
+          "start": 13.8,
+          "end": 14.12,
+          "probability": 0.9952309727668762
+        },
+        {
+          "text": " rules.",
+          "start": 14.12,
+          "end": 14.42,
+          "probability": 0.9979705214500427
+        },
+        {
+          "text": " A",
+          "start": 15.64,
+          "end": 15.7,
+          "probability": 0.966440737247467
+        },
+        {
+          "text": " notification",
+          "start": 15.7,
+          "end": 15.88,
+          "probability": 0.9967247843742371
+        },
+        {
+          "text": " about",
+          "start": 15.88,
+          "end": 16.6,
+          "probability": 0.9993811845779419
+        },
+        {
+          "text": " a",
+          "start": 16.6,
+          "end": 16.72,
+          "probability": 0.9983181953430176
+        },
+        {
+          "text": " real",
+          "start": 16.72,
+          "end": 16.88,
+          "probability": 0.9575954675674438
+        },
+        {
+          "text": " event",
+          "start": 16.88,
+          "end": 17.22,
+          "probability": 0.9980587363243103
+        },
+        {
+          "text": " can",
+          "start": 17.22,
+          "end": 17.42,
+          "probability": 0.9995954632759094
+        },
+        {
+          "text": " still",
+          "start": 17.42,
+          "end": 17.64,
+          "probability": 0.9994148015975952
+        },
+        {
+          "text": " be",
+          "start": 17.64,
+          "end": 17.84,
+          "probability": 0.9995949864387512
+        },
+        {
+          "text": " unsuitable",
+          "start": 17.84,
+          "end": 18.38,
+          "probability": 0.9978045225143433
+        },
+        {
+          "text": " for",
+          "start": 18.38,
+          "end": 18.66,
+          "probability": 0.9991318583488464
+        },
+        {
+          "text": " the",
+          "start": 18.66,
+          "end": 18.76,
+          "probability": 0.9987488985061646
+        },
+        {
+          "text": " requested",
+          "start": 18.76,
+          "end": 19.04,
+          "probability": 0.9932310581207275
+        },
+        {
+          "text": " change,",
+          "start": 19.04,
+          "end": 19.52,
+          "probability": 0.9986944794654846
+        },
+        {
+          "text": " so",
+          "start": 19.94,
+          "end": 20.08,
+          "probability": 0.9932049512863159
+        },
+        {
+          "text": " this",
+          "start": 20.08,
+          "end": 20.24,
+          "probability": 0.999383807182312
+        },
+        {
+          "text": " next",
+          "start": 20.24,
+          "end": 20.4,
+          "probability": 0.9851657152175903
+        },
+        {
+          "text": " node",
+          "start": 20.4,
+          "end": 20.78,
+          "probability": 0.4561765491962433
+        },
+        {
+          "text": " remains",
+          "start": 20.78,
+          "end": 20.98,
+          "probability": 0.9993681311607361
+        },
+        {
+          "text": " a",
+          "start": 20.98,
+          "end": 21.3,
+          "probability": 0.9990835189819336
+        },
+        {
+          "text": " separate",
+          "start": 21.3,
+          "end": 21.62,
+          "probability": 0.9907765984535217
+        },
+        {
+          "text": " decision.",
+          "start": 21.62,
+          "end": 21.98,
+          "probability": 0.9988006353378296
+        }
+      ]
+    },
+    {
+      "id": "recap",
+      "words": [
+        {
+          "text": " Return",
+          "start": 0.0,
+          "end": 0.42,
+          "probability": 0.6602064371109009
+        },
+        {
+          "text": " to",
+          "start": 0.42,
+          "end": 0.66,
+          "probability": 0.987532913684845
+        },
+        {
+          "text": " the",
+          "start": 0.66,
+          "end": 0.78,
+          "probability": 0.9783212542533875
+        },
+        {
+          "text": " two",
+          "start": 0.78,
+          "end": 0.96,
+          "probability": 0.8880922198295593
+        },
+        {
+          "text": " plausible",
+          "start": 0.96,
+          "end": 1.3,
+          "probability": 0.9929894208908081
+        },
+        {
+          "text": " messages.",
+          "start": 1.3,
+          "end": 1.9,
+          "probability": 0.990267813205719
+        },
+        {
+          "text": " The",
+          "start": 3.18,
+          "end": 3.28,
+          "probability": 0.9416183829307556
+        },
+        {
+          "text": " hotel",
+          "start": 3.28,
+          "end": 3.48,
+          "probability": 0.969050407409668
+        },
+        {
+          "text": " does",
+          "start": 3.48,
+          "end": 3.92,
+          "probability": 0.99413001537323
+        },
+        {
+          "text": " not",
+          "start": 3.92,
+          "end": 4.14,
+          "probability": 0.9991251826286316
+        },
+        {
+          "text": " trust",
+          "start": 4.14,
+          "end": 4.48,
+          "probability": 0.9915174245834351
+        },
+        {
+          "text": " it",
+          "start": 4.48,
+          "end": 4.62,
+          "probability": 0.7340032458305359
+        },
+        {
+          "text": " because",
+          "start": 4.62,
+          "end": 4.88,
+          "probability": 0.9963033199310303
+        },
+        {
+          "text": " of",
+          "start": 4.88,
+          "end": 5.06,
+          "probability": 0.9947097301483154
+        },
+        {
+          "text": " its",
+          "start": 5.06,
+          "end": 5.24,
+          "probability": 0.9650828242301941
+        },
+        {
+          "text": " appearance.",
+          "start": 5.24,
+          "end": 5.58,
+          "probability": 0.9988164901733398
+        },
+        {
+          "text": " It",
+          "start": 6.72,
+          "end": 6.84,
+          "probability": 0.9862354397773743
+        },
+        {
+          "text": " checks",
+          "start": 6.84,
+          "end": 7.02,
+          "probability": 0.9946337938308716
+        },
+        {
+          "text": " the",
+          "start": 7.02,
+          "end": 7.3,
+          "probability": 0.9971436858177185
+        },
+        {
+          "text": " signature",
+          "start": 7.3,
+          "end": 7.72,
+          "probability": 0.9946678876876831
+        },
+        {
+          "text": " against",
+          "start": 7.72,
+          "end": 8.08,
+          "probability": 0.9993708729743958
+        },
+        {
+          "text": " the",
+          "start": 8.08,
+          "end": 8.36,
+          "probability": 0.9985525012016296
+        },
+        {
+          "text": " expected",
+          "start": 8.36,
+          "end": 8.7,
+          "probability": 0.986020028591156
+        },
+        {
+          "text": " value",
+          "start": 8.7,
+          "end": 9.18,
+          "probability": 0.9991856217384338
+        },
+        {
+          "text": " computed",
+          "start": 9.18,
+          "end": 9.44,
+          "probability": 0.998059093952179
+        },
+        {
+          "text": " from",
+          "start": 9.44,
+          "end": 9.96,
+          "probability": 0.9986114501953125
+        },
+        {
+          "text": " the",
+          "start": 9.96,
+          "end": 10.08,
+          "probability": 0.9974085688591003
+        },
+        {
+          "text": " agreed",
+          "start": 10.08,
+          "end": 10.26,
+          "probability": 0.9911076426506042
+        },
+        {
+          "text": " bytes",
+          "start": 10.26,
+          "end": 10.6,
+          "probability": 0.8113625645637512
+        },
+        {
+          "text": " and",
+          "start": 10.6,
+          "end": 10.88,
+          "probability": 0.9872352480888367
+        },
+        {
+          "text": " local",
+          "start": 10.88,
+          "end": 11.04,
+          "probability": 0.9970923662185669
+        },
+        {
+          "text": " secret.",
+          "start": 11.04,
+          "end": 11.46,
+          "probability": 0.9924476146697998
+        },
+        {
+          "text": " A",
+          "start": 12.6,
+          "end": 12.72,
+          "probability": 0.8425461649894714
+        },
+        {
+          "text": " matches.",
+          "start": 12.72,
+          "end": 12.94,
+          "probability": 0.28629204630851746
+        },
+        {
+          "text": " B",
+          "start": 14.42,
+          "end": 14.42,
+          "probability": 0.5167768001556396
+        },
+        {
+          "text": " fails.",
+          "start": 14.42,
+          "end": 14.82,
+          "probability": 0.9753226637840271
+        },
+        {
+          "text": " A",
+          "start": 16.14,
+          "end": 16.16,
+          "probability": 0.9738161563873291
+        },
+        {
+          "text": " moves",
+          "start": 16.16,
+          "end": 16.32,
+          "probability": 0.9810470938682556
+        },
+        {
+          "text": " toward",
+          "start": 16.32,
+          "end": 16.64,
+          "probability": 0.9748774766921997
+        },
+        {
+          "text": " booking",
+          "start": 16.64,
+          "end": 17.0,
+          "probability": 0.9953063130378723
+        },
+        {
+          "text": " validation",
+          "start": 17.0,
+          "end": 17.5,
+          "probability": 0.9887073040008545
+        },
+        {
+          "text": " while",
+          "start": 17.5,
+          "end": 18.08,
+          "probability": 0.6380167603492737
+        },
+        {
+          "text": " B",
+          "start": 18.08,
+          "end": 18.24,
+          "probability": 0.9556986689567566
+        },
+        {
+          "text": " stops",
+          "start": 18.24,
+          "end": 18.5,
+          "probability": 0.995149552822113
+        },
+        {
+          "text": " at",
+          "start": 18.5,
+          "end": 18.78,
+          "probability": 0.9982323050498962
+        },
+        {
+          "text": " the",
+          "start": 18.78,
+          "end": 18.88,
+          "probability": 0.9969751834869385
+        },
+        {
+          "text": " gate.",
+          "start": 18.88,
+          "end": 19.06,
+          "probability": 0.9906636476516724
+        },
+        {
+          "text": " That",
+          "start": 20.18,
+          "end": 20.32,
+          "probability": 0.9899083375930786
+        },
+        {
+          "text": " is",
+          "start": 20.32,
+          "end": 20.48,
+          "probability": 0.9987722039222717
+        },
+        {
+          "text": " the",
+          "start": 20.48,
+          "end": 20.66,
+          "probability": 0.9991212487220764
+        },
+        {
+          "text": " answer",
+          "start": 20.66,
+          "end": 21.0,
+          "probability": 0.9991017580032349
+        },
+        {
+          "text": " to",
+          "start": 21.0,
+          "end": 21.16,
+          "probability": 0.9991727471351624
+        },
+        {
+          "text": " the",
+          "start": 21.16,
+          "end": 21.28,
+          "probability": 0.9991200566291809
+        },
+        {
+          "text": " question",
+          "start": 21.28,
+          "end": 21.62,
+          "probability": 0.9977847933769226
+        },
+        {
+          "text": " we",
+          "start": 21.62,
+          "end": 21.88,
+          "probability": 0.9977771639823914
+        },
+        {
+          "text": " started",
+          "start": 21.88,
+          "end": 22.14,
+          "probability": 0.9987232089042664
+        },
+        {
+          "text": " with.",
+          "start": 22.14,
+          "end": 22.5,
+          "probability": 0.9991834759712219
+        }
+      ]
+    }
+  ]
+}

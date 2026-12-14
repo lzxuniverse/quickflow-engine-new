@@ -1,345 +1,345 @@
 1
-00:00:00,500 --> 00:00:03,200
+00:00:00,600 --> 00:00:03,167
 Two messages arrive at a hotel's booking
 system.
 
 2
-00:00:04,033 --> 00:00:07,367
+00:00:04,133 --> 00:00:07,333
 Both look like ordinary notifications from
 a travel agency.
 
 3
-00:00:08,233 --> 00:00:11,233
+00:00:08,333 --> 00:00:11,200
 Both mention a room, a guest, and a
 booking reference.
 
 4
-00:00:12,067 --> 00:00:14,200
+00:00:12,133 --> 00:00:14,100
 But a convincing message is not proof.
 
 5
-00:00:15,033 --> 00:00:18,467
+00:00:15,167 --> 00:00:18,533
 If the hotel acts on appearance alone,
 someone else's request could
 
 6
-00:00:18,467 --> 00:00:20,500
+00:00:18,533 --> 00:00:20,500
 become a change to a real reservation.
 
 7
-00:00:22,400 --> 00:00:24,500
+00:00:22,500 --> 00:00:24,467
 Watch the decision at the entry point.
 
 8
-00:00:25,367 --> 00:00:27,133
+00:00:25,467 --> 00:00:27,100
 A passes the signature check.
 
 9
-00:00:27,967 --> 00:00:29,167
+00:00:28,067 --> 00:00:29,133
 B is rejected.
 
 10
-00:00:30,033 --> 00:00:32,267
+00:00:30,100 --> 00:00:32,267
 Only A moves toward booking validation.
 
 11
-00:00:33,133 --> 00:00:35,267
+00:00:33,233 --> 00:00:35,233
 Nothing has been confirmed by this gate.
 
 12
-00:00:36,100 --> 00:00:38,600
+00:00:36,200 --> 00:00:38,567
 How does the hotel know which message to
 trust?
 
 13
-00:00:39,467 --> 00:00:42,400
+00:00:39,567 --> 00:00:42,467
 The answer is a check that connects the
 message to a secret the
 
 14
-00:00:42,400 --> 00:00:43,800
+00:00:42,467 --> 00:00:43,733
 systems already share.
 
 15
-00:00:45,700 --> 00:00:48,833
+00:00:45,800 --> 00:00:48,900
 Start with Maya, a fictional guest booking
 two nights through an
 
 16
-00:00:48,833 --> 00:00:50,200
+00:00:48,900 --> 00:00:50,167
 online travel agency.
 
 17
-00:00:51,067 --> 00:00:53,833
+00:00:51,167 --> 00:00:53,800
 The agency records the event in its own
 system.
 
 18
-00:00:54,667 --> 00:00:57,833
+00:00:54,767 --> 00:00:57,867
 The hotel uses a separate property
 management system, or
 
 19
-00:00:57,833 --> 00:01:00,067
+00:00:57,867 --> 00:01:00,033
 PMS, to manage its operations.
 
 20
-00:01:00,900 --> 00:01:04,267
+00:01:01,033 --> 00:01:04,367
 These systems need to exchange
 information, but they do not share
 
 21
-00:01:04,267 --> 00:01:06,667
+00:01:04,367 --> 00:01:06,667
 one database or one moment of execution.
 
 22
-00:01:08,567 --> 00:01:11,933
+00:01:08,633 --> 00:01:12,000
 Instead of making the hotel repeatedly ask
 whether anything changed,
 
 23
-00:01:12,100 --> 00:01:14,867
+00:01:12,200 --> 00:01:14,800
 the agency sends a notification when the
 event happens.
 
 24
-00:01:15,700 --> 00:01:17,867
+00:01:15,800 --> 00:01:17,833
 That notification is called a webhook.
 
 25
-00:01:18,700 --> 00:01:22,167
+00:01:18,800 --> 00:01:22,133
 Here, it says booking created, with the
 fictional reference B K
 
 26
-00:01:22,167 --> 00:01:23,167
+00:01:22,267 --> 00:01:23,100
 two zero four.
 
 27
-00:01:24,000 --> 00:01:27,300
+00:01:24,067 --> 00:01:27,367
 The receiving hotel still has work to do
 before applying the message
 
 28
-00:01:27,300 --> 00:01:28,367
+00:01:27,367 --> 00:01:28,367
 to its own records.
 
 29
-00:01:30,300 --> 00:01:33,867
+00:01:30,367 --> 00:01:33,900
 This is an illustrative integration, not a
 claim about every travel
 
 30
-00:01:33,867 --> 00:01:35,500
+00:01:33,900 --> 00:01:35,467
 agency or hotel product.
 
 31
-00:01:36,333 --> 00:01:39,300
+00:01:36,433 --> 00:01:39,267
 Real providers define their own delivery
 contracts.
 
 32
-00:01:40,133 --> 00:01:43,500
+00:01:40,233 --> 00:01:43,600
 Our example agrees on a message format, a
 signing rule, and a
 
 33
-00:01:43,500 --> 00:01:45,333
+00:01:43,600 --> 00:01:45,333
 shared secret provisioned separately.
 
 34
-00:01:46,200 --> 00:01:48,500
+00:01:46,300 --> 00:01:48,467
 The signature travels with each delivery.
 
 35
-00:01:49,333 --> 00:01:51,967
+00:01:49,467 --> 00:01:51,933
 The secret does not travel with the
 notification.
 
 36
-00:01:53,833 --> 00:01:55,500
+00:01:53,867 --> 00:01:55,467
 Keep two questions separate.
 
 37
-00:01:56,333 --> 00:01:59,600
+00:01:56,467 --> 00:01:59,567
 First, is this message authentic under our
 signing contract?
 
 38
-00:02:00,433 --> 00:02:04,000
+00:02:00,533 --> 00:02:03,933
 Second, does the requested booking change
 make sense for the hotel?
 
 39
-00:02:04,833 --> 00:02:08,467
+00:02:04,933 --> 00:02:08,500
 A genuine notification might contain an
 unknown property, invalid
 
 40
-00:02:08,467 --> 00:02:10,333
+00:02:08,500 --> 00:02:10,300
 dates, or an unsupported event.
 
 41
-00:02:11,167 --> 00:02:13,633
+00:02:11,300 --> 00:02:13,633
 Signature verification is an entry check.
 
 42
-00:02:14,500 --> 00:02:17,400
+00:02:14,600 --> 00:02:17,433
 It is not permission to skip normal
 booking validation.
 
 43
-00:02:19,300 --> 00:02:20,700
+00:02:19,400 --> 00:02:20,633
 Now follow message A.
 
 44
-00:02:21,533 --> 00:02:24,867
+00:02:21,633 --> 00:02:24,900
 It starts at the agency's output port and
 travels along the visible
 
 45
-00:02:24,867 --> 00:02:25,933
+00:02:24,900 --> 00:02:25,900
 route to the hotel.
 
 46
-00:02:26,800 --> 00:02:30,267
+00:02:26,833 --> 00:02:30,267
 The letter A stays attached so we can
 track this one notification.
 
 47
-00:02:31,133 --> 00:02:33,833
+00:02:31,233 --> 00:02:33,800
 When it reaches the hotel entry, the port
 reacts.
 
 48
-00:02:34,667 --> 00:02:38,333
+00:02:34,767 --> 00:02:38,367
 Arrival means the bytes were received, not
 that the hotel trusts them.
 
 49
-00:02:40,233 --> 00:02:43,267
+00:02:40,367 --> 00:02:43,233
 Think of the delivery as an envelope with
 distinct parts.
 
 50
-00:02:44,133 --> 00:02:47,400
+00:02:44,167 --> 00:02:47,367
 The body contains the event identifier and
 booking details.
 
 51
-00:02:48,233 --> 00:02:51,700
+00:02:48,300 --> 00:02:51,767
 The request also carries a signature value
 and, in this example,
 
 52
-00:02:51,900 --> 00:02:53,167
+00:02:51,900 --> 00:02:53,133
 a delivery timestamp.
 
 53
-00:02:54,000 --> 00:02:56,867
+00:02:54,100 --> 00:02:56,933
 We can inspect those parts without
 treating their contents as
 
 54
-00:02:56,867 --> 00:02:58,100
+00:02:56,933 --> 00:02:58,033
 trusted instructions.
 
 55
-00:02:58,933 --> 00:03:03,100
+00:02:59,033 --> 00:03:03,067
 In particular, a familiar booking
 reference cannot authenticate the message.
 
 56
-00:03:04,967 --> 00:03:08,300
+00:03:05,033 --> 00:03:08,267
 A second message, B, approaches from a
 separate source.
 
 57
-00:03:09,167 --> 00:03:11,367
+00:03:09,267 --> 00:03:11,400
 It may claim to describe the same booking.
 
 58
-00:03:12,233 --> 00:03:15,633
+00:03:12,300 --> 00:03:15,700
 The routes join at the same hotel
 boundary, and both messages face
 
 59
-00:03:15,633 --> 00:03:17,200
+00:03:15,700 --> 00:03:17,200
 the same verification rule.
 
 60
-00:03:18,033 --> 00:03:20,033
+00:03:18,167 --> 00:03:19,967
 We keep both packets neutral here.
 
 61
-00:03:20,900 --> 00:03:24,400
+00:03:20,967 --> 00:03:24,433
 A sender's claim, a source label, or a
 plausible payload is not
 
 62
-00:03:24,400 --> 00:03:25,600
+00:03:24,433 --> 00:03:25,633
 the receiver's decision.
 
 63
-00:03:27,467 --> 00:03:28,667
+00:03:27,533 --> 00:03:28,600
 The order matters.
 
 64
-00:03:29,500 --> 00:03:32,833
+00:03:29,600 --> 00:03:32,867
 Receive the request, preserve the bytes
 needed for verification,
 
 65
-00:03:33,033 --> 00:03:35,800
+00:03:33,067 --> 00:03:35,800
 and run the signature check before any
 booking mutation.
 
 66
-00:03:36,667 --> 00:03:40,100
+00:03:36,767 --> 00:03:40,067
 Do not create a provisional reservation
 and promise to check later.
 
 67
-00:03:40,967 --> 00:03:45,167
+00:03:41,067 --> 00:03:45,167
 If the request fails authentication, the
 business action must never have happened.
 
 68
-00:03:46,000 --> 00:03:49,033
+00:03:46,100 --> 00:03:48,967
 That boundary is what the gate in our
 diagram represents.
 
 69
-00:03:50,933 --> 00:03:54,333
+00:03:50,967 --> 00:03:54,300
 Before we open the mechanism, notice what
 crosses the connector.
 
 70
-00:03:55,200 --> 00:03:58,333
+00:03:55,300 --> 00:03:58,300
 The notification body and its signature
 cross the network.
 
 71
-00:03:59,200 --> 00:04:02,667
+00:03:59,300 --> 00:04:02,633
 Each system keeps its own local copy of
 the same shared secret.
 
 72
-00:04:03,533 --> 00:04:07,067
+00:04:03,567 --> 00:04:07,067
 The receiver does not ask the incoming
 message to supply that secret.
 
 73
-00:04:07,933 --> 00:04:11,267
+00:04:08,067 --> 00:04:11,333
 Otherwise, an untrusted sender could
 choose the very key used to
 
 74
-00:04:11,267 --> 00:04:12,567
+00:04:11,333 --> 00:04:12,533
 judge its own request.
 
 75
-00:04:14,467 --> 00:04:18,067
+00:04:14,500 --> 00:04:18,067
 The mechanism is called H M A C, a message
 authentication code
 
@@ -349,675 +349,671 @@ built with a shared secret and a hash
 function.
 
 77
-00:04:21,000 --> 00:04:23,833
+00:04:21,133 --> 00:04:23,700
 Our example uses SHA two fifty six.
 
 78
-00:04:24,700 --> 00:04:27,100
+00:04:24,800 --> 00:04:27,100
 You do not need to invent the
 cryptography.
 
 79
-00:04:27,967 --> 00:04:30,967
+00:04:28,067 --> 00:04:31,000
 The important relationship is that the
 agreed message bytes and the
 
 80
-00:04:30,967 --> 00:04:34,867
+00:04:31,000 --> 00:04:34,900
 secret together produce a value the
 receiver can independently calculate.
 
 81
-00:04:36,733 --> 00:04:40,067
+00:04:36,833 --> 00:04:40,100
 On the sending side, the agency takes the
 agreed signed bytes and
 
 82
-00:04:40,067 --> 00:04:41,100
+00:04:40,100 --> 00:04:41,067
 its local secret.
 
 83
-00:04:41,967 --> 00:04:45,700
+00:04:42,067 --> 00:04:45,667
 It computes a signature, then attaches
 that result to the delivery.
 
 84
-00:04:46,533 --> 00:04:49,133
+00:04:46,600 --> 00:04:49,133
 The secret remains inside the agency
 system.
 
 85
-00:04:50,000 --> 00:04:53,600
+00:04:50,100 --> 00:04:53,533
 The packet carries the result of using the
 key, not the key itself.
 
 86
-00:04:54,467 --> 00:04:57,233
+00:04:54,567 --> 00:04:57,233
 That difference is essential to the trust
 relationship.
 
 87
-00:04:59,133 --> 00:05:02,467
+00:04:59,233 --> 00:05:02,533
 For this illustrative version one
 contract, the signed input is the
 
 88
-00:05:02,467 --> 00:05:06,100
+00:05:02,533 --> 00:05:06,067
 timestamp text, a dot separator, and the
 original body bytes.
 
 89
-00:05:06,933 --> 00:05:10,700
+00:05:07,033 --> 00:05:10,700
 Both sides must agree on that exact
 construction, including encoding.
 
 90
-00:05:11,533 --> 00:05:14,433
+00:05:11,633 --> 00:05:14,367
 The timestamp is therefore covered by the
 signature too.
 
 91
-00:05:15,300 --> 00:05:18,867
+00:05:15,400 --> 00:05:18,933
 This is our example contract; an actual
 integration must follow
 
 92
-00:05:18,867 --> 00:05:21,033
+00:05:18,933 --> 00:05:21,000
 its provider's documented rule instead.
 
 93
-00:05:22,933 --> 00:05:25,267
+00:05:23,033 --> 00:05:25,233
 Here is an easy implementation mistake.
 
 94
-00:05:26,100 --> 00:05:29,633
+00:05:26,167 --> 00:05:29,600
 Two JSON objects can mean the same thing
 while using different bytes.
 
 95
-00:05:30,500 --> 00:05:33,367
+00:05:30,600 --> 00:05:33,400
 A parser might change whitespace or the
 order of fields when it
 
 96
-00:05:33,367 --> 00:05:34,800
+00:05:33,400 --> 00:05:34,767
 writes the object back out.
 
 97
-00:05:35,633 --> 00:05:39,133
+00:05:35,733 --> 00:05:40,033
 If the contract signs the raw body, that
-rewritten JSON is not
+rewritten JSON is not the signed input.
 
 98
-00:05:39,133 --> 00:05:40,033
-the signed input.
-
-99
-00:05:40,867 --> 00:05:43,433
+00:05:40,967 --> 00:05:43,433
 Preserve the original bytes for
 verification.
 
-100
-00:05:45,333 --> 00:05:48,933
+99
+00:05:45,433 --> 00:05:48,967
 At the hotel, the verifier uses the
 received original body, the
 
-101
-00:05:48,933 --> 00:05:53,033
+100
+00:05:48,967 --> 00:05:53,000
 agreed timestamp representation, and the
 hotel's own copy of the shared secret.
 
-102
-00:05:53,900 --> 00:05:56,433
+101
+00:05:54,000 --> 00:05:56,400
 It computes the expected signature
 locally.
 
-103
-00:05:57,300 --> 00:06:00,900
+102
+00:05:57,400 --> 00:06:00,867
 Nothing asks the agency to reveal its
 secret during this delivery.
 
-104
-00:06:01,767 --> 00:06:04,800
+103
+00:06:01,833 --> 00:06:04,900
 The two sides can reach the same result
 because they began with the
 
-105
-00:06:04,800 --> 00:06:06,300
+104
+00:06:04,900 --> 00:06:06,267
 same key and signed bytes.
 
-106
-00:06:08,167 --> 00:06:11,433
+105
+00:06:08,233 --> 00:06:11,433
 Now compare the received signature with
 the expected signature.
 
-107
-00:06:12,300 --> 00:06:16,133
+106
+00:06:12,400 --> 00:06:16,100
 These short marks stand in for full
 values; they are not real credentials.
 
-108
-00:06:16,967 --> 00:06:18,767
+107
+00:06:17,100 --> 00:06:18,700
 For A, both sides agree.
 
-109
-00:06:19,600 --> 00:06:20,433
+108
+00:06:19,700 --> 00:06:20,333
 A matches.
 
-110
-00:06:21,267 --> 00:06:23,800
+109
+00:06:21,367 --> 00:06:23,800
 The verifier can mark this message
 verified.
 
-111
-00:06:24,667 --> 00:06:27,933
+110
+00:06:24,767 --> 00:06:27,900
 That result says the signed input passed
 the shared secret check.
 
-112
-00:06:28,800 --> 00:06:31,000
+111
+00:06:28,900 --> 00:06:31,000
 It does not say that a room has been
 booked.
 
-113
-00:06:32,900 --> 00:06:34,800
+112
+00:06:33,000 --> 00:06:34,600
 Apply the same procedure to B.
 
-114
-00:06:35,633 --> 00:06:39,800
+113
+00:06:35,700 --> 00:06:39,767
 The received signature differs from the
 expected value computed at the hotel.
 
-115
-00:06:40,667 --> 00:06:41,867
+114
+00:06:40,767 --> 00:06:41,800
 B does not match.
 
-116
-00:06:42,700 --> 00:06:46,267
+115
+00:06:42,767 --> 00:06:46,233
 The receiver rejects it and stops
 processing before booking changes.
 
-117
-00:06:47,133 --> 00:06:50,433
+116
+00:06:47,233 --> 00:06:50,500
 We do not need to guess whether a field
 was modified, the wrong key
 
-118
-00:06:50,433 --> 00:06:52,833
+117
+00:06:50,500 --> 00:06:52,833
 was used, or the sender was unauthorized.
 
-119
-00:06:53,667 --> 00:06:55,467
+118
+00:06:53,767 --> 00:06:55,433
 A failed check is enough to stop.
 
-120
-00:06:57,333 --> 00:07:00,833
+119
+00:06:57,400 --> 00:07:00,900
 In application code, use the provider's
 verification library
 
-121
-00:07:00,833 --> 00:07:02,967
+120
+00:07:00,933 --> 00:07:02,900
 or supported cryptographic APIs.
 
-122
-00:07:03,833 --> 00:07:06,800
+121
+00:07:03,900 --> 00:07:06,767
 Validate the signature format and decode
 it correctly.
 
-123
-00:07:07,667 --> 00:07:11,167
+122
+00:07:07,700 --> 00:07:11,233
 Where you compare values yourself, use the
 platform's constant time
 
-124
-00:07:11,167 --> 00:07:13,300
+123
+00:07:11,233 --> 00:07:13,267
 comparison with the required length
 checks.
 
-125
-00:07:14,133 --> 00:07:17,300
+124
+00:07:14,233 --> 00:07:17,333
 A safe comparison routine does not
 automatically make every
 
-126
-00:07:17,300 --> 00:07:18,500
+125
+00:07:17,333 --> 00:07:18,500
 surrounding line safe.
 
-127
-00:07:19,367 --> 00:07:22,700
+126
+00:07:19,467 --> 00:07:22,667
 Keep the whole verification path
 consistent with the contract.
 
-128
-00:07:24,600 --> 00:07:26,600
+127
+00:07:24,700 --> 00:07:26,567
 Be precise about what this proves.
 
-129
-00:07:27,433 --> 00:07:30,700
+128
+00:07:27,567 --> 00:07:30,733
 H M A C authenticates the signed message
 under the shared key
 
-130
-00:07:30,700 --> 00:07:33,467
+129
+00:07:30,733 --> 00:07:33,467
 relationship and detects modification of
 that input.
 
-131
-00:07:34,300 --> 00:07:36,400
+130
+00:07:34,400 --> 00:07:36,367
 It does not encrypt the booking details.
 
-132
-00:07:37,267 --> 00:07:40,700
+131
+00:07:37,367 --> 00:07:40,800
 Anyone holding the secret can produce
 valid signatures, so key
 
-133
-00:07:40,700 --> 00:07:41,767
+132
+00:07:40,800 --> 00:07:41,733
 protection matters.
 
-134
-00:07:42,600 --> 00:07:46,700
+133
+00:07:42,700 --> 00:07:46,733
 And a matching signature alone cannot tell
 us when a delivery was received before.
 
-135
-00:07:48,567 --> 00:07:51,833
+134
+00:07:48,633 --> 00:07:51,833
 With the comparison complete, A moves to
 booking validation.
 
-136
-00:07:52,700 --> 00:07:55,333
+135
+00:07:52,767 --> 00:07:55,267
 The receiving port lights up when the
 packet arrives.
 
-137
-00:07:56,167 --> 00:07:58,367
+136
+00:07:56,200 --> 00:07:58,333
 B stays at the verifier's stop point.
 
-138
-00:07:59,233 --> 00:08:03,167
+137
+00:07:59,267 --> 00:08:03,133
 The hotel can now evaluate the verified
 event against its business rules.
 
-139
-00:08:04,000 --> 00:08:07,200
+138
+00:08:04,133 --> 00:08:07,267
 A notification about a real event can
 still be unsuitable for the
 
-140
-00:08:07,200 --> 00:08:10,667
+139
+00:08:07,267 --> 00:08:10,700
 requested change, so this next node
 remains a separate decision.
 
-141
-00:08:12,567 --> 00:08:16,067
+140
+00:08:12,667 --> 00:08:16,100
 Imagine the body originally said two
 nights, but the delivered body
 
-142
-00:08:16,067 --> 00:08:17,000
+141
+00:08:16,100 --> 00:08:16,933
 now says three.
 
-143
-00:08:17,867 --> 00:08:19,867
+142
+00:08:17,967 --> 00:08:19,833
 The old signature is still attached.
 
-144
-00:08:20,700 --> 00:08:24,267
+143
+00:08:20,767 --> 00:08:24,233
 The receiver recomputes over the bytes it
-actually received, so the
+actually received, so
+
+144
+00:08:24,233 --> 00:08:25,700
+the expected value changes.
 
 145
-00:08:24,267 --> 00:08:25,767
-expected value changes.
-
-146
-00:08:26,600 --> 00:08:28,100
+00:08:26,700 --> 00:08:28,033
 The comparison fails.
 
-147
-00:08:28,967 --> 00:08:31,933
+146
+00:08:29,067 --> 00:08:31,933
 The useful outcome is not a warning after
 a booking update.
 
-148
-00:08:32,767 --> 00:08:35,000
+147
+00:08:32,867 --> 00:08:35,000
 It is that the booking update never runs.
 
-149
-00:08:36,867 --> 00:08:39,967
+148
+00:08:36,967 --> 00:08:39,900
 A missing or malformed signature also
 stops the request.
 
-150
-00:08:40,800 --> 00:08:44,167
+149
+00:08:40,867 --> 00:08:44,200
 During integration, a mismatch may be a
 configuration error
 
-151
-00:08:44,167 --> 00:08:45,200
+150
+00:08:44,200 --> 00:08:45,200
 rather than an attack.
 
-152
-00:08:46,033 --> 00:08:49,500
+151
+00:08:46,133 --> 00:08:49,533
 Check the configured endpoint secret, byte
 handling, and provider
 
-153
-00:08:49,500 --> 00:08:51,167
+152
+00:08:49,533 --> 00:08:51,133
 contract in a controlled test.
 
-154
-00:08:52,033 --> 00:08:55,200
+153
+00:08:52,133 --> 00:08:55,233
 Do not fix an error by disabling
 verification in the production
 
-155
-00:08:55,200 --> 00:08:59,667
+154
+00:08:55,233 --> 00:08:59,667
 path, and do not put secrets or sensitive
 booking payloads into diagnostic logs.
 
-156
-00:09:01,567 --> 00:09:03,400
+155
+00:09:01,667 --> 00:09:03,400
 Now consider a different problem.
 
-157
-00:09:04,233 --> 00:09:08,200
+156
+00:09:04,367 --> 00:09:08,167
 Someone sends an old signed delivery again
 without changing any signed bytes.
 
-158
-00:09:09,067 --> 00:09:10,733
+157
+00:09:09,167 --> 00:09:10,700
 The signature can still match.
 
-159
-00:09:11,567 --> 00:09:14,767
+158
+00:09:11,667 --> 00:09:14,833
 H M A C has no memory of previous
 deliveries and does not
 
-160
-00:09:14,767 --> 00:09:16,467
+159
+00:09:14,833 --> 00:09:16,400
 establish freshness by itself.
 
-161
-00:09:17,333 --> 00:09:20,500
+160
+00:09:17,433 --> 00:09:20,567
 We need a distinct freshness rule, not a
 different color for the
 
-162
-00:09:20,500 --> 00:09:22,033
+161
+00:09:20,567 --> 00:09:22,067
 same signature comparison.
 
-163
-00:09:23,933 --> 00:09:28,000
+162
+00:09:24,000 --> 00:09:27,933
 In our example, first verify the signature
 covering the timestamp and body.
 
-164
-00:09:28,833 --> 00:09:32,033
+163
+00:09:28,933 --> 00:09:32,100
 Then compare that authenticated timestamp
 with the receiver's clock
 
-165
-00:09:32,033 --> 00:09:33,500
+164
+00:09:32,133 --> 00:09:33,433
 using the agreed tolerance.
 
-166
-00:09:34,333 --> 00:09:38,067
+165
+00:09:34,433 --> 00:09:38,033
 A delivery outside that window is too old,
 or too far in the future.
 
-167
-00:09:38,933 --> 00:09:41,867
+166
+00:09:39,033 --> 00:09:41,933
 Changing the timestamp to now would change
 the signed input and
 
-168
-00:09:41,867 --> 00:09:43,533
+167
+00:09:41,933 --> 00:09:43,500
 require a new valid signature.
 
-169
-00:09:44,367 --> 00:09:46,600
+168
+00:09:44,467 --> 00:09:46,667
 Clock management is part of this policy.
 
-170
-00:09:48,500 --> 00:09:50,400
+169
+00:09:48,600 --> 00:09:50,400
 Freshness is not deduplication.
 
-171
-00:09:51,267 --> 00:09:54,500
+170
+00:09:51,367 --> 00:09:54,567
 A legitimate retry can arrive within the
 allowed window after the
 
-172
-00:09:54,500 --> 00:09:56,400
+171
+00:09:54,567 --> 00:09:56,400
 first delivery already succeeded.
 
-173
-00:09:57,267 --> 00:10:01,467
+172
+00:09:57,367 --> 00:10:01,433
 Use the provider's documented event
 identity to recognize repeated work.
 
-174
-00:10:02,300 --> 00:10:05,667
+173
+00:10:02,400 --> 00:10:05,633
 Idempotent business processing makes that
 repetition safe.
 
-175
-00:10:06,500 --> 00:10:09,933
+174
+00:10:06,600 --> 00:10:09,967
 In our example, event two zero four must
 not create two booking
 
-176
-00:10:09,933 --> 00:10:12,733
+175
+00:10:09,967 --> 00:10:12,700
 mutations simply because the network
 delivered it twice.
 
-177
-00:10:14,600 --> 00:10:17,600
+176
+00:10:14,633 --> 00:10:17,633
 Be careful with the gap between marking an
 event processed and
 
-178
-00:10:17,600 --> 00:10:18,600
+177
+00:10:17,633 --> 00:10:18,600
 changing the booking.
 
-179
-00:10:19,433 --> 00:10:23,367
+178
+00:10:19,533 --> 00:10:23,333
 A crash in that gap can lose work, and
 simultaneous retries can race.
 
-180
-00:10:24,233 --> 00:10:27,300
+179
+00:10:24,267 --> 00:10:27,367
 Coordinate deduplication with durable
 processing using the
 
-181
-00:10:27,300 --> 00:10:30,133
+180
+00:10:27,367 --> 00:10:30,133
 application's established transaction or
 queue pattern.
 
-182
-00:10:31,000 --> 00:10:34,500
+181
+00:10:31,067 --> 00:10:34,533
 The order is deliberate: authenticate,
 apply freshness policy,
 
-183
-00:10:34,633 --> 00:10:38,167
+182
+00:10:34,667 --> 00:10:38,100
 handle repeated work, and still validate
 the booking change itself.
 
-184
-00:10:40,067 --> 00:10:42,233
+183
+00:10:40,133 --> 00:10:42,133
 Return to the two plausible messages.
 
-185
-00:10:43,067 --> 00:10:45,767
+184
+00:10:43,133 --> 00:10:45,733
 The hotel does not trust A because of its
 appearance.
 
-186
-00:10:46,600 --> 00:10:50,000
+185
+00:10:46,700 --> 00:10:50,067
 It checks the signature against the
 expected value computed from the
 
-187
-00:10:50,000 --> 00:10:51,667
+186
+00:10:50,067 --> 00:10:51,667
 agreed bytes and local secret.
 
-188
-00:10:52,533 --> 00:10:53,333
+187
+00:10:52,600 --> 00:10:53,233
 A matches.
 
-189
-00:10:54,200 --> 00:10:55,100
+188
+00:10:54,300 --> 00:10:55,000
 B fails.
 
-190
-00:10:55,967 --> 00:10:59,233
+189
+00:10:56,067 --> 00:10:59,233
 A moves toward booking validation, while B
 stops at the gate.
 
-191
-00:11:00,067 --> 00:11:02,567
+190
+00:11:00,167 --> 00:11:02,567
 That is the answer to the question we
 started with.
 
-192
-00:11:04,467 --> 00:11:05,733
+191
+00:11:04,567 --> 00:11:05,667
 Remember the layers.
 
-193
-00:11:06,600 --> 00:11:09,667
+192
+00:11:06,667 --> 00:11:09,733
 The signature asks whether this signed
 message is authentic under
 
-194
-00:11:09,667 --> 00:11:11,000
+193
+00:11:09,733 --> 00:11:10,967
 the shared key contract.
 
-195
-00:11:11,867 --> 00:11:15,233
+194
+00:11:12,000 --> 00:11:15,200
 Freshness asks whether its authenticated
 time is acceptable.
 
-196
-00:11:16,100 --> 00:11:19,533
+195
+00:11:16,200 --> 00:11:19,567
 Deduplication and idempotency address
 repeated processing.
 
-197
-00:11:20,400 --> 00:11:23,967
+196
+00:11:20,500 --> 00:11:23,933
 Booking validation asks whether this
 change is valid for the hotel.
 
-198
-00:11:24,833 --> 00:11:27,933
+197
+00:11:24,933 --> 00:11:27,867
 Passing one layer never erases the purpose
 of the next.
 
-199
-00:11:28,767 --> 00:11:30,667
+198
+00:11:28,867 --> 00:11:30,700
 Check a message before acting on it.
 
-200
-00:11:32,567 --> 00:11:36,033
+199
+00:11:32,667 --> 00:11:36,000
 You can apply this to your own application
 with an A I coding agent.
 
-201
-00:11:36,867 --> 00:11:40,667
+200
+00:11:36,900 --> 00:11:40,633
 The goal is a webhook handler that
 verifies before business side effects.
 
-202
-00:11:41,500 --> 00:11:45,633
+201
+00:11:41,600 --> 00:11:45,600
 Ask the agent to inspect your existing
 handler and provider contract first.
 
-203
-00:11:46,467 --> 00:11:51,467
+202
+00:11:46,600 --> 00:11:51,433
 Use the project's established verification
 library or supported cryptographic APIs.
 
-204
-00:11:52,333 --> 00:11:55,833
+203
+00:11:52,433 --> 00:11:55,900
 The complete copyable prompt is in the
 description, ready to adapt
 
-205
-00:11:55,833 --> 00:11:56,833
+204
+00:11:55,900 --> 00:11:56,800
 to your codebase.
 
-206
-00:11:58,700 --> 00:12:01,733
+205
+00:11:58,733 --> 00:12:01,700
 The prompt asks for local tests that prove
 the boundary.
 
-207
-00:12:02,600 --> 00:12:05,467
+206
+00:12:02,700 --> 00:12:05,467
 A valid message can reach normal booking
 validation.
 
-208
-00:12:06,333 --> 00:12:09,700
+207
+00:12:06,433 --> 00:12:09,667
 An invalid or missing signature cannot
 reach booking mutations.
 
-209
-00:12:10,533 --> 00:12:13,867
+208
+00:12:10,633 --> 00:12:13,900
 Add altered byte tests and, where the
 provider contract supports
 
-210
-00:12:13,867 --> 00:12:16,700
+209
+00:12:13,900 --> 00:12:16,667
 them, stale timestamp and duplicate
 delivery tests.
 
-211
-00:12:17,533 --> 00:12:21,667
+210
+00:12:17,633 --> 00:12:21,633
 Make repeated deliveries safe without
 quietly discarding recoverable work.
 
-212
-00:12:22,533 --> 00:12:26,000
+211
+00:12:22,600 --> 00:12:26,000
 Report the verification results, not just
 the code changes.
 
-213
-00:12:27,900 --> 00:12:29,433
+212
+00:12:27,933 --> 00:12:29,367
 Keep the principle simple.
 
-214
-00:12:30,267 --> 00:12:31,733
+213
+00:12:30,400 --> 00:12:31,733
 Preserve what was signed.
 
-215
-00:12:32,567 --> 00:12:34,233
+214
+00:12:32,667 --> 00:12:34,167
 Keep the shared secret local.
 
-216
-00:12:35,067 --> 00:12:38,500
+215
+00:12:35,167 --> 00:12:38,533
 Verify before you act, then give
 freshness, repeated delivery,
 
-217
-00:12:38,633 --> 00:12:40,633
+216
+00:12:38,700 --> 00:12:40,600
 and business validation their own jobs.
 
-218
-00:12:41,500 --> 00:12:44,667
+217
+00:12:41,600 --> 00:12:44,767
 That is how a small check at a system
 boundary can protect a much
 
-219
-00:12:44,667 --> 00:12:45,667
+218
+00:12:44,767 --> 00:12:45,700
 larger workflow.
 
-220
-00:12:46,533 --> 00:12:48,500
+219
+00:12:46,633 --> 00:12:48,467
 The signature opens the next check.
 
-221
-00:12:49,333 --> 00:12:51,600
+220
+00:12:49,433 --> 00:12:51,567
 It never confirms a booking on its own.

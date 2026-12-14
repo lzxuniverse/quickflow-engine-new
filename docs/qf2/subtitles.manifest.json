@@ -1,0 +1,20 @@
+{
+  "sourceEnglishSha256": "2f81c92baf34764f0665e9d11e77ecb6d1581af7ebfd4a7d6f9aa41a7de2058f",
+  "sourceTextSha256": "a56755c390265b189b446bc1c3ad9b020c58e114d67a4dda5fe3a3834fda1a50",
+  "languages": [
+    "en",
+    "vi",
+    "es"
+  ],
+  "cueCount": 220,
+  "files": {
+    "en": "qf2.en.srt",
+    "vi": "qf2.vi.srt",
+    "es": "qf2.es.srt"
+  },
+  "sha256": {
+    "en": "2f81c92baf34764f0665e9d11e77ecb6d1581af7ebfd4a7d6f9aa41a7de2058f",
+    "vi": "c405827f7791ed21015785bf774ffc41fcd607c98bafca8df712256805db9392",
+    "es": "f248a2a7208c698fc5cefc6944f3d0fdaa96c0ec84b682342e88cd548bf2c9a0"
+  }
+}

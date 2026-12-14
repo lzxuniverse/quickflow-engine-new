@@ -1,0 +1,294 @@
+{
+  "composition": "qf2",
+  "method": "Live DOM geometry only; no visual QA or media export",
+  "results": [
+    {
+      "id": "two-messages",
+      "frame": 250,
+      "overlaps": [],
+      "textOverflow": [],
+      "whitePanels": 0,
+      "externalPlatformBadges": 0,
+      "badLogos": 0
+    },
+    {
+      "id": "hook-payoff",
+      "frame": 904,
+      "overlaps": [],
+      "textOverflow": [],
+      "whitePanels": 0,
+      "externalPlatformBadges": 0,
+      "badLogos": 0
+    },
+    {
+      "id": "guest-books",
+      "frame": 1536,
+      "overlaps": [],
+      "textOverflow": [],
+      "whitePanels": 0,
+      "externalPlatformBadges": 0,
+      "badLogos": 0
+    },
+    {
+      "id": "notification",
+      "frame": 2523,
+      "overlaps": [],
+      "textOverflow": [],
+      "whitePanels": 0,
+      "externalPlatformBadges": 0,
+      "badLogos": 0
+    },
+    {
+      "id": "contract",
+      "frame": 3189,
+      "overlaps": [],
+      "textOverflow": [],
+      "whitePanels": 0,
+      "externalPlatformBadges": 0,
+      "badLogos": 0
+    },
+    {
+      "id": "two-questions",
+      "frame": 3617,
+      "overlaps": [],
+      "textOverflow": [],
+      "whitePanels": 0,
+      "externalPlatformBadges": 0,
+      "badLogos": 0
+    },
+    {
+      "id": "follow-a",
+      "frame": 4537,
+      "overlaps": [],
+      "textOverflow": [],
+      "whitePanels": 0,
+      "externalPlatformBadges": 0,
+      "badLogos": 0
+    },
+    {
+      "id": "envelope-a",
+      "frame": 4926,
+      "overlaps": [],
+      "textOverflow": [],
+      "whitePanels": 0,
+      "externalPlatformBadges": 0,
+      "badLogos": 0
+    },
+    {
+      "id": "separate-b",
+      "frame": 5769,
+      "overlaps": [],
+      "textOverflow": [],
+      "whitePanels": 0,
+      "externalPlatformBadges": 0,
+      "badLogos": 0
+    },
+    {
+      "id": "before-effects",
+      "frame": 6432,
+      "overlaps": [],
+      "textOverflow": [],
+      "whitePanels": 0,
+      "externalPlatformBadges": 0,
+      "badLogos": 0
+    },
+    {
+      "id": "travel-and-store",
+      "frame": 7123,
+      "overlaps": [],
+      "textOverflow": [],
+      "whitePanels": 0,
+      "externalPlatformBadges": 0,
+      "badLogos": 0
+    },
+    {
+      "id": "hmac-name",
+      "frame": 8141,
+      "overlaps": [],
+      "textOverflow": [],
+      "whitePanels": 0,
+      "externalPlatformBadges": 0,
+      "badLogos": 0
+    },
+    {
+      "id": "sender-signs",
+      "frame": 8508,
+      "overlaps": [],
+      "textOverflow": [],
+      "whitePanels": 0,
+      "externalPlatformBadges": 0,
+      "badLogos": 0
+    },
+    {
+      "id": "signed-input",
+      "frame": 9072,
+      "overlaps": [],
+      "textOverflow": [],
+      "whitePanels": 0,
+      "externalPlatformBadges": 0,
+      "badLogos": 0
+    },
+    {
+      "id": "original-bytes",
+      "frame": 9866,
+      "overlaps": [],
+      "textOverflow": [],
+      "whitePanels": 0,
+      "externalPlatformBadges": 0,
+      "badLogos": 0
+    },
+    {
+      "id": "receiver-recomputes",
+      "frame": 10620,
+      "overlaps": [],
+      "textOverflow": [],
+      "whitePanels": 0,
+      "externalPlatformBadges": 0,
+      "badLogos": 0
+    },
+    {
+      "id": "compare-a",
+      "frame": 11392,
+      "overlaps": [],
+      "textOverflow": [],
+      "whitePanels": 0,
+      "externalPlatformBadges": 0,
+      "badLogos": 0
+    },
+    {
+      "id": "compare-b",
+      "frame": 12024,
+      "overlaps": [],
+      "textOverflow": [],
+      "whitePanels": 0,
+      "externalPlatformBadges": 0,
+      "badLogos": 0
+    },
+    {
+      "id": "safe-compare",
+      "frame": 12916,
+      "overlaps": [],
+      "textOverflow": [],
+      "whitePanels": 0,
+      "externalPlatformBadges": 0,
+      "badLogos": 0
+    },
+    {
+      "id": "what-it-proves",
+      "frame": 13636,
+      "overlaps": [],
+      "textOverflow": [],
+      "whitePanels": 0,
+      "externalPlatformBadges": 0,
+      "badLogos": 0
+    },
+    {
+      "id": "verified-next",
+      "frame": 14287,
+      "overlaps": [],
+      "textOverflow": [],
+      "whitePanels": 0,
+      "externalPlatformBadges": 0,
+      "badLogos": 0
+    },
+    {
+      "id": "failure-detail",
+      "frame": 15206,
+      "overlaps": [],
+      "textOverflow": [],
+      "whitePanels": 0,
+      "externalPlatformBadges": 0,
+      "badLogos": 0
+    },
+    {
+      "id": "missing-and-debug",
+      "frame": 15568,
+      "overlaps": [],
+      "textOverflow": [],
+      "whitePanels": 0,
+      "externalPlatformBadges": 0,
+      "badLogos": 0
+    },
+    {
+      "id": "replay",
+      "frame": 16479,
+      "overlaps": [],
+      "textOverflow": [],
+      "whitePanels": 0,
+      "externalPlatformBadges": 0,
+      "badLogos": 0
+    },
+    {
+      "id": "timestamp",
+      "frame": 17251,
+      "overlaps": [],
+      "textOverflow": [],
+      "whitePanels": 0,
+      "externalPlatformBadges": 0,
+      "badLogos": 0
+    },
+    {
+      "id": "duplicate",
+      "frame": 18002,
+      "overlaps": [],
+      "textOverflow": [],
+      "whitePanels": 0,
+      "externalPlatformBadges": 0,
+      "badLogos": 0
+    },
+    {
+      "id": "atomic-and-order",
+      "frame": 19040,
+      "overlaps": [],
+      "textOverflow": [],
+      "whitePanels": 0,
+      "externalPlatformBadges": 0,
+      "badLogos": 0
+    },
+    {
+      "id": "recap",
+      "frame": 19682,
+      "overlaps": [],
+      "textOverflow": [],
+      "whitePanels": 0,
+      "externalPlatformBadges": 0,
+      "badLogos": 0
+    },
+    {
+      "id": "layers",
+      "frame": 19959,
+      "overlaps": [],
+      "textOverflow": [],
+      "whitePanels": 0,
+      "externalPlatformBadges": 0,
+      "badLogos": 0
+    },
+    {
+      "id": "build-goal",
+      "frame": 20928,
+      "overlaps": [],
+      "textOverflow": [],
+      "whitePanels": 0,
+      "externalPlatformBadges": 0,
+      "badLogos": 0
+    },
+    {
+      "id": "build-tests",
+      "frame": 21595,
+      "overlaps": [],
+      "textOverflow": [],
+      "whitePanels": 0,
+      "externalPlatformBadges": 0,
+      "badLogos": 0
+    },
+    {
+      "id": "closing",
+      "frame": 23021,
+      "overlaps": [],
+      "textOverflow": [],
+      "whitePanels": 0,
+      "externalPlatformBadges": 0,
+      "badLogos": 0
+    }
+  ]
+}

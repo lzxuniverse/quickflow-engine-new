@@ -1,5 +1,9 @@
 # qf2 defensive source notes
 
+## Real-world role examples added to the diagram
+
+The labeled chips are illustrative product-name/monogram examples, not official logo reproductions or an assertion that those products implement the fictional signing contract. OTA/booking examples are Booking.com, Airbnb and [Coliving.com](https://coliving.com/help/hosts/getting-started-as-a-host/what-hosting-on-colivingcom-looks-like). PMS examples are [Cloudbeds](https://www.cloudbeds.com/property-management-system/) and [Mangobeds](https://www.mangobeds.com/en/features). Coliving.com focuses on flexible medium/long stays; its inclusion illustrates a booking-platform role, not support for the fictional two-night transaction. The fictional agency/hotel story remains provider-neutral.
+
 Reviewed 2026-12-12. The OTA/hotel workflow, Maya, booking BK-204, event evt-204 and the v1 signing contract are fictional teaching examples. None of these sources defines a universal OTA/PMS protocol.
 
 | Authoritative source | Claim checked / episode use |
