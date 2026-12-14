@@ -170,3 +170,33 @@ Replaced all qf2 information cards and full-prompt cards with dark translucent g
 Checks: npm run check passed TypeScript and all seven existing tests. A later live Studio DOM geometry pass covered 32 segment cue states: no label/outcome-plate overlaps, nonempty card text outside its owning face, white card/panel faces, or external platform badges. Initial detector falsely flagged empty prompt spacer text; corrected to ignore empty text and reran successfully. No screenshot, export, render, subjective visual QA or automatic review loop. Small-preview appearance and final aesthetic approval remain with the owner. Existing QC timecodes above remain valid; freshness example: timestamp segment; comparison example: compare-b segment (exact tested frames in glass-layout-check.json).
 
 No commits created. This EPISODE revision can be reviewed separately from earlier uncommitted ENGINE changes and depends on the current shared node/port primitives. Logo assets load locally rather than from runtime network URLs.
+
+
+## qf2 flow clarity revision - 2026-12-14
+
+Scope: EPISODE only. Source changes: src/qf2/Qf2.tsx, src/qf2/model.ts, src/qf2/ReferenceArtwork.tsx, src/qf2/GlassPresentation.tsx, and new src/qf2/FlowPrimitives.tsx. Validation: src/qf2/flow-preview-check.mjs and docs/qf2/flow-preview-check.json. No shared engine, Visual DNA, other episode, logo asset, script, timeline, narration or subtitle edits. Existing composition remains qf2 (1920x1080, 30fps, 23,190 frames / 12:53).
+
+Hook: smaller distinct senders; episode-scoped hiding removes shared pedestals, and reservation artwork loses its decorative stand. Plain names sit directly below icons with no plate or hanging leader. Amber HMAC has the largest silhouette; small clock/PMS receive focus as A advances. The hotel ownership boundary uses a thin subdued border via styles scoped to qf2's SVG. Incoming lanes and the straight downstream spine derive endpoints from actual node ports. Packet artwork is centered on its route with compact attached A/B labels; incoming/destination tracks reserve only the 22px envelope nose, not the old 104px gap. Exactly one A and B render during overview shots, without the former node-intersection visibility filter. A's post-verification route begins at its existing dock and crosses the verifier through entry/output waypoints before proceeding downstream, preserving continuity. B stops with one compact terminal cross at its actual HMAC input. Both packets retain neutral materials; the separate Signature verified state badge does not imply booking validation. Resting routes are thin/muted, a bounded cyan lead follows the focused packet, and downstream traces/port reactions follow the existing cues with distance-based arrival calculation updated for the new geometry.
+
+Comparable diagrams: plain labels, shallow shadows and removed pedestals apply through qf2's local node wrapper. All qf2 connectors use the local thin route treatment. The context route now attaches to its actual current ports. Dark information cards retain front-facing text with a smaller/quieter backplate and border; the freshness scene transfers card emphasis at its existing process/rejection cues. Comparison evidence, technical meaning and chapter order are preserved.
+
+Verification actually completed: npx tsc --noEmit once (passed). node src/qf2/flow-preview-check.mjs once (passed): the three requested Hook states plus five related scene states. Live Studio DOM/geometry checks verify exactly one A and B, packet centers on their visible routes at the three Hook samples, all four connector endpoint pairs meeting actual port coordinates within 0.01px, the single rejection marker at the reveal/handoff samples, the subdued boundary style, finite geometry and no overlap between plain node-label groups. No screenshots, direct visual-quality inspection, render/export, listening audit, autonomous QA loop, upload or publish. Small-preview readability, arrow/badge clearance through motion and aesthetic quality still require owner/independent visual review; the sampled DOM checks do not establish those subjective results.
+
+Independent QC (qf2, http://localhost:3000/qf2):
+- A/B inbound: 00:05.000, frame 150.
+- Accept/reject: 00:28.100, frame 843.
+- Downstream handoff: 00:32.133, frame 964.
+- Context ports: 00:53.533, frame 1606.
+- Signing: 04:43.733, frame 8512.
+- Comparison: 06:40.800, frame 12024.
+- Freshness focus: 09:29.633, frame 17089.
+- Dedupe: 10:00.067, frame 18002.
+
+Integration: one EPISODE patch, no ENGINE dependency introduced and no commits created. Review the five source files together with the episode check/evidence/handoff. No main integration or other worktree edits performed.
+
+
+## Shared-default migration - 2026-12-14
+
+See ../SHARED_DEFAULTS_HANDOFF.md for the independently mergeable ENGINE implementation, EPISODE migration, validation evidence and integration order. qf2 now imports shared routes/packets/cards/states/comparison primitives directly, without GlassPresentation/FlowPrimitives or local default-style CSS. ReferenceArtwork retains only episode identity artwork/logos via the shared artwork slot. HMAC is explicitly hero; secondary nodes inherit compact treatment. Narration, script, topology, scene order, timing, duration, resolution/fps and subtitle sidecar remain unchanged. No second qf2 composition was created.
+
+Checks: npm run check once passed all 9 checks including TypeScript; scoped live Studio DOM/geometry checks passed, including arrival 00:08.333 (f250), accept/reject 00:28.100 (f843) and handoff 00:32.133 (f964). The standard API's independent QuickFlowDefaults consumer passed at 00:02.000 and 00:04.000 without episode imports or override styles. No media render/export or direct visual-quality review. Final owner visual approval remains pending. No commits or merges; integrate ENGINE first, then this EPISODE migration.

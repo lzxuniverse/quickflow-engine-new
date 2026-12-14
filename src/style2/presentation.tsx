@@ -1,21 +1,21 @@
 import React,{useId} from 'react';
-import {palette as C,mixColor,type Point} from './tokens';
+import {palette as C,mixColor,visualDefaults,type Point} from './tokens';
 import {reveal} from './motion';
 import {textBounds} from './layout';
 
-/** Shared raised card: filled light face, inset header, visible thickness and shadow. */
-export const RaisedCard:React.FC<{x:number;y:number;width:number;title:string;lines:readonly string[];accent?:string;active?:boolean;height?:number;textSize?:number;lineHeight?:number}>=({x,y,width,title,lines,accent=C.cyan,active=false,height:fixedHeight,textSize=27,lineHeight=47})=>{
-  const height=fixedHeight??80+lines.length*lineHeight,id=`card-${useId().replace(/:/g,'')}`;
-  return <g data-card={title} data-card-depth="raised">
-    <defs><linearGradient id={id} x1="0" y1="0" x2="0" y2="1"><stop stopColor="#FAFDFF"/><stop offset="1" stopColor="#D7E9FC"/></linearGradient></defs>
-    <rect x={x+10} y={y+17} width={width} height={height} rx="18" fill="#020A18" opacity="0.55"/>
-    <rect x={x+8} y={y+10} width={width} height={height} rx="18" fill={mixColor(accent,'#294A71',0.6)}/>
-    <rect data-card-face="true" x={x} y={y} width={width} height={height} rx="18" fill={`url(#${id})`} stroke={active?accent:'#A6C9EF'} strokeWidth={active?4:2}/>
-    <path d={`M${x+18} ${y+3} H${x+width-18}`} stroke="white" strokeWidth="4"/>
-    <rect x={x+14} y={y+16} width="6" height={height-32} rx="3" fill={mixColor(accent,'#184369',0.35)}/>
-    <text x={x+34} y={y+49} fontSize="28" fontWeight="800" fill={mixColor(accent,'#112C49',0.68)}>{title}</text>
-    {lines.map((line,i)=>line.trim()?<text key={i} x={x+34} y={y+100+i*lineHeight} fontSize={textSize} fill="#183C5C">{line}</text>:null)}
-  </g>;
+/** Default front-facing dark glass information card. */
+export const RaisedCard:React.FC<{x:number;y:number;width:number;title:string;lines:readonly string[];accent?:string;active?:boolean;height?:number;textSize?:number;lineHeight?:number}>=({x,y,width,title,lines,accent=C.cyan,active=false,height,textSize=27,lineHeight=47})=>{
+ const id=`card-${useId().replace(/:/g,'')}`;
+ const titles=wrapPrompt(title,width-58,28),body=lines.flatMap(line=>line.trim()?wrapPrompt(line,width-58,textSize):['']);
+ const first=100+(titles.length-1)*34,h=height??Math.max(80+lines.length*lineHeight,first+(body.length-1)*lineHeight+30);
+ return <g data-card={title} data-card-material="dark-glass">
+  <defs><linearGradient id={id} x1="0" y1="0" x2="1" y2="1"><stop stopColor={visualDefaults.cardTop} stopOpacity=".82"/><stop offset="1" stopColor={visualDefaults.cardBottom} stopOpacity=".72"/></linearGradient></defs>
+  <rect x={x+7} y={y+9} width={width} height={h} rx="20" fill={accent} fillOpacity={active ? 0.13 : 0.06}/>
+  <rect data-card-face="true" x={x} y={y} width={width} height={h} rx="20" fill={`url(#${id})`} stroke={accent} strokeOpacity={active ? 0.85 : 0.32} strokeWidth={active?2.5:1.5}/>
+  <path d={`M${x+20} ${y+4} H${x+width-20}`} stroke="#E8FBFF" strokeOpacity={active ? 0.4 : 0.12} strokeWidth="2"/>
+  {titles.map((line,i)=><text key={i} x={x+28} y={y+48+i*34} fill="white" fontSize="28" fontWeight="700">{line}</text>)}
+  {body.map((line,i)=><text key={i} x={x+28} y={y+first+i*lineHeight} fill={visualDefaults.cardText} fontSize={textSize}>{line}</text>)}
+ </g>;
 };
 
 export const wrapPrompt=(prompt:string,width:number,size:number)=>{

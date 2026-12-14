@@ -14,23 +14,24 @@ export const beatAt=(frame:number)=>{
 };
 export const cue=(timing:Timing,name:string)=> (timing.cues as Record<string,number|undefined>)[name]??Number.POSITIVE_INFINITY;
 export const nodes={
-  ota:{x:140,y:330,width:180,height:145,ports:[{id:'out',x:180,y:70,direction:'out'}]},
-  source:{x:140,y:720,width:150,height:90,treatment:'compact',ports:[{id:'out',x:150,y:45,direction:'out'}]},
-  gate:{x:850,y:415,width:210,height:250,ports:[{id:'a-in',x:0,y:80,direction:'in'},{id:'b-in',x:0,y:150,direction:'in'},{id:'out',x:210,y:80,direction:'out'}]},
-  checks:{x:1240,y:475,width:155,height:160,treatment:'compact',ports:[{id:'in',x:0,y:20,direction:'in'},{id:'out',x:155,y:20,direction:'out'}]},
-  pms:{x:1570,y:445,width:170,height:200,treatment:'compact',ports:[{id:'in',x:0,y:20,direction:'in'}]},
+  ota:{x:170,y:355,width:135,height:112,ports:[{id:'out',x:135,y:55,direction:'out'}]},
+  source:{x:170,y:710,width:125,height:82,treatment:'compact',ports:[{id:'out',x:125,y:40,direction:'out'}]},
+  gate:{x:820,y:440,width:235,height:255,ports:[{id:'a-in',x:0,y:70,direction:'in'},{id:'b-in',x:0,y:165,direction:'in'},{id:'out',x:235,y:118,direction:'out'}]},
+  checks:{x:1260,y:510,width:100,height:105,treatment:'compact',ports:[{id:'in',x:0,y:48,direction:'in'},{id:'out',x:100,y:48,direction:'out'}]},
+  pms:{x:1600,y:495,width:120,height:125,treatment:'compact',ports:[{id:'in',x:0,y:63,direction:'in'}]},
 } as const;
 export const routes={
-  a:attachedRoute({node:nodes.ota,port:'out'},{node:nodes.gate,port:'a-in'},[{x:650,y:400},{x:650,y:495}]),
-  b:attachedRoute({node:nodes.source,port:'out'},{node:nodes.gate,port:'b-in'},[{x:650,y:765},{x:650,y:565}]),
-  toChecks:attachedRoute({node:nodes.gate,port:'out'},{node:nodes.checks,port:'in'},[]),
-  toBooking:attachedRoute({node:nodes.checks,port:'out'},{node:nodes.pms,port:'in'},[{x:1470,y:495},{x:1470,y:465}]),
+  a:attachedRoute({node:nodes.ota,port:'out'},{node:nodes.gate,port:'a-in'},[{x:600,y:410},{x:600,y:510}]),
+  b:attachedRoute({node:nodes.source,port:'out'},{node:nodes.gate,port:'b-in'},[{x:600,y:750},{x:600,y:605}]),
+  toChecks:attachedRoute({node:nodes.gate,port:'out'},{node:nodes.checks,port:'in'}),
+  toBooking:attachedRoute({node:nodes.checks,port:'out'},{node:nodes.pms,port:'in'}),
 };
-const dockTrack=(points:typeof routes.a)=>routeSegment(points,0,(routeLength(points)-104)/routeLength(points));
+// The envelope nose reaches its port; its center stays on the actual route.
+const dockTrack=(points:readonly {x:number;y:number}[])=>routeSegment(points,0,(routeLength(points)-22)/routeLength(points));
 export const incomingA=dockTrack(routes.a),incomingB=dockTrack(routes.b);
 export const dockA=pointOnRoute(incomingA,1),dockB=pointOnRoute(incomingB,1);
 export const bookingTrack=dockTrack(routes.toBooking),bookingDock=pointOnRoute(bookingTrack,1);
-export const outgoing=[...routes.toChecks,portPoint(nodes.checks,'out'),...bookingTrack.slice(1)];
+export const outgoing=[dockA,portPoint(nodes.gate,'a-in'),{x:nodes.gate.x+nodes.gate.width/2,y:nodes.gate.y+70},{x:nodes.gate.x+nodes.gate.width/2,y:nodes.gate.y+118},...routes.toChecks,portPoint(nodes.checks,'out'),...bookingTrack.slice(1)];
 export const overviewState=(beat:Beat,timing:Timing,f:number)=>{
   const incoming=['two-messages','follow-a','separate-b'].includes(beat.id);
   const both=beat.id==='two-messages';

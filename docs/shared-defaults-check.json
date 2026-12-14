@@ -1,0 +1,86 @@
+{
+  "composition": "QuickFlowDefaults",
+  "entry": "src/index.tsx -> src/style2/DefaultsExample.tsx -> src/style2/index.ts",
+  "method": "Live Studio DOM/geometry; no media export or subjective visual QA",
+  "states": [
+    {
+      "frame": 60,
+      "timecode": "00:02.000",
+      "treatments": [
+        {
+          "id": "example-source",
+          "treatment": "compact"
+        },
+        {
+          "id": "example-gate",
+          "treatment": "hero"
+        },
+        {
+          "id": "example-service",
+          "treatment": "compact"
+        }
+      ],
+      "cards": [
+        {
+          "material": "dark-glass",
+          "textFill": "white"
+        },
+        {
+          "material": "dark-glass",
+          "textFill": "white"
+        }
+      ],
+      "plainLabels": 3,
+      "pedestals": 0,
+      "labelPlates": 0,
+      "leaders": 0,
+      "routeWidth": "2.5px",
+      "routeGap": 1.1368683772161603e-13,
+      "pulse": true,
+      "packetCount": 1,
+      "boundaryWidth": "1.25px",
+      "episodeMarkup": false,
+      "overrideStyles": 0
+    },
+    {
+      "frame": 120,
+      "timecode": "00:04.000",
+      "treatments": [
+        {
+          "id": "example-source",
+          "treatment": "compact"
+        },
+        {
+          "id": "example-gate",
+          "treatment": "hero"
+        },
+        {
+          "id": "example-service",
+          "treatment": "compact"
+        }
+      ],
+      "cards": [
+        {
+          "material": "dark-glass",
+          "textFill": "white"
+        },
+        {
+          "material": "dark-glass",
+          "textFill": "white"
+        }
+      ],
+      "plainLabels": 3,
+      "pedestals": 0,
+      "labelPlates": 0,
+      "leaders": 0,
+      "routeWidth": "2.5px",
+      "routeGap": 1.1368683772161603e-13,
+      "pulse": false,
+      "packetCount": 1,
+      "boundaryWidth": "1.25px",
+      "episodeMarkup": false,
+      "overrideStyles": 0
+    }
+  ],
+  "status": "passed"
+}

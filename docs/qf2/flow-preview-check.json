@@ -1,0 +1,285 @@
+{
+  "composition": "qf2",
+  "method": "Live Studio DOM/geometry checks; no capture, media export, subjective visual review or listening audit",
+  "states": [
+    {
+      "label": "A/B inbound",
+      "frame": 150,
+      "timecode": "00:05.000",
+      "beat": "two-messages",
+      "packets": [
+        "packet-A",
+        "packet-B"
+      ],
+      "overlaps": [],
+      "visibleLabels": [
+        "qf2-ota",
+        "qf2-source",
+        "qf2-gate",
+        "qf2-checks",
+        "qf2-pms"
+      ],
+      "packetOnRoutes": [
+        {
+          "id": "A",
+          "onRoute": true
+        },
+        {
+          "id": "B",
+          "onRoute": true
+        }
+      ],
+      "attachments": [
+        {
+          "route": "qf2-in-a",
+          "gap": 1.1368683772161603e-13
+        },
+        {
+          "route": "qf2-in-b",
+          "gap": 1.1368683772161603e-13
+        },
+        {
+          "route": "qf2-to-checks",
+          "gap": 0
+        },
+        {
+          "route": "qf2-to-booking",
+          "gap": 4.547473508864641e-13
+        }
+      ],
+      "rejectionMarkers": 0,
+      "boundaryWidth": "1.25px",
+      "finite": true
+    },
+    {
+      "label": "Accept/reject",
+      "frame": 843,
+      "timecode": "00:28.100",
+      "beat": "hook-payoff",
+      "packets": [
+        "packet-A",
+        "packet-B"
+      ],
+      "overlaps": [],
+      "visibleLabels": [
+        "qf2-ota",
+        "qf2-source",
+        "qf2-gate",
+        "qf2-checks",
+        "qf2-pms"
+      ],
+      "packetOnRoutes": [
+        {
+          "id": "A",
+          "onRoute": true
+        },
+        {
+          "id": "B",
+          "onRoute": true
+        }
+      ],
+      "attachments": [
+        {
+          "route": "qf2-in-a",
+          "gap": 1.1368683772161603e-13
+        },
+        {
+          "route": "qf2-in-b",
+          "gap": 1.1368683772161603e-13
+        },
+        {
+          "route": "qf2-to-checks",
+          "gap": 0
+        },
+        {
+          "route": "qf2-to-booking",
+          "gap": 4.547473508864641e-13
+        }
+      ],
+      "rejectionMarkers": 1,
+      "boundaryWidth": "1.25px",
+      "finite": true
+    },
+    {
+      "label": "Downstream handoff",
+      "frame": 964,
+      "timecode": "00:32.133",
+      "beat": "hook-payoff",
+      "packets": [
+        "packet-A",
+        "packet-B"
+      ],
+      "overlaps": [],
+      "visibleLabels": [
+        "qf2-ota",
+        "qf2-source",
+        "qf2-gate",
+        "qf2-checks",
+        "qf2-pms"
+      ],
+      "packetOnRoutes": [
+        {
+          "id": "A",
+          "onRoute": true
+        },
+        {
+          "id": "B",
+          "onRoute": true
+        }
+      ],
+      "attachments": [
+        {
+          "route": "qf2-in-a",
+          "gap": 1.1368683772161603e-13
+        },
+        {
+          "route": "qf2-in-b",
+          "gap": 1.1368683772161603e-13
+        },
+        {
+          "route": "qf2-to-checks",
+          "gap": 0
+        },
+        {
+          "route": "qf2-to-booking",
+          "gap": 4.547473508864641e-13
+        }
+      ],
+      "rejectionMarkers": 1,
+      "boundaryWidth": "1.25px",
+      "finite": true
+    },
+    {
+      "label": "Context ports",
+      "frame": 1606,
+      "timecode": "00:53.533",
+      "beat": "guest-books",
+      "packets": [
+        "packet-A"
+      ],
+      "overlaps": [],
+      "visibleLabels": [
+        "context-ota",
+        "context-pms"
+      ],
+      "packetOnRoutes": [],
+      "attachments": [],
+      "rejectionMarkers": 0,
+      "boundaryWidth": null,
+      "finite": true
+    },
+    {
+      "label": "Signing",
+      "frame": 8512,
+      "timecode": "04:43.733",
+      "beat": "sender-signs",
+      "packets": [],
+      "overlaps": [],
+      "visibleLabels": [
+        "hmac-node"
+      ],
+      "packetOnRoutes": [],
+      "attachments": [],
+      "rejectionMarkers": 0,
+      "boundaryWidth": "1.25px",
+      "finite": true
+    },
+    {
+      "label": "Comparison",
+      "frame": 12024,
+      "timecode": "06:40.800",
+      "beat": "compare-b",
+      "packets": [
+        "packet-A",
+        "packet-B"
+      ],
+      "overlaps": [],
+      "visibleLabels": [
+        "comparison-gate"
+      ],
+      "packetOnRoutes": [],
+      "attachments": [],
+      "rejectionMarkers": 0,
+      "boundaryWidth": "1.25px",
+      "finite": true
+    },
+    {
+      "label": "Freshness focus",
+      "frame": 17089,
+      "timecode": "09:29.633",
+      "beat": "timestamp",
+      "packets": [],
+      "overlaps": [],
+      "visibleLabels": [],
+      "packetOnRoutes": [],
+      "attachments": [],
+      "rejectionMarkers": 0,
+      "boundaryWidth": null,
+      "finite": true
+    },
+    {
+      "label": "Dedupe",
+      "frame": 18002,
+      "timecode": "10:00.067",
+      "beat": "duplicate",
+      "packets": [],
+      "overlaps": [],
+      "visibleLabels": [],
+      "packetOnRoutes": [],
+      "attachments": [],
+      "rejectionMarkers": 0,
+      "boundaryWidth": null,
+      "finite": true
+    },
+    {
+      "label": "Packet arrival",
+      "frame": 250,
+      "timecode": "00:08.333",
+      "beat": "two-messages",
+      "packets": [
+        "packet-A",
+        "packet-B"
+      ],
+      "overlaps": [],
+      "visibleLabels": [
+        "qf2-ota",
+        "qf2-source",
+        "qf2-gate",
+        "qf2-checks",
+        "qf2-pms"
+      ],
+      "packetOnRoutes": [
+        {
+          "id": "A",
+          "onRoute": true
+        },
+        {
+          "id": "B",
+          "onRoute": true
+        }
+      ],
+      "attachments": [
+        {
+          "route": "qf2-in-a",
+          "gap": 1.1368683772161603e-13
+        },
+        {
+          "route": "qf2-in-b",
+          "gap": 1.1368683772161603e-13
+        },
+        {
+          "route": "qf2-to-checks",
+          "gap": 0
+        },
+        {
+          "route": "qf2-to-booking",
+          "gap": 4.547473508864641e-13
+        }
+      ],
+      "rejectionMarkers": 0,
+      "boundaryWidth": "1.25px",
+      "finite": true
+    }
+  ],
+  "status": "passed"
+}
