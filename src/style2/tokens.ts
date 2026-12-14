@@ -1,15 +1,15 @@
 /** Canonical QuickFlow Style 2 tokens. See docs/VISUAL_DNA.md. */
 export const palette = {
-  bg:'#1D2636', text:'#F8FAFC', muted:'#B3C2D9',
-  pink:'#D946EF', violet:'#7563FF', cyan:'#22D3EE',
-  amber:'#F6BD4F',
-  green:'#4ADE80', red:'#FB7185', neutral:'#CAD5E4',
-  front:'#29364D', side:'#182338', edge:'#5B6B86', panel:'#162134',
+  bg:'#101D32', text:'#FFFFFF', muted:'#D0E1F8',
+  pink:'#F58CFF', violet:'#B7A5FF', cyan:'#69E8FF',
+  amber:'#FFD477',
+  green:'#62F5B0', red:'#FF8CA6', neutral:'#DCEBFF',
+  front:'#5279AA', side:'#304D75', edge:'#9CBCE4', panel:'#294463',
 } as const;
 /** Object materials are independent of green/red verification outcomes. */
 export type NodeRole = 'client'|'verifier'|'server';
 export type NodeMaterial = Readonly<{top:string;front:string;side:string;rim:string;inset:string;lit:string}>;
-export const baseMaterial:NodeMaterial = {top:'#3A4E6C',front:'#293C56',side:'#24364C',rim:'#7891AE',inset:'#162134',lit:'#8DA6C1'};
+export const baseMaterial:NodeMaterial = {top:'#AFD4FF',front:'#6C9BD1',side:'#3D689C',rim:'#ECF7FF',inset:'#213C5C',lit:'#C7E9FF'};
 /** Upper-left illumination; shadows fall down/right. Identity hues belong to episodes. */
 export const light = {
   direction:'upper-left', bevel:3, shadow:'#080F1B', castOpacity:0.5,
@@ -22,7 +22,7 @@ export const materialAt=(material:NodeMaterial,attention:number):NodeMaterial=>{
   const quiet=(1-Math.max(0,Math.min(1,attention)))*0.23;
   return {...material,top:mixColor(material.top,palette.bg,quiet),front:mixColor(material.front,palette.bg,quiet),side:mixColor(material.side,palette.bg,quiet*0.5),rim:mixColor(material.rim,palette.bg,quiet)};
 };
-export const diagramRules={idleOpacity:0.68,routeWidth:3.5,activeWidth:5,labelSize:24,branchGap:96,compactDepth:0.5} as const;
+export const diagramRules={idleOpacity:0.9,routeWidth:4.5,activeWidth:6,labelSize:25,branchGap:96,compactDepth:0.5} as const;
 export const typography = {family:'Arial, Helvetica, sans-serif', headline:64, node:34, compactNode:32, label:27, detail:23} as const;
 export const iso = {dx:60,dy:-30} as const;
 export type Outcome = 'pending' | 'verified' | 'rejected';

@@ -1,0 +1,8 @@
+{
+  "enabled": true,
+  "asset": "audio/engine/mechanical-transition.wav",
+  "leadFrames": 12,
+  "durationFrames": 24,
+  "volume": 0.12,
+  "chapterVolume": 0.2
+}

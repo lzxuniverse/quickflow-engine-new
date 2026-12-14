@@ -43,7 +43,7 @@ Provide one complete, standalone English prompt the viewer can copy into their o
 - Define the scope and relevant constraints while allowing adaptation to the viewer's codebase.
 - Include a concrete acceptance criterion and a relevant test or verification step.
 
-On screen, show the implementation goal and a short instruction such as “Copy the full prompt from the description.” Put the full prompt in the episode's YouTube description draft. It must be self-contained, require no access to the video or internal engine files, and align with what the episode actually teaches. Replace every placeholder before handoff.
+On screen, show the complete standalone implementation prompt in a stable, readable card layout so viewers can pause or screenshot it and give it directly to a coding agent. The description contains the same complete text as an optional copyable version; do not require visiting the description to obtain the prompt. Use the shared CompletePrompt layout, keep all words visible together where feasible, preserve readable text (at least 22px at 1080p), and redesign an oversized prompt layout rather than clipping or shrinking it into illegibility. It must be self-contained, require no access to the video or internal engine files, and align with what the episode actually teaches. Replace every placeholder before handoff.
 
 ## From outline to publication handoff
 
@@ -90,7 +90,7 @@ On-screen text means intentional graphic content, not a narration subtitle overl
 | --- | --- | --- | --- | --- | --- | --- |
 | [role / title] | [scene ID] | [start–end estimate] | [full spoken text] | [actors, visible route, mechanism and reaction] | [exact text] | [spoken trigger, state change, transition; measured frame once available] |
 
-For Takeaways, explicitly script the answer to the Hook question, short visual recap and final principle. If Build It With AI applies, add its implementation goal and copy instruction as the last segment, and complete the standalone prompt in the description draft.
+For Takeaways, explicitly script the answer to the Hook question, short visual recap and final principle. If Build It With AI applies, add its complete on-screen standalone prompt as the last segment, allow a stable pause/screenshot opportunity, and include the same prompt in the description draft.
 
 ## Reusable publication-handoff template
 

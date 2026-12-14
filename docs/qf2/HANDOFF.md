@@ -1,5 +1,19 @@
 # qf2 Studio review handoff
 
+## Owner-requested presentation revision — 2026-12-14
+
+Applied the supplied screenshot findings directly to the existing qf2 composition. Node titles now use bright owner-linked plates; outcome badges have an explicit owner and visible leader. Reflowed the hotel lane, used an above-node Freshness + dedupe label, reserved the PMS approach/dock for the whole packet, and placed rejection/status callouts in clear gutters. Packets are envelope-shaped and labeled Webhook A/B with source definitions at first appearance; removed parked A glyphs from explanation/card scenes. Message packets are hidden while passing through node faces rather than drawn over the artwork.
+
+Progress is in a fixed footer at y=995..1080 (bar y=1040), separate from main content. Main cards use shared raised 2.5D light faces, darker readable text and visible depth. Shared palette/material/connector defaults are brighter against navy. OTA/PMS nodes carry attached named platform-example chips (monograms plus names, not official logos); see SOURCES.md for scope and provider-neutral boundaries.
+
+Added deterministic mechanical shutters and an original 0.8-second procedural source stinger at scene/chapter boundaries. Configured in `config/transitions.json`, independently of narrator settings to preserve TTS caches. SFX sits entirely between narration audio windows, at quiet scene/chapter gains. No film/game sample, music, narration regeneration, duration change or caption/timing change. Original narration asset hashes still pass.
+
+Both implementation beats display the exact complete 346-word description prompt in a stable three-column card layout, readable at 22px in the 1080p composition. No mandatory trip to the description; viewers can pause/screenshot. Source: `src/qf2/implementation-prompt.json`, checked against YOUTUBE_DESCRIPTION.md.
+
+Verification actually completed: TypeScript and seven qf2 tests passed; both reviewer-caption guard/source tests passed. Scoped live DOM/bounds checks passed for affected overview, context, cards, comparison, byte and implementation moments; final rechecks at frames 961, 8509, 12025, 14250, 19769, 20947 and 23189 found no text/card overflow or label-plate/connector collisions and confirmed the footer remains separate. All 346 prompt words were present. A short first-transition playback check confirmed the configured source SFX is active, unmuted at 1x and scene gain 0.12. No screenshots/contact sheets, AI visual review loop, full-video audio audit, render or export. Owner aesthetic/listening approval remains with the owner.
+
+Scope/integration split: ENGINE is shared diagram labels/packets/outcomes, bright tokens/layout helpers, raised cards/platform/footer/full-prompt/transition components, original SFX/config/generator and permanent rules. EPISODE is qf2's layout/routes/docking, labels/example content, prompt source, consumer tests, webhook material/face adjustments and source/handoff notes. Review/integrate ENGINE independently before EPISODE; shared helpers import no episode assets. This revision is uncommitted and has not been pushed.
+
 ## Current subtitle delivery — owner scope: English, Vietnamese, Spanish
 
 The owner narrowed qf2's initial publication package to three languages. All three standalone UTF-8 SRT files are now delivered: [English](qf2.en.srt), [Vietnamese](qf2.vi.srt) and [Spanish](qf2.es.srt). Each has 220 cues with identical cue IDs and exact English timestamps, ordered without overlap and within 12:53. Vietnamese reuses the existing reviewer translation; Spanish uses neutral Spanish. Translation lines wrap at 52 characters, at most two lines per current cue. English SRT, audio, composition and reviewer timing were not changed by this packaging task.
@@ -125,3 +139,34 @@ No technical blocker remains. Programmatic Studio playback confirms audio signal
 The slowest observed work was generating the 32 cloud TTS assets. Valid assets were cached and reused while correcting metadata, with no unnecessary resynthesis.
 
 RENDER EXECUTED: NO
+
+
+## Approved reference implementation - 2026-12-14
+
+ENGINE files: src/style2/scene.tsx, src/style2/presentation.tsx, src/diagram.tsx, docs/VISUAL_DNA.md. Shared defaults now provide white left-aligned headlines, the LZX wordmark with cyan/violet emphasis, compact chapter markers, close-fitting shallow hero bases, screen-facing label plates, and editable reservation/source/shield/clock/hotel silhouettes. Generic role artwork and existing frame-driven ports/routes/states remain reusable. No reference bitmap is embedded.
+
+EPISODE files: src/qf2/Qf2.tsx, src/qf2/model.ts, src/webhook/materials.ts. All six chapters inherit the shared canvas, hierarchy and footer. Overview/route beats use distinct reservation/source senders, separate verifier inputs, layered amber HMAC, cyan freshness clock and violet hotel. Context/signing use matching silhouettes. Comparison, envelope, code/bytes, validation, freshness, dedupe and takeaways retain their content with the shared presentation. B rejection feedback anchors to its verifier input. Script, narration, generated timing, subtitle sidecar, ID, dimensions, fps and 23,190-frame duration are unchanged.
+
+Checks: npm run check passed TypeScript and all seven existing tests after fixing an initial JSX syntax error. Live Studio DOM checks (scripts/visual-dna-check.mjs) passed at eight states: no duplicate packets, nonfinite geometry or text outside the canvas. Evidence: docs/qf2/visual-dna-check.json. Connector endpoints remain derived from node ports. Direct visual inspection was not performed: reference fidelity, label/line clearance, perceived motion and small-preview readability remain for independent review. No rendering, capture, export, upload or publishing.
+
+Independent QC: qf2 at http://localhost:3000/qf2. Hook before verification 00:08.300 (f249), rejection reveal 00:28.100 (f843), downstream handoff 00:32.133 (f964). Remaining chapter representatives: 00:48.533 (f1456), 02:22.133 (f4264), 04:17.300 (f7719), 08:15.400 (f14862), 10:42.900 (f19287).
+
+Integration: no commits created. Review/integrate ENGINE component and documentation hunks first, then EPISODE changes that depend on the new silhouettes, plus the episode check script/evidence. Preserve unrelated pre-existing uncommitted work. Do not merge the whole mixed branch. Shared changes have not reached main or AG's worktree.
+
+
+## qf2-only reference icon refinement - 2026-12-14
+
+Scope: EPISODE only. Added src/qf2/ReferenceArtwork.tsx and wired it in src/qf2/Qf2.tsx. No further shared engine changes in this task. Artwork adds beveled glass plates, amber shield/key HMAC, layered cyan clock, violet hotel with lit windows/awning/planters, hotel-reservation terminal, neutral antenna appliance, and envelope plus identity-plate packets. Existing IsoNode owns ports, labels and frame-driven state; artwork is scoped to qf2 through a local wrapper. The existing comparison evidence, routes, decisions, narration, timing and subtitle sources are preserved. All qf2 node/packet consumers use the local artwork; other episodes do not import it.
+
+Validation: npm run check passed TypeScript and all seven existing tests. git diff --check completed. No direct visual review, screenshots or exports. Review in qf2 Studio at 00:08.300, 00:28.100 and 00:32.133 for the overview; the prior chapter QC timecodes above also apply. Visual fidelity/readability remain owner review items. No commits created; review these EPISODE files independently of pre-existing ENGINE changes.
+
+
+## qf2-only dark glass, label clearance and platform logos - 2026-12-14
+
+Scope: EPISODE only. Files: src/qf2/GlassPresentation.tsx, src/qf2/ReferenceArtwork.tsx, src/qf2/Qf2.tsx, public/qf2/logos/*, scripts/qf2-glass-layout-check.mjs, docs/qf2/glass-layout-check.json. No shared default changes in this revision.
+
+Replaced all qf2 information cards and full-prompt cards with dark translucent glass, white type, restrained accent borders and shallow offset tinted backing. Wrapped long text to the owning card. Comparison evidence now uses a dark translucent panel, colored symbol identities and colored outcome words. Outcome badges use the same dark material. Local node labels center on their actual object; Freshness + dedupe uses two lines to separate it from the verifier label. Removed external platform rows, which also restores separation between Travel agency and Separate source. Real logo assets are embedded inside the reservation terminal and PMS; sources are recorded in public/qf2/logos/sources.json. These remain illustrative platforms, not integration claims. The chapter hierarchy, narration, timing, routes, input port coordinates and subtitle sources remain unchanged.
+
+Checks: npm run check passed TypeScript and all seven existing tests. A later live Studio DOM geometry pass covered 32 segment cue states: no label/outcome-plate overlaps, nonempty card text outside its owning face, white card/panel faces, or external platform badges. Initial detector falsely flagged empty prompt spacer text; corrected to ignore empty text and reran successfully. No screenshot, export, render, subjective visual QA or automatic review loop. Small-preview appearance and final aesthetic approval remain with the owner. Existing QC timecodes above remain valid; freshness example: timestamp segment; comparison example: compare-b segment (exact tested frames in glass-layout-check.json).
+
+No commits created. This EPISODE revision can be reviewed separately from earlier uncommitted ENGINE changes and depends on the current shared node/port primitives. Logo assets load locally rather than from runtime network URLs.

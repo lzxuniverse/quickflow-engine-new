@@ -90,7 +90,7 @@ Shared defaults include filled face lighting, bevel/contact/occlusion shadows, b
 
 Use the same `IsoNode` for hero and compact treatments. Derive connector endpoints from node port definitions; use shared edge-label placement and nested `SystemBoundary` groups when they clarify ownership. Keep inactive branches visible and arrows readable. `Style2MotionLab` is an independent engine example under `Engine-labs`, not a revision or QA variant of the webhook video.
 
-New scenes must use bounds-based node labels, anchored packet/port outcome badges, fitted group bounds including bases/shadows, and reserved heading/diagram/explanation regions. Clip operation effects away from labels and group titles. `QuickFlowWorkflowPilot60` is the four-scene reference for these placement rules and scene-local editing; see the canonical Visual DNA for the scoped Studio checks.
+New scenes must use owner-linked label plates, anchored packet/port outcome badges, fitted group bounds including labels/platform examples/bases/shadows, and separate heading/content/footer regions. Use meaningful message labels (such as Webhook A/B), the shared raised 2.5D cards, bright filled materials, bounded mechanical transitions, and the full on-screen implementation prompt. Follow the canonical Visual DNA contracts; never place loose identity glyphs or labels over routes/blocks. Clip operation effects away from labels and group titles. `QuickFlowWorkflowPilot60` is the four-scene reference for these placement rules and scene-local editing; see the canonical Visual DNA for the scoped Studio checks.
 
 ## Permanent rule: NEVER AUTO RENDER
 
@@ -110,7 +110,7 @@ Standalone voiceover asset generation is allowed when requested. This does not a
 
 Use Edge TTS voice **`en-US-GuyNeural`** for all English LZX – QUICKFLOW narration. The single shared setting is [config/audio.json](config/audio.json); `src/audio/config.ts` exposes it to the project. Do not silently substitute another voice. If unavailable, retain the ID and report the actual provider/environment blocker.
 
-`scripts/generate-narration.py` uses the installed Edge TTS client and FFmpeg to create/check standalone scene assets, cache verified checkpoints, and preserve word timings. Narration, audio-window fitting, and cue alignment happen inside the existing active composition. qf2 reuses this source workflow through `scripts/generate-qf2.py`. Both agents must follow the canonical [separate English caption delivery policy](docs/VISUAL_DNA.md#separate-english-caption-delivery); shared word-timing/SRT helpers live in `scripts/captions.py`. No music or sound effects are added.
+`scripts/generate-narration.py` uses the installed Edge TTS client and FFmpeg to create/check standalone scene assets, cache verified checkpoints, and preserve word timings. Narration, audio-window fitting, and cue alignment happen inside the existing active composition. qf2 reuses this source workflow through `scripts/generate-qf2.py`. Both agents must follow the canonical [separate English caption delivery policy](docs/VISUAL_DNA.md#separate-english-caption-delivery); shared word-timing/SRT helpers live in `scripts/captions.py`. No music is added. Reuse the original mechanical scene-transition SFX configured in `config/transitions.json`; it must stay below narration and within existing speech gaps. Do not use film/game audio samples.
 
 Future videos inherit Style 2 and the fixed English narrator without inheriting this episode's duration/content. Keep animation deterministic and frame-based. No publishing or uploads.
 

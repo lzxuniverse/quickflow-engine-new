@@ -11,8 +11,9 @@ export const SceneCanvas:React.FC<PreviewOptions & {id:string;frame:number;scene
     <g data-region="heading">
       <text x="72" y="67" fill={C.cyan} fontSize="27" fontWeight="800" letterSpacing="2">LZX — QUICKFLOW</text>
       <text x="1848" y="67" fill={C.muted} fontSize="24" textAnchor="end">{scene}</text>
-      <text x="960" y="155" textAnchor="middle" fill="url(#style2-title)" fontSize="62" fontWeight="800">{heading}</text>
-      {message&&<text x="960" y="213" textAnchor="middle" fill={C.muted} fontSize="31">{message}</text>}
+      <text x="72" y="155" fill={C.text} fontSize="62" fontWeight="800">{heading}</text>
+      <path d="M72 183 H710" stroke="url(#style2-title)" strokeWidth="4"/>
+      {message&&<text x="72" y="229" fill={C.muted} fontSize="31">{message}</text>}
     </g>
     {children}
     <LayoutBounds visible={diagnostics} items={Object.entries(regions).map(([id,b])=>({...b,id}))}/>

@@ -1,0 +1,102 @@
+{
+  "composition": "qf2",
+  "checks": [
+    {
+      "id": "two-messages",
+      "frame": 249,
+      "timeSeconds": 8.3,
+      "packets": [
+        "packet-A",
+        "packet-B"
+      ],
+      "duplicates": false,
+      "nonfinite": false,
+      "textCount": 26,
+      "outside": []
+    },
+    {
+      "id": "hook-payoff",
+      "frame": 843,
+      "timeSeconds": 28.1,
+      "packets": [
+        "packet-A",
+        "packet-B"
+      ],
+      "duplicates": false,
+      "nonfinite": false,
+      "textCount": 28,
+      "outside": []
+    },
+    {
+      "id": "hook-payoff",
+      "frame": 964,
+      "timeSeconds": 32.13333333333333,
+      "packets": [
+        "packet-B"
+      ],
+      "duplicates": false,
+      "nonfinite": false,
+      "textCount": 27,
+      "outside": []
+    },
+    {
+      "id": "guest-books",
+      "frame": 1456,
+      "timeSeconds": 48.53333333333333,
+      "packets": [],
+      "duplicates": false,
+      "nonfinite": false,
+      "textCount": 25,
+      "outside": []
+    },
+    {
+      "id": "follow-a",
+      "frame": 4264,
+      "timeSeconds": 142.13333333333333,
+      "packets": [
+        "packet-B"
+      ],
+      "duplicates": false,
+      "nonfinite": false,
+      "textCount": 25,
+      "outside": []
+    },
+    {
+      "id": "hmac-name",
+      "frame": 7719,
+      "timeSeconds": 257.3,
+      "packets": [],
+      "duplicates": false,
+      "nonfinite": false,
+      "textCount": 15,
+      "outside": []
+    },
+    {
+      "id": "failure-detail",
+      "frame": 14862,
+      "timeSeconds": 495.4,
+      "packets": [
+        "packet-A",
+        "packet-B"
+      ],
+      "duplicates": false,
+      "nonfinite": false,
+      "textCount": 16,
+      "outside": []
+    },
+    {
+      "id": "recap",
+      "frame": 19287,
+      "timeSeconds": 642.9,
+      "packets": [
+        "packet-A",
+        "packet-B"
+      ],
+      "duplicates": false,
+      "nonfinite": false,
+      "textCount": 26,
+      "outside": []
+    }
+  ],
+  "visualReview": "Pending owner review; live DOM checks only, no capture or export."
+}

@@ -1,7 +1,7 @@
 import type {Point} from './tokens';
 
 export type Bounds=Point & {width:number;height:number};
-export type NodeSize=Bounds & {treatment?:'hero'|'compact'};
+export type NodeSize=Bounds & {treatment?:'hero'|'compact';labelSide?:'above'|'below'};
 export const offsetPoint=(anchor:Point,offset:Point={x:0,y:0}):Point=>({x:anchor.x+offset.x,y:anchor.y+offset.y});
 export const textBounds=(text:string,baseline:Point,size=34):Bounds=>{
   // Conservative Arial estimate; Studio checks use actual SVG text boxes.
@@ -17,14 +17,15 @@ export const unionBounds=(items:readonly Bounds[]):Bounds=>{
 /** Includes the base, cast-shadow envelope and fixed extrusion, not just the front face. */
 export const nodeArtworkBounds=(node:NodeSize):Bounds=>node.treatment==='compact'
   ?{x:node.x-36,y:node.y-15,width:node.width+138,height:node.height+86}
-  :{x:node.x-60,y:node.y-30,width:node.width+225,height:node.height+125};
+  :{x:node.x-60,y:node.y-30,width:node.width+195,height:node.height+110};
 export const nodeLabelAnchor=(node:NodeSize,offset:Point={x:0,y:0}):Point=>{
   const b=nodeArtworkBounds(node);
-  return offsetPoint({x:b.x+b.width/2,y:b.y+b.height+44},offset);
+  return offsetPoint({x:b.x+b.width/2,y:node.labelSide==='above'?b.y-32:b.y+b.height+30},offset);
 };
 export const labeledNodeBounds=(node:NodeSize,label:string,subtitle?:string,offset?:Point):Bounds=>{
   const p=nodeLabelAnchor(node,offset),size=node.treatment==='compact'?32:34;
-  return unionBounds([nodeArtworkBounds(node),textBounds(label,p,size),...(subtitle?[textBounds(subtitle,offsetPoint(p,{x:0,y:34}),23)]:[])]);
+  const title=textBounds(label,p,size),sub=subtitle?textBounds(subtitle,offsetPoint(p,{x:0,y:34}),23):title;
+  return unionBounds([nodeArtworkBounds(node),{x:Math.min(title.x,sub.x)-16,y:p.y-36,width:Math.max(title.width,sub.width)+32,height:subtitle?84:52}]);
 };
 export const fitBoundary=(contents:readonly Bounds[],padding=32,titleBand=56):Bounds=>{
   const b=unionBounds(contents);
