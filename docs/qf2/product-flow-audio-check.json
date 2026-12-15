@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "method": "Short live Studio source signal/volume check, not subjective listening",
+  "composition": "qf2",
+  "frame": 140,
+  "travel": {
+    "asset": "audio/engine/flow-travel.wav",
+    "volume": 0.0225,
+    "loop": false,
+    "muted": false,
+    "playbackRate": 0.25862068965517243,
+    "rms": 0.2040567995600876
+  },
+  "narration": {
+    "asset": "audio/qf2/two-messages.mp3",
+    "volume": 1,
+    "muted": false
+  }
+}

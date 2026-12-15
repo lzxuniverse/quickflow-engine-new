@@ -14,15 +14,15 @@ export const beatAt=(frame:number)=>{
 };
 export const cue=(timing:Timing,name:string)=> (timing.cues as Record<string,number|undefined>)[name]??Number.POSITIVE_INFINITY;
 export const nodes={
-  ota:{x:170,y:355,width:135,height:112,ports:[{id:'out',x:135,y:55,direction:'out'}]},
-  source:{x:170,y:710,width:125,height:82,treatment:'compact',ports:[{id:'out',x:125,y:40,direction:'out'}]},
-  gate:{x:820,y:440,width:235,height:255,ports:[{id:'a-in',x:0,y:70,direction:'in'},{id:'b-in',x:0,y:165,direction:'in'},{id:'out',x:235,y:118,direction:'out'}]},
-  checks:{x:1260,y:510,width:100,height:105,treatment:'compact',ports:[{id:'in',x:0,y:48,direction:'in'},{id:'out',x:100,y:48,direction:'out'}]},
-  pms:{x:1600,y:495,width:120,height:125,treatment:'compact',ports:[{id:'in',x:0,y:63,direction:'in'}]},
+  ota:{x:95,y:342,width:370,height:166,ports:[{id:'out',x:370,y:83,direction:'out'}]},
+  source:{x:110,y:680,width:340,height:130,treatment:'compact',ports:[{id:'out',x:340,y:65,direction:'out'}]},
+  gate:{x:800,y:435,width:320,height:230,ports:[{id:'a-in',x:0,y:55,direction:'in'},{id:'b-in',x:0,y:165,direction:'in'},{id:'out',x:320,y:110,direction:'out'}]},
+  checks:{x:1240,y:490,width:225,height:110,treatment:'compact',ports:[{id:'in',x:0,y:55,direction:'in'},{id:'out',x:225,y:55,direction:'out'}]},
+  pms:{x:1550,y:462,width:285,height:166,treatment:'compact',ports:[{id:'in',x:0,y:83,direction:'in'}]},
 } as const;
 export const routes={
-  a:attachedRoute({node:nodes.ota,port:'out'},{node:nodes.gate,port:'a-in'},[{x:600,y:410},{x:600,y:510}]),
-  b:attachedRoute({node:nodes.source,port:'out'},{node:nodes.gate,port:'b-in'},[{x:600,y:750},{x:600,y:605}]),
+  a:attachedRoute({node:nodes.ota,port:'out'},{node:nodes.gate,port:'a-in'},[{x:640,y:425},{x:640,y:490}]),
+  b:attachedRoute({node:nodes.source,port:'out'},{node:nodes.gate,port:'b-in'},[{x:640,y:745},{x:640,y:600}]),
   toChecks:attachedRoute({node:nodes.gate,port:'out'},{node:nodes.checks,port:'in'}),
   toBooking:attachedRoute({node:nodes.checks,port:'out'},{node:nodes.pms,port:'in'}),
 };
@@ -31,7 +31,8 @@ const dockTrack=(points:readonly {x:number;y:number}[])=>routeSegment(points,0,(
 export const incomingA=dockTrack(routes.a),incomingB=dockTrack(routes.b);
 export const dockA=pointOnRoute(incomingA,1),dockB=pointOnRoute(incomingB,1);
 export const bookingTrack=dockTrack(routes.toBooking),bookingDock=pointOnRoute(bookingTrack,1);
-export const outgoing=[dockA,portPoint(nodes.gate,'a-in'),{x:nodes.gate.x+nodes.gate.width/2,y:nodes.gate.y+70},{x:nodes.gate.x+nodes.gate.width/2,y:nodes.gate.y+118},...routes.toChecks,portPoint(nodes.checks,'out'),...bookingTrack.slice(1)];
+// Keep the processing transfer above the central title, not through its text/badges.
+export const outgoing=[dockA,portPoint(nodes.gate,'a-in'),{x:nodes.gate.x+20,y:portPoint(nodes.gate,'a-in').y},{x:nodes.gate.x+20,y:nodes.gate.y+24},{x:nodes.gate.x+nodes.gate.width-20,y:nodes.gate.y+24},{x:nodes.gate.x+nodes.gate.width-20,y:portPoint(nodes.gate,'out').y},...routes.toChecks,{x:nodes.checks.x+7,y:portPoint(nodes.checks,'in').y},{x:nodes.checks.x+7,y:nodes.checks.y+nodes.checks.height+25},{x:nodes.checks.x+nodes.checks.width-7,y:nodes.checks.y+nodes.checks.height+25},{x:nodes.checks.x+nodes.checks.width-7,y:portPoint(nodes.checks,'out').y},portPoint(nodes.checks,'out'),...bookingTrack.slice(1)];
 export const overviewState=(beat:Beat,timing:Timing,f:number)=>{
   const incoming=['two-messages','follow-a','separate-b'].includes(beat.id);
   const both=beat.id==='two-messages';

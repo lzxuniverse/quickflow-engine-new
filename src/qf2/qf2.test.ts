@@ -1,3 +1,4 @@
+import {qf2SoundCues,soundCuesForBeat} from './presentation';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -100,4 +101,20 @@ test('standalone SRT covers the final script and timings; production picture has
   assert.equal(narration.join(' '),script.segments.map(s=>s.narration).join(' '));
   const picture=readFileSync(new URL('./Qf2.tsx',import.meta.url),'utf8');
   assert.ok(!picture.includes('qf2-caption'));assert.ok(!picture.includes('timeline.captions'));
+});
+
+
+test('Product Flow audio follows existing qf2 movement cues without extending the timeline',()=>{
+ const timing=timeline.segments.find(s=>s.id==='two-messages')!,beat=script.segments.find(s=>s.id===timing.id)!;
+ const cues=soundCuesForBeat(beat,timing);assert.equal(cues.length,2);
+ assert.equal(cues[0].frame,timing.from+cue(timing,'send'));
+ assert.equal(cues[1].frame,timing.from+cue(timing,'send')+20);
+ for(const c of cues)assert.equal(c.frame+Math.round(c.durationSeconds!*30),timing.from+cue(timing,'arrival'));
+ const payoff=timeline.segments.find(s=>s.id==='hook-payoff')!;
+ const forwarded=qf2SoundCues.find(c=>c.id==='hook-payoff-A-forward')!;
+ assert.equal(forwarded.frame,payoff.from+cue(payoff,'move'));
+ assert.ok(qf2SoundCues.every(c=>c.kind==='travel'&&Number.isFinite(c.frame)&&c.durationSeconds!>0));
+ for(const timing of timeline.segments){const beat=script.segments.find(s=>s.id===timing.id)!;
+  for(const c of soundCuesForBeat(beat,timing))assert.ok(c.frame+Math.round(c.durationSeconds!*30)<=timing.from+timing.durationInFrames-12);
+ }
 });

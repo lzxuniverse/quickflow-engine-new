@@ -29,3 +29,17 @@ export const routeSegment = (points:readonly Point[],from:number,to:number):read
 };
 export const eventPulse = (frame:number,start:number,duration:number) => frame<start?0:Math.max(0,1-(frame-start)/duration);
 export const routeLength=(points:readonly Point[])=>points.slice(1).reduce((sum,p,i)=>sum+Math.hypot(p.x-points[i].x,p.y-points[i].y),0);
+
+/** One-shot ease-out settling; no springs, idle loops or randomness. */
+export const settle=(frame:number,at:number,duration=18)=>{
+ const t=duration<=0?(frame>=at?1:0):Math.max(0,Math.min(1,(frame-at)/duration));
+ return 1-(1-t)**4;
+};
+export const entranceAt=(frame:number,at:number,duration=18)=>{
+ const p=settle(frame,at,duration);return {opacity:p,y:24*(1-p),scale:0.985+0.015*p};
+};
+export type ViewPose={x:number;y:number;scale:number};
+export const viewAt=(frame:number,at:number,from:ViewPose,to:ViewPose,duration=24):ViewPose=>{
+ const p=settle(frame,at,duration);
+ return {x:from.x+(to.x-from.x)*p,y:from.y+(to.y-from.y)*p,scale:from.scale+(to.scale-from.scale)*p};
+};

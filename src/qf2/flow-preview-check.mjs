@@ -3,7 +3,7 @@ import {readFile,writeFile} from 'node:fs/promises';
 import assert from 'node:assert/strict';
 const timeline=JSON.parse(await readFile(new URL('./timeline.generated.json',import.meta.url),'utf8'));
 const at=(id,cue,offset=0)=>{const s=timeline.segments.find(s=>s.id===id);return s.from+s.cues[cue]+offset;};
-let moments=[['A/B inbound',150],['Packet arrival',at('two-messages','arrival')],['Accept/reject',at('hook-payoff','mismatch')],['Downstream handoff',at('hook-payoff','move',60)],['Context ports',at('guest-books','send',70)],['Signing',at('sender-signs','process',50)],['Comparison',at('compare-b','mismatch')],['Freshness focus',at('timestamp','process',20)],['Dedupe',at('duplicate','duplicate')]];
+let moments=[['A/B inbound',150],['Packet arrival',at('two-messages','arrival')],['Accept/reject',at('hook-payoff','mismatch')],['Downstream handoff',at('hook-payoff','move',76)],['Context ports',at('guest-books','send',70)],['Signing',at('sender-signs','process',50)],['Comparison',at('compare-b','mismatch')],['Freshness focus',at('timestamp','process',20)],['Dedupe',at('duplicate','duplicate')],['Recap',at('recap','move',60)],['Full implementation prompt',at('build-goal','process',20)],['Closing',timeline.durationInFrames-30]];
 const arrivalOnly=process.argv.includes('--arrival-only');
 if(arrivalOnly)moments=moments.filter(([label])=>label==='Packet arrival');
 const browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true});
@@ -30,15 +30,23 @@ try {
    }):[];
    const pairs=overview?[['qf2-in-a','qf2-ota','out','qf2-gate','a-in'],['qf2-in-b','qf2-source','out','qf2-gate','b-in'],['qf2-to-checks','qf2-gate','out','qf2-checks','in'],['qf2-to-booking','qf2-checks','out','qf2-pms','in']]:[];
    const attachments=pairs.map(([routeId,from,fp,to,tp])=>{
-    const route=get(routeId),a=route.getPointAtLength(0),b=route.getPointAtLength(route.getTotalLength());
+    const route=get(routeId),relative=p=>new DOMPoint(p.x,p.y).matrixTransform(route.getScreenCTM()).matrixTransform(svg.getScreenCTM().inverse()),a=relative(route.getPointAtLength(0)),b=relative(route.getPointAtLength(route.getTotalLength()));
     const port=(node,id)=>{const e=get(node).querySelector(`[data-port="${id}"]`);return new DOMPoint(Number(e.getAttribute('data-x')),Number(e.getAttribute('data-y'))).matrixTransform(e.getScreenCTM()).matrixTransform(svg.getScreenCTM().inverse());};
     const p=port(from,fp),q=port(to,tp);
     return {route:routeId,gap:Math.max(Math.hypot(a.x-p.x,a.y-p.y),Math.hypot(b.x-q.x,b.y-q.y))};
    });
    const visibleLabels=plain.map(e=>e.id);
-   return {beat:svg.querySelector('[data-beat]')?.getAttribute('data-beat'),packets:packets.map(e=>e.getAttribute('data-testid')),overlaps,visibleLabels,packetOnRoutes,attachments,rejectionMarkers:svg.querySelectorAll('[data-testid="qf2-rejected"]').length,boundaryWidth:svg.querySelector('[data-boundary-body]')?getComputedStyle(svg.querySelector('[data-boundary-body]')).strokeWidth:null,finite:!svg.innerHTML.includes('NaN')};
+   const nodeOverflow=[];
+   for(const node of svg.querySelectorAll('[data-qf2-workflow-node]')){const face=node.querySelector('[data-workflow-face]');if(!face)continue;const b=face.getBoundingClientRect();for(const t of node.querySelectorAll('[data-testid$="-artwork"] text')){if(!t.textContent.trim())continue;const a=t.getBoundingClientRect();if(a.left<b.left-1||a.right>b.right+1||a.top<b.top-1||a.bottom>b.bottom+1)nodeOverflow.push(t.textContent);}}
+
+   const canvas=svg.getBoundingClientRect();
+   const outside=[...svg.querySelectorAll('text')].filter(e=>{if(!e.textContent.trim())return false;const b=e.getBoundingClientRect();return b.width&&(b.left<canvas.left-1||b.right>canvas.right+1||b.top<canvas.top-1||b.bottom>canvas.bottom+1);}).map(e=>e.textContent);
+   const cardOverflow=[];
+   for(const card of svg.querySelectorAll('[data-card-material]')){const b=card.querySelector('[data-card-face]')?.getBoundingClientRect();if(!b)continue;for(const text of card.querySelectorAll('text')){if(!text.textContent.trim())continue;const a=text.getBoundingClientRect();if(a.left<b.left-1||a.right>b.right+1||a.top<b.top-1||a.bottom>b.bottom+1)cardOverflow.push(text.textContent);}}
+
+   return {nodeOverflow,outside,cardOverflow,beat:svg.querySelector('[data-beat]')?.getAttribute('data-beat'),packets:packets.map(e=>e.getAttribute('data-testid')),overlaps,visibleLabels,packetOnRoutes,attachments,rejectionMarkers:svg.querySelectorAll('[data-testid="qf2-rejected"]').length,boundaryWidth:svg.querySelector('[data-boundary-body]')?getComputedStyle(svg.querySelector('[data-boundary-body]')).strokeWidth:null,finite:!svg.innerHTML.includes('NaN')};
   });
-  assert.equal(state.finite,true);assert.deepEqual(state.overlaps,[]);assert.equal(new Set(state.packets).size,state.packets.length);
+  assert.equal(state.finite,true);assert.deepEqual(state.outside,[]);assert.deepEqual(state.cardOverflow,[]);assert.deepEqual(state.nodeOverflow,[]);assert.deepEqual(state.overlaps,[]);assert.equal(new Set(state.packets).size,state.packets.length);
   if(state.beat==='two-messages'||state.beat==='hook-payoff'){
    assert.deepEqual(state.packets,['packet-A','packet-B']);assert.ok(state.attachments.every(a=>a.gap<.01));assert.ok(state.packetOnRoutes.every(p=>p.onRoute));assert.equal(state.boundaryWidth,'1.25px');
    assert.equal(state.rejectionMarkers,state.beat==='two-messages'?0:1);

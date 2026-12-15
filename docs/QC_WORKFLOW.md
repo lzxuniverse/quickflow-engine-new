@@ -9,7 +9,7 @@ When the owner asks to “share a QC prompt”, “send the QC team a prompt” 
 Read the assigned active composition and its direct handoff dependencies. Fill the prompt from current registry, specs, script, measured timeline, audio configuration, SRT delivery and relevant canonical rules. Do not reuse stale episode durations, chapter starts, caption-overlay instructions or prototype targets from an earlier prompt.
 
 Include:
-- Active composition ID, Studio URL, authorized workspace, integration owner and revision/commit if available; say unknown if not available.
+- Active composition ID, Studio URL, shared working directory (`E:\Media\quickflow-engine-new`), video/task branch, current agent and revision/commit if available; say unknown if not available.
 - Actual width, height, FPS, frame count and duration; explain Studio MM:SS.frames versus decimal seconds.
 - Channel audience, Style 2 visual/motion conventions, fixed narrator, separate SRT/clean-picture rule, one-active-composition and NEVER AUTO RENDER requirements. Link canonical files when accessible and embed enough context for browser-only testers.
 - Episode title, premise, viewer question, learning objectives, final chapter starts, stable packet/actor identities, expected state changes, mechanism boundaries and source notes. Keep episode-specific facts in the generated prompt, not in this reusable workflow.
@@ -49,7 +49,7 @@ Do not auto-send or execute the fix prompt. The owner can forward it with the re
 You are a member of the LZX – QUICKFLOW QC team (CG (ChatGPT chatbot)/GE (Gemini chatbot)), independently testing the video below in live Remotion Studio. Inspect and report; do not edit production source.
 
 TARGET AND ACCESS
-[Current authorized workspace, active composition ID, Studio URL, integration owner, revision or unknown, exact resolution/FPS/frame count/duration.]
+[Shared working directory, video/task branch, active composition ID, Studio URL, current agent, revision or unknown, exact resolution/FPS/frame count/duration.]
 [Requested scope: full video or explicit ranges.]
 Studio timecode is MM:SS.frames at [actual FPS], not decimal seconds.
 Report browser, direct-audio, SRT and source access honestly. Do not stop picture review solely because source/SRT access is unavailable.
@@ -92,7 +92,7 @@ NEVER AUTO RENDER. Do not press Render, export media, edit source, create duplic
 LZX – QUICKFLOW | QC findings and requested production fixes
 
 TARGET
-[Authorized workspace, active composition ID/URL, episode title, actual specs/duration, revision if known and integration owner.]
+[Shared working directory, video/task branch, active composition ID/URL, episode title, actual specs/duration, revision if known and current agent.]
 [Concise engine/episode facts needed to understand and preserve the intended behavior.]
 
 REVIEW COVERAGE AND LIMITS
@@ -109,10 +109,10 @@ NEEDS VERIFICATION — NOT A CONFIRMED DEFECT
 [Specific suspicion, access/evidence missing and next check; or none.]
 
 PRODUCTION INSTRUCTIONS WHEN THE OWNER ASSIGNS THIS PROMPT
-Read AGENTS.md and applicable canonical rules in the authorized worktree. Confirm the active composition and whether the source still matches the reviewed revision. Inspect only the relevant scenes/direct dependencies first. If code changed, reproduce the finding before applying a stale recommendation.
+Read AGENTS.md and applicable canonical rules in the shared working directory on the assigned video/task branch. Confirm the active composition, verify no other agent is actively editing the checkout, and check whether the source still matches the reviewed revision. Inspect only the relevant scenes/direct dependencies first. If code changed, reproduce the finding before applying a stale recommendation.
 Fix the confirmed items assigned by the owner, starting with P0/P1. Treat proposed fixes as hypotheses; choose the smallest correct implementation. Do not silently expand optional suggestions into a redesign.
 Update the existing composition in place. Preserve unrelated work, identity, duration, narration, layout, intentional graphic text and separate SRT unless the assigned defect requires a scoped change. If narration/timing changes, update measured cues and SRT accordingly.
-Classify by impact using the shared ENGINE/EPISODE/AGENT workflow. Verify ENGINE candidates before promotion. Separate files/hunks and any authorized commits by scope; keep shared changes episode-independent and state integration order. Do not alter AGENT settings unless explicitly assigned.
+Classify changes using the canonical ENGINE/EPISODE/AGENT rules in AGENTS.md. Verify ENGINE candidates before changing shared behavior, keep shared code free of episode imports, and keep dependent engine and episode changes together on the working branch when they must ship together. In the handoff, state which shared behavior changed, which settings are specific to the episode, and what remains to be done. Approved engine changes go into main through the normal review workflow; an episode handoff does not authorize merging or pushing to main. Do not alter AGENT settings unless explicitly assigned.
 Run proportional existing non-exporting checks and inspect only affected Studio ranges. Report what changed, verification actually performed, remaining blockers and timestamps for owner/QC recheck. Do not initiate another QC loop automatically.
 
 NEVER AUTO RENDER. Do not render/export video, audio, stills or frames, create another composition, upload or publish. A QC report alone does not authorize production edits; act only when the owner assigns the fixes. End with RENDER EXECUTED: NO if accurate.

@@ -1,15 +1,15 @@
 /** Canonical QuickFlow Style 2 tokens. See docs/VISUAL_DNA.md. */
 export const palette = {
-  bg:'#101D32', text:'#FFFFFF', muted:'#D0E1F8',
-  pink:'#F58CFF', violet:'#B7A5FF', cyan:'#69E8FF',
-  amber:'#FFD477',
-  green:'#62F5B0', red:'#FF8CA6', neutral:'#DCEBFF',
-  front:'#5279AA', side:'#304D75', edge:'#9CBCE4', panel:'#294463',
+  bg:'#101D32', text:'#FFFFFF', muted:'#DCEBFF',
+  pink:'#FF6BFF', violet:'#C0AEFF', cyan:'#62F2FF',
+  amber:'#FFD97D',
+  green:'#62F5B0', red:'#FF8CA6', neutral:'#E4F0FF',
+  front:'#5B86BA', side:'#345582', edge:'#A8C8EE', panel:'#2B4A6E',
 } as const;
 /** Object materials are independent of green/red verification outcomes. */
 export type NodeRole = 'client'|'verifier'|'server';
 export type NodeMaterial = Readonly<{top:string;front:string;side:string;rim:string;inset:string;lit:string}>;
-export const baseMaterial:NodeMaterial = {top:'#AFD4FF',front:'#6C9BD1',side:'#3D689C',rim:'#ECF7FF',inset:'#213C5C',lit:'#C7E9FF'};
+export const baseMaterial:NodeMaterial = {top:'#273550',front:'#111C30',side:'#0B1321',rim:'#6B80A2',inset:'#090F1C',lit:'#B7D6FF'};
 /** Upper-left illumination; shadows fall down/right. Identity hues belong to episodes. */
 export const light = {
   direction:'upper-left', bevel:3, shadow:'#080F1B', castOpacity:0.5,
@@ -22,8 +22,8 @@ export const materialAt=(material:NodeMaterial,attention:number):NodeMaterial=>{
   const quiet=(1-Math.max(0,Math.min(1,attention)))*0.23;
   return {...material,top:mixColor(material.top,palette.bg,quiet),front:mixColor(material.front,palette.bg,quiet),side:mixColor(material.side,palette.bg,quiet*0.5),rim:mixColor(material.rim,palette.bg,quiet)};
 };
-export const diagramRules={idleOpacity:0.8,routeWidth:2.5,activeWidth:3,labelSize:25,branchGap:96,compactDepth:0.2} as const;
-export const typography = {family:'Arial, Helvetica, sans-serif', headline:64, node:30, compactNode:30, label:27, detail:23} as const;
+export const diagramRules={idleOpacity:0.95,routeWidth:3,activeWidth:3,labelSize:25,branchGap:96,compactDepth:0.1} as const;
+export const typography = {family:"'Chakra Petch', 'Segoe UI', Arial, sans-serif", headline:60, node:30, compactNode:30, label:27, detail:23} as const;
 export const iso = {dx:60,dy:-30} as const;
 export type Outcome = 'pending' | 'verified' | 'rejected';
 export const outcomeColor = (outcome:Outcome) => outcome==='verified'?palette.green:outcome==='rejected'?palette.red:palette.neutral;
@@ -32,7 +32,15 @@ export type Point = Readonly<{x:number;y:number}>;
 /** Default hierarchy shared by normal new-video scenes; identity colors remain episode data. */
 export const visualDefaults={
  nodeTreatment:'compact' as const, labelGap:40, labelCenterOffset:8,
- idleRoute:'#70849D', routeArrow:'#8BA1BB', activeRoute:'#5ADDED', packetLead:'#55E8F5',
- cardTop:'#344456',cardBottom:'#152536',cardText:'#ECF3FD',badge:'#1B3043',
- boundaryFill:'#202B40',boundaryStroke:'#64798F',boundaryWidth:1.25,
+ idleRoute:'#BFD6EE', routeArrow:'#D6EBFF', activeRoute:'#5CF4FF', packetLead:'#68FAFF',
+ cardTop:'#162844',cardBottom:'#0E1B31',cardText:'#F2F7FF',badge:'#18314A',
+ boundaryFill:'#243C60',boundaryStroke:'#7FA2CC',boundaryWidth:1.5,
 } as const;
+
+/** Reference-inspired polish expressed in QuickFlow brand colors, never semantic success green. */
+export const sceneDesign={
+ version:'quickflow-product-flow-2026-12', headlineSize:76, openingSize:80,
+ headingTracking:1.0, edge:'#4B6F99', cornerLight:'#2B5CE0',
+ titleFrom:'#FF3DF2',titleMid:'#A86BFF',titleTo:'#00EEFF',panelRadius:22,
+} as const;
+export const motionTiming={enterSeconds:0.6,staggerSeconds:0.12,focusSeconds:0.4,viewSeconds:0.8} as const;

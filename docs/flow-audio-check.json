@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "method": "Short live Studio audio signal check; no export or subjective listening claim",
+  "asset": "audio/engine/flow-travel.wav",
+  "rms": 0.1836298231066671,
+  "muted": false,
+  "loop": false,
+  "volume": 0.045,
+  "playbackRate": 1.2,
+  "frame": 42
+}
