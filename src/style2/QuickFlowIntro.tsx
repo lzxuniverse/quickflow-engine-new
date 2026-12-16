@@ -229,12 +229,6 @@ export const QuickFlowIntroView:React.FC<{frame:number}>=({frame})=>{
         </g>
       </g>
 
-      {/* Brief seam-flash sparks at exact snap-lock moment */}
-      {lockFlash>0.02&&<g opacity={lockFlash} filter={pulseFilter}>
-        <line x1="895" y1="305" x2="870" y2="415" stroke="#FFFFFF" strokeWidth="3.5" strokeLinecap="round"/>
-        <line x1="1025" y1="305" x2="1050" y2="415" stroke="#FFFFFF" strokeWidth="3.5" strokeLinecap="round"/>
-      </g>}
-
       <g data-intro-channel="true" opacity={titleT} transform={`translate(960 ${745+24*(1-titleT)}) scale(${1.32-0.32*titleT})`} style={{fontFamily:"'Orbitron', 'Chakra Petch', sans-serif"}}>
         <text data-engine-text-depth="true" x="2" y="6" textAnchor="middle" fill="#0B071C" fontSize="82" fontWeight="900" letterSpacing={4+18*(1-titleT)}>LZX - QUICKFLOW</text>
         <text data-engine-text-depth="true" x="1" y="3" textAnchor="middle" fill="#231654" fontSize="82" fontWeight="900" letterSpacing={4+18*(1-titleT)}>LZX - QUICKFLOW</text>
