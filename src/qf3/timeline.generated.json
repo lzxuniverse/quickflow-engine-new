@@ -1,0 +1,3505 @@
+{
+  "id": "qf3",
+  "title": "How MCP Lets AI Use Real Tools",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "durationInFrames": 25063,
+  "voice": "en-US-GuyNeural",
+  "chapters": [
+    {
+      "chapterId": "CH00",
+      "title": "Opening Hook",
+      "kind": "PROLOGUE",
+      "from": 0
+    },
+    {
+      "chapterId": "CH01",
+      "title": "The Missing Connection",
+      "kind": "PROLOGUE",
+      "from": 407
+    },
+    {
+      "chapterId": "CH02",
+      "title": "Step 1: Discover the Tool",
+      "kind": "MAIN",
+      "from": 3650
+    },
+    {
+      "chapterId": "CH03",
+      "title": "Step 2: Decide and Call the Tool",
+      "kind": "MAIN",
+      "from": 8015
+    },
+    {
+      "chapterId": "CH04",
+      "title": "Step 3: Return the Grounded Result",
+      "kind": "MAIN",
+      "from": 13846
+    },
+    {
+      "chapterId": "CH05",
+      "title": "When Things Go Wrong",
+      "kind": "MAIN",
+      "from": 17844
+    },
+    {
+      "chapterId": "CH06",
+      "title": "What MCP Really Does",
+      "kind": "EPILOGUE",
+      "from": 22136
+    },
+    {
+      "chapterId": "CH07",
+      "title": "End Screen",
+      "kind": "END_SCREEN",
+      "from": 24176
+    },
+    {
+      "chapterId": "thanks-for-watching",
+      "title": "Thanks for Watching",
+      "kind": "OUTRO_THANKS",
+      "from": 24446
+    },
+    {
+      "chapterId": "quickflowintro",
+      "title": "QuickFlow Intro",
+      "kind": "QUICKFLOW_INTRO",
+      "from": 24763
+    }
+  ],
+  "segments": [
+    {
+      "id": "CH00.S01",
+      "chapter": 0,
+      "chapterId": "CH00",
+      "kind": "PROLOGUE",
+      "from": 0,
+      "durationInFrames": 151,
+      "audioFrom": 12,
+      "audioDurationSeconds": 4.104,
+      "asset": "audio/qf3/CH00.S01.mp3",
+      "sha256": "35614180ec02aed7f3dfd3f297f71b3a07ff455e920803b88bea1443f7a13e32",
+      "cues": [
+        {
+          "index": 0,
+          "action": "reveal",
+          "source": "user",
+          "target": "host",
+          "startFrame": 15,
+          "endFrame": 109,
+          "details": "Show the question leaving the user and entering the chat."
+        }
+      ]
+    },
+    {
+      "id": "CH00.S02",
+      "chapter": 0,
+      "chapterId": "CH00",
+      "kind": "PROLOGUE",
+      "from": 151,
+      "durationInFrames": 123,
+      "audioFrom": 163,
+      "audioDurationSeconds": 3.168,
+      "asset": "audio/qf3/CH00.S02.mp3",
+      "sha256": "4f1ff5b6ed47c857ac6bd440a0cbac0445556ba370f5d3d35604e1e9a40f6a19",
+      "cues": [
+        {
+          "index": 0,
+          "action": "reveal",
+          "source": "model",
+          "target": "booking",
+          "startFrame": 15,
+          "endFrame": 81,
+          "details": "Show a dashed unknown link; do not show a result yet."
+        }
+      ]
+    },
+    {
+      "id": "CH00.S03",
+      "chapter": 0,
+      "chapterId": "CH00",
+      "kind": "PROLOGUE",
+      "from": 274,
+      "durationInFrames": 133,
+      "audioFrom": 286,
+      "audioDurationSeconds": 3.528,
+      "asset": "audio/qf3/CH00.S03.mp3",
+      "sha256": "e5cb1c63ea8d493d7aefe16b0bb67deaee493c7f91c9036881e8d412b6f6d064",
+      "cues": [
+        {
+          "index": 0,
+          "action": "reveal",
+          "source": "client",
+          "target": "server",
+          "startFrame": 15,
+          "endFrame": 92,
+          "details": "Reveal the client-server bridge and preview a violet return path."
+        }
+      ]
+    },
+    {
+      "id": "CH01.S01",
+      "chapter": 1,
+      "chapterId": "CH01",
+      "kind": "PROLOGUE",
+      "from": 407,
+      "durationInFrames": 393,
+      "audioFrom": 419,
+      "audioDurationSeconds": 12.168,
+      "asset": "audio/qf3/CH01.S01.mp3",
+      "sha256": "ba92fa5ebea7182217088a5607d83be0d3ecfeda140745a4856db78b61b02428",
+      "cues": [
+        {
+          "index": 0,
+          "action": "reveal",
+          "source": "client",
+          "target": "server",
+          "startFrame": 15,
+          "endFrame": 136,
+          "details": "Connect client and server; highlight booking as separate data source."
+        },
+        {
+          "index": 1,
+          "action": "emphasize",
+          "source": "client",
+          "target": "server",
+          "startFrame": 162,
+          "endFrame": 239,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: The hotel system supplies the actual answer. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 2,
+          "action": "emphasize",
+          "source": "client",
+          "target": "server",
+          "startFrame": 265,
+          "endFrame": 351,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: M C P stands for Model Context Protocol. Keep unrelated actors dim; do not introduce a new result."
+        }
+      ]
+    },
+    {
+      "id": "CH01.S02",
+      "chapter": 1,
+      "chapterId": "CH01",
+      "kind": "PROLOGUE",
+      "from": 800,
+      "durationInFrames": 745,
+      "audioFrom": 812,
+      "audioDurationSeconds": 23.928,
+      "asset": "audio/qf3/CH01.S02.mp3",
+      "sha256": "b2e9091314436beec54c33f046c252bd0c342981442d5f37629717e1f4207286",
+      "cues": [
+        {
+          "index": 0,
+          "action": "reveal",
+          "source": "model",
+          "target": "booking",
+          "startFrame": 15,
+          "endFrame": 106,
+          "details": "Show a new reservation appearing only inside the booking system; model remains marked unknown."
+        },
+        {
+          "index": 1,
+          "action": "emphasize",
+          "source": "model",
+          "target": "booking",
+          "startFrame": 132,
+          "endFrame": 289,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: A language model might know what a hotel is, and it might understand exactly what you mean by a weekend. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 2,
+          "action": "emphasize",
+          "source": "model",
+          "target": "booking",
+          "startFrame": 315,
+          "endFrame": 415,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: Neither ability tells it whether that new reservation exists. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 3,
+          "action": "emphasize",
+          "source": "model",
+          "target": "booking",
+          "startFrame": 441,
+          "endFrame": 583,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: The information is private to the hotel system unless the application has a way to retrieve it. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 4,
+          "action": "emphasize",
+          "source": "model",
+          "target": "booking",
+          "startFrame": 609,
+          "endFrame": 703,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: A fluent sentence alone is not evidence that a check happened. Keep unrelated actors dim; do not introduce a new result."
+        }
+      ]
+    },
+    {
+      "id": "CH01.S03",
+      "chapter": 1,
+      "chapterId": "CH01",
+      "kind": "PROLOGUE",
+      "from": 1545,
+      "durationInFrames": 715,
+      "audioFrom": 1557,
+      "audioDurationSeconds": 22.92,
+      "asset": "audio/qf3/CH01.S03.mp3",
+      "sha256": "cd502f7019dacc96bc71b60fba59db50a858fb8af1ec49c28c27e5160b0f933c",
+      "cues": [
+        {
+          "index": 0,
+          "action": "reveal",
+          "source": "user",
+          "target": "host",
+          "startFrame": 15,
+          "endFrame": 81,
+          "details": "Reveal host boundary, with model as logically coordinated component."
+        },
+        {
+          "index": 1,
+          "action": "emphasize",
+          "source": "user",
+          "target": "host",
+          "startFrame": 108,
+          "endFrame": 224,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: Next comes the application, the chat interface and the software behind it. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 2,
+          "action": "emphasize",
+          "source": "user",
+          "target": "host",
+          "startFrame": 251,
+          "endFrame": 309,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: We call this application the host. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 3,
+          "action": "emphasize",
+          "source": "user",
+          "target": "host",
+          "startFrame": 335,
+          "endFrame": 446,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: It coordinates the model and manages the connection to external tools. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 4,
+          "action": "emphasize",
+          "source": "user",
+          "target": "host",
+          "startFrame": 472,
+          "endFrame": 673,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: The model may run elsewhere, so the box around it in our diagram represents coordination, not necessarily the same computer. Keep unrelated actors dim; do not introduce a new result."
+        }
+      ]
+    },
+    {
+      "id": "CH01.S04",
+      "chapter": 1,
+      "chapterId": "CH01",
+      "kind": "PROLOGUE",
+      "from": 2260,
+      "durationInFrames": 758,
+      "audioFrom": 2272,
+      "audioDurationSeconds": 24.36,
+      "asset": "audio/qf3/CH01.S04.mp3",
+      "sha256": "eb9848e3f8e5d1129026b683eb5ff5d0ee1ced41fedc2d636a64d7fe9361d0b1",
+      "cues": [
+        {
+          "index": 0,
+          "action": "reveal",
+          "source": "client",
+          "target": "server",
+          "startFrame": 15,
+          "endFrame": 123,
+          "details": "Reveal client and server, then separate backend link; label only client-server link MCP."
+        },
+        {
+          "index": 1,
+          "action": "emphasize",
+          "source": "client",
+          "target": "server",
+          "startFrame": 149,
+          "endFrame": 288,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: Across the connection is the M C P server, which offers specific capabilities. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 2,
+          "action": "emphasize",
+          "source": "client",
+          "target": "server",
+          "startFrame": 314,
+          "endFrame": 431,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: Behind the server is the booking system, where room records are maintained. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 3,
+          "action": "emphasize",
+          "source": "client",
+          "target": "server",
+          "startFrame": 458,
+          "endFrame": 547,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: The server needs an actual integration with that system. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 4,
+          "action": "emphasize",
+          "source": "client",
+          "target": "server",
+          "startFrame": 573,
+          "endFrame": 716,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: M C P does not create that integration or grant access to private records by itself. Keep unrelated actors dim; do not introduce a new result."
+        }
+      ]
+    },
+    {
+      "id": "CH01.S05",
+      "chapter": 1,
+      "chapterId": "CH01",
+      "kind": "PROLOGUE",
+      "from": 3018,
+      "durationInFrames": 632,
+      "audioFrom": 3030,
+      "audioDurationSeconds": 20.136,
+      "asset": "audio/qf3/CH01.S05.mp3",
+      "sha256": "299f3e73186f356f24cf583619164bc4a789fd73e6ab37b7c85969874976529a",
+      "cues": [
+        {
+          "index": 0,
+          "action": "reveal",
+          "source": "host",
+          "target": "booking",
+          "startFrame": 15,
+          "endFrame": 160,
+          "details": "Show authorized read-only indicator and date strip Dec 18–20, 2026; persistent simulation label."
+        },
+        {
+          "index": 1,
+          "action": "emphasize",
+          "source": "host",
+          "target": "booking",
+          "startFrame": 186,
+          "endFrame": 364,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: The guest wants to check a stay from Friday, December eighteenth, to Sunday, December twentieth, twenty twenty six. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 2,
+          "action": "emphasize",
+          "source": "host",
+          "target": "booking",
+          "startFrame": 389,
+          "endFrame": 482,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: All records and tool definitions you see are simulated. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 3,
+          "action": "emphasize",
+          "source": "host",
+          "target": "booking",
+          "startFrame": 509,
+          "endFrame": 590,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: We will follow the same room and dates all the way through. Keep unrelated actors dim; do not introduce a new result."
+        }
+      ]
+    },
+    {
+      "id": "CH02.S01",
+      "chapter": 2,
+      "chapterId": "CH02",
+      "kind": "MAIN",
+      "from": 3650,
+      "durationInFrames": 736,
+      "audioFrom": 3662,
+      "audioDurationSeconds": 23.616,
+      "asset": "audio/qf3/CH02.S01.mp3",
+      "sha256": "184c8ad0e325f60549a07f18b4d4698cce3af6dfec778d5459e837cfbdf12b0b",
+      "cues": [
+        {
+          "index": 0,
+          "action": "reveal",
+          "source": "client",
+          "target": "server",
+          "startFrame": 15,
+          "endFrame": 167,
+          "details": "Send cyan menu request; reveal tool cards, not room data."
+        },
+        {
+          "index": 1,
+          "action": "emphasize",
+          "source": "client",
+          "target": "server",
+          "startFrame": 193,
+          "endFrame": 271,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: Think of opening a menu before placing an order. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 2,
+          "action": "emphasize",
+          "source": "client",
+          "target": "server",
+          "startFrame": 297,
+          "endFrame": 442,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: The menu tells you what you can request, not whether the kitchen has already prepared your meal. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 3,
+          "action": "emphasize",
+          "source": "client",
+          "target": "server",
+          "startFrame": 468,
+          "endFrame": 577,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: In our case, the menu describes operations, not hotel rooms. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 4,
+          "action": "emphasize",
+          "source": "client",
+          "target": "server",
+          "startFrame": 603,
+          "endFrame": 694,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: It might include several tools, but we will focus on one. Keep unrelated actors dim; do not introduce a new result."
+        }
+      ]
+    },
+    {
+      "id": "CH02.S02",
+      "chapter": 2,
+      "chapterId": "CH02",
+      "kind": "MAIN",
+      "from": 4386,
+      "durationInFrames": 761,
+      "audioFrom": 4398,
+      "audioDurationSeconds": 24.456,
+      "asset": "audio/qf3/CH02.S02.mp3",
+      "sha256": "11a13c69a5c1f53766a95530e899e84d5965adcc4ff10d7d5ee0d754bca35a4a",
+      "cues": [
+        {
+          "index": 0,
+          "action": "reveal",
+          "source": "client",
+          "target": "server",
+          "startFrame": 15,
+          "endFrame": 85,
+          "details": "Move request to server then violet list response to client; show cached list as optional inset."
+        },
+        {
+          "index": 1,
+          "action": "emphasize",
+          "source": "client",
+          "target": "server",
+          "startFrame": 111,
+          "endFrame": 217,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: That is the actual M C P method name, shown on the connection. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 2,
+          "action": "emphasize",
+          "source": "client",
+          "target": "server",
+          "startFrame": 243,
+          "endFrame": 335,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: The server replies with the tools available to that client. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 3,
+          "action": "emphasize",
+          "source": "client",
+          "target": "server",
+          "startFrame": 361,
+          "endFrame": 509,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: In this example the application already knows which server to contact and that it supports tools. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 4,
+          "action": "emphasize",
+          "source": "client",
+          "target": "server",
+          "startFrame": 535,
+          "endFrame": 719,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: A client can also reuse a valid cached list, so discovery does not necessarily happen again for every question. Keep unrelated actors dim; do not introduce a new result."
+        }
+      ]
+    },
+    {
+      "id": "CH02.S03",
+      "chapter": 2,
+      "chapterId": "CH02",
+      "kind": "MAIN",
+      "from": 5147,
+      "durationInFrames": 796,
+      "audioFrom": 5159,
+      "audioDurationSeconds": 25.632,
+      "asset": "audio/qf3/CH02.S03.mp3",
+      "sha256": "8b9c487fbf909499732475aa62a3951648d3bf5d0ad7a3f03758716be6a3fc98",
+      "cues": [
+        {
+          "index": 0,
+          "action": "reveal",
+          "source": "server",
+          "target": "model",
+          "startFrame": 15,
+          "endFrame": 47,
+          "details": "Expand definition card and move copy through client and host to model; keep room status unknown."
+        },
+        {
+          "index": 1,
+          "action": "emphasize",
+          "source": "server",
+          "target": "model",
+          "startFrame": 72,
+          "endFrame": 128,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: Its name is check availability. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 2,
+          "action": "emphasize",
+          "source": "server",
+          "target": "model",
+          "startFrame": 155,
+          "endFrame": 290,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: Its description says that it checks whether a specific room is available for a given stay. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 3,
+          "action": "emphasize",
+          "source": "server",
+          "target": "model",
+          "startFrame": 316,
+          "endFrame": 405,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: Notice the difference between this description and an answer. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 4,
+          "action": "emphasize",
+          "source": "server",
+          "target": "model",
+          "startFrame": 431,
+          "endFrame": 508,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: The description explains what the operation does. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 5,
+          "action": "emphasize",
+          "source": "server",
+          "target": "model",
+          "startFrame": 534,
+          "endFrame": 601,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: It does not say whether any room is free. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 6,
+          "action": "emphasize",
+          "source": "server",
+          "target": "model",
+          "startFrame": 627,
+          "endFrame": 754,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: The application can present this definition to the model as an available action. Keep unrelated actors dim; do not introduce a new result."
+        }
+      ]
+    },
+    {
+      "id": "CH02.S04",
+      "chapter": 2,
+      "chapterId": "CH02",
+      "kind": "MAIN",
+      "from": 5943,
+      "durationInFrames": 747,
+      "audioFrom": 5955,
+      "audioDurationSeconds": 23.976,
+      "asset": "audio/qf3/CH02.S04.mp3",
+      "sha256": "bfd43977ec0c24a56e8fcd5e93377dbd6586f549bf0a37413351efb4d3fd867f",
+      "cues": [
+        {
+          "index": 0,
+          "action": "reveal",
+          "source": "server",
+          "target": "model",
+          "startFrame": 15,
+          "endFrame": 96,
+          "details": "Reveal three required field slots room_number, check_in, check_out; mark string types."
+        },
+        {
+          "index": 1,
+          "action": "emphasize",
+          "source": "server",
+          "target": "model",
+          "startFrame": 122,
+          "endFrame": 237,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: A schema is a description of the shape of the information a tool expects. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 2,
+          "action": "emphasize",
+          "source": "server",
+          "target": "model",
+          "startFrame": 263,
+          "endFrame": 385,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: Our example requires three fields: room number, check in, and check out. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 3,
+          "action": "emphasize",
+          "source": "server",
+          "target": "model",
+          "startFrame": 411,
+          "endFrame": 440,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: Each is text. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 4,
+          "action": "emphasize",
+          "source": "server",
+          "target": "model",
+          "startFrame": 466,
+          "endFrame": 549,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: The dates use year, month, and day in that order. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 5,
+          "action": "emphasize",
+          "source": "server",
+          "target": "model",
+          "startFrame": 575,
+          "endFrame": 705,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: The room number is text because a hotel could also use a label such as four oh two A. Keep unrelated actors dim; do not introduce a new result."
+        }
+      ]
+    },
+    {
+      "id": "CH02.S05",
+      "chapter": 2,
+      "chapterId": "CH02",
+      "kind": "MAIN",
+      "from": 6690,
+      "durationInFrames": 742,
+      "audioFrom": 6702,
+      "audioDurationSeconds": 23.808,
+      "asset": "audio/qf3/CH02.S05.mp3",
+      "sha256": "2fd2e401604776b3bae818caa2a61fcf2e4f7c111003c8fe5990df05ca1d5ba2",
+      "cues": [
+        {
+          "index": 0,
+          "action": "reveal",
+          "source": "model",
+          "target": "booking",
+          "startFrame": 15,
+          "endFrame": 167,
+          "details": "Show Friday and Saturday occupancy cells; then highlight three schema slots, not a result."
+        },
+        {
+          "index": 1,
+          "action": "emphasize",
+          "source": "model",
+          "target": "booking",
+          "startFrame": 194,
+          "endFrame": 273,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: A room number alone cannot describe the whole stay. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 2,
+          "action": "emphasize",
+          "source": "model",
+          "target": "booking",
+          "startFrame": 299,
+          "endFrame": 417,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: The schema gives the application and model a common description of the inputs. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 3,
+          "action": "emphasize",
+          "source": "model",
+          "target": "booking",
+          "startFrame": 443,
+          "endFrame": 699,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: It reduces the need for a custom discovery format for every tool, but someone still has to implement the hotel integration and adapt the definition to the model interface. Keep unrelated actors dim; do not introduce a new result."
+        }
+      ]
+    },
+    {
+      "id": "CH02.S06",
+      "chapter": 2,
+      "chapterId": "CH02",
+      "kind": "MAIN",
+      "from": 7432,
+      "durationInFrames": 583,
+      "audioFrom": 7444,
+      "audioDurationSeconds": 18.528,
+      "asset": "audio/qf3/CH02.S06.mp3",
+      "sha256": "46e2d1a8368e52e5784b9dc37280a6abefd0049cecc35669399428bb7d0b955a",
+      "cues": [
+        {
+          "index": 0,
+          "action": "reveal",
+          "source": "model",
+          "target": "client",
+          "startFrame": 15,
+          "endFrame": 94,
+          "details": "Keep definition card and empty slots; backend remains unknown."
+        },
+        {
+          "index": 1,
+          "action": "emphasize",
+          "source": "model",
+          "target": "client",
+          "startFrame": 120,
+          "endFrame": 224,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: The application has learned how to ask a question of the hotel system. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 2,
+          "action": "emphasize",
+          "source": "model",
+          "target": "client",
+          "startFrame": 250,
+          "endFrame": 299,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: It has not learned the answer. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 3,
+          "action": "emphasize",
+          "source": "model",
+          "target": "client",
+          "startFrame": 325,
+          "endFrame": 541,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: Keep the tool definition on screen as we move to the next step, because those empty fields are about to become the arguments for a real request. Keep unrelated actors dim; do not introduce a new result."
+        }
+      ]
+    },
+    {
+      "id": "CH03.S01",
+      "chapter": 3,
+      "chapterId": "CH03",
+      "kind": "MAIN",
+      "from": 8015,
+      "durationInFrames": 825,
+      "audioFrom": 8027,
+      "audioDurationSeconds": 26.592,
+      "asset": "audio/qf3/CH03.S01.mp3",
+      "sha256": "1006cfa4f571b78288f1471da3496ae5695503dd6abbd2455fc763842e290990",
+      "cues": [
+        {
+          "index": 0,
+          "action": "reveal",
+          "source": "host",
+          "target": "model",
+          "startFrame": 15,
+          "endFrame": 69,
+          "details": "Show question and definition converging at model; highlight selected tool."
+        },
+        {
+          "index": 1,
+          "action": "emphasize",
+          "source": "host",
+          "target": "model",
+          "startFrame": 95,
+          "endFrame": 226,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: The model receives the question and the available tool definition from the application. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 2,
+          "action": "emphasize",
+          "source": "host",
+          "target": "model",
+          "startFrame": 252,
+          "endFrame": 391,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: In this workflow, the model identifies check availability as the appropriate action. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 3,
+          "action": "emphasize",
+          "source": "host",
+          "target": "model",
+          "startFrame": 417,
+          "endFrame": 542,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: That choice belongs to the model and application, not to the M C P protocol. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 4,
+          "action": "emphasize",
+          "source": "host",
+          "target": "model",
+          "startFrame": 569,
+          "endFrame": 648,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: Other applications can select tools differently. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 5,
+          "action": "emphasize",
+          "source": "host",
+          "target": "model",
+          "startFrame": 675,
+          "endFrame": 784,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: M C P does not prescribe a particular decision algorithm. Keep unrelated actors dim; do not introduce a new result."
+        }
+      ]
+    },
+    {
+      "id": "CH03.S02",
+      "chapter": 3,
+      "chapterId": "CH03",
+      "kind": "MAIN",
+      "from": 8840,
+      "durationInFrames": 675,
+      "audioFrom": 8852,
+      "audioDurationSeconds": 21.6,
+      "asset": "audio/qf3/CH03.S02.mp3",
+      "sha256": "2272bba6e61a65524961c3030b58fd64848472d76cee4198e2cc66fec7f3fa16",
+      "cues": [
+        {
+          "index": 0,
+          "action": "reveal",
+          "source": "host",
+          "target": "user",
+          "startFrame": 15,
+          "endFrame": 87,
+          "details": "Show clarification and confirmation; fill room_number 402, check_in 2026-12-18, check_out 2026-12-20."
+        },
+        {
+          "index": 1,
+          "action": "emphasize",
+          "source": "host",
+          "target": "user",
+          "startFrame": 113,
+          "endFrame": 250,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: In our example the application confirms the intended dates with the guest before proceeding. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 2,
+          "action": "emphasize",
+          "source": "host",
+          "target": "user",
+          "startFrame": 276,
+          "endFrame": 374,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: The guest confirms Friday the eighteenth through Sunday the twentieth. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 3,
+          "action": "emphasize",
+          "source": "host",
+          "target": "user",
+          "startFrame": 400,
+          "endFrame": 522,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: The model can now propose the room number and both dates as structured arguments. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 4,
+          "action": "emphasize",
+          "source": "host",
+          "target": "user",
+          "startFrame": 548,
+          "endFrame": 634,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: These are the values that fill the slots we saw earlier. Keep unrelated actors dim; do not introduce a new result."
+        }
+      ]
+    },
+    {
+      "id": "CH03.S03",
+      "chapter": 3,
+      "chapterId": "CH03",
+      "kind": "MAIN",
+      "from": 9515,
+      "durationInFrames": 759,
+      "audioFrom": 9527,
+      "audioDurationSeconds": 24.384,
+      "asset": "audio/qf3/CH03.S03.mp3",
+      "sha256": "a377d12423d6e4ab0f6a27e5efdc1c99227f125052acf0538652a82ec38a692f",
+      "cues": [
+        {
+          "index": 0,
+          "action": "reveal",
+          "source": "model",
+          "target": "host",
+          "startFrame": 15,
+          "endFrame": 110,
+          "details": "Show proposed call at host permission gate; pass only after consent; no write arrow."
+        },
+        {
+          "index": 1,
+          "action": "emphasize",
+          "source": "model",
+          "target": "host",
+          "startFrame": 136,
+          "endFrame": 238,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: This example assumes the guest has authorized the read only check. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 2,
+          "action": "emphasize",
+          "source": "model",
+          "target": "host",
+          "startFrame": 264,
+          "endFrame": 369,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: A tool being listed does not mean every possible use is permitted. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 3,
+          "action": "emphasize",
+          "source": "model",
+          "target": "host",
+          "startFrame": 395,
+          "endFrame": 560,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: The host is responsible for coordinating permissions, and the server must enforce its own access rules. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 4,
+          "action": "emphasize",
+          "source": "model",
+          "target": "host",
+          "startFrame": 586,
+          "endFrame": 717,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: We are checking availability, not making a reservation or changing a room record. Keep unrelated actors dim; do not introduce a new result."
+        }
+      ]
+    },
+    {
+      "id": "CH03.S04",
+      "chapter": 3,
+      "chapterId": "CH03",
+      "kind": "MAIN",
+      "from": 10274,
+      "durationInFrames": 823,
+      "audioFrom": 10286,
+      "audioDurationSeconds": 26.52,
+      "asset": "audio/qf3/CH03.S04.mp3",
+      "sha256": "c1d4b287a44287fd4e86c8e921e21dd1e90314f9162ccb4a701e03e7844b023c",
+      "cues": [
+        {
+          "index": 0,
+          "action": "reveal",
+          "source": "client",
+          "target": "server",
+          "startFrame": 15,
+          "endFrame": 111,
+          "details": "Send cyan packet with name and arguments along MCP link only; label payload excerpt."
+        },
+        {
+          "index": 1,
+          "action": "emphasize",
+          "source": "client",
+          "target": "server",
+          "startFrame": 137,
+          "endFrame": 225,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: The client sends the method named tools call to the server. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 2,
+          "action": "emphasize",
+          "source": "client",
+          "target": "server",
+          "startFrame": 251,
+          "endFrame": 368,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: The message identifies check availability and includes the three arguments. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 3,
+          "action": "emphasize",
+          "source": "client",
+          "target": "server",
+          "startFrame": 393,
+          "endFrame": 473,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: Notice where the standardized protocol begins. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 4,
+          "action": "emphasize",
+          "source": "client",
+          "target": "server",
+          "startFrame": 499,
+          "endFrame": 611,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: It is the link between the M C P client and the M C P server. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 5,
+          "action": "emphasize",
+          "source": "client",
+          "target": "server",
+          "startFrame": 638,
+          "endFrame": 782,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: The model interface on one side and the hotel integration on the other may use different formats. Keep unrelated actors dim; do not introduce a new result."
+        }
+      ]
+    },
+    {
+      "id": "CH03.S05",
+      "chapter": 3,
+      "chapterId": "CH03",
+      "kind": "MAIN",
+      "from": 11097,
+      "durationInFrames": 673,
+      "audioFrom": 11109,
+      "audioDurationSeconds": 21.504,
+      "asset": "audio/qf3/CH03.S05.mp3",
+      "sha256": "a511a1b1afeab3c21ded9b39afef07c63740ab9bcfc4ea6f6ec81cfc38d95beb",
+      "cues": [
+        {
+          "index": 0,
+          "action": "reveal",
+          "source": "client",
+          "target": "server",
+          "startFrame": 15,
+          "endFrame": 194,
+          "details": "Attach ID 2 to packet; show small Payload excerpt label; do not depict full wire JSON."
+        },
+        {
+          "index": 1,
+          "action": "emphasize",
+          "source": "client",
+          "target": "server",
+          "startFrame": 220,
+          "endFrame": 292,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: We will show request number two for this call. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 2,
+          "action": "emphasize",
+          "source": "client",
+          "target": "server",
+          "startFrame": 318,
+          "endFrame": 477,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: Real protocol messages carry additional information, which we omit from our diagrams for clarity. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 3,
+          "action": "emphasize",
+          "source": "client",
+          "target": "server",
+          "startFrame": 503,
+          "endFrame": 631,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: The important part here is that both ends agree on the meaning of the method and its fields. Keep unrelated actors dim; do not introduce a new result."
+        }
+      ]
+    },
+    {
+      "id": "CH03.S06",
+      "chapter": 3,
+      "chapterId": "CH03",
+      "kind": "MAIN",
+      "from": 11770,
+      "durationInFrames": 730,
+      "audioFrom": 11782,
+      "audioDurationSeconds": 23.424,
+      "asset": "audio/qf3/CH03.S06.mp3",
+      "sha256": "ab180453057e76a98bffd78e8ee0c6e45162ff3ee32525ed23e14c2eb4a2981a",
+      "cues": [
+        {
+          "index": 0,
+          "action": "reveal",
+          "source": "server",
+          "target": "server",
+          "startFrame": 15,
+          "endFrame": 136,
+          "details": "Show validation gate checking dates and access; valid packet passes."
+        },
+        {
+          "index": 1,
+          "action": "emphasize",
+          "source": "server",
+          "target": "server",
+          "startFrame": 162,
+          "endFrame": 233,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: It validates the inputs before using them. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 2,
+          "action": "emphasize",
+          "source": "server",
+          "target": "server",
+          "startFrame": 259,
+          "endFrame": 374,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: A correctly shaped date is not enough if the departure comes before the arrival. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 3,
+          "action": "emphasize",
+          "source": "server",
+          "target": "server",
+          "startFrame": 400,
+          "endFrame": 522,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: The server also checks whether the caller is allowed to access the requested data. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 4,
+          "action": "emphasize",
+          "source": "server",
+          "target": "server",
+          "startFrame": 549,
+          "endFrame": 689,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: These checks belong to the actual implementation, not to the model guessing what is safe. Keep unrelated actors dim; do not introduce a new result."
+        }
+      ]
+    },
+    {
+      "id": "CH03.S07",
+      "chapter": 3,
+      "chapterId": "CH03",
+      "kind": "MAIN",
+      "from": 12500,
+      "durationInFrames": 692,
+      "audioFrom": 12512,
+      "audioDurationSeconds": 22.152,
+      "asset": "audio/qf3/CH03.S07.mp3",
+      "sha256": "2f03fe51aa7b5a46fd4f6ad094401b8d75b329892d6d540c92e94e54fa752e5c",
+      "cues": [
+        {
+          "index": 0,
+          "action": "reveal",
+          "source": "server",
+          "target": "booking",
+          "startFrame": 15,
+          "endFrame": 155,
+          "details": "Send backend query on separate link; illuminate Fri and Sat free, Sunday checkout."
+        },
+        {
+          "index": 1,
+          "action": "emphasize",
+          "source": "server",
+          "target": "booking",
+          "startFrame": 181,
+          "endFrame": 302,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: It asks about room four oh two for the two nights beginning on Friday and Saturday. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 2,
+          "action": "emphasize",
+          "source": "server",
+          "target": "booking",
+          "startFrame": 329,
+          "endFrame": 404,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: Sunday is the checkout date, not a third night. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 3,
+          "action": "emphasize",
+          "source": "server",
+          "target": "booking",
+          "startFrame": 430,
+          "endFrame": 562,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: In our simulated hotel, the booking system checks its records for both nights. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 4,
+          "action": "emphasize",
+          "source": "server",
+          "target": "booking",
+          "startFrame": 588,
+          "endFrame": 650,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: Both are free at the moment of this check. Keep unrelated actors dim; do not introduce a new result."
+        }
+      ]
+    },
+    {
+      "id": "CH03.S08",
+      "chapter": 3,
+      "chapterId": "CH03",
+      "kind": "MAIN",
+      "from": 13192,
+      "durationInFrames": 654,
+      "audioFrom": 13204,
+      "audioDurationSeconds": 20.88,
+      "asset": "audio/qf3/CH03.S08.mp3",
+      "sha256": "98dbab2e34755a61a4f0b2b4d956dd5772d4b7a8482d64717e431c1584c6058e",
+      "cues": [
+        {
+          "index": 0,
+          "action": "reveal",
+          "source": "booking",
+          "target": "server",
+          "startFrame": 15,
+          "endFrame": 140,
+          "details": "Reveal available true originating at booking; return to server; no reservation created."
+        },
+        {
+          "index": 1,
+          "action": "emphasize",
+          "source": "booking",
+          "target": "server",
+          "startFrame": 167,
+          "endFrame": 274,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: The model did not invent it, and the protocol did not calculate it. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 2,
+          "action": "emphasize",
+          "source": "booking",
+          "target": "server",
+          "startFrame": 300,
+          "endFrame": 362,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: The hotel system performed the check. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 3,
+          "action": "emphasize",
+          "source": "booking",
+          "target": "server",
+          "startFrame": 388,
+          "endFrame": 504,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: The server has obtained a result that can now travel back to the application. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 4,
+          "action": "emphasize",
+          "source": "booking",
+          "target": "server",
+          "startFrame": 530,
+          "endFrame": 613,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: A later reservation could still change that result. Keep unrelated actors dim; do not introduce a new result."
+        }
+      ]
+    },
+    {
+      "id": "CH04.S01",
+      "chapter": 4,
+      "chapterId": "CH04",
+      "kind": "MAIN",
+      "from": 13846,
+      "durationInFrames": 746,
+      "audioFrom": 13858,
+      "audioDurationSeconds": 23.952,
+      "asset": "audio/qf3/CH04.S01.mp3",
+      "sha256": "5669bdfbb22cd2344e9ebf77177b47ee9fe6a96063589b384cd2743ed3b84fe8",
+      "cues": [
+        {
+          "index": 0,
+          "action": "reveal",
+          "source": "booking",
+          "target": "server",
+          "startFrame": 15,
+          "endFrame": 117,
+          "details": "Transform backend record into result card with room and dates; retain source provenance."
+        },
+        {
+          "index": 1,
+          "action": "emphasize",
+          "source": "booking",
+          "target": "server",
+          "startFrame": 143,
+          "endFrame": 266,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: Our example reports that room four oh two is available for the requested stay. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 2,
+          "action": "emphasize",
+          "source": "booking",
+          "target": "server",
+          "startFrame": 292,
+          "endFrame": 407,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: The server packages that information into an M C P tool result. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 3,
+          "action": "emphasize",
+          "source": "booking",
+          "target": "server",
+          "startFrame": 434,
+          "endFrame": 519,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: It can include readable content and structured data. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 4,
+          "action": "emphasize",
+          "source": "booking",
+          "target": "server",
+          "startFrame": 545,
+          "endFrame": 705,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: Here we use a structured field named available with the value true, alongside the room number and dates. Keep unrelated actors dim; do not introduce a new result."
+        }
+      ]
+    },
+    {
+      "id": "CH04.S02",
+      "chapter": 4,
+      "chapterId": "CH04",
+      "kind": "MAIN",
+      "from": 14592,
+      "durationInFrames": 714,
+      "audioFrom": 14604,
+      "audioDurationSeconds": 22.896,
+      "asset": "audio/qf3/CH04.S02.mp3",
+      "sha256": "8dfa6c9f8b4ec613d07a55835f26fc1349e8047e84e688e4524669e947a474c7",
+      "cues": [
+        {
+          "index": 0,
+          "action": "reveal",
+          "source": "server",
+          "target": "client",
+          "startFrame": 15,
+          "endFrame": 150,
+          "details": "Return violet packet ID 2; match pending call; show isError false separately."
+        },
+        {
+          "index": 1,
+          "action": "emphasize",
+          "source": "server",
+          "target": "client",
+          "startFrame": 176,
+          "endFrame": 278,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: It carries the identifier of the original call, number two. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 2,
+          "action": "emphasize",
+          "source": "server",
+          "target": "client",
+          "startFrame": 305,
+          "endFrame": 386,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: The client can associate it with the pending request. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 3,
+          "action": "emphasize",
+          "source": "server",
+          "target": "client",
+          "startFrame": 413,
+          "endFrame": 532,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: The result also indicates that the tool did not report an execution error. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 4,
+          "action": "emphasize",
+          "source": "server",
+          "target": "client",
+          "startFrame": 558,
+          "endFrame": 672,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: That is a different fact from the availability value inside the result. Keep unrelated actors dim; do not introduce a new result."
+        }
+      ]
+    },
+    {
+      "id": "CH04.S03",
+      "chapter": 4,
+      "chapterId": "CH04",
+      "kind": "MAIN",
+      "from": 15306,
+      "durationInFrames": 627,
+      "audioFrom": 15318,
+      "audioDurationSeconds": 19.968,
+      "asset": "audio/qf3/CH04.S03.mp3",
+      "sha256": "675d5a3660457c54cf48b50dbc8ef938f64f1591677c1cf5cbfc0f9cd2459797",
+      "cues": [
+        {
+          "index": 0,
+          "action": "reveal",
+          "source": "client",
+          "target": "model",
+          "startFrame": 15,
+          "endFrame": 152,
+          "details": "Route through host validation to model; show result card alongside original question."
+        },
+        {
+          "index": 1,
+          "action": "emphasize",
+          "source": "client",
+          "target": "model",
+          "startFrame": 178,
+          "endFrame": 270,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: The exact way it does that depends on the model interface. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 2,
+          "action": "emphasize",
+          "source": "client",
+          "target": "model",
+          "startFrame": 296,
+          "endFrame": 461,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: The model now has something it did not have at the start: a result from the hotel system for the requested dates. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 3,
+          "action": "emphasize",
+          "source": "client",
+          "target": "model",
+          "startFrame": 486,
+          "endFrame": 584,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: The application should check the returned data before relying on it. Keep unrelated actors dim; do not introduce a new result."
+        }
+      ]
+    },
+    {
+      "id": "CH04.S04",
+      "chapter": 4,
+      "chapterId": "CH04",
+      "kind": "MAIN",
+      "from": 15933,
+      "durationInFrames": 642,
+      "audioFrom": 15945,
+      "audioDurationSeconds": 20.496,
+      "asset": "audio/qf3/CH04.S04.mp3",
+      "sha256": "69b2896330a163956d1de6b7a39405afd3177e1999a7405e09628212f141c56a",
+      "cues": [
+        {
+          "index": 0,
+          "action": "reveal",
+          "source": "model",
+          "target": "user",
+          "startFrame": 15,
+          "endFrame": 86,
+          "details": "Reveal final chat reply via host; retain source and dates; show Not reserved."
+        },
+        {
+          "index": 1,
+          "action": "emphasize",
+          "source": "model",
+          "target": "user",
+          "startFrame": 112,
+          "endFrame": 307,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: Room four oh two is available for December eighteenth through December twentieth, according to the hotel system at the time of the check. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 2,
+          "action": "emphasize",
+          "source": "model",
+          "target": "user",
+          "startFrame": 333,
+          "endFrame": 397,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: Notice that the reply includes the dates. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 3,
+          "action": "emphasize",
+          "source": "model",
+          "target": "user",
+          "startFrame": 423,
+          "endFrame": 498,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: It does not claim that the room has been reserved. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 4,
+          "action": "emphasize",
+          "source": "model",
+          "target": "user",
+          "startFrame": 525,
+          "endFrame": 600,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: The tool was only asked to check availability. Keep unrelated actors dim; do not introduce a new result."
+        }
+      ]
+    },
+    {
+      "id": "CH04.S05",
+      "chapter": 4,
+      "chapterId": "CH04",
+      "kind": "MAIN",
+      "from": 16575,
+      "durationInFrames": 742,
+      "audioFrom": 16587,
+      "audioDurationSeconds": 23.832,
+      "asset": "audio/qf3/CH04.S05.mp3",
+      "sha256": "1f1a1a38c3ad7b116746a5c92bfbbe0e787f9f58541e8349f2bc7f40edcb5b43",
+      "cues": [
+        {
+          "index": 0,
+          "action": "reveal",
+          "source": "booking",
+          "target": "host",
+          "startFrame": 15,
+          "endFrame": 149,
+          "details": "Compare unsupported answer with sourced answer; keep timestamp scope and no guarantee label."
+        },
+        {
+          "index": 1,
+          "action": "emphasize",
+          "source": "booking",
+          "target": "host",
+          "startFrame": 175,
+          "endFrame": 222,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: Both might sound confident. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 2,
+          "action": "emphasize",
+          "source": "booking",
+          "target": "host",
+          "startFrame": 249,
+          "endFrame": 342,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: Only the second has the illustrated data path behind it. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 3,
+          "action": "emphasize",
+          "source": "booking",
+          "target": "host",
+          "startFrame": 368,
+          "endFrame": 540,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: Even that path does not guarantee that every backend record is correct or that the model will summarize it perfectly. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 4,
+          "action": "emphasize",
+          "source": "booking",
+          "target": "host",
+          "startFrame": 566,
+          "endFrame": 701,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: The value is that the application has a concrete result to use and can preserve its source. Keep unrelated actors dim; do not introduce a new result."
+        }
+      ]
+    },
+    {
+      "id": "CH04.S06",
+      "chapter": 4,
+      "chapterId": "CH04",
+      "kind": "MAIN",
+      "from": 17317,
+      "durationInFrames": 527,
+      "audioFrom": 17329,
+      "audioDurationSeconds": 16.656,
+      "asset": "audio/qf3/CH04.S06.mp3",
+      "sha256": "d1dc0a0e4378a2f84e3db77fe313984d9bf40953af874d41fa4b1416ce739dff",
+      "cues": [
+        {
+          "index": 0,
+          "action": "reveal",
+          "source": "booking",
+          "target": "user",
+          "startFrame": 15,
+          "endFrame": 81,
+          "details": "Show time advancing and possible changed status as hypothetical inset; no booking action."
+        },
+        {
+          "index": 1,
+          "action": "emphasize",
+          "source": "booking",
+          "target": "user",
+          "startFrame": 107,
+          "endFrame": 191,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: A check is a snapshot, not a lock on inventory. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 2,
+          "action": "emphasize",
+          "source": "booking",
+          "target": "user",
+          "startFrame": 218,
+          "endFrame": 362,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: If the guest wants to reserve the room, that is a separate action with its own rules and permissions. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 3,
+          "action": "emphasize",
+          "source": "booking",
+          "target": "user",
+          "startFrame": 387,
+          "endFrame": 486,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: For this episode our workflow ends with the answer, not a booking. Keep unrelated actors dim; do not introduce a new result."
+        }
+      ]
+    },
+    {
+      "id": "CH05.S01",
+      "chapter": 5,
+      "chapterId": "CH05",
+      "kind": "MAIN",
+      "from": 17844,
+      "durationInFrames": 754,
+      "audioFrom": 17856,
+      "audioDurationSeconds": 24.216,
+      "asset": "audio/qf3/CH05.S01.mp3",
+      "sha256": "0e44dd0f7bd9e60662d82a38793e5c3a3d57ff25ca0e87a9d349df22f4643da8",
+      "cues": [
+        {
+          "index": 0,
+          "action": "reveal",
+          "source": "model",
+          "target": "user",
+          "startFrame": 15,
+          "endFrame": 107,
+          "details": "Reset to alternate branch; show empty date slots and clarification; no call leaves client."
+        },
+        {
+          "index": 1,
+          "action": "emphasize",
+          "source": "model",
+          "target": "user",
+          "startFrame": 132,
+          "endFrame": 259,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: These are alternative outcomes, not events that happened during our successful call. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 2,
+          "action": "emphasize",
+          "source": "model",
+          "target": "user",
+          "startFrame": 285,
+          "endFrame": 416,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: First, suppose the guest says sometime this weekend but never confirms which nights. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 3,
+          "action": "emphasize",
+          "source": "model",
+          "target": "user",
+          "startFrame": 442,
+          "endFrame": 545,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: The model should not silently choose dates when the meaning is uncertain. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 4,
+          "action": "emphasize",
+          "source": "model",
+          "target": "user",
+          "startFrame": 572,
+          "endFrame": 712,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: The application can ask a short follow up question instead of sending an incomplete request. Keep unrelated actors dim; do not introduce a new result."
+        }
+      ]
+    },
+    {
+      "id": "CH05.S02",
+      "chapter": 5,
+      "chapterId": "CH05",
+      "kind": "MAIN",
+      "from": 18598,
+      "durationInFrames": 670,
+      "audioFrom": 18610,
+      "audioDurationSeconds": 21.408,
+      "asset": "audio/qf3/CH05.S02.mp3",
+      "sha256": "d0d6eaf8e4c4df5bf7b20381684e50031473fee743e30d30e8ba2a76e69d6d9f",
+      "cues": [
+        {
+          "index": 0,
+          "action": "reveal",
+          "source": "client",
+          "target": "server",
+          "startFrame": 15,
+          "endFrame": 157,
+          "details": "Send invalid date example; red validation gate stops before backend; return error."
+        },
+        {
+          "index": 1,
+          "action": "emphasize",
+          "source": "client",
+          "target": "server",
+          "startFrame": 183,
+          "endFrame": 264,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: The fields are present, but the stay is impossible. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 2,
+          "action": "emphasize",
+          "source": "client",
+          "target": "server",
+          "startFrame": 290,
+          "endFrame": 343,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: The server rejects the input. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 3,
+          "action": "emphasize",
+          "source": "client",
+          "target": "server",
+          "startFrame": 369,
+          "endFrame": 524,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: A tool execution error can describe what went wrong so the application can ask for corrected dates. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 4,
+          "action": "emphasize",
+          "source": "client",
+          "target": "server",
+          "startFrame": 549,
+          "endFrame": 628,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: It is not a statement about whether the room is booked. Keep unrelated actors dim; do not introduce a new result."
+        }
+      ]
+    },
+    {
+      "id": "CH05.S03",
+      "chapter": 5,
+      "chapterId": "CH05",
+      "kind": "MAIN",
+      "from": 19268,
+      "durationInFrames": 721,
+      "audioFrom": 19280,
+      "audioDurationSeconds": 23.112,
+      "asset": "audio/qf3/CH05.S03.mp3",
+      "sha256": "c7a4cdf275deccca3b87d99884574a9590a4fdc17ac9bb63b79abd31d9d470b3",
+      "cues": [
+        {
+          "index": 0,
+          "action": "reveal",
+          "source": "server",
+          "target": "booking",
+          "startFrame": 15,
+          "endFrame": 125,
+          "details": "Show query stopping at disconnected backend; return red error packet, no availability value."
+        },
+        {
+          "index": 1,
+          "action": "emphasize",
+          "source": "server",
+          "target": "booking",
+          "startFrame": 151,
+          "endFrame": 246,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: The server tries to query it and receives no usable answer. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 2,
+          "action": "emphasize",
+          "source": "server",
+          "target": "booking",
+          "startFrame": 272,
+          "endFrame": 436,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: Our example reports a tool execution error with an explanation that the booking system is unavailable. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 3,
+          "action": "emphasize",
+          "source": "server",
+          "target": "booking",
+          "startFrame": 462,
+          "endFrame": 579,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: A timeout or a protocol failure could also prevent a usable result. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 4,
+          "action": "emphasize",
+          "source": "server",
+          "target": "booking",
+          "startFrame": 604,
+          "endFrame": 679,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: None of these outcomes tells us the room status. Keep unrelated actors dim; do not introduce a new result."
+        }
+      ]
+    },
+    {
+      "id": "CH05.S04",
+      "chapter": 5,
+      "chapterId": "CH05",
+      "kind": "MAIN",
+      "from": 19989,
+      "durationInFrames": 709,
+      "audioFrom": 20001,
+      "audioDurationSeconds": 22.704,
+      "asset": "audio/qf3/CH05.S04.mp3",
+      "sha256": "797b51f4276e769f41d33310aa46cb70a8e12c22ef1bc4b884edbeeb68495e94",
+      "cues": [
+        {
+          "index": 0,
+          "action": "reveal",
+          "source": "booking",
+          "target": "client",
+          "startFrame": 15,
+          "endFrame": 108,
+          "details": "Show one occupied night and violet successful response; isError false; no red error styling."
+        },
+        {
+          "index": 1,
+          "action": "emphasize",
+          "source": "booking",
+          "target": "client",
+          "startFrame": 134,
+          "endFrame": 283,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: The booking system responds normally and says the room is already booked for one of the requested nights. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 2,
+          "action": "emphasize",
+          "source": "booking",
+          "target": "client",
+          "startFrame": 309,
+          "endFrame": 414,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: The tool returns available false, with no execution error. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 3,
+          "action": "emphasize",
+          "source": "booking",
+          "target": "client",
+          "startFrame": 441,
+          "endFrame": 531,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: That is a successful check with a negative business answer. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 4,
+          "action": "emphasize",
+          "source": "booking",
+          "target": "client",
+          "startFrame": 557,
+          "endFrame": 667,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: The application can tell the guest the room is not available for that stay. Keep unrelated actors dim; do not introduce a new result."
+        }
+      ]
+    },
+    {
+      "id": "CH05.S05",
+      "chapter": 5,
+      "chapterId": "CH05",
+      "kind": "MAIN",
+      "from": 20698,
+      "durationInFrames": 781,
+      "audioFrom": 20710,
+      "audioDurationSeconds": 25.104,
+      "asset": "audio/qf3/CH05.S05.mp3",
+      "sha256": "06ebfaf689ffa600364a2df076a470fdc13c941a6f52b7c1afdb778eaabb5e95",
+      "cues": [
+        {
+          "index": 0,
+          "action": "reveal",
+          "source": "server",
+          "target": "host",
+          "startFrame": 15,
+          "endFrame": 72,
+          "details": "Compare successful negative card with failed check card; use labels and distinct colors."
+        },
+        {
+          "index": 1,
+          "action": "emphasize",
+          "source": "server",
+          "target": "host",
+          "startFrame": 98,
+          "endFrame": 188,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: On the left, the check completed and the answer is no. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 2,
+          "action": "emphasize",
+          "source": "server",
+          "target": "host",
+          "startFrame": 214,
+          "endFrame": 301,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: On the right, the check failed and the answer is unknown. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 3,
+          "action": "emphasize",
+          "source": "server",
+          "target": "host",
+          "startFrame": 327,
+          "endFrame": 412,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: The error flag describes the execution of the tool. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 4,
+          "action": "emphasize",
+          "source": "server",
+          "target": "host",
+          "startFrame": 438,
+          "endFrame": 518,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: The availability field describes the hotel room. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 5,
+          "action": "emphasize",
+          "source": "server",
+          "target": "host",
+          "startFrame": 544,
+          "endFrame": 593,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: They answer different questions. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 6,
+          "action": "emphasize",
+          "source": "server",
+          "target": "host",
+          "startFrame": 619,
+          "endFrame": 739,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: Never turn an unknown room status into a negative availability result. Keep unrelated actors dim; do not introduce a new result."
+        }
+      ]
+    },
+    {
+      "id": "CH05.S06",
+      "chapter": 5,
+      "chapterId": "CH05",
+      "kind": "MAIN",
+      "from": 21479,
+      "durationInFrames": 657,
+      "audioFrom": 21491,
+      "audioDurationSeconds": 20.976,
+      "asset": "audio/qf3/CH05.S06.mp3",
+      "sha256": "d81870bc90e00ad8388b3b6db2df3744478d4b90d4f663f97a1ab4395c41b670",
+      "cues": [
+        {
+          "index": 0,
+          "action": "reveal",
+          "source": "host",
+          "target": "user",
+          "startFrame": 15,
+          "endFrame": 205,
+          "details": "Show honest failure reply; optional retry button remains inactive; no invented status."
+        },
+        {
+          "index": 1,
+          "action": "emphasize",
+          "source": "host",
+          "target": "user",
+          "startFrame": 231,
+          "endFrame": 271,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: Please try again later. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 2,
+          "action": "emphasize",
+          "source": "host",
+          "target": "user",
+          "startFrame": 296,
+          "endFrame": 437,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: That answer is less satisfying than a confirmed result, but it is more accurate than a guess. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 3,
+          "action": "emphasize",
+          "source": "host",
+          "target": "user",
+          "startFrame": 463,
+          "endFrame": 615,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: The application may offer a retry when appropriate, without pretending the failed attempt succeeded. Keep unrelated actors dim; do not introduce a new result."
+        }
+      ]
+    },
+    {
+      "id": "CH06.S01",
+      "chapter": 6,
+      "chapterId": "CH06",
+      "kind": "EPILOGUE",
+      "from": 22136,
+      "durationInFrames": 670,
+      "audioFrom": 22148,
+      "audioDurationSeconds": 21.432,
+      "asset": "audio/qf3/CH06.S01.mp3",
+      "sha256": "d7b408fa449b2dd5eed9f644ab68f3e446fecba2deda9c712657e6b86df16fc2",
+      "cues": [
+        {
+          "index": 0,
+          "action": "reveal",
+          "source": "client",
+          "target": "server",
+          "startFrame": 15,
+          "endFrame": 67,
+          "details": "Replay three labeled stages, then highlight booking as data source."
+        },
+        {
+          "index": 1,
+          "action": "emphasize",
+          "source": "client",
+          "target": "server",
+          "startFrame": 93,
+          "endFrame": 403,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: How does an A I application find out whether room four oh two is available? It learns which tool can answer the question, requests that tool with the correct inputs, and receives the result. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 2,
+          "action": "emphasize",
+          "source": "client",
+          "target": "server",
+          "startFrame": 429,
+          "endFrame": 513,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: The model helps choose the action and explain the answer. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 3,
+          "action": "emphasize",
+          "source": "client",
+          "target": "server",
+          "startFrame": 540,
+          "endFrame": 629,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: The hotel system supplies the actual availability. Keep unrelated actors dim; do not introduce a new result."
+        }
+      ]
+    },
+    {
+      "id": "CH06.S02",
+      "chapter": 6,
+      "chapterId": "CH06",
+      "kind": "EPILOGUE",
+      "from": 22806,
+      "durationInFrames": 741,
+      "audioFrom": 22818,
+      "audioDurationSeconds": 23.784,
+      "asset": "audio/qf3/CH06.S02.mp3",
+      "sha256": "bcb6a78aeb9d5f14c6fc5e84b374d40c006673dc7afd8d52f6090975db891cdd",
+      "cues": [
+        {
+          "index": 0,
+          "action": "reveal",
+          "source": "server",
+          "target": "booking",
+          "startFrame": 15,
+          "endFrame": 83,
+          "details": "Swap backend and tool card sequentially for calendar, database, codebase; preserve client-server link."
+        },
+        {
+          "index": 1,
+          "action": "emphasize",
+          "source": "server",
+          "target": "booking",
+          "startFrame": 110,
+          "endFrame": 177,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: A calendar tool could check an appointment. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 2,
+          "action": "emphasize",
+          "source": "server",
+          "target": "booking",
+          "startFrame": 203,
+          "endFrame": 269,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: A database tool could retrieve a record. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 3,
+          "action": "emphasize",
+          "source": "server",
+          "target": "booking",
+          "startFrame": 294,
+          "endFrame": 350,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: A code tool could inspect a file. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 4,
+          "action": "emphasize",
+          "source": "server",
+          "target": "booking",
+          "startFrame": 376,
+          "endFrame": 491,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: Each needs its own server capability, integration and permissions. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 5,
+          "action": "emphasize",
+          "source": "server",
+          "target": "booking",
+          "startFrame": 517,
+          "endFrame": 699,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: But the application can use the same M C P communication pattern instead of inventing a new protocol for each one. Keep unrelated actors dim; do not introduce a new result."
+        }
+      ]
+    },
+    {
+      "id": "CH06.S03",
+      "chapter": 6,
+      "chapterId": "CH06",
+      "kind": "EPILOGUE",
+      "from": 23547,
+      "durationInFrames": 629,
+      "audioFrom": 23559,
+      "audioDurationSeconds": 20.064,
+      "asset": "audio/qf3/CH06.S03.mp3",
+      "sha256": "2a34576ff4f93c6b0a5adc83db595d7280e5c9d14e57466e5ee894f88f701719",
+      "cues": [
+        {
+          "index": 0,
+          "action": "reveal",
+          "source": "model",
+          "target": "booking",
+          "startFrame": 15,
+          "endFrame": 56,
+          "details": "Return to room 402 and highlight roles in sequence; resolve opening question."
+        },
+        {
+          "index": 1,
+          "action": "emphasize",
+          "source": "model",
+          "target": "booking",
+          "startFrame": 81,
+          "endFrame": 133,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: The model proposes an action. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 2,
+          "action": "emphasize",
+          "source": "model",
+          "target": "booking",
+          "startFrame": 159,
+          "endFrame": 214,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: The application coordinates it. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 3,
+          "action": "emphasize",
+          "source": "model",
+          "target": "booking",
+          "startFrame": 240,
+          "endFrame": 312,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: M C P standardizes the exchange. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 4,
+          "action": "emphasize",
+          "source": "model",
+          "target": "booking",
+          "startFrame": 338,
+          "endFrame": 407,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: The external system supplies the facts. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "index": 5,
+          "action": "emphasize",
+          "source": "model",
+          "target": "booking",
+          "startFrame": 433,
+          "endFrame": 588,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: That is how an A I application can move from a plausible answer to an answer grounded in a tool result. Keep unrelated actors dim; do not introduce a new result."
+        }
+      ]
+    },
+    {
+      "id": "CH07.S01",
+      "chapter": 7,
+      "chapterId": "CH07",
+      "kind": "END_SCREEN",
+      "from": 24176,
+      "durationInFrames": 270,
+      "audioFrom": null,
+      "audioDurationSeconds": 0.0,
+      "asset": null,
+      "sha256": null,
+      "cues": [
+        {
+          "index": 0,
+          "action": "hold",
+          "source": null,
+          "target": null,
+          "startFrame": 0,
+          "endFrame": 270,
+          "details": "Hold layout for exactly 9 seconds."
+        }
+      ]
+    },
+    {
+      "id": "thanks-for-watching",
+      "chapter": 8,
+      "chapterId": "thanks-for-watching",
+      "kind": "OUTRO_THANKS",
+      "from": 24446,
+      "durationInFrames": 317,
+      "audioFrom": 24446,
+      "audioDurationSeconds": 10.056,
+      "asset": "audio/engine/outro-thanks.mp3",
+      "sha256": "c8700b6c5f73eced9b30106a4e0666e27f47637d02480f0050fea40ea3feb046",
+      "cues": []
+    },
+    {
+      "id": "quickflowintro",
+      "chapter": 9,
+      "chapterId": "quickflowintro",
+      "kind": "QUICKFLOW_INTRO",
+      "from": 24763,
+      "durationInFrames": 300,
+      "audioFrom": null,
+      "audioDurationSeconds": 0.0,
+      "asset": null,
+      "sha256": null,
+      "cues": []
+    }
+  ],
+  "captions": [
+    {
+      "from": 15,
+      "to": 109,
+      "text": "You ask an A I if room four oh two is available this weekend."
+    },
+    {
+      "from": 166,
+      "to": 232,
+      "text": "Did it check the hotel, or just guess?"
+    },
+    {
+      "from": 289,
+      "to": 366,
+      "text": "Follow one tool call through M C P and back."
+    },
+    {
+      "from": 422,
+      "to": 528,
+      "text": "M C P gives an A I application a standard way to use external"
+    },
+    {
+      "from": 528,
+      "to": 543,
+      "text": "tools."
+    },
+    {
+      "from": 568,
+      "to": 646,
+      "text": "The hotel system supplies the actual answer."
+    },
+    {
+      "from": 672,
+      "to": 758,
+      "text": "M C P stands for Model Context Protocol."
+    },
+    {
+      "from": 815,
+      "to": 906,
+      "text": "Imagine a guest booked room four oh two five minutes ago."
+    },
+    {
+      "from": 932,
+      "to": 1034,
+      "text": "A language model might know what a hotel is, and it might understand"
+    },
+    {
+      "from": 1034,
+      "to": 1089,
+      "text": "exactly what you mean by a weekend."
+    },
+    {
+      "from": 1115,
+      "to": 1215,
+      "text": "Neither ability tells it whether that new reservation exists."
+    },
+    {
+      "from": 1241,
+      "to": 1328,
+      "text": "The information is private to the hotel system unless the"
+    },
+    {
+      "from": 1328,
+      "to": 1383,
+      "text": "application has a way to retrieve it."
+    },
+    {
+      "from": 1409,
+      "to": 1503,
+      "text": "A fluent sentence alone is not evidence that a check happened."
+    },
+    {
+      "from": 1560,
+      "to": 1626,
+      "text": "Start with the person asking the question."
+    },
+    {
+      "from": 1652,
+      "to": 1752,
+      "text": "Next comes the application, the chat interface and the software"
+    },
+    {
+      "from": 1752,
+      "to": 1769,
+      "text": "behind it."
+    },
+    {
+      "from": 1795,
+      "to": 1854,
+      "text": "We call this application the host."
+    },
+    {
+      "from": 1880,
+      "to": 1975,
+      "text": "It coordinates the model and manages the connection to external"
+    },
+    {
+      "from": 1975,
+      "to": 1991,
+      "text": "tools."
+    },
+    {
+      "from": 2017,
+      "to": 2115,
+      "text": "The model may run elsewhere, so the box around it in our diagram"
+    },
+    {
+      "from": 2115,
+      "to": 2218,
+      "text": "represents coordination, not necessarily the same computer."
+    },
+    {
+      "from": 2275,
+      "to": 2383,
+      "text": "Inside that application is a connector called the M C P client."
+    },
+    {
+      "from": 2408,
+      "to": 2506,
+      "text": "Across the connection is the M C P server, which offers"
+    },
+    {
+      "from": 2506,
+      "to": 2548,
+      "text": "specific capabilities."
+    },
+    {
+      "from": 2573,
+      "to": 2671,
+      "text": "Behind the server is the booking system, where room records are"
+    },
+    {
+      "from": 2671,
+      "to": 2691,
+      "text": "maintained."
+    },
+    {
+      "from": 2717,
+      "to": 2807,
+      "text": "The server needs an actual integration with that system."
+    },
+    {
+      "from": 2833,
+      "to": 2930,
+      "text": "M C P does not create that integration or grant access to"
+    },
+    {
+      "from": 2930,
+      "to": 2976,
+      "text": "private records by itself."
+    },
+    {
+      "from": 3033,
+      "to": 3139,
+      "text": "For this example, assume the hotel has configured an authorized,"
+    },
+    {
+      "from": 3144,
+      "to": 3178,
+      "text": "read only connection."
+    },
+    {
+      "from": 3204,
+      "to": 3301,
+      "text": "The guest wants to check a stay from Friday, December eighteenth, to"
+    },
+    {
+      "from": 3301,
+      "to": 3382,
+      "text": "Sunday, December twentieth, twenty twenty six."
+    },
+    {
+      "from": 3407,
+      "to": 3500,
+      "text": "All records and tool definitions you see are simulated."
+    },
+    {
+      "from": 3526,
+      "to": 3608,
+      "text": "We will follow the same room and dates all the way through."
+    },
+    {
+      "from": 3665,
+      "to": 3771,
+      "text": "Before the application can ask the hotel anything, it needs to know"
+    },
+    {
+      "from": 3771,
+      "to": 3817,
+      "text": "which capabilities are offered."
+    },
+    {
+      "from": 3843,
+      "to": 3921,
+      "text": "Think of opening a menu before placing an order."
+    },
+    {
+      "from": 3947,
+      "to": 4048,
+      "text": "The menu tells you what you can request, not whether the kitchen has"
+    },
+    {
+      "from": 4048,
+      "to": 4092,
+      "text": "already prepared your meal."
+    },
+    {
+      "from": 4118,
+      "to": 4215,
+      "text": "In our case, the menu describes operations, not hotel"
+    },
+    {
+      "from": 4215,
+      "to": 4227,
+      "text": "rooms."
+    },
+    {
+      "from": 4253,
+      "to": 4344,
+      "text": "It might include several tools, but we will focus on one."
+    },
+    {
+      "from": 4401,
+      "to": 4471,
+      "text": "The client sends a request named tools list."
+    },
+    {
+      "from": 4497,
+      "to": 4603,
+      "text": "That is the actual M C P method name, shown on the connection."
+    },
+    {
+      "from": 4629,
+      "to": 4721,
+      "text": "The server replies with the tools available to that client."
+    },
+    {
+      "from": 4746,
+      "to": 4840,
+      "text": "In this example the application already knows which server to"
+    },
+    {
+      "from": 4840,
+      "to": 4895,
+      "text": "contact and that it supports tools."
+    },
+    {
+      "from": 4920,
+      "to": 5023,
+      "text": "A client can also reuse a valid cached list, so discovery"
+    },
+    {
+      "from": 5023,
+      "to": 5105,
+      "text": "does not necessarily happen again for every question."
+    },
+    {
+      "from": 5162,
+      "to": 5194,
+      "text": "Here is our tool."
+    },
+    {
+      "from": 5219,
+      "to": 5275,
+      "text": "Its name is check availability."
+    },
+    {
+      "from": 5301,
+      "to": 5391,
+      "text": "Its description says that it checks whether a specific room is"
+    },
+    {
+      "from": 5391,
+      "to": 5437,
+      "text": "available for a given stay."
+    },
+    {
+      "from": 5462,
+      "to": 5552,
+      "text": "Notice the difference between this description and an answer."
+    },
+    {
+      "from": 5578,
+      "to": 5655,
+      "text": "The description explains what the operation does."
+    },
+    {
+      "from": 5680,
+      "to": 5748,
+      "text": "It does not say whether any room is free."
+    },
+    {
+      "from": 5774,
+      "to": 5872,
+      "text": "The application can present this definition to the model as an"
+    },
+    {
+      "from": 5872,
+      "to": 5901,
+      "text": "available action."
+    },
+    {
+      "from": 5958,
+      "to": 6039,
+      "text": "The definition also contains an input schema."
+    },
+    {
+      "from": 6065,
+      "to": 6161,
+      "text": "A schema is a description of the shape of the information a tool"
+    },
+    {
+      "from": 6161,
+      "to": 6180,
+      "text": "expects."
+    },
+    {
+      "from": 6205,
+      "to": 6311,
+      "text": "Our example requires three fields: room number, check in, and"
+    },
+    {
+      "from": 6311,
+      "to": 6328,
+      "text": "check out."
+    },
+    {
+      "from": 6354,
+      "to": 6383,
+      "text": "Each is text."
+    },
+    {
+      "from": 6409,
+      "to": 6492,
+      "text": "The dates use year, month, and day in that order."
+    },
+    {
+      "from": 6518,
+      "to": 6618,
+      "text": "The room number is text because a hotel could also use a label such"
+    },
+    {
+      "from": 6618,
+      "to": 6648,
+      "text": "as four oh two A."
+    },
+    {
+      "from": 6705,
+      "to": 6750,
+      "text": "Why do we need both dates?"
+    },
+    {
+      "from": 6775,
+      "to": 6857,
+      "text": "A room can be free on Friday and booked on Saturday."
+    },
+    {
+      "from": 6883,
+      "to": 6963,
+      "text": "A room number alone cannot describe the whole stay."
+    },
+    {
+      "from": 6989,
+      "to": 7087,
+      "text": "The schema gives the application and model a common description of"
+    },
+    {
+      "from": 7087,
+      "to": 7107,
+      "text": "the inputs."
+    },
+    {
+      "from": 7132,
+      "to": 7235,
+      "text": "It reduces the need for a custom discovery format for every tool,"
+    },
+    {
+      "from": 7241,
+      "to": 7333,
+      "text": "but someone still has to implement the hotel integration and adapt"
+    },
+    {
+      "from": 7333,
+      "to": 7389,
+      "text": "the definition to the model interface."
+    },
+    {
+      "from": 7447,
+      "to": 7526,
+      "text": "At this point no availability check has happened."
+    },
+    {
+      "from": 7552,
+      "to": 7641,
+      "text": "The application has learned how to ask a question of the hotel"
+    },
+    {
+      "from": 7641,
+      "to": 7656,
+      "text": "system."
+    },
+    {
+      "from": 7682,
+      "to": 7731,
+      "text": "It has not learned the answer."
+    },
+    {
+      "from": 7756,
+      "to": 7848,
+      "text": "Keep the tool definition on screen as we move to the next step,"
+    },
+    {
+      "from": 7856,
+      "to": 7946,
+      "text": "because those empty fields are about to become the arguments for a"
+    },
+    {
+      "from": 7946,
+      "to": 7973,
+      "text": "real request."
+    },
+    {
+      "from": 8030,
+      "to": 8084,
+      "text": "Now return to the guest question."
+    },
+    {
+      "from": 8110,
+      "to": 8207,
+      "text": "The model receives the question and the available tool definition"
+    },
+    {
+      "from": 8207,
+      "to": 8241,
+      "text": "from the application."
+    },
+    {
+      "from": 8267,
+      "to": 8374,
+      "text": "In this workflow, the model identifies check availability as the"
+    },
+    {
+      "from": 8374,
+      "to": 8406,
+      "text": "appropriate action."
+    },
+    {
+      "from": 8432,
+      "to": 8537,
+      "text": "That choice belongs to the model and application, not to the M C P"
+    },
+    {
+      "from": 8537,
+      "to": 8557,
+      "text": "protocol."
+    },
+    {
+      "from": 8583,
+      "to": 8663,
+      "text": "Other applications can select tools differently."
+    },
+    {
+      "from": 8689,
+      "to": 8778,
+      "text": "M C P does not prescribe a particular decision"
+    },
+    {
+      "from": 8778,
+      "to": 8799,
+      "text": "algorithm."
+    },
+    {
+      "from": 8855,
+      "to": 8927,
+      "text": "The phrase this weekend needs a concrete meaning."
+    },
+    {
+      "from": 8952,
+      "to": 9054,
+      "text": "In our example the application confirms the intended dates with the"
+    },
+    {
+      "from": 9054,
+      "to": 9090,
+      "text": "guest before proceeding."
+    },
+    {
+      "from": 9116,
+      "to": 9196,
+      "text": "The guest confirms Friday the eighteenth through Sunday the"
+    },
+    {
+      "from": 9196,
+      "to": 9214,
+      "text": "twentieth."
+    },
+    {
+      "from": 9239,
+      "to": 9326,
+      "text": "The model can now propose the room number and both dates as"
+    },
+    {
+      "from": 9326,
+      "to": 9362,
+      "text": "structured arguments."
+    },
+    {
+      "from": 9387,
+      "to": 9474,
+      "text": "These are the values that fill the slots we saw earlier."
+    },
+    {
+      "from": 9530,
+      "to": 9625,
+      "text": "The application checks that the proposed operation is allowed."
+    },
+    {
+      "from": 9650,
+      "to": 9753,
+      "text": "This example assumes the guest has authorized the read only check."
+    },
+    {
+      "from": 9779,
+      "to": 9884,
+      "text": "A tool being listed does not mean every possible use is permitted."
+    },
+    {
+      "from": 9910,
+      "to": 10016,
+      "text": "The host is responsible for coordinating permissions, and the server"
+    },
+    {
+      "from": 10016,
+      "to": 10075,
+      "text": "must enforce its own access rules."
+    },
+    {
+      "from": 10100,
+      "to": 10195,
+      "text": "We are checking availability, not making a reservation or"
+    },
+    {
+      "from": 10195,
+      "to": 10232,
+      "text": "changing a room record."
+    },
+    {
+      "from": 10289,
+      "to": 10385,
+      "text": "The host hands the approved request to its M C P client."
+    },
+    {
+      "from": 10411,
+      "to": 10499,
+      "text": "The client sends the method named tools call to the server."
+    },
+    {
+      "from": 10524,
+      "to": 10621,
+      "text": "The message identifies check availability and includes the three"
+    },
+    {
+      "from": 10621,
+      "to": 10642,
+      "text": "arguments."
+    },
+    {
+      "from": 10667,
+      "to": 10747,
+      "text": "Notice where the standardized protocol begins."
+    },
+    {
+      "from": 10772,
+      "to": 10870,
+      "text": "It is the link between the M C P client and the M C P"
+    },
+    {
+      "from": 10870,
+      "to": 10885,
+      "text": "server."
+    },
+    {
+      "from": 10911,
+      "to": 11005,
+      "text": "The model interface on one side and the hotel integration on the"
+    },
+    {
+      "from": 11005,
+      "to": 11056,
+      "text": "other may use different formats."
+    },
+    {
+      "from": 11112,
+      "to": 11209,
+      "text": "A request also has an identifier, so the application can"
+    },
+    {
+      "from": 11209,
+      "to": 11291,
+      "text": "associate a reply with the operation that produced it."
+    },
+    {
+      "from": 11316,
+      "to": 11389,
+      "text": "We will show request number two for this call."
+    },
+    {
+      "from": 11415,
+      "to": 11516,
+      "text": "Real protocol messages carry additional information, which we"
+    },
+    {
+      "from": 11516,
+      "to": 11574,
+      "text": "omit from our diagrams for clarity."
+    },
+    {
+      "from": 11599,
+      "to": 11688,
+      "text": "The important part here is that both ends agree on the meaning of"
+    },
+    {
+      "from": 11688,
+      "to": 11728,
+      "text": "the method and its fields."
+    },
+    {
+      "from": 11785,
+      "to": 11882,
+      "text": "The server receives the request and locates the implementation of"
+    },
+    {
+      "from": 11882,
+      "to": 11906,
+      "text": "the named tool."
+    },
+    {
+      "from": 11932,
+      "to": 12003,
+      "text": "It validates the inputs before using them."
+    },
+    {
+      "from": 12029,
+      "to": 12124,
+      "text": "A correctly shaped date is not enough if the departure comes before"
+    },
+    {
+      "from": 12124,
+      "to": 12144,
+      "text": "the arrival."
+    },
+    {
+      "from": 12170,
+      "to": 12262,
+      "text": "The server also checks whether the caller is allowed to access the"
+    },
+    {
+      "from": 12262,
+      "to": 12292,
+      "text": "requested data."
+    },
+    {
+      "from": 12318,
+      "to": 12427,
+      "text": "These checks belong to the actual implementation, not to the model"
+    },
+    {
+      "from": 12427,
+      "to": 12459,
+      "text": "guessing what is safe."
+    },
+    {
+      "from": 12515,
+      "to": 12623,
+      "text": "The tool implementation now queries the hotel booking system using"
+    },
+    {
+      "from": 12623,
+      "to": 12655,
+      "text": "its own integration."
+    },
+    {
+      "from": 12681,
+      "to": 12768,
+      "text": "It asks about room four oh two for the two nights beginning on"
+    },
+    {
+      "from": 12768,
+      "to": 12802,
+      "text": "Friday and Saturday."
+    },
+    {
+      "from": 12828,
+      "to": 12904,
+      "text": "Sunday is the checkout date, not a third night."
+    },
+    {
+      "from": 12930,
+      "to": 13034,
+      "text": "In our simulated hotel, the booking system checks its records"
+    },
+    {
+      "from": 13034,
+      "to": 13062,
+      "text": "for both nights."
+    },
+    {
+      "from": 13088,
+      "to": 13150,
+      "text": "Both are free at the moment of this check."
+    },
+    {
+      "from": 13207,
+      "to": 13286,
+      "text": "This is the first moment in our workflow when the actual"
+    },
+    {
+      "from": 13286,
+      "to": 13332,
+      "text": "availability becomes known."
+    },
+    {
+      "from": 13358,
+      "to": 13466,
+      "text": "The model did not invent it, and the protocol did not calculate it."
+    },
+    {
+      "from": 13491,
+      "to": 13554,
+      "text": "The hotel system performed the check."
+    },
+    {
+      "from": 13579,
+      "to": 13672,
+      "text": "The server has obtained a result that can now travel back to the"
+    },
+    {
+      "from": 13672,
+      "to": 13696,
+      "text": "application."
+    },
+    {
+      "from": 13721,
+      "to": 13805,
+      "text": "A later reservation could still change that result."
+    },
+    {
+      "from": 13861,
+      "to": 13963,
+      "text": "The booking system returns its answer to the tool implementation."
+    },
+    {
+      "from": 13989,
+      "to": 14082,
+      "text": "Our example reports that room four oh two is available for the"
+    },
+    {
+      "from": 14082,
+      "to": 14112,
+      "text": "requested stay."
+    },
+    {
+      "from": 14138,
+      "to": 14237,
+      "text": "The server packages that information into an M C P tool"
+    },
+    {
+      "from": 14237,
+      "to": 14253,
+      "text": "result."
+    },
+    {
+      "from": 14279,
+      "to": 14365,
+      "text": "It can include readable content and structured data."
+    },
+    {
+      "from": 14390,
+      "to": 14488,
+      "text": "Here we use a structured field named available with the value true,"
+    },
+    {
+      "from": 14496,
+      "to": 14551,
+      "text": "alongside the room number and dates."
+    },
+    {
+      "from": 14607,
+      "to": 14710,
+      "text": "The response travels back across the same protocol boundary, from"
+    },
+    {
+      "from": 14710,
+      "to": 14742,
+      "text": "server to client."
+    },
+    {
+      "from": 14767,
+      "to": 14870,
+      "text": "It carries the identifier of the original call, number two."
+    },
+    {
+      "from": 14896,
+      "to": 14978,
+      "text": "The client can associate it with the pending request."
+    },
+    {
+      "from": 15004,
+      "to": 15112,
+      "text": "The result also indicates that the tool did not report an execution"
+    },
+    {
+      "from": 15112,
+      "to": 15124,
+      "text": "error."
+    },
+    {
+      "from": 15150,
+      "to": 15248,
+      "text": "That is a different fact from the availability value inside the"
+    },
+    {
+      "from": 15248,
+      "to": 15264,
+      "text": "result."
+    },
+    {
+      "from": 15321,
+      "to": 15420,
+      "text": "The application receives the tool result and supplies the relevant"
+    },
+    {
+      "from": 15420,
+      "to": 15458,
+      "text": "information to the model."
+    },
+    {
+      "from": 15484,
+      "to": 15576,
+      "text": "The exact way it does that depends on the model interface."
+    },
+    {
+      "from": 15601,
+      "to": 15696,
+      "text": "The model now has something it did not have at the start: a result"
+    },
+    {
+      "from": 15696,
+      "to": 15767,
+      "text": "from the hotel system for the requested dates."
+    },
+    {
+      "from": 15792,
+      "to": 15890,
+      "text": "The application should check the returned data before relying on it."
+    },
+    {
+      "from": 15948,
+      "to": 16019,
+      "text": "The model turns the result into a sentence."
+    },
+    {
+      "from": 16044,
+      "to": 16129,
+      "text": "Room four oh two is available for December eighteenth through"
+    },
+    {
+      "from": 16129,
+      "to": 16226,
+      "text": "December twentieth, according to the hotel system at the time of the"
+    },
+    {
+      "from": 16226,
+      "to": 16240,
+      "text": "check."
+    },
+    {
+      "from": 16266,
+      "to": 16330,
+      "text": "Notice that the reply includes the dates."
+    },
+    {
+      "from": 16355,
+      "to": 16431,
+      "text": "It does not claim that the room has been reserved."
+    },
+    {
+      "from": 16457,
+      "to": 16533,
+      "text": "The tool was only asked to check availability."
+    },
+    {
+      "from": 16590,
+      "to": 16678,
+      "text": "Compare the answer we could have generated before the call with the"
+    },
+    {
+      "from": 16678,
+      "to": 16724,
+      "text": "answer we can generate now."
+    },
+    {
+      "from": 16749,
+      "to": 16797,
+      "text": "Both might sound confident."
+    },
+    {
+      "from": 16823,
+      "to": 16917,
+      "text": "Only the second has the illustrated data path behind it."
+    },
+    {
+      "from": 16942,
+      "to": 17035,
+      "text": "Even that path does not guarantee that every backend record is"
+    },
+    {
+      "from": 17035,
+      "to": 17115,
+      "text": "correct or that the model will summarize it perfectly."
+    },
+    {
+      "from": 17140,
+      "to": 17240,
+      "text": "The value is that the application has a concrete result to use and"
+    },
+    {
+      "from": 17240,
+      "to": 17276,
+      "text": "can preserve its source."
+    },
+    {
+      "from": 17332,
+      "to": 17398,
+      "text": "The same room could be booked a minute later."
+    },
+    {
+      "from": 17424,
+      "to": 17508,
+      "text": "A check is a snapshot, not a lock on inventory."
+    },
+    {
+      "from": 17534,
+      "to": 17627,
+      "text": "If the guest wants to reserve the room, that is a separate action"
+    },
+    {
+      "from": 17627,
+      "to": 17679,
+      "text": "with its own rules and permissions."
+    },
+    {
+      "from": 17704,
+      "to": 17803,
+      "text": "For this episode our workflow ends with the answer, not a booking."
+    },
+    {
+      "from": 17859,
+      "to": 17951,
+      "text": "Let us replay the same question with three different problems."
+    },
+    {
+      "from": 17976,
+      "to": 18073,
+      "text": "These are alternative outcomes, not events that happened during our"
+    },
+    {
+      "from": 18073,
+      "to": 18103,
+      "text": "successful call."
+    },
+    {
+      "from": 18128,
+      "to": 18224,
+      "text": "First, suppose the guest says sometime this weekend but never"
+    },
+    {
+      "from": 18224,
+      "to": 18260,
+      "text": "confirms which nights."
+    },
+    {
+      "from": 18285,
+      "to": 18373,
+      "text": "The model should not silently choose dates when the meaning is"
+    },
+    {
+      "from": 18373,
+      "to": 18389,
+      "text": "uncertain."
+    },
+    {
+      "from": 18415,
+      "to": 18506,
+      "text": "The application can ask a short follow up question instead of"
+    },
+    {
+      "from": 18506,
+      "to": 18556,
+      "text": "sending an incomplete request."
+    },
+    {
+      "from": 18613,
+      "to": 18706,
+      "text": "Suppose instead that a request reaches the server with a checkout"
+    },
+    {
+      "from": 18706,
+      "to": 18755,
+      "text": "date earlier than the check in date."
+    },
+    {
+      "from": 18781,
+      "to": 18862,
+      "text": "The fields are present, but the stay is impossible."
+    },
+    {
+      "from": 18887,
+      "to": 18941,
+      "text": "The server rejects the input."
+    },
+    {
+      "from": 18967,
+      "to": 19057,
+      "text": "A tool execution error can describe what went wrong so the"
+    },
+    {
+      "from": 19057,
+      "to": 19122,
+      "text": "application can ask for corrected dates."
+    },
+    {
+      "from": 19147,
+      "to": 19226,
+      "text": "It is not a statement about whether the room is booked."
+    },
+    {
+      "from": 19283,
+      "to": 19379,
+      "text": "Now imagine the dates are valid but the booking system cannot be"
+    },
+    {
+      "from": 19379,
+      "to": 19393,
+      "text": "reached."
+    },
+    {
+      "from": 19418,
+      "to": 19514,
+      "text": "The server tries to query it and receives no usable answer."
+    },
+    {
+      "from": 19540,
+      "to": 19645,
+      "text": "Our example reports a tool execution error with an explanation"
+    },
+    {
+      "from": 19645,
+      "to": 19704,
+      "text": "that the booking system is unavailable."
+    },
+    {
+      "from": 19730,
+      "to": 19830,
+      "text": "A timeout or a protocol failure could also prevent a usable"
+    },
+    {
+      "from": 19830,
+      "to": 19847,
+      "text": "result."
+    },
+    {
+      "from": 19872,
+      "to": 19947,
+      "text": "None of these outcomes tells us the room status."
+    },
+    {
+      "from": 20004,
+      "to": 20097,
+      "text": "There is another possibility that is not a failure at all."
+    },
+    {
+      "from": 20123,
+      "to": 20217,
+      "text": "The booking system responds normally and says the room is already"
+    },
+    {
+      "from": 20217,
+      "to": 20272,
+      "text": "booked for one of the requested nights."
+    },
+    {
+      "from": 20298,
+      "to": 20403,
+      "text": "The tool returns available false, with no execution error."
+    },
+    {
+      "from": 20429,
+      "to": 20520,
+      "text": "That is a successful check with a negative business answer."
+    },
+    {
+      "from": 20545,
+      "to": 20637,
+      "text": "The application can tell the guest the room is not available for"
+    },
+    {
+      "from": 20637,
+      "to": 20656,
+      "text": "that stay."
+    },
+    {
+      "from": 20713,
+      "to": 20770,
+      "text": "Put the two outcomes side by side."
+    },
+    {
+      "from": 20796,
+      "to": 20886,
+      "text": "On the left, the check completed and the answer is no."
+    },
+    {
+      "from": 20911,
+      "to": 20999,
+      "text": "On the right, the check failed and the answer is unknown."
+    },
+    {
+      "from": 21024,
+      "to": 21110,
+      "text": "The error flag describes the execution of the tool."
+    },
+    {
+      "from": 21135,
+      "to": 21216,
+      "text": "The availability field describes the hotel room."
+    },
+    {
+      "from": 21241,
+      "to": 21291,
+      "text": "They answer different questions."
+    },
+    {
+      "from": 21317,
+      "to": 21421,
+      "text": "Never turn an unknown room status into a negative availability"
+    },
+    {
+      "from": 21421,
+      "to": 21437,
+      "text": "result."
+    },
+    {
+      "from": 21494,
+      "to": 21594,
+      "text": "A useful reply in the failure case is simple: I could not verify"
+    },
+    {
+      "from": 21594,
+      "to": 21684,
+      "text": "room four oh two because the booking system did not respond."
+    },
+    {
+      "from": 21710,
+      "to": 21750,
+      "text": "Please try again later."
+    },
+    {
+      "from": 21775,
+      "to": 21875,
+      "text": "That answer is less satisfying than a confirmed result, but it is"
+    },
+    {
+      "from": 21875,
+      "to": 21916,
+      "text": "more accurate than a guess."
+    },
+    {
+      "from": 21941,
+      "to": 22037,
+      "text": "The application may offer a retry when appropriate, without"
+    },
+    {
+      "from": 22037,
+      "to": 22094,
+      "text": "pretending the failed attempt succeeded."
+    },
+    {
+      "from": 22151,
+      "to": 22203,
+      "text": "Return to our opening question."
+    },
+    {
+      "from": 22229,
+      "to": 22325,
+      "text": "How does an A I application find out whether room four oh two is"
+    },
+    {
+      "from": 22325,
+      "to": 22343,
+      "text": "available?"
+    },
+    {
+      "from": 22368,
+      "to": 22466,
+      "text": "It learns which tool can answer the question, requests that tool"
+    },
+    {
+      "from": 22466,
+      "to": 22539,
+      "text": "with the correct inputs, and receives the result."
+    },
+    {
+      "from": 22564,
+      "to": 22649,
+      "text": "The model helps choose the action and explain the answer."
+    },
+    {
+      "from": 22675,
+      "to": 22765,
+      "text": "The hotel system supplies the actual availability."
+    },
+    {
+      "from": 22821,
+      "to": 22889,
+      "text": "This pattern is useful beyond hotels."
+    },
+    {
+      "from": 22915,
+      "to": 22983,
+      "text": "A calendar tool could check an appointment."
+    },
+    {
+      "from": 23008,
+      "to": 23075,
+      "text": "A database tool could retrieve a record."
+    },
+    {
+      "from": 23100,
+      "to": 23156,
+      "text": "A code tool could inspect a file."
+    },
+    {
+      "from": 23182,
+      "to": 23275,
+      "text": "Each needs its own server capability, integration and"
+    },
+    {
+      "from": 23275,
+      "to": 23297,
+      "text": "permissions."
+    },
+    {
+      "from": 23322,
+      "to": 23421,
+      "text": "But the application can use the same M C P communication"
+    },
+    {
+      "from": 23421,
+      "to": 23505,
+      "text": "pattern instead of inventing a new protocol for each one."
+    },
+    {
+      "from": 23562,
+      "to": 23603,
+      "text": "Remember the boundary."
+    },
+    {
+      "from": 23628,
+      "to": 23680,
+      "text": "The model proposes an action."
+    },
+    {
+      "from": 23706,
+      "to": 23761,
+      "text": "The application coordinates it."
+    },
+    {
+      "from": 23787,
+      "to": 23859,
+      "text": "M C P standardizes the exchange."
+    },
+    {
+      "from": 23884,
+      "to": 23954,
+      "text": "The external system supplies the facts."
+    },
+    {
+      "from": 23979,
+      "to": 24080,
+      "text": "That is how an A I application can move from a plausible answer to"
+    },
+    {
+      "from": 24080,
+      "to": 24135,
+      "text": "an answer grounded in a tool result."
+    },
+    {
+      "from": 24449,
+      "to": 24482,
+      "text": "Thanks for watching."
+    },
+    {
+      "from": 24507,
+      "to": 24614,
+      "text": "If this helped you understand the flow, please like, subscribe, and"
+    },
+    {
+      "from": 24614,
+      "to": 24647,
+      "text": "share it with your team."
+    },
+    {
+      "from": 24672,
+      "to": 24722,
+      "text": "See you in the next QuickFlow."
+    }
+  ]
+}

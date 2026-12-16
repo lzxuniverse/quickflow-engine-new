@@ -1,0 +1,609 @@
+{
+  "chapterId": "CH05",
+  "title": "When Things Go Wrong",
+  "kind": "MAIN",
+  "scenes": [
+    {
+      "sceneId": "CH05.S01",
+      "purpose": "Missing dates",
+      "narrationText": "Let us replay the same question with three different problems. These are alternative outcomes, not events that happened during our successful call. First, suppose the guest says sometime this weekend but never confirms which nights. The model should not silently choose dates when the meaning is uncertain. The application can ask a short follow up question instead of sending an incomplete request.",
+      "ttsText": "Let us replay the same question with three different problems. These are alternative outcomes, not events that happened during our successful call. First, suppose the guest says sometime this weekend but never confirms which nights. The model should not silently choose dates when the meaning is uncertain. The application can ask a short follow up question instead of sending an incomplete request.",
+      "onScreenText": [
+        "Missing dates"
+      ],
+      "visualAnchors": [
+        "Missing dates"
+      ],
+      "visualMode": "C",
+      "preferredComponents": [
+        "Actor cards",
+        "Directional connectors",
+        "State labels"
+      ],
+      "actors": [
+        {
+          "id": "user",
+          "description": "Guest silhouette and chat bubble, neutral white; question or answer state."
+        },
+        {
+          "id": "host",
+          "description": "AI Application / Host, navy enclosure coordinating model and client; permission and validation gates."
+        },
+        {
+          "id": "model",
+          "description": "AI Model, violet faceted node; unknown, proposed action, or grounded context."
+        },
+        {
+          "id": "client",
+          "description": "MCP Client, cyan connector inside host; outgoing request and incoming response."
+        },
+        {
+          "id": "server",
+          "description": "MCP Server, metallic service node; tool definition, validation and execution states."
+        },
+        {
+          "id": "booking",
+          "description": "Booking System, metallic database and room 402 calendar; unknown, free, booked or unreachable."
+        }
+      ],
+      "layout": "User at far left; host enclosure center-left with model above client; server center-right; booking system far right. MCP label only between client and server. Reserve top for headline and bottom for short evidence labels. Focus on model and user.",
+      "initialState": "Reconstruct the recurring architecture; highlight only relevant actors. Alternative branch; reset prior outcome.",
+      "motionCues": [
+        {
+          "triggerPhrase": "Let us replay the same question with three different problems",
+          "occurrence": 1,
+          "action": "reveal",
+          "source": "model",
+          "target": "user",
+          "details": "Reset to alternate branch; show empty date slots and clarification; no call leaves client."
+        },
+        {
+          "triggerPhrase": "These are alternative outcomes, not events that happened during our successful call",
+          "occurrence": 1,
+          "action": "emphasize",
+          "source": "model",
+          "target": "user",
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: These are alternative outcomes, not events that happened during our successful call. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "triggerPhrase": "First, suppose the guest says sometime this weekend but never confirms which nights",
+          "occurrence": 1,
+          "action": "emphasize",
+          "source": "model",
+          "target": "user",
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: First, suppose the guest says sometime this weekend but never confirms which nights. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "triggerPhrase": "The model should not silently choose dates when the meaning is uncertain",
+          "occurrence": 1,
+          "action": "emphasize",
+          "source": "model",
+          "target": "user",
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: The model should not silently choose dates when the meaning is uncertain. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "triggerPhrase": "The application can ask a short follow up question instead of sending an incomplete request",
+          "occurrence": 1,
+          "action": "emphasize",
+          "source": "model",
+          "target": "user",
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: The application can ask a short follow up question instead of sending an incomplete request. Keep unrelated actors dim; do not introduce a new result."
+        }
+      ],
+      "camera": "Stable wide view; modest focus shift toward active actors only.",
+      "transition": "Simple continuity cut; retain actor identities and example dates; clear obsolete packet and labels.",
+      "assetPaths": [],
+      "claimIds": [
+        "C06",
+        "C07",
+        "C08"
+      ],
+      "acceptanceCriteria": [
+        "Reset to alternate branch; show empty date slots and clarification; no call leaves client."
+      ]
+    },
+    {
+      "sceneId": "CH05.S02",
+      "purpose": "Invalid date range",
+      "narrationText": "Suppose instead that a request reaches the server with a checkout date earlier than the check in date. The fields are present, but the stay is impossible. The server rejects the input. A tool execution error can describe what went wrong so the application can ask for corrected dates. It is not a statement about whether the room is booked.",
+      "ttsText": "Suppose instead that a request reaches the server with a checkout date earlier than the check in date. The fields are present, but the stay is impossible. The server rejects the input. A tool execution error can describe what went wrong so the application can ask for corrected dates. It is not a statement about whether the room is booked.",
+      "onScreenText": [
+        "Invalid date range"
+      ],
+      "visualAnchors": [
+        "Invalid date range"
+      ],
+      "visualMode": "C",
+      "preferredComponents": [
+        "Actor cards",
+        "Directional connectors",
+        "State labels"
+      ],
+      "actors": [
+        {
+          "id": "user",
+          "description": "Guest silhouette and chat bubble, neutral white; question or answer state."
+        },
+        {
+          "id": "host",
+          "description": "AI Application / Host, navy enclosure coordinating model and client; permission and validation gates."
+        },
+        {
+          "id": "model",
+          "description": "AI Model, violet faceted node; unknown, proposed action, or grounded context."
+        },
+        {
+          "id": "client",
+          "description": "MCP Client, cyan connector inside host; outgoing request and incoming response."
+        },
+        {
+          "id": "server",
+          "description": "MCP Server, metallic service node; tool definition, validation and execution states."
+        },
+        {
+          "id": "booking",
+          "description": "Booking System, metallic database and room 402 calendar; unknown, free, booked or unreachable."
+        }
+      ],
+      "layout": "User at far left; host enclosure center-left with model above client; server center-right; booking system far right. MCP label only between client and server. Reserve top for headline and bottom for short evidence labels. Focus on client and server.",
+      "initialState": "Reconstruct the recurring architecture; highlight only relevant actors. Alternative branch; reset prior outcome.",
+      "motionCues": [
+        {
+          "triggerPhrase": "Suppose instead that a request reaches the server with a checkout date earlier than the check in date",
+          "occurrence": 1,
+          "action": "reveal",
+          "source": "client",
+          "target": "server",
+          "details": "Send invalid date example; red validation gate stops before backend; return error."
+        },
+        {
+          "triggerPhrase": "The fields are present, but the stay is impossible",
+          "occurrence": 1,
+          "action": "emphasize",
+          "source": "client",
+          "target": "server",
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: The fields are present, but the stay is impossible. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "triggerPhrase": "The server rejects the input",
+          "occurrence": 1,
+          "action": "emphasize",
+          "source": "client",
+          "target": "server",
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: The server rejects the input. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "triggerPhrase": "A tool execution error can describe what went wrong so the application can ask for corrected dates",
+          "occurrence": 1,
+          "action": "emphasize",
+          "source": "client",
+          "target": "server",
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: A tool execution error can describe what went wrong so the application can ask for corrected dates. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "triggerPhrase": "It is not a statement about whether the room is booked",
+          "occurrence": 1,
+          "action": "emphasize",
+          "source": "client",
+          "target": "server",
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: It is not a statement about whether the room is booked. Keep unrelated actors dim; do not introduce a new result."
+        }
+      ],
+      "camera": "Stable wide view; modest focus shift toward active actors only.",
+      "transition": "Simple continuity cut; retain actor identities and example dates; clear obsolete packet and labels.",
+      "assetPaths": [],
+      "claimIds": [
+        "C06",
+        "C07",
+        "C08"
+      ],
+      "acceptanceCriteria": [
+        "Send invalid date example; red validation gate stops before backend; return error."
+      ]
+    },
+    {
+      "sceneId": "CH05.S03",
+      "purpose": "Backend unavailable",
+      "narrationText": "Now imagine the dates are valid but the booking system cannot be reached. The server tries to query it and receives no usable answer. Our example reports a tool execution error with an explanation that the booking system is unavailable. A timeout or a protocol failure could also prevent a usable result. None of these outcomes tells us the room status.",
+      "ttsText": "Now imagine the dates are valid but the booking system cannot be reached. The server tries to query it and receives no usable answer. Our example reports a tool execution error with an explanation that the booking system is unavailable. A timeout or a protocol failure could also prevent a usable result. None of these outcomes tells us the room status.",
+      "onScreenText": [
+        "Backend unavailable"
+      ],
+      "visualAnchors": [
+        "Backend unavailable"
+      ],
+      "visualMode": "C",
+      "preferredComponents": [
+        "Actor cards",
+        "Directional connectors",
+        "State labels"
+      ],
+      "actors": [
+        {
+          "id": "user",
+          "description": "Guest silhouette and chat bubble, neutral white; question or answer state."
+        },
+        {
+          "id": "host",
+          "description": "AI Application / Host, navy enclosure coordinating model and client; permission and validation gates."
+        },
+        {
+          "id": "model",
+          "description": "AI Model, violet faceted node; unknown, proposed action, or grounded context."
+        },
+        {
+          "id": "client",
+          "description": "MCP Client, cyan connector inside host; outgoing request and incoming response."
+        },
+        {
+          "id": "server",
+          "description": "MCP Server, metallic service node; tool definition, validation and execution states."
+        },
+        {
+          "id": "booking",
+          "description": "Booking System, metallic database and room 402 calendar; unknown, free, booked or unreachable."
+        }
+      ],
+      "layout": "User at far left; host enclosure center-left with model above client; server center-right; booking system far right. MCP label only between client and server. Reserve top for headline and bottom for short evidence labels. Focus on server and booking.",
+      "initialState": "Reconstruct the recurring architecture; highlight only relevant actors. Alternative branch; reset prior outcome.",
+      "motionCues": [
+        {
+          "triggerPhrase": "Now imagine the dates are valid but the booking system cannot be reached",
+          "occurrence": 1,
+          "action": "reveal",
+          "source": "server",
+          "target": "booking",
+          "details": "Show query stopping at disconnected backend; return red error packet, no availability value."
+        },
+        {
+          "triggerPhrase": "The server tries to query it and receives no usable answer",
+          "occurrence": 1,
+          "action": "emphasize",
+          "source": "server",
+          "target": "booking",
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: The server tries to query it and receives no usable answer. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "triggerPhrase": "Our example reports a tool execution error with an explanation that the booking system is unavailable",
+          "occurrence": 1,
+          "action": "emphasize",
+          "source": "server",
+          "target": "booking",
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: Our example reports a tool execution error with an explanation that the booking system is unavailable. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "triggerPhrase": "A timeout or a protocol failure could also prevent a usable result",
+          "occurrence": 1,
+          "action": "emphasize",
+          "source": "server",
+          "target": "booking",
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: A timeout or a protocol failure could also prevent a usable result. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "triggerPhrase": "None of these outcomes tells us the room status",
+          "occurrence": 1,
+          "action": "emphasize",
+          "source": "server",
+          "target": "booking",
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: None of these outcomes tells us the room status. Keep unrelated actors dim; do not introduce a new result."
+        }
+      ],
+      "camera": "Stable wide view; modest focus shift toward active actors only.",
+      "transition": "Simple continuity cut; retain actor identities and example dates; clear obsolete packet and labels.",
+      "assetPaths": [],
+      "claimIds": [
+        "C06",
+        "C07",
+        "C08"
+      ],
+      "acceptanceCriteria": [
+        "Show query stopping at disconnected backend; return red error packet, no availability value."
+      ]
+    },
+    {
+      "sceneId": "CH05.S04",
+      "purpose": "available: false",
+      "narrationText": "There is another possibility that is not a failure at all. The booking system responds normally and says the room is already booked for one of the requested nights. The tool returns available false, with no execution error. That is a successful check with a negative business answer. The application can tell the guest the room is not available for that stay.",
+      "ttsText": "There is another possibility that is not a failure at all. The booking system responds normally and says the room is already booked for one of the requested nights. The tool returns available false, with no execution error. That is a successful check with a negative business answer. The application can tell the guest the room is not available for that stay.",
+      "onScreenText": [
+        "available: false"
+      ],
+      "visualAnchors": [
+        "available: false"
+      ],
+      "visualMode": "C",
+      "preferredComponents": [
+        "Actor cards",
+        "Directional connectors",
+        "State labels"
+      ],
+      "actors": [
+        {
+          "id": "user",
+          "description": "Guest silhouette and chat bubble, neutral white; question or answer state."
+        },
+        {
+          "id": "host",
+          "description": "AI Application / Host, navy enclosure coordinating model and client; permission and validation gates."
+        },
+        {
+          "id": "model",
+          "description": "AI Model, violet faceted node; unknown, proposed action, or grounded context."
+        },
+        {
+          "id": "client",
+          "description": "MCP Client, cyan connector inside host; outgoing request and incoming response."
+        },
+        {
+          "id": "server",
+          "description": "MCP Server, metallic service node; tool definition, validation and execution states."
+        },
+        {
+          "id": "booking",
+          "description": "Booking System, metallic database and room 402 calendar; unknown, free, booked or unreachable."
+        }
+      ],
+      "layout": "User at far left; host enclosure center-left with model above client; server center-right; booking system far right. MCP label only between client and server. Reserve top for headline and bottom for short evidence labels. Focus on booking and client.",
+      "initialState": "Reconstruct the recurring architecture; highlight only relevant actors. Alternative branch; reset prior outcome.",
+      "motionCues": [
+        {
+          "triggerPhrase": "There is another possibility that is not a failure at all",
+          "occurrence": 1,
+          "action": "reveal",
+          "source": "booking",
+          "target": "client",
+          "details": "Show one occupied night and violet successful response; isError false; no red error styling."
+        },
+        {
+          "triggerPhrase": "The booking system responds normally and says the room is already booked for one of the requested nights",
+          "occurrence": 1,
+          "action": "emphasize",
+          "source": "booking",
+          "target": "client",
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: The booking system responds normally and says the room is already booked for one of the requested nights. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "triggerPhrase": "The tool returns available false, with no execution error",
+          "occurrence": 1,
+          "action": "emphasize",
+          "source": "booking",
+          "target": "client",
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: The tool returns available false, with no execution error. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "triggerPhrase": "That is a successful check with a negative business answer",
+          "occurrence": 1,
+          "action": "emphasize",
+          "source": "booking",
+          "target": "client",
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: That is a successful check with a negative business answer. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "triggerPhrase": "The application can tell the guest the room is not available for that stay",
+          "occurrence": 1,
+          "action": "emphasize",
+          "source": "booking",
+          "target": "client",
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: The application can tell the guest the room is not available for that stay. Keep unrelated actors dim; do not introduce a new result."
+        }
+      ],
+      "camera": "Stable wide view; modest focus shift toward active actors only.",
+      "transition": "Simple continuity cut; retain actor identities and example dates; clear obsolete packet and labels.",
+      "assetPaths": [],
+      "claimIds": [
+        "C06",
+        "C07",
+        "C08"
+      ],
+      "acceptanceCriteria": [
+        "Show one occupied night and violet successful response; isError false; no red error styling."
+      ]
+    },
+    {
+      "sceneId": "CH05.S05",
+      "purpose": "Booked ≠ unknown",
+      "narrationText": "Put the two outcomes side by side. On the left, the check completed and the answer is no. On the right, the check failed and the answer is unknown. The error flag describes the execution of the tool. The availability field describes the hotel room. They answer different questions. Never turn an unknown room status into a negative availability result.",
+      "ttsText": "Put the two outcomes side by side. On the left, the check completed and the answer is no. On the right, the check failed and the answer is unknown. The error flag describes the execution of the tool. The availability field describes the hotel room. They answer different questions. Never turn an unknown room status into a negative availability result.",
+      "onScreenText": [
+        "Booked ≠ unknown"
+      ],
+      "visualAnchors": [
+        "Booked ≠ unknown"
+      ],
+      "visualMode": "C",
+      "preferredComponents": [
+        "Actor cards",
+        "Directional connectors",
+        "State labels"
+      ],
+      "actors": [
+        {
+          "id": "user",
+          "description": "Guest silhouette and chat bubble, neutral white; question or answer state."
+        },
+        {
+          "id": "host",
+          "description": "AI Application / Host, navy enclosure coordinating model and client; permission and validation gates."
+        },
+        {
+          "id": "model",
+          "description": "AI Model, violet faceted node; unknown, proposed action, or grounded context."
+        },
+        {
+          "id": "client",
+          "description": "MCP Client, cyan connector inside host; outgoing request and incoming response."
+        },
+        {
+          "id": "server",
+          "description": "MCP Server, metallic service node; tool definition, validation and execution states."
+        },
+        {
+          "id": "booking",
+          "description": "Booking System, metallic database and room 402 calendar; unknown, free, booked or unreachable."
+        }
+      ],
+      "layout": "User at far left; host enclosure center-left with model above client; server center-right; booking system far right. MCP label only between client and server. Reserve top for headline and bottom for short evidence labels. Focus on server and host.",
+      "initialState": "Reconstruct the recurring architecture; highlight only relevant actors. Alternative branch; reset prior outcome.",
+      "motionCues": [
+        {
+          "triggerPhrase": "Put the two outcomes side by side",
+          "occurrence": 1,
+          "action": "reveal",
+          "source": "server",
+          "target": "host",
+          "details": "Compare successful negative card with failed check card; use labels and distinct colors."
+        },
+        {
+          "triggerPhrase": "On the left, the check completed and the answer is no",
+          "occurrence": 1,
+          "action": "emphasize",
+          "source": "server",
+          "target": "host",
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: On the left, the check completed and the answer is no. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "triggerPhrase": "On the right, the check failed and the answer is unknown",
+          "occurrence": 1,
+          "action": "emphasize",
+          "source": "server",
+          "target": "host",
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: On the right, the check failed and the answer is unknown. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "triggerPhrase": "The error flag describes the execution of the tool",
+          "occurrence": 1,
+          "action": "emphasize",
+          "source": "server",
+          "target": "host",
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: The error flag describes the execution of the tool. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "triggerPhrase": "The availability field describes the hotel room",
+          "occurrence": 1,
+          "action": "emphasize",
+          "source": "server",
+          "target": "host",
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: The availability field describes the hotel room. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "triggerPhrase": "They answer different questions",
+          "occurrence": 1,
+          "action": "emphasize",
+          "source": "server",
+          "target": "host",
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: They answer different questions. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "triggerPhrase": "Never turn an unknown room status into a negative availability result",
+          "occurrence": 1,
+          "action": "emphasize",
+          "source": "server",
+          "target": "host",
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: Never turn an unknown room status into a negative availability result. Keep unrelated actors dim; do not introduce a new result."
+        }
+      ],
+      "camera": "Stable wide view; modest focus shift toward active actors only.",
+      "transition": "Simple continuity cut; retain actor identities and example dates; clear obsolete packet and labels.",
+      "assetPaths": [],
+      "claimIds": [
+        "C06",
+        "C07",
+        "C08"
+      ],
+      "acceptanceCriteria": [
+        "Compare successful negative card with failed check card; use labels and distinct colors."
+      ]
+    },
+    {
+      "sceneId": "CH05.S06",
+      "purpose": "Could not verify",
+      "narrationText": "A useful reply in the failure case is simple: I could not verify room four oh two because the booking system did not respond. Please try again later. That answer is less satisfying than a confirmed result, but it is more accurate than a guess. The application may offer a retry when appropriate, without pretending the failed attempt succeeded.",
+      "ttsText": "A useful reply in the failure case is simple: I could not verify room four oh two because the booking system did not respond. Please try again later. That answer is less satisfying than a confirmed result, but it is more accurate than a guess. The application may offer a retry when appropriate, without pretending the failed attempt succeeded.",
+      "onScreenText": [
+        "Could not verify"
+      ],
+      "visualAnchors": [
+        "Could not verify"
+      ],
+      "visualMode": "C",
+      "preferredComponents": [
+        "Actor cards",
+        "Directional connectors",
+        "State labels"
+      ],
+      "actors": [
+        {
+          "id": "user",
+          "description": "Guest silhouette and chat bubble, neutral white; question or answer state."
+        },
+        {
+          "id": "host",
+          "description": "AI Application / Host, navy enclosure coordinating model and client; permission and validation gates."
+        },
+        {
+          "id": "model",
+          "description": "AI Model, violet faceted node; unknown, proposed action, or grounded context."
+        },
+        {
+          "id": "client",
+          "description": "MCP Client, cyan connector inside host; outgoing request and incoming response."
+        },
+        {
+          "id": "server",
+          "description": "MCP Server, metallic service node; tool definition, validation and execution states."
+        },
+        {
+          "id": "booking",
+          "description": "Booking System, metallic database and room 402 calendar; unknown, free, booked or unreachable."
+        }
+      ],
+      "layout": "User at far left; host enclosure center-left with model above client; server center-right; booking system far right. MCP label only between client and server. Reserve top for headline and bottom for short evidence labels. Focus on host and user.",
+      "initialState": "Reconstruct the recurring architecture; highlight only relevant actors. Alternative branch; reset prior outcome.",
+      "motionCues": [
+        {
+          "triggerPhrase": "A useful reply in the failure case is simple: I could not verify room four oh two because the booking system did not respond",
+          "occurrence": 1,
+          "action": "reveal",
+          "source": "host",
+          "target": "user",
+          "details": "Show honest failure reply; optional retry button remains inactive; no invented status."
+        },
+        {
+          "triggerPhrase": "Please try again later",
+          "occurrence": 1,
+          "action": "emphasize",
+          "source": "host",
+          "target": "user",
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: Please try again later. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "triggerPhrase": "That answer is less satisfying than a confirmed result, but it is more accurate than a guess",
+          "occurrence": 1,
+          "action": "emphasize",
+          "source": "host",
+          "target": "user",
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: That answer is less satisfying than a confirmed result, but it is more accurate than a guess. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "triggerPhrase": "The application may offer a retry when appropriate, without pretending the failed attempt succeeded",
+          "occurrence": 1,
+          "action": "emphasize",
+          "source": "host",
+          "target": "user",
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: The application may offer a retry when appropriate, without pretending the failed attempt succeeded. Keep unrelated actors dim; do not introduce a new result."
+        }
+      ],
+      "camera": "Stable wide view; modest focus shift toward active actors only.",
+      "transition": "Simple continuity cut; retain actor identities and example dates; clear obsolete packet and labels.",
+      "assetPaths": [],
+      "claimIds": [
+        "C06",
+        "C07",
+        "C08"
+      ],
+      "acceptanceCriteria": [
+        "Show honest failure reply; optional retry button remains inactive; no invented status."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,205 @@
+{
+  "chapterId": "CH00",
+  "title": "Opening Hook",
+  "kind": "PROLOGUE",
+  "scenes": [
+    {
+      "sceneId": "CH00.S01",
+      "purpose": "Question",
+      "narrationText": "You ask an AI if room four oh two is available this weekend.",
+      "ttsText": "You ask an A I if room four oh two is available this weekend.",
+      "onScreenText": [
+        "Question"
+      ],
+      "visualAnchors": [
+        "Question"
+      ],
+      "visualMode": "B",
+      "preferredComponents": [
+        "Actor cards",
+        "Directional connectors",
+        "State labels"
+      ],
+      "actors": [
+        {
+          "id": "user",
+          "description": "Guest silhouette and chat bubble, neutral white; question or answer state."
+        },
+        {
+          "id": "host",
+          "description": "AI Application / Host, navy enclosure coordinating model and client; permission and validation gates."
+        },
+        {
+          "id": "model",
+          "description": "AI Model, violet faceted node; unknown, proposed action, or grounded context."
+        },
+        {
+          "id": "client",
+          "description": "MCP Client, cyan connector inside host; outgoing request and incoming response."
+        },
+        {
+          "id": "server",
+          "description": "MCP Server, metallic service node; tool definition, validation and execution states."
+        },
+        {
+          "id": "booking",
+          "description": "Booking System, metallic database and room 402 calendar; unknown, free, booked or unreachable."
+        }
+      ],
+      "layout": "User at far left; host enclosure center-left with model above client; server center-right; booking system far right. MCP label only between client and server. Reserve top for headline and bottom for short evidence labels. Focus on user and host.",
+      "initialState": "Reconstruct the recurring architecture; highlight only relevant actors. Carry forward the established example without assuming runtime state.",
+      "motionCues": [
+        {
+          "triggerPhrase": "You ask an A I if room four oh two is available this weekend",
+          "occurrence": 1,
+          "action": "reveal",
+          "source": "user",
+          "target": "host",
+          "details": "Show the question leaving the user and entering the chat."
+        }
+      ],
+      "camera": "Stable wide view; modest focus shift toward active actors only.",
+      "transition": "Simple continuity cut; retain actor identities and example dates; clear obsolete packet and labels.",
+      "assetPaths": [],
+      "claimIds": [
+        "C01",
+        "C08"
+      ],
+      "acceptanceCriteria": [
+        "Show the question leaving the user and entering the chat."
+      ]
+    },
+    {
+      "sceneId": "CH00.S02",
+      "purpose": "Check or guess?",
+      "narrationText": "Did it check the hotel, or just guess?",
+      "ttsText": "Did it check the hotel, or just guess?",
+      "onScreenText": [
+        "Check or guess?"
+      ],
+      "visualAnchors": [
+        "Check or guess?"
+      ],
+      "visualMode": "B",
+      "preferredComponents": [
+        "Actor cards",
+        "Directional connectors",
+        "State labels"
+      ],
+      "actors": [
+        {
+          "id": "user",
+          "description": "Guest silhouette and chat bubble, neutral white; question or answer state."
+        },
+        {
+          "id": "host",
+          "description": "AI Application / Host, navy enclosure coordinating model and client; permission and validation gates."
+        },
+        {
+          "id": "model",
+          "description": "AI Model, violet faceted node; unknown, proposed action, or grounded context."
+        },
+        {
+          "id": "client",
+          "description": "MCP Client, cyan connector inside host; outgoing request and incoming response."
+        },
+        {
+          "id": "server",
+          "description": "MCP Server, metallic service node; tool definition, validation and execution states."
+        },
+        {
+          "id": "booking",
+          "description": "Booking System, metallic database and room 402 calendar; unknown, free, booked or unreachable."
+        }
+      ],
+      "layout": "User at far left; host enclosure center-left with model above client; server center-right; booking system far right. MCP label only between client and server. Reserve top for headline and bottom for short evidence labels. Focus on model and booking.",
+      "initialState": "Reconstruct the recurring architecture; highlight only relevant actors. Carry forward the established example without assuming runtime state.",
+      "motionCues": [
+        {
+          "triggerPhrase": "Did it check the hotel, or just guess?",
+          "occurrence": 1,
+          "action": "reveal",
+          "source": "model",
+          "target": "booking",
+          "details": "Show a dashed unknown link; do not show a result yet."
+        }
+      ],
+      "camera": "Stable wide view; modest focus shift toward active actors only.",
+      "transition": "Simple continuity cut; retain actor identities and example dates; clear obsolete packet and labels.",
+      "assetPaths": [],
+      "claimIds": [
+        "C01",
+        "C08"
+      ],
+      "acceptanceCriteria": [
+        "Show a dashed unknown link; do not show a result yet."
+      ]
+    },
+    {
+      "sceneId": "CH00.S03",
+      "purpose": "Follow the call",
+      "narrationText": "Follow one tool call through MCP and back.",
+      "ttsText": "Follow one tool call through M C P and back.",
+      "onScreenText": [
+        "Follow the call"
+      ],
+      "visualAnchors": [
+        "Follow the call"
+      ],
+      "visualMode": "B",
+      "preferredComponents": [
+        "Actor cards",
+        "Directional connectors",
+        "State labels"
+      ],
+      "actors": [
+        {
+          "id": "user",
+          "description": "Guest silhouette and chat bubble, neutral white; question or answer state."
+        },
+        {
+          "id": "host",
+          "description": "AI Application / Host, navy enclosure coordinating model and client; permission and validation gates."
+        },
+        {
+          "id": "model",
+          "description": "AI Model, violet faceted node; unknown, proposed action, or grounded context."
+        },
+        {
+          "id": "client",
+          "description": "MCP Client, cyan connector inside host; outgoing request and incoming response."
+        },
+        {
+          "id": "server",
+          "description": "MCP Server, metallic service node; tool definition, validation and execution states."
+        },
+        {
+          "id": "booking",
+          "description": "Booking System, metallic database and room 402 calendar; unknown, free, booked or unreachable."
+        }
+      ],
+      "layout": "User at far left; host enclosure center-left with model above client; server center-right; booking system far right. MCP label only between client and server. Reserve top for headline and bottom for short evidence labels. Focus on client and server.",
+      "initialState": "Reconstruct the recurring architecture; highlight only relevant actors. Carry forward the established example without assuming runtime state.",
+      "motionCues": [
+        {
+          "triggerPhrase": "Follow one tool call through M C P and back",
+          "occurrence": 1,
+          "action": "reveal",
+          "source": "client",
+          "target": "server",
+          "details": "Reveal the client-server bridge and preview a violet return path."
+        }
+      ],
+      "camera": "Stable wide view; modest focus shift toward active actors only.",
+      "transition": "Simple continuity cut; retain actor identities and example dates; clear obsolete packet and labels.",
+      "assetPaths": [],
+      "claimIds": [
+        "C01",
+        "C08"
+      ],
+      "acceptanceCriteria": [
+        "Reveal the client-server bridge and preview a violet return path."
+      ]
+    }
+  ]
+}

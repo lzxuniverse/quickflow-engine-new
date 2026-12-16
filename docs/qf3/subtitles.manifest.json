@@ -1,0 +1,29 @@
+{
+  "sourceEnglishSha256": "6dc7522c97dec89f4290048e3bf5309ea414e9a6b91dc170074d2b828120612c",
+  "sourceTextSha256": "aa08634bbb1803a629d9f767056bd8835adfc9ed4f7257a7a99b706c4cceab66",
+  "languages": [
+    "en",
+    "vi",
+    "es",
+    "fr",
+    "de",
+    "pt-BR"
+  ],
+  "cueCount": 230,
+  "files": {
+    "en": "qf3.en.srt",
+    "vi": "qf3.vi.srt",
+    "es": "qf3.es.srt",
+    "fr": "qf3.fr.srt",
+    "de": "qf3.de.srt",
+    "pt-BR": "qf3.pt-BR.srt"
+  },
+  "sha256": {
+    "en": "6dc7522c97dec89f4290048e3bf5309ea414e9a6b91dc170074d2b828120612c",
+    "vi": "3fa7ff15251b5edaba612382dde6dd81e190cb7283a755f4ae23a5c2705a328b",
+    "es": "b0ea74ee540aecafba65de06c7e98ba994358960cbb4fd4854f287478eb285b4",
+    "fr": "ea55ae25e0a2d1c1d0416d8bb19783bcf09f1651145688c42ed7848520f16911",
+    "de": "f0945cff54b40e59592d1409d983a31cf950865b8a283b4e2dc2dc8609c4acdf",
+    "pt-BR": "476bc1c80cae0677cdc982a62017e72ed61dbe298ebfe887225218b58817706e"
+  }
+}
