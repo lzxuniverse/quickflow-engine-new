@@ -1,11 +1,14 @@
 {
   "composition": "QuickFlowDefaults",
   "entry": "src/index.tsx -> src/style2/DefaultsExample.tsx -> src/style2/index.ts",
-  "method": "Live Studio DOM/geometry; no media export or subjective visual QA",
+  "method": "Bounded live Studio DOM/geometry checks; no capture or media export; subjective visual quality not assessed",
   "states": [
     {
+      "label": "Diagram and packet",
       "frame": 60,
       "timecode": "00:02.000",
+      "dna": "quickflow-product-flow-2026-12",
+      "kind": "architecture",
       "treatments": [
         {
           "id": "example-source",
@@ -20,31 +23,28 @@
           "treatment": "compact"
         }
       ],
-      "cards": [
-        {
-          "material": "dark-glass",
-          "textFill": "white"
-        },
-        {
-          "material": "dark-glass",
-          "textFill": "white"
-        }
-      ],
       "plainLabels": 3,
-      "pedestals": 0,
       "labelPlates": 0,
       "leaders": 0,
+      "ambient": true,
+      "routeGap": 0,
       "routeWidth": "2.5px",
-      "routeGap": 1.1368683772161603e-13,
       "pulse": true,
       "packetCount": 1,
-      "boundaryWidth": "1.25px",
+      "cards": 0,
+      "cardOverflow": [],
+      "outside": [],
+      "continuity": "translate(0 0) scale(1)",
+      "iconPanels": 3,
       "episodeMarkup": false,
-      "overrideStyles": 0
+      "finite": true
     },
     {
-      "frame": 120,
-      "timecode": "00:04.000",
+      "label": "Continuous close-up",
+      "frame": 84,
+      "timecode": "00:02.800",
+      "dna": "quickflow-product-flow-2026-12",
+      "kind": "architecture",
       "treatments": [
         {
           "id": "example-source",
@@ -59,27 +59,67 @@
           "treatment": "compact"
         }
       ],
-      "cards": [
-        {
-          "material": "dark-glass",
-          "textFill": "white"
-        },
-        {
-          "material": "dark-glass",
-          "textFill": "white"
-        }
-      ],
       "plainLabels": 3,
-      "pedestals": 0,
       "labelPlates": 0,
       "leaders": 0,
-      "routeWidth": "2.5px",
+      "ambient": true,
       "routeGap": 1.1368683772161603e-13,
+      "routeWidth": "2.5px",
       "pulse": false,
       "packetCount": 1,
-      "boundaryWidth": "1.25px",
+      "cards": 0,
+      "cardOverflow": [],
+      "outside": [],
+      "continuity": "translate(-89.0625 -42.1875) scale(1.1125)",
+      "iconPanels": 3,
       "episodeMarkup": false,
-      "overrideStyles": 0
+      "finite": true
+    },
+    {
+      "label": "Text-heavy evidence",
+      "frame": 120,
+      "timecode": "00:04.000",
+      "dna": "quickflow-product-flow-2026-12",
+      "kind": "evidence",
+      "treatments": [],
+      "plainLabels": 0,
+      "labelPlates": 0,
+      "leaders": 0,
+      "ambient": true,
+      "routeGap": null,
+      "routeWidth": null,
+      "pulse": false,
+      "packetCount": 0,
+      "cards": 3,
+      "cardOverflow": [],
+      "outside": [],
+      "continuity": null,
+      "iconPanels": 0,
+      "episodeMarkup": false,
+      "finite": true
+    },
+    {
+      "label": "Takeaways",
+      "frame": 175,
+      "timecode": "00:05.833",
+      "dna": "quickflow-product-flow-2026-12",
+      "kind": "results",
+      "treatments": [],
+      "plainLabels": 0,
+      "labelPlates": 0,
+      "leaders": 0,
+      "ambient": true,
+      "routeGap": null,
+      "routeWidth": null,
+      "pulse": false,
+      "packetCount": 0,
+      "cards": 3,
+      "cardOverflow": [],
+      "outside": [],
+      "continuity": null,
+      "iconPanels": 0,
+      "episodeMarkup": false,
+      "finite": true
     }
   ],
   "status": "passed"

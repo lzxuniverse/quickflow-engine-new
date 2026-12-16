@@ -2,15 +2,15 @@
 
 Active episode: **qf2 — How Systems Know a Webhook Is Real**. One narrated composition, 1920 × 1080, 30 fps, 23,190 frames (**12:53**). Superseded webhook prototypes remain on disk, unregistered. The independent Style2MotionLab remains under Engine-labs.
 
-## Agent workspaces
+## Shared workspace and video branches
 
-GE = Gemini chatbot and CG = ChatGPT chatbot handle research and independent QC. AG = Antigravity agent and CX = CodeX agent build Remotion videos. CX replaces CU; AG replaces AN. The canonical roles, ownership and integration rules are in [AGENTS.md](AGENTS.md#agent-names-and-worktrees).
+GE = Gemini chatbot and CG = ChatGPT chatbot handle research and independent QC. AG = Antigravity and CX = CodeX (extension in Cursor) build Remotion videos together in the shared workspace. CX replaces CU; AG replaces AN. The canonical roles, shared-workspace override, handoff and `main` integration rules are in [AGENTS.md](AGENTS.md#agent-roles-and-shared-working-directory).
 
-- Shared baseline: `E:\Media\quickflow-engine-new` on `main`.
-- CX: `E:\Media\wt-cx` on `cx`.
-- AG: `E:\Media\wt-ag` on `ag`.
+- Shared working directory: `E:\Media\quickflow-engine-new`.
+- Approved engine and Visual DNA source of truth: branch `main`.
+- Active video branch for webhook episode 2: branch `qf2`.
 
-Open the assigned worktree in the agent's IDE. On first use, run `npm ci` there. From that worktree, open Studio:
+AG and CX take turns in `E:\Media\quickflow-engine-new` on the assigned video or task branch (only one agent edits the checkout at a time; no separate routine worktrees or permanent agent branches). An episode handoff does not authorize merging or pushing to `main`. On first use, run `npm ci` in `E:\Media\quickflow-engine-new`, then open Studio:
 
 ~~~powershell
 npm run dev -- --port=3000

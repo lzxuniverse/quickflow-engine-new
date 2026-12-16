@@ -2,6 +2,8 @@ import React,{useId} from 'react';
 import {palette as C, iso, outcomeColor, typography, light, mixColor, materialAt, diagramRules, baseMaterial, visualDefaults, type NodeMaterial, type NodeRole, type Outcome, type Point} from './style2/tokens';
 import {pathData,routeLength,routeSegment} from './style2/motion';
 import {activityAt,type ActivityVisual,type ReceiveCue} from './style2/activity';
+import {DimensionalObject} from './style2/objects';
+import {useEntrance} from './style2/staging';
 import {useAppearance} from './style2/appearance';
 import {edgeLabelPoint,type EdgeLabelSpec,type RoutePort} from './style2/routing';
 import {nodeLabelAnchor,nodeArtworkBounds,textBounds,offsetPoint,type Bounds} from './style2/layout';
@@ -33,7 +35,8 @@ export const NodeLabel:React.FC<Point & {title:string;subtitle?:string;accent:st
  {subtitle&&<text x={x} y={y+31} textAnchor="middle" fill="#C2D0E1" fontSize="25">{subtitle}</text>}
 </g>;
 export type NodePort = RoutePort & {reaction?:number;receive?:ReceiveCue;outcome?:Outcome;stopSymbol?:boolean};
-export const Port:React.FC<Point & {color:string;id?:string;direction?:'in'|'out';reaction?:number;outcome?:Outcome;stopSymbol?:boolean}> = ({x,y,color,id,direction,reaction=0,outcome='pending',stopSymbol=true}) => <g data-port={id} data-direction={direction} data-x={x} data-y={y} data-reaction={reaction}>
+export const Port:React.FC<Point & {color:string;id?:string;direction?:'in'|'out';reaction?:number;outcome?:Outcome;stopSymbol?:boolean;housing?:boolean}> = ({x,y,color,id,direction,reaction=0,outcome='pending',stopSymbol=true,housing=false}) => <g data-port={id} data-direction={direction} data-x={x} data-y={y} data-reaction={reaction}>
+  {housing&&<g data-port-housing="physical"><ellipse cx={x+7} cy={y-3} rx="13" ry="15" fill="#225573" stroke={color} strokeWidth="2"/><ellipse cx={x} cy={y} rx="12" ry="15" fill="#123248" stroke={color} strokeWidth="3"/><ellipse cx={x-2} cy={y-2} rx="8" ry="10" fill={color} fillOpacity=".35"/></g>}
   <circle cx={x} cy={y} r="8" fill={C.bg} stroke={color} strokeWidth="2"/><circle cx={x} cy={y} r={3+3*reaction} fill={color}/>
   {reaction>0 && <circle cx={x} cy={y} r={9+12*(1-reaction)} fill={color} fillOpacity={reaction*0.25} stroke={color} strokeWidth="2" opacity={reaction}/>}
   {outcome==='rejected' && <g data-testid={`${id}-stop`}><path d={`M${x-16} ${y-17} V${y+17}`} stroke={C.red} strokeWidth="6" strokeLinecap="round"/>{stopSymbol&&<OutcomeMark x={x-16} y={y+42} outcome="rejected" size={13}/>}</g>}
@@ -42,59 +45,32 @@ export type NodeActivity = {sendSweep?:number;sendIntensity?:number};
 export type NodeProps = Point & {
  id:string;role:NodeRole;width:number;height:number;accent:string;
  label:string;subtitle?:string;labelPosition?:Point;labelOffset?:Point;ports:readonly NodePort[];
- silhouette?:'reservation'|'source'|'shield'|'clock'|'hotel';
+ silhouette?:'reservation'|'source'|'shield'|'clock'|'hotel';objectTitle?:string;
  treatment?:'hero'|'compact';labelSide?:'above'|'below';attention?:number;
  opacity?:number;assembly?:number;activity?:NodeActivity;state?:ActivityVisual;material?:NodeMaterial;
  /** Episode artwork in a normalized 200 x 220 view; the engine owns transform and emphasis. */
- artwork?:React.ReactNode;children?:React.ReactNode;
+ artwork?:React.ReactNode;enterAt?:number;order?:number;children?:React.ReactNode;
 };
 /** New nodes are compact unless the episode explicitly chooses hero depth. */
-export const IsoNode:React.FC<NodeProps> = ({id,role,x,y,width:w,height:h,accent,label,subtitle,labelPosition,labelOffset,ports,silhouette,treatment=visualDefaults.nodeTreatment,labelSide='below',attention=treatment==='hero'?1:0.35,opacity=1,assembly=1,activity={},state=activityAt(0,{}),material:identityMaterial=baseMaterial,artwork,children}) => {
+export const IsoNode:React.FC<NodeProps> = ({id,role,x,y,width:w,height:h,accent,label,subtitle,labelPosition,labelOffset,ports,silhouette,objectTitle,treatment=visualDefaults.nodeTreatment,labelSide='below',attention=treatment==='hero'?1:0.35,opacity=1,assembly=1,activity={},state=activityAt(0,{}),material:identityMaterial=baseMaterial,artwork,enterAt,order=0,children}) => {
+ const entrance=useEntrance(enterAt,order);
  const focus=Math.max(0,Math.min(1,Math.max(attention,state.focus,state.receive.intensity)));
  const material=materialAt(identityMaterial,focus),hero=treatment==='hero';
  const anchor=labelPosition??nodeLabelAnchor({x,y,width:w,height:h,treatment,labelSide},labelOffset);
  const depth=hero?0.65:diagramRules.compactDepth;
- return <g data-testid={id} data-role={role} data-treatment={treatment} data-state={state.phase} data-attention={attention} opacity={opacity}>
+ return <g data-testid={id} data-role={role} data-treatment={treatment} data-state={state.phase} data-attention={attention} opacity={opacity*entrance.opacity}>
   <g transform={`translate(${x} ${y})`}>
-   <g data-testid={`${id}-artwork`} data-processing={state.processing} opacity={0.42+0.58*focus} transform={`translate(0 ${(hero?12:5)*(1-assembly)})`}>
-    {artwork?<g data-node-artwork="custom" transform={`scale(${w/200} ${h/220})`}>{artwork}</g>:silhouette?<RoleObject kind={silhouette} width={w} height={h} material={material} accent={accent} depth={depth}/>:<g>
-     <IsoBlock x={0} y={0} width={w} height={h} material={material} accent={accent} depth={depth}/>
-     {role==='client'?<g><rect x="12" y="12" width={w-24} height={h-28} rx="5" fill={material.inset}/><path d={`M24 30 H${w-24} M24 46 H${w-34}`} stroke={material.lit} strokeWidth="4"/></g>:role==='server'?<path d={`M18 22 H${w-18} M18 45 H${w-18} M18 68 H${w-18}`} stroke={material.inset} strokeWidth="7"/>:<path d={`M${w/2} 16 L${w/2+23} 31 V55 L${w/2} 71 L${w/2-23} 55 V31Z`} fill={material.inset} stroke={material.rim} strokeWidth="2"/>}
-    </g>}
+   <g data-testid={`${id}-artwork`} data-processing={state.processing} opacity={0.88+0.12*focus} transform={`translate(0 ${(hero?12:5)*(1-assembly)})`}>
+    {artwork?<g data-node-artwork="custom" transform={`scale(${w/200} ${h/220})`}>{artwork}</g>:<DimensionalObject kind={silhouette??(role==='client'?'terminal':role==='server'?'stack':'module')} width={w} height={h} material={material} accent={accent} hero={hero} title={objectTitle}/>}
     {state.processing>0&&<path d={`M14 12 H${w-14}`} stroke={material.rim} strokeWidth="3" opacity={state.processing*.7}/>}
     {(activity.sendIntensity??0)>0&&<path d={`M18 ${18+(h-36)*(activity.sendSweep??0)} H${w-18}`} stroke={material.lit} strokeWidth="3" opacity={activity.sendIntensity}/>}
     {ports.filter(p=>p.receive&&p.receive.intensity>0).map(p=><rect key={p.id} data-testid={`${id}-${p.id}-inward`} x={p.x+10+w*.5*p.receive!.travel} y={p.y-4} width="13" height="8" rx="3" fill={material.rim} opacity={p.receive!.intensity}/>)}
     {children}
    </g>
-   {ports.map(p=>{const outcome=p.outcome??(state.phase==='rejected'&&p.direction==='in'?'rejected':'pending');return <Port key={p.id} {...p} reaction={p.receive?.port??p.reaction} outcome={outcome} color={outcome==='pending'?material.lit:outcomeColor(outcome)}/>;})}
+   {ports.map(p=>{const outcome=p.outcome??(state.phase==='rejected'&&p.direction==='in'?'rejected':'pending');return <Port key={p.id} {...p} housing={hero&&p.direction==='in'} reaction={p.receive?.port??p.reaction} outcome={outcome} color={outcome==='pending'?material.lit:outcomeColor(outcome)}/>;})}
   </g>
   <NodeLabel {...anchor} title={label} subtitle={subtitle} accent={accent} owner={id}/>
  </g>;
-};
-/** Shared silhouettes: editable layers, stable upper-left light and screen-facing detail. */
-const RoleObject:React.FC<{kind:string;width:number;height:number;material:NodeMaterial;accent:string;depth:number}>=({kind,width:w,height:h,material:m,accent,depth})=>{
-  const plate=(offset:number,opacity=1)=><g opacity={opacity}><IsoBlock x={offset} y={-offset/2} width={w} height={h} material={m} accent={accent} depth={depth} cast={false}/></g>;
-  return <g data-silhouette={kind}>
-    {kind==='clock'?<g>
-      {[26,13,0].map(d=><ellipse key={d} cx={w/2+d} cy={h/2-d/2} rx={w/2} ry={h/2} fill={d?m.side:m.front} stroke={m.rim} strokeWidth="2" fillOpacity={d?0.8:0.95}/>)}
-      {Array.from({length:12},(_,i)=><path key={i} d={`M${w/2} 13 v9`} transform={`rotate(${i*30} ${w/2} ${h/2})`} stroke={m.rim} strokeWidth="3"/>)}
-      <path d={`M${w/2} ${h*0.24} V${h/2} L${w*0.72} ${h*0.42}`} fill="none" stroke="white" strokeWidth="7" strokeLinecap="round"/>
-    </g>:<>
-      {depth>0.3&&(kind==='shield'||kind==='hotel')&&<>{plate(28,0.45)}{plate(14,0.65)}</>}
-      {plate(0)}
-      {kind==='shield'?<g><path d={`M${w*0.5} 30 L${w*0.8} 55 V${h*0.5} Q${w*0.8} ${h*0.7} ${w*0.5} ${h*0.82} Q${w*0.2} ${h*0.7} ${w*0.2} ${h*0.5} V55Z`} fill={m.inset} stroke={m.rim} strokeWidth="5"/><circle cx={w*0.55} cy={h*0.39} r="14" fill="none" stroke={m.lit} strokeWidth="7"/><path d={`M${w*0.5} ${h*0.44} l-30 32 m12 -13 l10 10`} stroke={m.lit} strokeWidth="7"/><text x={w/2} y={h-12} fill="white" textAnchor="middle" fontSize="29" fontWeight="800"> </text></g>:kind==='hotel'?<g>
-        <rect x={w*0.18} y={h*0.2} width={w*0.64} height={h*0.72} fill={m.inset} stroke={m.rim} strokeWidth="2"/>
-        <text x={w/2} y={h*0.16} textAnchor="middle" fill="white" fontWeight="800" fontSize="24"> </text>
-        {[0,1,2].flatMap(row=>[0,1,2].map(col=><rect key={`${row}-${col}`} x={w*0.26+col*w*0.19} y={h*0.28+row*h*0.16} width={w*0.09} height={h*0.09} fill="#FFE4A5"/>))}
-        <rect x={w*0.42} y={h*0.75} width={w*0.18} height={h*0.17} fill={m.lit}/>
-      </g>:kind==='reservation'?<g>
-        <rect x="13" y="15" width={w-26} height={h-30} rx="7" fill={m.inset}/>
-        <text x={w/2} y="39" textAnchor="middle" fill="white" fontSize="19" fontWeight="700"> </text>
-        <path d={`M30 63 v35 m0 -18 H${w-30} v18 M36 65 h35 v14 h-35 M${w-30} 80 V66 H80`} fill="none" stroke={m.lit} strokeWidth="5"/>
-        <rect x="29" y={h-45} width={w-58} height="21" rx="4" fill={m.front}/><text x={w/2} y={h-29} textAnchor="middle" fontSize="15" fill="white"> </text>
-      </g>:<g><path d={`M20 20 H${w-20} M20 31 H${w-20}`} stroke={m.inset} strokeWidth="5"/>{[0,1,2].map(i=><circle key={i} cx={w-23-i*17} cy={h-23} r="4" fill={m.lit}/>)}<path d={`M${w/2} 0 V-28 m-12 0 a12 12 0 0 1 24 0`} fill="none" stroke={m.rim} strokeWidth="5"/></g>}
-    </>}
-  </g>;
 };
 export const EdgeLabel:React.FC<{route:readonly Point[];label:EdgeLabelSpec;id?:string}> = ({route,label,id})=>{
   const point=edgeLabelPoint(route,label);
@@ -144,18 +120,23 @@ export const FocusSweep:React.FC<Point & {opacity:number;angle:number;radius?:nu
 };
 export const OutcomeBadge:React.FC<{x?:number;y?:number;anchor?:Point;offset?:Point;owner?:string;id:string;outcome:Outcome;label:string;detail?:string}> = ({id,x=0,y=0,anchor,offset,owner,outcome,label,detail}) => {
   const p=anchor?offsetPoint(anchor,offset):{x,y};
-  const width=textBounds(label,p,27).width+30,top=p.y-30,height=detail?81:46;
+  const shadowId=`badge-shadow-${useId().replace(/:/g,'')}`;
+  const labelW=textBounds(label,p,24).width;
+  const detailW=detail?textBounds(detail,p,20).width:0;
+  const width=Math.max(labelW,detailW)+48,top=p.y-31,height=detail?84:50,rx=detail?18:25;
+  const accent=outcomeColor(outcome);
 
   return <g data-testid={id} data-badge-owner={owner} data-anchor-x={anchor?.x} data-anchor-y={anchor?.y}>
-    <rect x={p.x-width/2+4} y={top+5} width={width} height={height} rx="10" fill="#050D19" opacity="0.5"/>
-    <rect data-outcome-plate="true" x={p.x-width/2} y={top} width={width} height={height} rx="10" fill={visualDefaults.badge} stroke={outcomeColor(outcome)} strokeWidth="2.5"/>
-    <text x={p.x} y={p.y} textAnchor="middle" fill={C.text} fontSize="27" fontWeight="800">{label}</text>
-    {detail&&<text x={p.x} y={p.y+33} textAnchor="middle" fill={C.muted} fontSize="23">{detail}</text>}
+    <defs><filter id={shadowId} x="-25%" y="-40%" width="150%" height="200%"><feGaussianBlur stdDeviation="5"/></filter></defs>
+    <rect x={p.x-width/2} y={top+4} width={width} height={height} rx={rx} fill="#040A14" opacity="0.48" filter={`url(#${shadowId})`}/>
+    <rect data-outcome-plate="true" x={p.x-width/2} y={top} width={width} height={height} rx={rx} fill={visualDefaults.badge} stroke={accent} strokeWidth="1.8"/>
+    <text x={p.x} y={detail?top+32:top+33} textAnchor="middle" fill={C.text} fontSize="24" fontWeight="600" letterSpacing="0.2">{label}</text>
+    {detail&&<text x={p.x} y={top+63} textAnchor="middle" fill={C.muted} fontSize="20" fontWeight="500">{detail}</text>}
   </g>;
 };
 export const SystemBoundary:React.FC<Point & {id?:string;width:number;height:number;label:string;opacity?:number;level?:0|1;children?:React.ReactNode}> = ({id,x,y,width,height,label,opacity=1,level=0,children}) => <g data-boundary={id??label} data-level={level} opacity={opacity}>
- <rect data-boundary-body="true" x={x} y={y} width={width} height={height} rx={level?18:24} fill={visualDefaults.boundaryFill} fillOpacity=".08" stroke={visualDefaults.boundaryStroke} strokeOpacity=".6" strokeWidth={visualDefaults.boundaryWidth} strokeDasharray={level?'7 8':undefined}/>
- <text data-group-title={id??label} x={x+24} y={y+42} fill="#A7B7CA" fontSize="24" fontWeight="500">{label}</text>
+ <rect data-boundary-body="true" x={x} y={y} width={width} height={height} rx={level?18:24} fill={visualDefaults.boundaryFill} fillOpacity=".14" stroke={visualDefaults.boundaryStroke} strokeOpacity=".75" strokeWidth={visualDefaults.boundaryWidth} strokeDasharray={level?'7 8':undefined}/>
+ <text data-group-title={id??label} x={x+24} y={y+42} fill="#CBE0FA" fontSize="24" fontWeight="600">{label}</text>
  {children}
 </g>;
 export type SignatureShape = 'diamond'|'bar'|'circle'|'triangle';

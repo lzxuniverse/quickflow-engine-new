@@ -1,0 +1,106 @@
+{
+  "composition": "qf2",
+  "method": "Two live Remotion Studio fit-size frames; no composition render/export",
+  "states": [
+    {
+      "label": "Inbound",
+      "frame": 150,
+      "timecode": "00:05.000",
+      "fitWidth": 912,
+      "fitHeight": 513,
+      "titles": [
+        {
+          "text": "Two messages. Both look plausible.",
+          "left": 34.20001220703125,
+          "top": 40.375,
+          "width": 584.6655883789062,
+          "height": 42.75
+        }
+      ],
+      "chapter": "1 / 6 \u00b7 Hook",
+      "packets": [
+        {
+          "id": "packet-A",
+          "x": 610,
+          "y": 470.2603427774817
+        },
+        {
+          "id": "packet-B",
+          "x": 610,
+          "y": 675.6403205330575
+        }
+      ],
+      "objects": [
+        "reservation",
+        "source",
+        "shield",
+        "clock",
+        "hotel"
+      ],
+      "physicalInputs": 2,
+      "glassLayers": 3,
+      "routeWidth": "3px",
+      "routeColor": "rgb(167, 190, 215)",
+      "routeOpacity": "0.95",
+      "outside": [],
+      "verification": "pending",
+      "rejection": "pending"
+    },
+    {
+      "label": "Verification",
+      "frame": 843,
+      "timecode": "00:28.100",
+      "fitWidth": 912,
+      "fitHeight": 513,
+      "titles": [
+        {
+          "text": "One continues. One stops.",
+          "left": 34.20001220703125,
+          "top": 42.274993896484375,
+          "width": 400.61053466796875,
+          "height": 40.375
+        }
+      ],
+      "chapter": "1 / 6 \u00b7 Hook",
+      "packets": [
+        {
+          "id": "packet-A",
+          "x": 808,
+          "y": 480
+        },
+        {
+          "id": "packet-B",
+          "x": 808,
+          "y": 600
+        }
+      ],
+      "objects": [
+        "reservation",
+        "source",
+        "shield",
+        "clock",
+        "hotel"
+      ],
+      "physicalInputs": 2,
+      "glassLayers": 3,
+      "routeWidth": "3px",
+      "routeColor": "rgb(167, 190, 215)",
+      "routeOpacity": "0.95",
+      "outside": [],
+      "verification": "verified",
+      "rejection": "rejected"
+    }
+  ],
+  "visualInspection": {
+    "status": "completed",
+    "scope": "Exactly two owner-requested live Studio fit-size states, 912x513 canvas",
+    "findings": [
+      "Single-line left-aligned headline and separated marker.",
+      "Distinct reservation terminal, antenna source, clock and hotel silhouettes at fit size.",
+      "Amber verification module has front/back layers, two physical sockets and a smaller internal key symbol.",
+      "Inbound envelopes use matching pending styles on separate lanes.",
+      "Verification retains A/B identity with one B rejection marker at its input."
+    ],
+    "ownerFinalApproval": "pending"
+  }
+}

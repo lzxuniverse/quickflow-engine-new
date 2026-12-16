@@ -1,8 +1,8 @@
 # QuickFlow prototype
 
-The authoritative repository is `E:\Media\quickflow-engine-new` with remote `https://github.com/lzxuniverse/quickflow-engine-new.git`. Preserve its Git history. Production edits belong in the assigned linked worktree below; verify the worktree root and branch before writes. This owner-authorized setup replaces the former CU/cursor workspace restriction for this repository. Do not use production source from other repositories.
+The authoritative repository and single shared working directory for routine production is `E:\Media\quickflow-engine-new` with remote `https://github.com/lzxuniverse/quickflow-engine-new.git`. Preserve its Git history. `main` is the source of truth for the approved engine and Visual DNA. Verify the working directory (`E:\Media\quickflow-engine-new`) and active video/task branch before writes. This shared-directory workflow replaces the former separate AG/CX worktrees and permanent agent branches. Do not use production source from other repositories.
 
-## Agent names and worktrees
+## Agent roles and shared working directory
 
 These names and responsibilities are canonical ENGINE rules for both production agents:
 
@@ -10,33 +10,35 @@ These names and responsibilities are canonical ENGINE rules for both production 
 | --- | --- | --- |
 | GE | Gemini chatbot | Research and independent QC |
 | CG | ChatGPT chatbot | Research and independent QC |
-| AG | Antigravity agent | Build and revise Remotion videos, P04-P06 |
-| CX | CodeX agent | Build and revise Remotion videos, P04-P06 |
+| AG | Antigravity | Build and revise Remotion videos, P04-P06 |
+| CX | CodeX (extension in Cursor) | Build and revise Remotion videos, P04-P06 |
 
 Use CX instead of the former CU, and AG instead of the former AN. GE and CG provide research and QC handoffs; AG and CX integrate authorized work and build the videos. The owner retains final visual approval.
 
-| Workspace | Branch | Owner/use |
+Owner override: this shared-workspace rule supersedes older QuickFlow instructions that assign CU/CX exclusively to `E:\Media\quickflow-engine-cursor\` or assign AG/AN a separate production workspace. Both AG and CX work only in `E:\Media\quickflow-engine-new`; do not switch to a former workspace or treat those superseded assignments as a blocker. This override applies only to QuickFlow workspace assignments and agent names; all other production requirements remain in force.
+
+| Directory | Branch | Purpose |
 | --- | --- | --- |
-| `E:\Media\quickflow-engine-new` | `main` | Shared reviewed baseline and integration |
-| `E:\Media\wt-cx` | `cx` | CX production work |
-| `E:\Media\wt-ag` | `ag` | AG production work |
+| `E:\Media\quickflow-engine-new` | `main` | Source of truth for the approved engine and Visual DNA |
+| `E:\Media\quickflow-engine-new` | `<video-or-task>` (currently `qf2`) | Shared working checkout for active video or task work |
 
-CX works in `wt-cx`; AG works in `wt-ag`. Do not edit another agent's worktree. Install dependencies locally in each worktree as needed. Integrate reviewed ENGINE changes into `main`, then update each clean agent branch from `main` before depending on them. Keep EPISODE changes scoped to the assigned video and follow the scope workflow below. Never reset or overwrite another agent's uncommitted work.
+- QuickFlow uses one shared working directory (`E:\Media\quickflow-engine-new`) for routine production. Do not require separate AG/CX worktrees or permanent branches assigned to agents (`ag`, `cx`, `codex`).
+- A working branch belongs to a video or a task. For webhook episode 2, the branch is `qf2`.
+- AG and CX may hand off a video to each other. The incoming agent opens `E:\Media\quickflow-engine-new` and continues on the same branch after confirming the outgoing agent has stopped editing. Only one agent edits that checkout at a time; never force checkout, reset, or discard uncommitted handoff changes.
 
-## Parallel production and ownership
+## Production ownership and handoffs
 
-- AG (Antigravity) and CX (CodeX) are both active production agents. Either may build or revise a QuickFlow video; the task assignment defines ownership of each deliverable. Neither agent is backup-only.
-- Run agents in parallel on different videos or explicitly assigned parts with separate file or asset ownership.
+- AG (Antigravity) and CX (CodeX) are both active production agents. Either may build, revise, or take over a QuickFlow video on its working branch; neither agent is backup-only.
+- Routine work runs sequentially in the shared checkout (`E:\Media\quickflow-engine-new`) on the assigned video or task branch, with AG and CX taking turns as assigned.
+- AG and CX support each other on the same video, continuing the existing composition and preserving each other's completed and uncommitted work. Share handoff context through this repository; do not create separate agent workspaces or duplicate video implementations.
 - Give each video exactly one active composition with a stable ID. Update it in place and use Git history for prior revisions.
-- Give each active composition one integration owner. For concurrent work on the same video, assign separate files or assets: for example, one agent prepares narration assets while the integration owner updates the composition and integrates audio.
-- Concurrent agents in this repository must use separate Git worktrees on separate branches. Keep episode changes scoped to the assigned video. Designate one owner for shared engine changes and coordinate them before another task depends on them.
-- Both agents follow the same canonical Visual DNA, brand tokens, fixed English narrator and production rules. Extend the existing shared system when explicitly required by the task or when a confirmed defect originates there.
+- Both agents follow the same canonical Visual DNA, brand tokens, fixed English narrator and production rules. Extend the shared system when required by the task or when a confirmed defect originates there.
 
-## Change scopes and independent integration
+## Change scopes, episode handoffs, and main integration
 
-This is the single authoritative scope workflow for AG (Antigravity) and CX (CodeX). Apply it automatically to every production task. Any separate agent or IDE instruction entry point must link here rather than copy this rule.
+This is the single authoritative scope and handoff workflow for AG (Antigravity) and CX (CodeX). Apply it automatically to every production task. Any separate agent or IDE instruction entry point must link here rather than copy this rule.
 
-Before editing, identify the scope by impact. Reclassify a change when inspection shows a different impact, including when one file contains more than one scope:
+Identify the impact of changes across three scopes:
 
 - **ENGINE:** reusable behavior, shared component defaults, design tokens, channel voice, editorial or production rules, and functionality intended for both agents or multiple episodes.
 - **EPISODE:** story, scene layout, labels, choreography, audio assets, captions or timing specific to one video. Update that video's existing active composition in place.
@@ -44,19 +46,23 @@ Before editing, identify the scope by impact. Reclassify a change when inspectio
 
 For example, improving default anchor behavior in a shared diagram component is ENGINE; moving qf2's rejection label to a custom position is EPISODE; a CX-only launch setting is AGENT. File location alone does not determine scope.
 
-### Keep shared work independently mergeable
+### Combined engine and episode work on a video branch
 
-- Keep episode-only tasks EPISODE. Promote a fix to ENGINE when it corrects a shared default or the owner explicitly requests a reusable improvement.
-- When a task legitimately spans scopes, separate the changes as you work. Split mixed-file hunks or narrowly refactor the boundary when needed. Keep unrelated user changes out of the patch.
-- Make ENGINE changes independently usable. Shared code must not import episode assets or depend on a specific episode's labels, coordinates or timing. State any EPISODE dependency on ENGINE and its integration order.
-- When committing is authorized, use separate commits or PRs per scope. Otherwise provide a short split plan listing the relevant files or hunks and integration order. Never move a mixed branch into main merely to share one fix.
-- Use reviewed changes on main as the shared baseline and follow the repository's existing review and merge process. After an ENGINE change reaches main, the other agent can update its separate worktree to inherit it.
+- An episode task may change both shared engine code and episode code on the active video branch. Keep shared engine code free of episode imports or hardcoded episode labels, coordinates or timing, while keeping dependent engine and episode changes together when they must ship together.
+- Keep unrelated local settings or untracked scratch files out of the patch.
+- `main` is the source of truth for the approved engine and Visual DNA. Approved engine changes go into `main` through the normal review workflow. An episode handoff by itself does not authorize merging or pushing to `main`.
 
-### Verify and hand off by scope
+### Verify and hand off clearly
 
-Use checks proportional to the scope: an affected scene or timestamp for an episode fix, and the affected shared behavior in a representative consumer for an engine fix. Instruction-only setup needs a rules diff review, not production checks. Do not start an automatic review-fix-repeat loop.
+Use checks proportional to the changes: an affected scene or timestamp for an episode fix, and the affected shared behavior in a representative consumer for an engine change. Instruction-only updates need a rules diff review, not production checks. Do not start an automatic review-fix-repeat loop.
 
-At handoff, list only scopes actually touched. For each, give the changed files, why the change belongs to that scope, verification actually completed, and any dependency or commit ready for review. When commits are not authorized, include the split/integration plan instead of creating commits. Preserve the permanent NEVER AUTO RENDER rule below; live Studio preview and non-exporting checks do not authorize composition exports.
+In every handoff, clearly state:
+1. Active directory and branch,
+2. Which shared engine behavior changed (`ENGINE`),
+3. Which settings, layout, assets or timing are specific to the episode (`EPISODE`),
+4. Verification actually completed, and what remains to be done or reviewed.
+
+Preserve the permanent NEVER AUTO RENDER rule below; live Studio preview and non-exporting checks do not authorize composition exports.
 
 ## Low-overhead routine work
 
@@ -69,6 +75,26 @@ At handoff, list only scopes actually touched. For each, give the changed files,
 ## QC team and prompt handoff
 
 The QC team is CG (ChatGPT chatbot) and GE (Gemini chatbot), acting as independent Studio testers. When the owner asks for a QC prompt, automatically follow [the canonical QC workflow and two prompt templates](docs/QC_WORKFLOW.md): provide current engine and episode context, then require QC to return exactly two sections: a Vietnamese list of items to fix/improve, and one standalone copyable prompt for CodeX/Antigravity to implement. Evidence and review limits belong inside that implementation prompt; use the canonical workflow for the exact output contract. This is ENGINE guidance for both AG (Antigravity) and CX (CodeX). Do not launch a QC pass automatically, modify a video while preparing its prompt, or replace owner approval with a QC result.
+
+## Automatic Input Package production routing (ENGINE)
+
+A CEO request to build a video from a QuickFlow Input ZIP is a complete **Hybrid production** trigger, including natural-language requests containing a production ID or package filename. Automatically read and follow [docs/ENGINEERING_PLAYBOOK.md](docs/ENGINEERING_PLAYBOOK.md); the CEO does not need to repeat production instructions or name the playbook. Resolve the CEO-assigned production ID from the request and package, validate their agreement, and use `inputs/qfN-input.zip` relative to this workspace by default. Explicit package paths and accessible attachments take precedence; use the playbook's path and identity resolution rules, including supported legacy packages. Ask only when the package or required identity cannot be resolved, or another genuine blocker remains after independent work.
+
+Validate the existing Universal Production Package contract, reuse valid P01–P03 deliverables, and execute P04 Audio & Timeline, P05 Remotion Motion Graphics and P06 Delivery autonomously. Chapter JSON is canonical creative scene data. Deliver the render-ready project, publishing deliverables and the actual supported owner render command. Resolve ordinary technical issues within existing authorization; never silently switch to all-in-one because a supplied package is missing or invalid. This trigger authorizes required standalone narration generation, but never composition rendering/export, publishing or uploading. Preserve the permanent NEVER AUTO RENDER rule.
+
+Examples that require no additional production prompt:
+
+- `Build video qf3 from qf3-input.zip.`
+- `Build qf4 from inputs/qf4-input.zip.`
+- `Build the video using this input package.` (use the accessible supplied package and validate its manifest identity).
+
+Instruction authority remains divided as follows; reference these documents rather than copying their contracts:
+
+- **AGENTS.md:** authoritative ENGINE rules, task routing, workspace, agent responsibilities and shared production constraints.
+- **[ENGINEERING_PLAYBOOK.md](docs/ENGINEERING_PLAYBOOK.md):** Input Package integration and P04–P06 execution workflow.
+- **[CREATIVE_PLAYBOOK.md](docs/CREATIVE_PLAYBOOK.md):** P01–P03 creative production and package preparation.
+- **[EPISODE_FORMAT.md](docs/EPISODE_FORMAT.md):** canonical episode format and production phase definitions.
+- **[VISUAL_DNA.md](docs/VISUAL_DNA.md):** canonical visual and technical production standards.
 
 ## Canonical editorial format
 
@@ -84,7 +110,7 @@ CX/AG owns [audio-visual synchronization during construction](docs/VISUAL_DNA.md
 
 ## Canonical visual direction
 
-Style 2 is the engine default for future QuickFlow compositions. Read [docs/VISUAL_DNA.md](docs/VISUAL_DNA.md) before production work. Reuse its tokens, frame-based motion helpers and typed SVG diagram components; keep episode content and timing in the composition. `qf2` is the active production webhook episode. Its prototype sources remain on disk, unregistered.
+QuickFlow Product Flow, implemented through the existing Style 2 API, is the engine default for future QuickFlow compositions. Read [docs/VISUAL_DNA.md](docs/VISUAL_DNA.md) before production work. Reuse its tokens, frame-based motion helpers and typed SVG diagram components; keep episode content and timing in the composition. `qf2` is the active production webhook episode. Its prototype sources remain on disk, unregistered.
 
 Shared defaults include filled face lighting, bevel/contact/occlusion shadows, bounded idle/receiving/processing/resolved/rejected transitions, and path-following highlights. Identity materials, labels, topology and shot timing belong to episodes. `Style2MotionLab` is the independent preview for shared behavior, with grayscale and glow/outline-off inspection options.
 

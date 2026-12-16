@@ -1,0 +1,23 @@
+{
+  "enabled": true,
+  "travel": {
+    "asset": "audio/engine/flow-travel.wav",
+    "durationSeconds": 2,
+    "volume": 0.045
+  },
+  "arrival": {
+    "asset": "audio/engine/flow-arrival.wav",
+    "durationSeconds": 0.16,
+    "volume": 0.07
+  },
+  "verified": {
+    "asset": "audio/engine/flow-verified.wav",
+    "durationSeconds": 0.22,
+    "volume": 0.07
+  },
+  "rejected": {
+    "asset": "audio/engine/flow-rejected.wav",
+    "durationSeconds": 0.18,
+    "volume": 0.06
+  }
+}
