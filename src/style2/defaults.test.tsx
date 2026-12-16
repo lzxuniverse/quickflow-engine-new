@@ -4,7 +4,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import fs from 'node:fs';
-import {IsoNode,Connector,Packet,RaisedCard,CompletePrompt,HOT_PROMPT_LANGUAGES,RoutePulse,attachedRoute,nodeLabelAnchor,labeledNodeBounds,diagramRules,visualDefaults,entranceAt,viewAt,resolveCueSounds,OpeningEmphasis,ResultCard,OutroThanks} from './index';
+import {IsoNode,Connector,Packet,RaisedCard,CompletePrompt,HOT_PROMPT_LANGUAGES,RoutePulse,attachedRoute,nodeLabelAnchor,labeledNodeBounds,diagramRules,visualDefaults,entranceAt,viewAt,resolveCueSounds,OpeningEmphasis,ResultCard,OutroThanks,QuickFlowIntroView,quickFlowIntroSpec} from './index';
 import {containsBounds,textBounds} from './layout';
 
 const source={x:100,y:200,width:140,height:100,ports:[{id:'out',x:140,y:50,direction:'out' as const}]};
@@ -75,4 +75,15 @@ test('CompletePrompt renders a full prompt in one single card and supports 3-5 h
  assert.match(multi,/data-prompt-language="Python"/);
  assert.match(multi,/data-prompt-count="5"/);
  assert.equal((multi.match(/data-prompt-tab="/g)??[]).length,5);
+});
+
+test('QuickFlowIntro renders 10s (300-frame) Iron-Man-style intro with circuit traces, 3 crystals, texts and audio',()=>{
+ assert.equal(quickFlowIntroSpec.durationInFrames,300);
+ assert.equal(quickFlowIntroSpec.fps,30);
+ const html=renderToStaticMarkup(<QuickFlowIntroView frame={200}/>);
+ assert.match(html,/data-testid="quickflow-intro"/);
+ assert.match(html,/data-intro-logo="crystals"/);
+ assert.match(html,/LZX - QUICKFLOW/);
+ assert.match(html,/HOW TECHNOLOGY REALLY WORKS/);
+ assert.ok(fs.existsSync('public/audio/engine/intro-ironman.wav'));
 });

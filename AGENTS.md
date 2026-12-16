@@ -76,6 +76,26 @@ Preserve the permanent NEVER AUTO RENDER rule below; live Studio preview and non
 
 The QC team is CG (ChatGPT chatbot) and GE (Gemini chatbot), acting as independent Studio testers. When the owner asks for a QC prompt, automatically follow [the canonical QC workflow and two prompt templates](docs/QC_WORKFLOW.md): provide current engine and episode context, then require QC to return exactly two sections: a Vietnamese list of items to fix/improve, and one standalone copyable prompt for CodeX/Antigravity to implement. Evidence and review limits belong inside that implementation prompt; use the canonical workflow for the exact output contract. This is ENGINE guidance for both AG (Antigravity) and CX (CodeX). Do not launch a QC pass automatically, modify a video while preparing its prompt, or replace owner approval with a QC result.
 
+## Automatic Input Package production routing (ENGINE)
+
+A CEO request to build a video from a QuickFlow Input ZIP is a complete **Hybrid production** trigger, including natural-language requests containing a production ID or package filename. Automatically read and follow [docs/ENGINEERING_PLAYBOOK.md](docs/ENGINEERING_PLAYBOOK.md); the CEO does not need to repeat production instructions or name the playbook. Resolve the CEO-assigned production ID from the request and package, validate their agreement, and use `inputs/qfN-input.zip` relative to this workspace by default. Explicit package paths and accessible attachments take precedence; use the playbook's path and identity resolution rules, including supported legacy packages. Ask only when the package or required identity cannot be resolved, or another genuine blocker remains after independent work.
+
+Validate the existing Universal Production Package contract, reuse valid P01–P03 deliverables, and execute P04 Audio & Timeline, P05 Remotion Motion Graphics and P06 Delivery autonomously. Chapter JSON is canonical creative scene data. Deliver the render-ready project, publishing deliverables and the actual supported owner render command. Resolve ordinary technical issues within existing authorization; never silently switch to all-in-one because a supplied package is missing or invalid. This trigger authorizes required standalone narration generation, but never composition rendering/export, publishing or uploading. Preserve the permanent NEVER AUTO RENDER rule.
+
+Examples that require no additional production prompt:
+
+- `Build video qf3 from qf3-input.zip.`
+- `Build qf4 from inputs/qf4-input.zip.`
+- `Build the video using this input package.` (use the accessible supplied package and validate its manifest identity).
+
+Instruction authority remains divided as follows; reference these documents rather than copying their contracts:
+
+- **AGENTS.md:** authoritative ENGINE rules, task routing, workspace, agent responsibilities and shared production constraints.
+- **[ENGINEERING_PLAYBOOK.md](docs/ENGINEERING_PLAYBOOK.md):** Input Package integration and P04–P06 execution workflow.
+- **[CREATIVE_PLAYBOOK.md](docs/CREATIVE_PLAYBOOK.md):** P01–P03 creative production and package preparation.
+- **[EPISODE_FORMAT.md](docs/EPISODE_FORMAT.md):** canonical episode format and production phase definitions.
+- **[VISUAL_DNA.md](docs/VISUAL_DNA.md):** canonical visual and technical production standards.
+
 ## Canonical editorial format
 
 Both AG (Antigravity) and CX (CodeX) must use [QuickFlow Episode Format](docs/EPISODE_FORMAT.md) for every official long-form episode. It defines the six ordered chapter roles, conditional Build It With AI segment, and reusable Chapter Outline, Script and publication-handoff templates. Existing Studio pilots and prototypes are preserved.

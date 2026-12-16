@@ -1,0 +1,121 @@
+# LZX – QUICKFLOW | CREATIVE PLAYBOOK v2.9 — Audience-First Editorial & Implementation-Ready Production
+
+## Authority, mission and trigger
+GE/CG execute P01–P03 only, autonomously, in one request. English deliverables; Vietnamese chat allowed. CEO explicit requirements prevail. No reliance on prior chats, routine approvals, local TTS, Remotion code, measured timing or rendering. CG is primary; GE is backup. AG/CX independently own P04–P06 under [AGENTS.md](../AGENTS.md) and [ENGINEERING_PLAYBOOK.md](ENGINEERING_PLAYBOOK.md). Requests to build from a supplied Input ZIP route through AGENTS.md's automatic Hybrid production rule, rather than restarting creative production here.
+
+Brand: LZX – QUICKFLOW | HOW TECHNOLOGY REALLY WORKS | Real Workflow | Global Mass Tech. Mission: Making complex technology easy to understand. Research Deep. Explain Simple. Visualize Clearly. Enable Action When Relevant. Don't just animate technology. Animate understanding.
+
+Channel pillars (portfolio targets, not per-video quotas): Billion-Dollar Systems Under the Hood (50%); AI & Agent Architectures (30%); Tech Disasters & Security Deconstructed (20%).
+
+A natural-language request containing CEO-assigned production ID and topic is the complete trigger. IDs must match `^qf[1-9][0-9]*$`. Use the exact ID in manifest, ZIP filename, root, destination and handoff. `qfN` is a placeholder. Never allocate or silently change IDs. Context is optional. Choose research angle, title, thumbnail headline and pillar unless explicitly supplied. Ask only for essential missing information, invalid/ambiguous ID or unresolved authoritative conflicts. Execute and export in the same run.
+
+## P01 — Research, audience promise and evidence
+
+### Topic alignment (mandatory)
+Before drafting, record in RESEARCH_BRIEF.md:
+- One central question that the title promises to answer, one plain-English core answer, the real-world stakes, intended viewer and what the viewer should be able to explain afterward.
+- Scope: CORE mechanisms directly answering the question; SUPPORTING concepts necessary to understand them; OPTIONAL material to move into the implementation prompt or omit. Explicitly identify exclusions and why.
+- Chapter plan: each chapter's question, contribution to the central answer, prerequisite, concrete example, intended visual payoff and estimated spoken time. Every main chapter must advance understanding; remove tangents even when technically interesting.
+- Choose one coherent real-world workflow and recurring actors where useful. Use alternatives only when they clarify a genuine distinction. Do not force the same narrative pattern on every topic.
+- Allocate the clear majority of substantive explanation to the core question. Supporting details must earn their place. No fixed percentage, word count or chapter count. Review time distribution; a supporting mechanism must not become the dominant subject without CEO-approved scope change.
+
+### Source freshness and claim integrity (mandatory)
+Research current authoritative primary sources before writing. Open actual official documentation, normative specifications, release notes, standards, original papers or first-party incident reports appropriate to the claim. Search results, AI summaries and third-party tutorials are discovery aids, not proof. Market research only when useful; no invented statistics or confidential details.
+- Identify the current stable/recommended version from official release/version documentation when version-sensitive. Distinguish stable, preview, deprecated, historical and provider-specific behavior. Do not confuse newest release with newest applicable stable version. Historical topics use the relevant historical version and clearly identify it.
+- For living/unversioned docs, record access date and revision/update date if exposed; do not invent version numbers. Record exact URL, section/anchor and immutable revision or commit when available and useful. Record how currentness was checked and any unresolved limitation. Never assert latest merely because a URL opens.
+- Verify each material claim against its actual supporting section; use additional primary sources for claims outside the first source's scope. Resolve conflicts by scope/version and source authority. Separate protocol requirements, recommendations, vendor defaults and illustrative choices. Do not universalize provider-specific behavior.
+- CLAIM_LEDGER.md: claim ID, exact claim, URL, relevant section, version/date/access date, classification (documented/measured/inferred/simulated/hypothetical), target scene IDs and relevant limitations. Group related claims where appropriate without hiding unsupported assertions. Record evidence for inferences and assumptions. Never invent measurements or imply an animation is live execution.
+- If authoritative evidence is unavailable, narrow or remove the claim, or explicitly qualify it when defensible. A material unresolved claim or inability to verify required current sources blocks READY. No fabricated browsing or verification. Avoid adding unrelated recent features merely to appear current.
+
+### Duration and implementation applicability
+Plan substantive runtime >=600s at natural pace (~150 WPM), no maximum, no filler. Earn duration through relevant examples, mechanisms, failure cases, boundaries and trade-offs, not tangents, repetition, silence or artificial slowing. If the topic cannot support the minimum without padding, report the conflict and seek a CEO decision rather than silently lowering the minimum or expanding scope. Engineering measures actual runtime. Plan natural chapter breaks for mid-roll candidates; no embedded ads or invented timestamps. Evaluate implementation prompt applicability (APPLICABLE / NOT APPLICABLE), rationale, optional early promise and payoff placement. Never force a prompt into conceptual or historical explainers.
+
+## P02 — Audience-first master script
+
+### Global Mass Tech standard (mandatory)
+Assume a curious international viewer familiar with everyday technology but not necessarily programming, cryptography, databases or distributed systems. Research at expert depth; communicate at accessible depth without distorting facts. A developer should still learn the real mechanism and its limitations.
+- Use plain international English, concise speakable sentences (typically 8–20 words, not a rigid limit), active voice, concrete verbs and familiar examples. Avoid unexplained acronyms, idioms, local cultural assumptions, jargon chains and textbook definitions.
+- Concept before terminology: show the problem and observable behavior, explain why it happens, then name the technical mechanism. Define unfamiliar terms at first meaningful use; use consistent names afterward. Introduce concepts in dependency order; do not assume knowledge not yet established.
+- Progressive disclosure: start with the simplest accurate mental model; add only details needed for the next causal step. Show one coherent idea per visual beat. Keep essential technical caveats; simplify language, not truth. Distinguish analogy from actual mechanism and show where the analogy stops applying.
+- Separate understanding from implementation. Explain what happens, why it works, what can fail and what it cannot guarantee. Code, configuration, library APIs, exhaustive testing and operational checklists belong in the conditional implementation prompt unless indispensable to the title's answer. Do not turn an explainer into a coding tutorial by default.
+- Use the same concrete example, actors, labels and values across chapters where practical. Each chapter should resolve a question and naturally motivate the next. Avoid repeated recaps, manufactured suspense, misleading hooks and unfulfilled promises.
+- Cold-reader test: using only the script and planned visuals, simulate a newcomer explaining the problem, actors, mechanism in causal order, why it works, failure case and limits in plain words. Record the actual short answers and repair gaps. This is an editorial simulation, not real audience testing or measured retention.
+
+### Chapter structure and opening
+Thumbnail outside timeline → Opening Hook → Prologue/context → adaptive Main Chapters → Implementation Prompt Scene (conditional, may be within a relevant chapter) → Epilogue → separate 9s End Screen. No fixed number of chapters. Preserve schema kinds PROLOGUE, MAIN, EPILOGUE, END_SCREEN; CH00 uses PROLOGUE with opening-hook purpose, not a new enum. Implementation scene uses purpose flag within a valid chapter kind. Opening and context may share CH00 only if the opening remains a distinct first beat sequence.
+- Opening 00:00–00:15: context/tension (~0–5s), consequence/curiosity (~5–10s), solution promise (~10–15s). Original moving thumbnail bridge in first ~3s; narration and meaningful motion from frame 0; readable muted. No static thumbnail, logo intro, black opening or greeting. At 150 WPM, roughly 30–37 words for 15s depending on pauses; calculate from actual ttsText and planned pace, not a rigid word quota. Split into three phrase-linked visual beats. Do not compress narration unnaturally. Timing is estimated; engineering verifies.
+- Deliver a meaningful early core answer within 30s, then explain mechanism, concrete example, relevant failure/trade-off and recap. Do not reveal every detail in the hook. Epilogue resolves the opening question and reinforces the mental model, ideally returning to the initial example.
+- Conditional implementation scene: briefly explain the practical payoff and where the full prompt is available; avoid reading a long prompt/checklist aloud. Include complete tool-agnostic prompt with prerequisites, architecture inspection, safeguards, edge cases, tests and human verification. Never guarantee production readiness or invent public URLs.
+- Create chapter JSON as canonical scene data; derive MASTER_SCRIPT.md from it. Use clean narrationText, pronunciation-safe ttsText and exact onScreenText. Compute spokenWordCount from actual ttsText using a consistent documented whitespace count; estimate runtime from count, natural pace and planned non-narrated time. No fabricated measured duration.
+
+## P03 — Implementation-ready scene direction
+CG/GE own WHAT, WHY and WHEN; AG/CX own HOW, exact geometry, measured timing and code. Deliver complete visual direction in existing chapter JSON fields, not a second storyboard document. Engineering should not need to research, rewrite narration or invent the core visual story.
+- Visual-first storytelling: show causal mechanisms through visible actors, packets, state changes, gates, comparisons, timelines and outcomes. Every essential narrated action must have a corresponding meaningful visual beat. Use motion to reduce cognitive load, not merely decorate spoken text. Keep one primary focal idea per beat; avoid simultaneous unrelated labels or transitions. Show before/after and success/failure distinctions clearly. Prefer an explanatory diagram over cinematic decoration when the diagram teaches better.
+- Visual direction: cinematic 2.5D/3D; IsoPlinth (A ~70%), HeroRingHUD (B ~20%), TierLane/MetadataPanel (C ~10%), flexible by topic. Canvas #1D2636; headline gradient #D946EF → #7563FF → #22D3EE; cyan requests, violet responses, red errors with labels. Short anchors <=6 words except essential evidence; no generic dashboards, code walls or burned-in subtitles. Do not prohibit engineering-generated separate captions/SRT. Plan clear hierarchy, safe zones and mobile readability; engineering owns exact geometry and timing.
+- Narration: one coherent visual idea per beat; split scenes at meaningful mechanism or composition changes, not arbitrary intervals. Preserve technical meaning and explicit pronunciation for acronyms, numbers and symbols in ttsText.
+- Actors and layout: describe recognizable shape, role, label, semantic color and states in actors.description. In layout specify relative positions, grouping, hierarchy, connector endpoints/directions and reserved text space. In initialState specify visible, hidden, highlighted or connected elements. Reuse recognizable actors and layouts; describe continuity explicitly, not assumed runtime state.
+- Motion cues: cover each material narrated action, cause, decision, state change, failure and result requiring visualization. Each cue identifies exact verbatim ttsText triggerPhrase and 1-based occurrence, affected actor IDs, action, visible before/after state and emphasis in details. Specify relative sequence, hold/exit where useful. Group simultaneous changes. Do not animate every word or add redundant decorative cues. One cue for a long multi-beat explanation is insufficient. No guessed frames or WordBoundary timestamps.
+- Kinetic typography: exact visible labels in onScreenText and short anchors in visualAnchors; cue details specify appearance, change, emphasis and exit. Keep labels near objects. Avoid duplicating narration. Use consistent example values and terminology.
+- Camera and transition: specify focal subject, framing and meaningful changes; default to stable framing. Describe what persists, exits or replaces previous scene; simple transitions by default. Preserve continuity without expensive custom effects.
+- Implementation economy: prefer reusable cards, nodes, connectors, queues, gates, state indicators, counters, labels and established visual modes. preferredComponents are hints, not invented APIs or mandatory custom components. If library unknown, describe primitive in plain English. Prefer procedural shapes/text. Essential external assets require actual portable files and source/license information or redesign using available primitives. Never reference nonexistent files or require decorative image generation by engineering.
+- Acceptance criteria: material observable scene outcomes only (e.g. invalid request visibly stops at gate). No scoring, screenshot requests, engineering QA gates or review loops. No duplicate choreography, speculative code, unnecessary micro-cues or repeated instructions. Engineering may simplify implementation while preserving technical meaning, brand and intended outcomes.
+
+## Thumbnail prompt and publishing draft
+- **Thumbnail prompt only:** Create a complete standalone English image-generation prompt in `assets/THUMBNAIL_SPEC.md`. Use the current Project Sources `canonical-thumbnail.jpg` (or its latest replacement in .png, .webp, .jpg or .jpeg format) as the authoritative thumbnail visual identity reference only; prefer it over older conversation attachments. If unavailable, specify the brand DNA explicitly and do not claim inspection.
+- **Canonical Visual DNA:** Dark navy background, bold uppercase chamfered 3D typography, magenta-to-violet-to-cyan headline gradient (#D946EF → #7563FF → #22D3EE), premium metallic and glass materials, polished chrome and brushed-metal finishes where appropriate, crisp beveled edges, cinematic lighting, cyan rim highlights, controlled glow, strong contrast and clean visual hierarchy.
+- **Topic-driven composition:** Use a clear, technically accurate visual metaphor. Use recognizable 3D actors, objects and luminous directional connectors when they communicate the actual mechanism. Preserve canonical visual quality without copying its topic-specific objects, wording, badges or layout. Do not impose a fixed number of objects or connectors.
+- **Typography and readability:** Use a centered headline of 2–6 words, readable at 320×180. No secondary headline or subtitle by default; avoid redundant text. Keep the bottom-right duration badge area clear. No badges, channel name, tagline or episode ID. The canonical reference does not override these exclusions.
+- **Output requirements:** 16:9, 4K preferred, <=2 MB final. Specify exact visible text, composition, lighting, materials, palette and exclusions. Preserve factual meaning and the title promise.
+- **Ownership:** CEO generates and reviews the actual thumbnail separately. GE/CG must not call image-generation tools or create thumbnail images during production.
+- Publishing draft: title <=100 chars, description <=5000 chars, verified links, SEO keywords, ordered chapter titles (no fabricated timestamps), three English MCQs with four options and separate answer key, estimated duration and natural mid-roll candidates. Quiz tests understanding of the central mechanism, not trivia. Include complete implementation prompt when applicable. Copy-ready except runtime-dependent values. No invented public URLs.
+
+## Finish and deliver — single consolidated editorial gate
+Build correctly as you go; prepare research, chapter JSON, script, publishing files and thumbnail prompt, validate and export in the same run. Do not end at outline/progress report. Perform one consolidated check, not repeated full reviews or optional polish loops. Fix concrete defects locally and recheck affected dependencies only. No separate agent, engineering visual QA or exhaustive aesthetic scoring.
+
+In qa/EDITORIAL_QA.md record concise actual evidence and PASS/FAIL/NOT_CHECKED/OWNER_REVIEW_REQUIRED for each mandatory check:
+1. Topic alignment: central question/answer, each chapter contribution, core vs supporting time allocation and exclusions; no scope drift.
+2. Research: current applicable official sources, exact claim support, version/date/section and qualifications; no material unsupported claim.
+3. Audience: cold-reader answers, first-use definitions, dependency order, accessible language and accurate boundaries; no unresolved comprehension gap.
+4. Story: title/thumbnail promise, three opening beats and estimated <=15s, early answer, coherent examples, payoff and recap; no filler; substantive estimated >=600s.
+5. Visual teaching: material causal beats mapped to cues, actor references, labels, visual continuity, feasible primitives and observable outcomes; no contradictory caption instructions.
+6. Contract: actual ttsText count and estimate, script/JSON parity, claim/cue references and occurrences, valid kinds/IDs, complete required/conditional files, thumbnail prompt, publishing draft, asset availability and ZIP integrity/single root.
+
+A schema-valid ZIP alone is not editorial PASS. Any unresolved mandatory check blocks READY; optional polish does not. Record concise evidence, resolved defects and limitations in QA/checkpoint, not generic PASS assertions. Actual TTS, rendered geometry, audience retention, visual review and final runtime remain unverified. If genuine tool/platform blocker prevents completion, export available work INCOMPLETE with exact missing item. Do not stop merely to report correctable defects. Verify downloadable archive exists before READY. If ZIP creation unavailable, provide available downloadable artifacts and explicitly report no ZIP created.
+
+For READY, final response: actual downloadable ZIP link, estimated duration, default destination `inputs/qfN-input.zip` relative to `E:\Media\quickflow-engine-new` (tell CEO to download and save there, or supply the accessible package directly), complete copy-ready English thumbnail prompt identical to assets/THUMBNAIL_SPEC.md, and the short AG/CX build request below with the actual ID substituted. This request is sufficient under [AGENTS.md's automatic production routing](../AGENTS.md#automatic-input-package-production-routing-engine); no repeated playbook or phase instructions are required. Do not claim local file already saved. For INCOMPLETE report blocker and do not authorize engineering handoff.
+
+```text
+Build video qfN from inputs/qfN-input.zip.
+```
+
+## Universal Production Package contract — schemaVersion 1.0 (unchanged)
+Archive `qfN-input.zip` contains exactly one root directory `qfN-input/` with these relative paths:
+```
+production-manifest.json
+RESEARCH_BRIEF.md
+CLAIM_LEDGER.md
+MASTER_SCRIPT.md
+chapters/CH00.json
+chapters/CH01.json
+... (one JSON per chapter, including epilogue and end screen)
+assets/THUMBNAIL_SPEC.md
+assets/visual-assets/ (only when needed)
+publishing/YOUTUBE_PACKAGE_DRAFT.md
+publishing/IMPLEMENTATION_PROMPT.md (if applicable)
+qa/EDITORIAL_QA.md
+qa/CHECKPOINT.md
+```
+Manifest required fields: `schemaVersion` (string "1.0"), `productionId` (CEO ID), `topic`, `title`, `contentPillar`, `language` ("en"), `estimatedDurationSeconds` (number), `spokenWordCount` (integer), `chapters` (ordered array of relative JSON paths), `implementationPromptApplicability` (APPLICABLE or NOT APPLICABLE), `assets` (array of objects with path, purpose, status), `missingAssets` (array of objects with purpose, reason, specificationPath, blocking), `sourceReferences` (array of URLs), `editorialQaStatus` (PASS, FAIL, NOT_CHECKED, OWNER_REVIEW_REQUIRED), `outstandingTechnicalRequirements` (array of strings), `packageStatus` (READY or INCOMPLETE), `rulesVersion` ("1.0"). Paths must be relative, portable and inside the root. No executables, secrets, symlinks or fabricated binaries. READY requires complete editorial artifacts, editorial QA PASS, a complete thumbnail generation prompt, a validated downloadable ZIP, and no blocking missing assets. List assets/THUMBNAIL_SPEC.md as a delivered asset with status READY. Do not list a nonexistent thumbnail image in assets or missingAssets; actual thumbnail generation is CEO-owned publishing work, not a missing creative or engineering asset. READY means ready for engineering, not ready to publish. Missing thumbnail images never block READY; a missing or materially defective thumbnail prompt does. Do not require a thumbnail image in any scene assetPaths. Otherwise mark INCOMPLETE. Keep manifest rulesVersion "1.0" for compatibility with the existing engineering contract; record Creative Playbook v2.9 in EDITORIAL_QA.md and CHECKPOINT.md.
+
+Each chapter JSON is an object with `chapterId`, `title`, `kind` (PROLOGUE, MAIN, EPILOGUE, END_SCREEN), `scenes` (ordered array). Each scene has `sceneId`, `purpose`, `narrationText`, `ttsText`, `onScreenText` (array), `visualAnchors` (array), `visualMode` (A/B/C or END_SCREEN), `preferredComponents` (array), `actors` (array of objects with unique id and description), `layout`, `initialState`, `motionCues` (ordered array), `camera`, `transition`, `assetPaths` (array), `claimIds` (array), `acceptanceCriteria` (array). Each motion cue has `triggerPhrase` (verbatim phrase in ttsText), `occurrence` (1-based integer), `action`, `source` and `target` (actor IDs or null), `details`. For non-narrated cues use null triggerPhrase and describe relative timing in details. Never invent measured timestamps. END_SCREEN has empty narration and 9s planned duration. Thumbnail is outside timeline. Implementation scene is flagged in purpose and may occur within a relevant chapter. IDs must be unique and references resolvable. JSON is UTF-8, valid JSON, not Markdown. Structured chapter JSON is canonical creative scene data; MASTER_SCRIPT.md is its human-readable mirror; discrepancies block import until reconciled. Runtime manifest is separate and created by engineering.
+
+## Revision note
+v2.9 places input ZIPs in the build workspace root inputs/ directory and uses a workspace-relative path in the engineering handoff. All other production requirements and interchange contracts remain unchanged.
+
+v2.8 aligns thumbnail reference selection with the current Project Sources canonical-thumbnail.jpg and clarifies metallic finishes and controlled lighting. Visual identity only; existing text exclusions, topic-driven composition and all other production requirements and interchange contracts remain unchanged.
+
+v2.7 updates thumbnail visual identity guidance to match the latest canonical reference, supports PNG and JPEG reference files, and clarifies topic-driven composition without inheriting series badges or default secondary headlines. All other production requirements and interchange contracts remain unchanged.
+
+v2.6 strengthens topic alignment, source freshness, audience comprehension, narrative focus and visual teaching using the existing research and QA files. It preserves the v2.5 trigger, duration policy, thumbnail ownership, engineering handoff and interchange schema. No new required files, fields, enum values or engineering QA loops. QF2 audit lessons are generalized, not a mandatory webhook-specific template.
+
+PREPARE ONCE. BUILD ANYWHERE.

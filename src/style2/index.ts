@@ -11,6 +11,7 @@ export {reveal,pointOnRoute,routeLength,routeSegment} from './motion';
 export {fitBoundary,labeledNodeBounds,nodeLabelAnchor} from './layout';
 export {MotionGroup,ContinuityView} from './staging';
 export {OpeningEmphasis,EvidenceLayout,ResultCard,TakeawayLayout,OutroThanks} from './SceneLayouts';
+export {QuickFlowIntro,QuickFlowIntroView,quickFlowIntroSpec} from './QuickFlowIntro';
 export type {SceneKind} from './scene';
 export {settle,entranceAt,viewAt} from './motion';
 export {CueAudio} from '../audio/CueAudio';
