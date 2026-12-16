@@ -3,7 +3,8 @@ import {renderToStaticMarkup} from 'react-dom/server';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {IsoNode,Connector,Packet,RaisedCard,RoutePulse,attachedRoute,nodeLabelAnchor,labeledNodeBounds,diagramRules,visualDefaults,entranceAt,viewAt,resolveCueSounds,OpeningEmphasis,ResultCard} from './index';
+import fs from 'node:fs';
+import {IsoNode,Connector,Packet,RaisedCard,CompletePrompt,HOT_PROMPT_LANGUAGES,RoutePulse,attachedRoute,nodeLabelAnchor,labeledNodeBounds,diagramRules,visualDefaults,entranceAt,viewAt,resolveCueSounds,OpeningEmphasis,ResultCard,OutroThanks} from './index';
 import {containsBounds,textBounds} from './layout';
 
 const source={x:100,y:200,width:140,height:100,ports:[{id:'out',x:140,y:50,direction:'out' as const}]};
@@ -50,4 +51,28 @@ test('event audio has default source assets and respects explicit speech gaps',(
  const cue={id:'arrival',kind:'arrival' as const,frame:50,asset:'audio/engine/mechanical-transition.wav',durationSeconds:.8};
  assert.deepEqual(resolveCueSounds([cue],[{from:0,to:60}]),[]);
  const scheduled=resolveCueSounds([cue],[{from:40,to:90}]);assert.equal(scheduled.length,1);assert.equal(scheduled[0].durationFrames,24);assert.ok(scheduled[0].volume<=.2);
+});
+
+test('shared outro scene and ~10s voiceover asset are present and valid',()=>{
+ const html=renderToStaticMarkup(<svg><OutroThanks/></svg>);
+ assert.match(html,/data-layout="outro-thanks"/);
+ assert.match(html,/THANKS FOR WATCHING/);
+ assert.match(html,/LIKE • SUBSCRIBE • SHARE/);
+ const outro=JSON.parse(fs.readFileSync('config/outro.json','utf8'));
+ assert.equal(outro.voice,'en-US-GuyNeural');
+ assert.ok(outro.audioDurationSeconds>=8&&outro.audioDurationSeconds<=12);
+ assert.ok(outro.durationInFrames>=270);
+ assert.ok(fs.existsSync(`public/${outro.asset}`));
+});
+
+test('CompletePrompt renders a full prompt in one single card and supports 3-5 hot language variants',()=>{
+ const single=renderToStaticMarkup(<svg><CompletePrompt prompt="Implement defensive webhook checks before business side effects."/></svg>);
+ assert.equal((single.match(/data-card-face="true"/g)??[]).length,1);
+ assert.match(single,/data-full-prompt="true"/);
+ const variants=HOT_PROMPT_LANGUAGES.map(language=>({language,prompt:`Implement verification in ${language} before booking mutations.`}));
+ const multi=renderToStaticMarkup(<svg><CompletePrompt variants={variants} activeIndex={1}/></svg>);
+ assert.equal((multi.match(/data-card-face="true"/g)??[]).length,1);
+ assert.match(multi,/data-prompt-language="Python"/);
+ assert.match(multi,/data-prompt-count="5"/);
+ assert.equal((multi.match(/data-prompt-tab="/g)??[]).length,5);
 });

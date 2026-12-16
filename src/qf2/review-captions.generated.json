@@ -1,5 +1,5 @@
 {
-  "sourceEnglishSha256": "2f81c92baf34764f0665e9d11e77ecb6d1581af7ebfd4a7d6f9aa41a7de2058f",
+  "sourceEnglishSha256": "6c5de988771cc52ca7acc056a264872e6034ec01a058780ea310f9bfc4266b99",
   "cues": [
     {
       "fromMs": 600,
@@ -448,7 +448,7 @@
     {
       "fromMs": 254500,
       "toMs": 258067,
-      "en": "The mechanism is called H M A C, a message authentication code",
+      "en": "The mechanism is called HMAC, a message authentication code",
       "vi": "Cơ chế này gọi là HMAC, mã xác thực thông điệp"
     },
     {
@@ -766,7 +766,7 @@
     {
       "fromMs": 447567,
       "toMs": 450733,
-      "en": "H M A C authenticates the signed message under the shared key",
+      "en": "HMAC authenticates the signed message under the shared key",
       "vi": "HMAC xác thực thông điệp đã ký theo quan hệ khóa dùng chung"
     },
     {
@@ -946,7 +946,7 @@
     {
       "fromMs": 551667,
       "toMs": 554833,
-      "en": "H M A C has no memory of previous deliveries and does not",
+      "en": "HMAC has no memory of previous deliveries and does not",
       "vi": "HMAC không ghi nhớ các lần gửi trước và không tự"
     },
     {

@@ -43,7 +43,11 @@ Provide one complete, standalone English prompt the viewer can copy into their o
 - Define the scope and relevant constraints while allowing adaptation to the viewer's codebase.
 - Include a concrete acceptance criterion and a relevant test or verification step.
 
-On screen, show the complete standalone implementation prompt in a stable, readable card layout so viewers can pause or screenshot it and give it directly to a coding agent. The description contains the same complete text as an optional copyable version; do not require visiting the description to obtain the prompt. Use the shared CompletePrompt layout, keep all words visible together where feasible, preserve readable text (at least 22px at 1080p), and redesign an oversized prompt layout rather than clipping or shrinking it into illegibility. It must be self-contained, require no access to the video or internal engine files, and align with what the episode actually teaches. Replace every placeholder before handoff.
+On screen, show each complete standalone implementation prompt inside **one single full-width card** (`CompletePrompt` with `variants`) rather than splitting one prompt across multiple cards, so viewers can pause or screenshot the whole prompt cleanly. Provide **3–5 variants for popular programming languages** (for example `TypeScript / Node.js`, `Python`, `Go`, `Java / Spring`, `Rust` via `HOT_PROMPT_LANGUAGES`) so global audiences can apply the pattern in their own stack. The description contains the same complete prompts as an optional copyable version; do not require visiting the description to obtain a prompt. Keep readable text (at least 20–22px at 1080p) without clipping. Every prompt must be self-contained, require no access to the video or internal engine files, and align with what the episode actually teaches. Replace every placeholder before handoff.
+
+## Required closing outro: Thanks for Watching (~10s)
+
+Every newly built episode must append a ~10-second closing outro scene/chapter using the shared `OutroThanks` component (`src/style2`) and the shared fixed-voice outro asset (`config/outro.json` / `public/audio/engine/outro-thanks.mp3`, generated via `scripts/generate-outro-audio.py` with `en-US-GuyNeural`). It displays `THANKS FOR WATCHING`, the glowing `LIKE • SUBSCRIBE • SHARE` pill, and `SEE YOU IN THE NEXT QUICKFLOW` over the corresponding ~10s voiceover.
 
 ## From outline to publication handoff
 

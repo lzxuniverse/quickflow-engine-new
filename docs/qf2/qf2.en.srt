@@ -340,7 +340,7 @@ judge its own request.
 
 75
 00:04:14,500 --> 00:04:18,067
-The mechanism is called H M A C, a message
+The mechanism is called HMAC, a message
 authentication code
 
 76
@@ -590,7 +590,7 @@ Be precise about what this proves.
 
 128
 00:07:27,567 --> 00:07:30,733
-H M A C authenticates the signed message
+HMAC authenticates the signed message
 under the shared key
 
 129
@@ -728,7 +728,7 @@ The signature can still match.
 
 158
 00:09:11,667 --> 00:09:14,833
-H M A C has no memory of previous
+HMAC has no memory of previous
 deliveries and does not
 
 159

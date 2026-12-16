@@ -257,3 +257,13 @@ Review/integration: qf2 episode patch consists of Qf2.tsx, model.ts, ReferenceAr
 - **What remains to be done:**
   - Owner direct visual and listening review in live Remotion Studio (`http://localhost:3000/qf2`), including subjective approval of the Proomok-inspired workflow card treatment and quiet travel-cue gain balance under narration.
   - Normal review workflow before merging any approved shared `ENGINE` changes into `main` (episode handoff does not authorize merging or pushing to `main`), and explicit owner render authorization before any media export.
+
+
+## CX implementation of browser CG QC QF2-01/QF2-02 - 2026-12-15
+
+- Active directory/branch: `E:\Media\quickflow-engine-new`, `qf2`. Starting HEAD `cc56ea5`; working tree was clean before this task. QC's live revision was unverified; both assigned defects were reproduced in current Studio before changes. No other agent was launched or external message sent.
+- ENGINE: no shared production behavior changed. `ComparisonPanel` continues to render caller-supplied difference emphasis; the episode now supplies it only during B's comparison phase.
+- EPISODE QF2-01: B remains visible as context with no difference outlines during compare-a, gains both outlines during compare-b, and retains the existing Reject decision at frame 12024 (06:40.24). Forward/reverse seeks restore these states.
+- EPISODE QF2-02: English display cues 75, 128 and 158 now spell HMAC instead of TTS input H M A C. A qf2-only caption-display map is applied by the existing caption delivery function so captions-only regeneration preserves the correction. Spoken script, measured word/cue metadata, source audio, narrator and duration were not changed. Regenerated English SRT and Studio review data; refreshed subtitle source bindings/manifests. All 220 IDs/time windows are unchanged; existing VI/ES translation content was reused without retranslating.
+- Verification: TypeScript and 12 production tests passed; both review-caption tests passed. Scoped Chrome check passed frames 11074, 11577, 11910, 12023, 12024, 12038, reverse seeks to 11577/11074 and English CC at 16618. Evidence: `docs/qf2/qc-corrections-check.json`; reproduction: `node src/qf2/qc-corrections-preview.mjs`. One lightweight subtitle package check passed EN/VI/ES with 220 cues each and matching source timestamps. `git diff --check` passed.
+- Not applied: optional QF2-03 prompt column reflow. Direct listening of narration/SFX, final MP4 and subjective final approval remain unverified by this task. No new full-video QC loop, audio synthesis, render/export, upload, publish, commit or merge was performed.

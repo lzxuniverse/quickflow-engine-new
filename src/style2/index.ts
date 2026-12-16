@@ -2,14 +2,15 @@
 export {SceneCanvas} from './scene';
 export {IsoNode,NodeLabel,Port,Packet,Connector,RoutePulse,OutcomeBadge,SystemBoundary,ComparisonPanel,SignatureMarks} from '../diagram';
 export type {NodeProps,NodePort,ComparisonRow} from '../diagram';
-export {RaisedCard,CompletePrompt,ChapterProgress,MechanicalTransition,SceneTransition} from './presentation';
+export {RaisedCard,CompletePrompt,HOT_PROMPT_LANGUAGES,ChapterProgress,MechanicalTransition,SceneTransition} from './presentation';
+export type {PromptVariant} from './presentation';
 export {palette,typography,visualDefaults,diagramRules,sceneDesign,motionTiming} from './tokens';
 export {attachedRoute,portPoint} from './routing';
 export {activityAt,receiveAt} from './activity';
 export {reveal,pointOnRoute,routeLength,routeSegment} from './motion';
 export {fitBoundary,labeledNodeBounds,nodeLabelAnchor} from './layout';
 export {MotionGroup,ContinuityView} from './staging';
-export {OpeningEmphasis,EvidenceLayout,ResultCard,TakeawayLayout} from './SceneLayouts';
+export {OpeningEmphasis,EvidenceLayout,ResultCard,TakeawayLayout,OutroThanks} from './SceneLayouts';
 export type {SceneKind} from './scene';
 export {settle,entranceAt,viewAt} from './motion';
 export {CueAudio} from '../audio/CueAudio';

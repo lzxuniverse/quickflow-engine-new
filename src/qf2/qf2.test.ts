@@ -8,6 +8,7 @@ import {audioConfig} from '../audio/config';
 import {portPoint} from '../style2/routing';
 import {wrapPrompt} from '../style2/presentation';
 import implementationPrompt from './implementation-prompt.json';
+import captionDisplay from './caption-display.json';
 import transitionConfig from '../../config/transitions.json';
 
 test('qf2 has one official ID, six ordered chapters and a substantive measured production timeline',()=>{
@@ -98,7 +99,10 @@ test('standalone SRT covers the final script and timings; production picture has
     assert.ok(timeline.captions.some(c=>to===Math.round(c.to/30*1000)));
     assert.ok(lines.length<=2&&lines.every(line=>line.length<=42));narration.push(lines.join(' '));lastEnd=to;
   });
-  assert.equal(narration.join(' '),script.segments.map(s=>s.narration).join(' '));
+  let displayedScript=script.segments.map(s=>s.narration).join(' ');
+  for(const [spoken,written] of Object.entries(captionDisplay))displayedScript=displayedScript.replaceAll(spoken,written);
+  assert.equal(narration.join(' '),displayedScript);
+  assert.ok(!srt.includes('H M A C'),'display spelling must not leak TTS pronunciation tokens');
   const picture=readFileSync(new URL('./Qf2.tsx',import.meta.url),'utf8');
   assert.ok(!picture.includes('qf2-caption'));assert.ok(!picture.includes('timeline.captions'));
 });

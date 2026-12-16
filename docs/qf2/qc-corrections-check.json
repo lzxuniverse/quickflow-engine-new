@@ -1,0 +1,77 @@
+{
+  "composition": "qf2",
+  "method": "Scoped live Studio DOM checks for QF2-01/02, including reverse seek; no capture or media export",
+  "states": [
+    {
+      "frame": 11074,
+      "beat": "compare-a",
+      "marks": 0,
+      "active": "false",
+      "rejected": false,
+      "caption": "Now compare the received signature with the expected signature."
+    },
+    {
+      "frame": 11577,
+      "beat": "compare-a",
+      "marks": 0,
+      "active": "false",
+      "rejected": false,
+      "caption": "That result says the signed input passed the shared secret check."
+    },
+    {
+      "frame": 11910,
+      "beat": "compare-b",
+      "marks": 2,
+      "active": "true",
+      "rejected": false,
+      "caption": "The received signature differs from the expected value computed at the hotel."
+    },
+    {
+      "frame": 12023,
+      "beat": "compare-b",
+      "marks": 2,
+      "active": "true",
+      "rejected": false,
+      "caption": "B does not match."
+    },
+    {
+      "frame": 12024,
+      "beat": "compare-b",
+      "marks": 2,
+      "active": "true",
+      "rejected": true,
+      "caption": "B does not match."
+    },
+    {
+      "frame": 12038,
+      "beat": "compare-b",
+      "marks": 2,
+      "active": "true",
+      "rejected": true,
+      "caption": "B does not match."
+    },
+    {
+      "frame": 11577,
+      "beat": "compare-a",
+      "marks": 0,
+      "active": "false",
+      "rejected": false,
+      "caption": "That result says the signed input passed the shared secret check."
+    },
+    {
+      "frame": 11074,
+      "beat": "compare-a",
+      "marks": 0,
+      "active": "false",
+      "rejected": false,
+      "caption": "Now compare the received signature with the expected signature."
+    },
+    {
+      "frame": 16618,
+      "beat": "replay",
+      "caption": "HMAC has no memory of previous deliveries and does not"
+    }
+  ],
+  "status": "passed",
+  "existingRejectFrame": 12024
+}

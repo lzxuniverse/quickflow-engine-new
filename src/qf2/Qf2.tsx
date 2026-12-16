@@ -143,7 +143,7 @@ const Compare:React.FC<SceneProps>=({beat,timing,f})=>{
     <Packet id="A" label="Webhook A" x={266} y={480} outcome={s.a}/><Packet id="B" label="Webhook B" x={266} y={550} outcome={s.b} showOutcomeMark={false}/>
     <ComparisonPanel identityHeading="Webhook" x={930} y={350} width={860} layout="stacked" opacity={1} title={missing?'Missing or malformed → stop':f>=s.decision?'Comparison complete':`Comparing ${s.active}`} description={[]} rows={[
       {id:'A',received:expected,expected,outcome:s.a,decision:s.a==='verified'?'✓ Match':'',active:s.active==='A'},
-      {id:'B',received:missing?[]:receivedB,expected,outcome:s.b,decision:s.b==='rejected'?'× Reject':'',active:s.active==='B',differenceIndex:missing?undefined:2},
+      {id:'B',received:missing?[]:receivedB,expected,outcome:s.b,decision:s.b==='rejected'?'× Reject':'',active:s.active==='B',differenceIndex:!missing&&s.active==='B'?2:undefined},
     ]}/>
     {text('Received value vs locally computed Expected',1360,760,30,C.muted,'middle')}
     {s.b==='rejected'&&<OutcomeBadge id="comparison-rejected" anchor={{x:266,y:572}} offset={{x:-100,y:68}} owner="packet-B" label="Rejected" outcome="rejected"/>}

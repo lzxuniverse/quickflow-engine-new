@@ -35,7 +35,12 @@ def measured_words(source):
 
 def deliver_captions(manifest):
     delivery = ROOT / "docs/qf2/qf2.en.srt"
-    delivery.write_text(srt_text(manifest["captions"], manifest["fps"], manifest["durationInFrames"]), encoding="utf-8")
+    text = srt_text(manifest["captions"], manifest["fps"], manifest["durationInFrames"])
+    # Display spelling is separate from TTS pronunciation input and measured cues.
+    display = json.loads((ROOT / "src/qf2/caption-display.json").read_text(encoding="utf-8"))
+    for spoken, written in display.items():
+        text = text.replace(spoken, written)
+    delivery.write_text(text, encoding="utf-8")
     print(f"Standalone English captions: {delivery}", flush=True)
 
 def captions_only():

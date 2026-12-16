@@ -44,3 +44,34 @@ export const TakeawayLayout:React.FC<{items:readonly ResultItem[];at?:number}>=(
  const gap=56,width=(1776-gap*(Math.max(1,items.length)-1))/Math.max(1,items.length);
  return <g data-layout="takeaways">{items.map((item,i)=><ResultCard key={i} {...item} x={72+i*(width+gap)} y={370} width={width} order={i} at={at}/>)}</g>;
 };
+
+/** Standard ~10s closing outro scene: Thanks for Watching + Like/Subscribe/Share CTA. */
+export const OutroThanks:React.FC<{headline?:string;cta?:string;closingLine?:string;at?:number}>=({
+ headline='THANKS FOR WATCHING',
+ cta='LIKE • SUBSCRIBE • SHARE',
+ closingLine='SEE YOU IN THE NEXT QUICKFLOW',
+ at,
+})=>{
+ const key=useId().replace(/:/g,''),grad=`outro-grad-${key}`,glow=`outro-glow-${key}`;
+ return <MotionGroup at={at}>
+  <g data-layout="outro-thanks">
+   <defs>
+    <linearGradient id={grad} x1="0" y1="0" x2="1" y2="0">
+     <stop offset="0%" stopColor={sceneDesign.titleFrom}/>
+     <stop offset="50%" stopColor={sceneDesign.titleMid}/>
+     <stop offset="100%" stopColor={sceneDesign.titleTo}/>
+    </linearGradient>
+    <filter id={glow} x="-20%" y="-40%" width="140%" height="180%">
+     <feGaussianBlur stdDeviation="7" result="blur"/>
+     <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+   </defs>
+   <text x="960" y="395" textAnchor="middle" fill={`url(#${grad})`} stroke={`url(#${grad})`} strokeWidth="2.8" strokeLinejoin="round" paintOrder="stroke fill" fontSize="92" fontWeight="700" letterSpacing="2" style={{textTransform:'uppercase'}}>{headline}</text>
+   <g filter={`url(#${glow})`}>
+    <rect x="400" y="450" width="1120" height="114" rx="57" fill="#0B182E" fillOpacity="0.65" stroke={sceneDesign.titleTo} strokeWidth="4"/>
+   </g>
+   <text x="960" y="530" textAnchor="middle" fill={`url(#${grad})`} stroke={`url(#${grad})`} strokeWidth="2.2" strokeLinejoin="round" paintOrder="stroke fill" fontSize="66" fontWeight="700" letterSpacing="3" style={{textTransform:'uppercase'}}>{cta}</text>
+   <text x="960" y="645" textAnchor="middle" fill={`url(#${grad})`} stroke={`url(#${grad})`} strokeWidth="1.6" strokeLinejoin="round" paintOrder="stroke fill" fontSize="48" fontWeight="700" letterSpacing="2" style={{textTransform:'uppercase'}}>{closingLine}</text>
+  </g>
+ </MotionGroup>;
+};

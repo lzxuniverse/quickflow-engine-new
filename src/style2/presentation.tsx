@@ -38,15 +38,35 @@ export const wrapPrompt=(prompt:string,width:number,size:number)=>{
   return lines.slice(0,-1);
 };
 
-/** One stable screenshot-ready frame contains the entire prompt, never a teaser. */
-export const CompletePrompt:React.FC<{prompt:string}>=({prompt})=>{
-  const columns=3,width=600,size=22,lineHeight=26;
-  const lines=wrapPrompt(prompt,width-68,size),perColumn=Math.ceil(lines.length/columns);
-  if(100+(perColumn-1)*lineHeight>674)throw Error('Full prompt exceeds the readable screen layout; revise the layout, do not clip text.');
-  return <g data-full-prompt="true">
-    {Array.from({length:columns},(_,i)=><g key={i} data-prompt-column={i+1}>
-      <RaisedCard x={40+i*620} y={280} width={width} height={686} title={`${i+1} / 3 · ${i===0?'Inspect + verify':i===1?'Protect the workflow':'Acceptance + tests'}`} lines={lines.slice(i*perColumn,(i+1)*perColumn)} accent={i===1?C.violet:C.cyan} textSize={size} lineHeight={lineHeight}/>
-    </g>)}
+import {useStageTiming} from './staging';
+
+export type PromptVariant={language:string;prompt:string;title?:string;accent?:string};
+export const HOT_PROMPT_LANGUAGES=['TypeScript / Node.js','Python','Go','Java / Spring','Rust'] as const;
+
+/** One stable screenshot-ready card per prompt; cycles cleanly across 3-5 hot languages when variants are supplied. */
+export const CompletePrompt:React.FC<{prompt?:string;variants?:readonly PromptVariant[];title?:string;activeIndex?:number;framesPerVariant?:number}>=({prompt='',variants,title='AI Agent Implementation Prompt',activeIndex,framesPerVariant=180})=>{
+  const {frame,origin}=useStageTiming();
+  const list:readonly PromptVariant[]=variants&&variants.length?variants:[{language:'Universal',prompt,title}];
+  const idx=activeIndex!==undefined?Math.max(0,Math.min(list.length-1,activeIndex)):Number.isFinite(frame)?Math.floor(Math.max(0,frame-origin)/framesPerVariant)%list.length:0;
+  const active=list[idx];
+  const width=1800,x=60,y=list.length>1?325:280,height=list.length>1?645:690,size=22,lineHeight=29;
+  const lines=wrapPrompt(active.prompt,width-64,size);
+  const maxBodyHeight=height-115;
+  const effectiveLineHeight=lines.length*lineHeight>maxBodyHeight?Math.max(23,Math.floor(maxBodyHeight/Math.max(1,lines.length))):lineHeight;
+  const effectiveSize=effectiveLineHeight<26?20:size;
+  if(lines.length*effectiveLineHeight>height-95)throw Error('Full prompt exceeds the readable single-card layout; revise prompt length, do not clip text.');
+  const cardTitle=active.title??`${title}${list.length>1?` · ${active.language}`:''}`;
+  return <g data-full-prompt="true" data-prompt-language={active.language} data-prompt-count={list.length}>
+    {list.length>1&&<g data-prompt-languages="true">
+      {list.map((v,i)=>{
+        const tabW=Math.min(330,Math.floor((width-(list.length-1)*14)/list.length)),tabX=x+i*(tabW+14),isCurrent=i===idx;
+        return <g key={v.language} data-prompt-tab={v.language} data-active={isCurrent}>
+          <rect x={tabX} y={272} width={tabW} height="40" rx="12" fill={isCurrent?'#193B62':'#11233D'} stroke={isCurrent?(v.accent??C.cyan):'#50739B'} strokeWidth={isCurrent?2:1.2}/>
+          <text x={tabX+tabW/2} y="299" textAnchor="middle" fill={isCurrent?'#FFFFFF':C.muted} fontSize="19" fontWeight={isCurrent?'700':'500'}>{v.language}</text>
+        </g>;
+      })}
+    </g>}
+    <RaisedCard x={x} y={y} width={width} height={height} title={cardTitle} lines={lines} accent={active.accent??C.cyan} active textSize={effectiveSize} lineHeight={effectiveLineHeight}/>
   </g>;
 };
 

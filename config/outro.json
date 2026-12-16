@@ -1,0 +1,138 @@
+{
+  "id": "outro-thanks",
+  "title": "Thanks for Watching",
+  "asset": "audio/engine/outro-thanks.mp3",
+  "voice": "en-US-GuyNeural",
+  "fps": 30,
+  "audioDurationSeconds": 10.056,
+  "durationInFrames": 317,
+  "narration": "Thanks for watching. If this helped you understand the flow, please like, subscribe, and share it with your team. See you in the next QuickFlow.",
+  "sha256": "c8700b6c5f73eced9b30106a4e0666e27f47637d02480f0050fea40ea3feb046",
+  "words": [
+    {
+      "text": "Thanks",
+      "startSeconds": 0.1,
+      "endSeconds": 0.475
+    },
+    {
+      "text": "for",
+      "startSeconds": 0.5,
+      "endSeconds": 0.662
+    },
+    {
+      "text": "watching",
+      "startSeconds": 0.688,
+      "endSeconds": 1.175
+    },
+    {
+      "text": "If",
+      "startSeconds": 2.05,
+      "endSeconds": 2.225
+    },
+    {
+      "text": "this",
+      "startSeconds": 2.25,
+      "endSeconds": 2.425
+    },
+    {
+      "text": "helped",
+      "startSeconds": 2.45,
+      "endSeconds": 2.688
+    },
+    {
+      "text": "you",
+      "startSeconds": 2.712,
+      "endSeconds": 2.825
+    },
+    {
+      "text": "understand",
+      "startSeconds": 2.85,
+      "endSeconds": 3.35
+    },
+    {
+      "text": "the",
+      "startSeconds": 3.362,
+      "endSeconds": 3.45
+    },
+    {
+      "text": "flow",
+      "startSeconds": 3.475,
+      "endSeconds": 3.812
+    },
+    {
+      "text": "please",
+      "startSeconds": 4.05,
+      "endSeconds": 4.287
+    },
+    {
+      "text": "like",
+      "startSeconds": 4.312,
+      "endSeconds": 4.525
+    },
+    {
+      "text": "subscribe",
+      "startSeconds": 4.688,
+      "endSeconds": 5.275
+    },
+    {
+      "text": "and",
+      "startSeconds": 5.5,
+      "endSeconds": 5.612
+    },
+    {
+      "text": "share",
+      "startSeconds": 5.625,
+      "endSeconds": 5.875
+    },
+    {
+      "text": "it",
+      "startSeconds": 5.9,
+      "endSeconds": 5.975
+    },
+    {
+      "text": "with",
+      "startSeconds": 6.0,
+      "endSeconds": 6.138
+    },
+    {
+      "text": "your",
+      "startSeconds": 6.162,
+      "endSeconds": 6.287
+    },
+    {
+      "text": "team",
+      "startSeconds": 6.3,
+      "endSeconds": 6.675
+    },
+    {
+      "text": "See",
+      "startSeconds": 7.562,
+      "endSeconds": 7.838
+    },
+    {
+      "text": "you",
+      "startSeconds": 7.862,
+      "endSeconds": 8.037
+    },
+    {
+      "text": "in",
+      "startSeconds": 8.05,
+      "endSeconds": 8.125
+    },
+    {
+      "text": "the",
+      "startSeconds": 8.15,
+      "endSeconds": 8.225
+    },
+    {
+      "text": "next",
+      "startSeconds": 8.238,
+      "endSeconds": 8.55
+    },
+    {
+      "text": "QuickFlow",
+      "startSeconds": 8.562,
+      "endSeconds": 9.175
+    }
+  ]
+}
