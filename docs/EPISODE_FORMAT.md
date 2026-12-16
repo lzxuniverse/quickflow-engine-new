@@ -45,9 +45,11 @@ Provide one complete, standalone English prompt the viewer can copy into their o
 
 On screen, show each complete standalone implementation prompt inside **one single full-width card** (`CompletePrompt` with `variants`) rather than splitting one prompt across multiple cards, so viewers can pause or screenshot the whole prompt cleanly. Provide **3–5 variants for popular programming languages** (for example `TypeScript / Node.js`, `Python`, `Go`, `Java / Spring`, `Rust` via `HOT_PROMPT_LANGUAGES`) so global audiences can apply the pattern in their own stack. The description contains the same complete prompts as an optional copyable version; do not require visiting the description to obtain a prompt. Keep readable text (at least 20–22px at 1080p) without clipping. Every prompt must be self-contained, require no access to the video or internal engine files, and align with what the episode actually teaches. Replace every placeholder before handoff.
 
-## Required closing outro: Thanks for Watching (~10s)
+## Required closing chapters: `thanks-for-watching` → `quickflowintro`
 
-Every newly built episode must append a ~10-second closing outro scene/chapter using the shared `OutroThanks` component (`src/style2`) and the shared fixed-voice outro asset (`config/outro.json` / `public/audio/engine/outro-thanks.mp3`, generated via `scripts/generate-outro-audio.py` with `en-US-GuyNeural`). It displays `THANKS FOR WATCHING`, the glowing `LIKE • SUBSCRIBE • SHARE` pill, and `SEE YOU IN THE NEXT QUICKFLOW` over the corresponding ~10s voiceover.
+Every newly built episode must append two closing chapters in this exact order (`CLOSING_CHAPTER_SEQUENCE` in `src/style2`):
+1. **`thanks-for-watching` (~10s)**: Uses the shared `OutroThanks` component (`src/style2`) and the shared fixed-voice outro asset (`config/outro.json` / `public/audio/engine/outro-thanks.mp3`, generated via `scripts/generate-outro-audio.py` with `en-US-GuyNeural`). It displays `THANKS FOR WATCHING`, the glowing `LIKE • SUBSCRIBE • SHARE` pill, and `SEE YOU IN THE NEXT QUICKFLOW` over the ~10s voiceover.
+2. **`quickflowintro` (10s / 300 frames @ 30fps)**: Immediately follows `thanks-for-watching` using the shared `QuickFlowIntro` component (`src/style2`, `quickFlowIntroChapter`) with its HUD circuit ignition, 3-crystal Iron-Man assembly, 3D beveled `LZX - QUICKFLOW` / `HOW TECHNOLOGY REALLY WORKS` typography, and `public/audio/engine/intro-ironman.wav`.
 
 ## From outline to publication handoff
 
