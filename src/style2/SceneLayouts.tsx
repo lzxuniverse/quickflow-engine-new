@@ -1,7 +1,9 @@
 import React,{useId} from 'react';
+import {AbsoluteFill,Audio,staticFile} from 'remotion';
 import {RaisedCard} from './presentation';
 import {MotionGroup,useStageTiming} from './staging';
-import {palette as C,sceneDesign,outcomeColor,type Outcome} from './tokens';
+import {palette as C,sceneDesign,outcomeColor,typography,type Outcome} from './tokens';
+import {EngineTypography} from './typography';
 import {wrapPrompt} from './presentation';
 import {Connector} from '../diagram';
 
@@ -75,3 +77,12 @@ export const OutroThanks:React.FC<{headline?:string;cta?:string;closingLine?:str
   </g>
  </MotionGroup>;
 };
+
+/** Standalone previewable ~10s OutroThanks composition with voiceover. */
+export const OutroThanksComposition:React.FC=()=><AbsoluteFill style={{background:C.bg,fontFamily:typography.family}}>
+ <svg data-testid="outro-thanks-scene" viewBox="0 0 1920 1080" width="1920" height="1080" style={{fontFamily:typography.family}}>
+  <EngineTypography/>
+  <OutroThanks/>
+ </svg>
+ <Audio src={staticFile('audio/engine/outro-thanks.mp3')} volume={1}/>
+</AbsoluteFill>;

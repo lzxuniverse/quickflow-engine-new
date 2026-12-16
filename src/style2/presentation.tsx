@@ -5,11 +5,11 @@ import {useEntrance} from './staging';
 import {textBounds} from './layout';
 
 /** Default front-facing dark glass information card. */
-export const RaisedCard:React.FC<{x:number;y:number;width:number;title:string;lines:readonly string[];accent?:string;active?:boolean;height?:number;textSize?:number;lineHeight?:number;enterAt?:number;order?:number}>=({x,y,width,title,lines,accent=C.cyan,active=false,height,textSize=27,lineHeight=47,enterAt,order=0})=>{
+export const RaisedCard:React.FC<{x:number;y:number;width:number;title:string;lines:readonly string[];accent?:string;active?:boolean;height?:number;textSize?:number;lineHeight?:number;bodyTop?:number;enterAt?:number;order?:number}>=({x,y,width,title,lines,accent=C.cyan,active=false,height,textSize=27,lineHeight=47,bodyTop=100,enterAt,order=0})=>{
  const entrance=useEntrance(enterAt,order);
  const id=`card-${useId().replace(/:/g,'')}`;
  const titles=wrapPrompt(title,width-58,32),body=lines.flatMap(line=>line.trim()?wrapPrompt(line,width-58,textSize):['']);
- const first=100+(titles.length-1)*34,h=height??Math.max(80+lines.length*lineHeight,first+(body.length-1)*lineHeight+30);
+ const first=bodyTop+(titles.length-1)*34,h=height??Math.max(80+lines.length*lineHeight,first+(body.length-1)*lineHeight+30);
  return <g data-card={title} data-card-material="dark-glass" data-card-active={active} opacity={entrance.opacity} transform={`translate(0 ${entrance.y})`}>
   <defs>
    <linearGradient id={id} x1="0" y1="0" x2="1" y2="1"><stop stopColor="#22416B" stopOpacity=".72"/><stop offset=".55" stopColor="#132846" stopOpacity=".66"/><stop offset="1" stopColor="#1B3C64" stopOpacity=".74"/></linearGradient>
@@ -50,11 +50,12 @@ export const CompletePrompt:React.FC<{prompt?:string;variants?:readonly PromptVa
   const idx=activeIndex!==undefined?Math.max(0,Math.min(list.length-1,activeIndex)):Number.isFinite(frame)?Math.floor(Math.max(0,frame-origin)/framesPerVariant)%list.length:0;
   const active=list[idx];
   const width=1800,x=60,y=list.length>1?325:280,height=list.length>1?645:690,size=22,lineHeight=29;
-  const lines=wrapPrompt(active.prompt,width-64,size);
-  const maxBodyHeight=height-115;
-  const effectiveLineHeight=lines.length*lineHeight>maxBodyHeight?Math.max(23,Math.floor(maxBodyHeight/Math.max(1,lines.length))):lineHeight;
-  const effectiveSize=effectiveLineHeight<26?20:size;
-  if(lines.length*effectiveLineHeight>height-95)throw Error('Full prompt exceeds the readable single-card layout; revise prompt length, do not clip text.');
+  const bodyTop=80;
+  const candidates=[{size,lineHeight},{size:21,lineHeight:24},{size:20,lineHeight:20}];
+  const layout=candidates.map(c=>({...c,lines:wrapPrompt(active.prompt,width-64,c.size)}))
+    .find(c=>bodyTop+Math.max(0,c.lines.length-1)*c.lineHeight+c.size+18<=height);
+  if(!layout)throw Error('Full prompt exceeds the readable single-card layout; revise prompt length, do not clip text.');
+  const {lines,size:effectiveSize,lineHeight:effectiveLineHeight}=layout;
   const cardTitle=active.title??`${title}${list.length>1?` · ${active.language}`:''}`;
   return <g data-full-prompt="true" data-prompt-language={active.language} data-prompt-count={list.length}>
     {list.length>1&&<g data-prompt-languages="true">
@@ -66,7 +67,7 @@ export const CompletePrompt:React.FC<{prompt?:string;variants?:readonly PromptVa
         </g>;
       })}
     </g>}
-    <RaisedCard x={x} y={y} width={width} height={height} title={cardTitle} lines={lines} accent={active.accent??C.cyan} active textSize={effectiveSize} lineHeight={effectiveLineHeight}/>
+    <RaisedCard x={x} y={y} width={width} height={height} title={cardTitle} lines={lines} accent={active.accent??C.cyan} active textSize={effectiveSize} lineHeight={effectiveLineHeight} bodyTop={bodyTop}/>
   </g>;
 };
 

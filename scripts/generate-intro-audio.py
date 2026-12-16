@@ -1,4 +1,4 @@
-"""Synthesize a 10.0s Iron-Man suit-up / mechanical armor assembly soundtrack for QuickFlowIntro."""
+"""Synthesize a 10.0s Iron-Man suit-up / mechanical armor assembly soundtrack synced to QuickFlowIntro."""
 import array
 import math
 import random
@@ -30,7 +30,7 @@ def add_hud_chirp(buf: list[float], t0: float, freq: float, dur_s: float = 0.06,
 
 
 def add_servo_slide(buf: list[float], t0: float, dur_s: float, f0: float, f1: float, amp: float = 0.24) -> None:
-    """Motorized titanium servo whirr + pneumatic slide."""
+    """Motorized titanium servo whirr + pneumatic slide + subtle electric crackle."""
     start = round(t0 * RATE)
     dur = round(dur_s * RATE)
     rng = random.Random(round(t0 * 2111))
@@ -41,39 +41,36 @@ def add_servo_slide(buf: list[float], t0: float, dur_s: float, f0: float, f1: fl
         if idx >= SAMPLES:
             break
         p = i / dur
-        env = math.sin(math.pi * p) ** 1.15
-        freq = f0 + (f1 - f0) * p
+        env = math.sin(math.pi * p) ** 1.1
+        freq = f0 + (f1 - f0) * (p ** 1.3)
         phase += 2 * math.pi * freq / RATE
         noise = rng.uniform(-1, 1)
-        smooth = 0.88 * smooth + 0.12 * noise
-        # Motor gear whine + hydraulic air hiss
+        smooth = 0.87 * smooth + 0.13 * noise
         motor = math.sin(phase) * 0.36 + math.sin(phase * 2.0) * 0.24 + math.sin(phase * 3.0) * 0.14
-        hiss = (noise - smooth) * 0.48
+        hiss = (noise - smooth) * 0.50
         buf[idx] += (motor + hiss) * env * amp
 
 
 def add_armor_clack(buf: list[float], t0: float, base_hz: float, weight: float = 1.0) -> None:
     """Heavy Iron-Man titanium plate snap/latch with metallic resonance and sub punch."""
     start = round(t0 * RATE)
-    dur = round(0.38 * RATE)
+    dur = round(0.45 * RATE)
     rng = random.Random(round(t0 * 4099))
     for i in range(dur):
         idx = start + i
         if idx >= SAMPLES:
             break
         dt = i / RATE
-        # Double-transient mechanical latch ("ka-clack!")
         t1 = rng.uniform(-1, 1) * math.exp(-dt * 210) * 0.65
-        t2 = (rng.uniform(-1, 1) * math.exp(-max(0.0, dt - 0.028) * 190) * 0.75) if dt >= 0.028 else 0.0
-        # Titanium plate modal ring
+        t2 = (rng.uniform(-1, 1) * math.exp(-max(0.0, dt - 0.026) * 190) * 0.78) if dt >= 0.026 else 0.0
         ring = (
             math.sin(2 * math.pi * base_hz * dt) * 0.40
             + math.sin(2 * math.pi * base_hz * 1.414 * dt) * 0.30
             + math.sin(2 * math.pi * base_hz * 2.236 * dt) * 0.20
             + math.sin(2 * math.pi * base_hz * 3.16 * dt) * 0.12
-        ) * math.exp(-dt * 22)
-        punch = math.sin(2 * math.pi * (140 * math.exp(-dt * 24) + 46) * dt) * math.exp(-dt * 18) * 0.70
-        buf[idx] += (t1 + t2 + ring + punch) * 0.45 * weight
+        ) * math.exp(-dt * 20)
+        punch = math.sin(2 * math.pi * (145 * math.exp(-dt * 22) + 44) * dt) * math.exp(-dt * 16) * 0.78
+        buf[idx] += (t1 + t2 + ring + punch) * 0.46 * weight
 
 
 def add_repulsor_charge(buf: list[float], t0: float, dur_s: float, f0: float, f1: float, amp: float = 0.28) -> None:
@@ -96,15 +93,15 @@ def add_repulsor_charge(buf: list[float], t0: float, dur_s: float, f0: float, f1
 def main() -> None:
     buf = [0.0] * SAMPLES
 
-    # 1. Arc Reactor sub-bass bed + post-lock heroic reactor hum
+    # 1. Arc Reactor sub-bass bed + post-lock heroic reactor sustain (synced to 5.16s lock-in)
     for i in range(SAMPLES):
         t = i / RATE
         swell = min(1.0, t / 0.5) * min(1.0, (SECONDS - t) / 1.2)
         sub = (math.sin(2 * math.pi * 55 * t) * 0.6 + math.sin(2 * math.pi * 110 * t) * 0.25) * 0.15 * swell
 
         pad_env = 0.0
-        if t >= 6.15:
-            pad_env = min(1.0, (t - 6.15) / 0.35) * min(1.0, (SECONDS - t) / 1.3)
+        if t >= 5.15:
+            pad_env = min(1.0, (t - 5.15) / 0.35) * min(1.0, (SECONDS - t) / 1.5)
         pad = (
             math.sin(2 * math.pi * 110 * t) * 0.28
             + math.sin(2 * math.pi * 164.81 * t) * 0.24
@@ -113,32 +110,29 @@ def main() -> None:
         ) * 0.22 * pad_env
         buf[i] += sub + pad
 
-    # 2. 0.0s - 2.0s: HUD boot chirps + circuit servo draw + reactor power-up
-    add_hud_chirp(buf, 0.10, 1480, 0.05, 0.13)
-    add_hud_chirp(buf, 0.18, 1960, 0.06, 0.14)
-    add_servo_slide(buf, 0.22, 0.95, 240, 520, 0.20)
-    add_servo_slide(buf, 0.78, 0.95, 310, 680, 0.20)
-    add_repulsor_charge(buf, 1.05, 1.05, 220, 760, 0.18)
+    # 2. 0.0s - 1.8s: HUD boot chirps + outward circuit servo draw + reactor ignition
+    add_hud_chirp(buf, 0.08, 1480, 0.05, 0.13)
+    add_hud_chirp(buf, 0.16, 1960, 0.06, 0.14)
+    add_servo_slide(buf, 0.20, 0.85, 240, 520, 0.20)
+    add_servo_slide(buf, 0.72, 0.85, 310, 680, 0.20)
+    add_repulsor_charge(buf, 1.00, 0.90, 220, 780, 0.19)
 
-    # 3. 2.2s - 6.1s: Rapid mechanical suit-up servo slides + titanium plate latches
-    add_servo_slide(buf, 2.20, 0.45, 280, 620, 0.22)
-    add_armor_clack(buf, 2.65, 740, 0.85)
-    add_servo_slide(buf, 2.95, 0.42, 340, 760, 0.24)
-    add_armor_clack(buf, 3.38, 860, 0.92)
-    add_servo_slide(buf, 3.70, 0.48, 380, 880, 0.25)
-    add_armor_clack(buf, 4.18, 980, 0.95)
-    add_servo_slide(buf, 4.55, 0.55, 420, 1040, 0.26)
-    add_armor_clack(buf, 5.10, 1120, 1.00)
-    add_servo_slide(buf, 5.35, 0.78, 480, 1350, 0.28)
+    # 3. 1.83s - 5.16s: Continuous 3-shard fly-in, spin & convergence servo sweeps + ratchet clacks
+    add_servo_slide(buf, 1.83, 1.10, 260, 740, 0.24)   # Left shard launch
+    add_servo_slide(buf, 2.00, 1.10, 310, 860, 0.24)   # Right shard launch
+    add_servo_slide(buf, 2.17, 1.15, 360, 980, 0.25)   # Center shard launch
+    add_armor_clack(buf, 3.25, 820, 0.75)              # Mid-flight gyro lock
+    add_armor_clack(buf, 3.95, 960, 0.82)              # Pre-lock ratchet
+    add_servo_slide(buf, 4.15, 1.02, 460, 1420, 0.30)  # Final high-speed convergence pull
 
-    # 4. 6.18s: Heavy Chest-Plate / Core Lock-In Slam + Repulsor Surge!
-    add_armor_clack(buf, 6.16, 460, 1.45)
-    add_repulsor_charge(buf, 6.18, 1.15, 360, 1880, 0.22)
+    # 4. 5.16s (frame 155): Heavy Iron-Man Chest-Plate Lock-In Slam + Repulsor Surge!
+    add_armor_clack(buf, 5.16, 420, 1.55)
+    add_repulsor_charge(buf, 5.18, 1.25, 360, 1960, 0.24)
 
-    # 5. 6.3s - 7.2s: Visor HUD text lock-in clicks
-    add_armor_clack(buf, 6.45, 1320, 0.70)
-    add_hud_chirp(buf, 6.80, 1760, 0.07, 0.14)
-    add_armor_clack(buf, 6.95, 1480, 0.65)
+    # 5. 5.27s & 5.67s: Crisp HUD visor lock clicks for LZX - QUICKFLOW + slogan
+    add_armor_clack(buf, 5.30, 1320, 0.72)
+    add_hud_chirp(buf, 5.65, 1760, 0.07, 0.14)
+    add_armor_clack(buf, 5.75, 1480, 0.68)
 
     peak = max(abs(v) for v in buf) or 1.0
     pcm = array.array("h", (round(clamp(v / peak * 0.88) * 32767) for v in buf))

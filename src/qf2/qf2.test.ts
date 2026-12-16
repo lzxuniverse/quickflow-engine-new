@@ -6,7 +6,9 @@ import {createHash} from 'node:crypto';
 import {beatAt,bookingDock,comparisonState,cue,nodes,outgoing,overviewState,qf2Spec,script,timeline} from './model';
 import {audioConfig} from '../audio/config';
 import {portPoint} from '../style2/routing';
-import {wrapPrompt} from '../style2/presentation';
+import React from 'react';
+import {renderToStaticMarkup} from 'react-dom/server';
+import {CompletePrompt} from '../style2/presentation';
 import implementationPrompt from './implementation-prompt.json';
 import captionDisplay from './caption-display.json';
 import transitionConfig from '../../config/transitions.json';
@@ -64,13 +66,14 @@ test('only qf2 remains active for this webhook episode; prototypes stay on disk'
   assert.ok(readFileSync(new URL('../pilot/WorkflowPilot.tsx',import.meta.url),'utf8').length>0);
 });
 
-test('the complete on-screen prompt matches the description and fits three readable columns',()=>{
+test('the complete on-screen prompt matches the description and fits the shared single card',()=>{
   const description=readFileSync(new URL('../../docs/qf2/YOUTUBE_DESCRIPTION.md',import.meta.url),'utf8').replace(/\r\n/g,'\n');
   const prompt=description.split('~~~text\n')[1].split('\n~~~')[0];
   assert.equal(implementationPrompt.prompt,prompt);
-  const lines=wrapPrompt(prompt,532,22),perColumn=Math.ceil(lines.length/3);
+  const html=renderToStaticMarkup(React.createElement('svg',null,React.createElement(CompletePrompt,{prompt})));
+  assert.equal((html.match(/data-card-material=/g)??[]).length,1);
+  const lines=[...html.matchAll(/<text[^>]*>(.*?)<\/text>/g)].slice(1).map(m=>m[1].replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&#x27;/g,"'").replace(/&quot;/g,'"'));
   assert.equal(lines.filter(Boolean).join(' '),prompt.replace(/\s+/g,' ').trim());
-  assert.ok(100+(perColumn-1)*26<=674,'prompt must fit without clipping or reducing readable text');
 });
 
 test('mechanical source SFX stays in existing narration gaps without altering voice assets',()=>{

@@ -4,11 +4,30 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import fs from 'node:fs';
-import {IsoNode,Connector,Packet,RaisedCard,CompletePrompt,HOT_PROMPT_LANGUAGES,RoutePulse,attachedRoute,nodeLabelAnchor,labeledNodeBounds,diagramRules,visualDefaults,entranceAt,viewAt,resolveCueSounds,OpeningEmphasis,ResultCard,OutroThanks,QuickFlowIntroView,quickFlowIntroSpec} from './index';
+import {EngineTypography} from './typography';
+import {IsoNode,Connector,Packet,RaisedCard,CompletePrompt,HOT_PROMPT_LANGUAGES,RoutePulse,attachedRoute,nodeLabelAnchor,labeledNodeBounds,diagramRules,visualDefaults,entranceAt,viewAt,resolveCueSounds,OpeningEmphasis,ResultCard,OutroThanks,QuickFlowIntroView,quickFlowIntroSpec,quickFlowIntroChapter,CLOSING_CHAPTER_SEQUENCE} from './index';
 import {containsBounds,textBounds} from './layout';
 
 const source={x:100,y:200,width:140,height:100,ports:[{id:'out',x:140,y:50,direction:'out' as const}]};
 const target={x:500,y:200,width:140,height:100,ports:[{id:'in',x:0,y:50,direction:'in' as const}]};
+
+test('engine typography scopes all nested SVG labels and bundles its licensed font',()=>{
+ const html=renderToStaticMarkup(<svg><EngineTypography/><g><text>Nested label</text></g></svg>);
+ assert.match(html,/data-engine-typography=/);
+ assert.match(html,/font-weight:900 !important/);
+ assert.match(html,/text-transform:uppercase !important/);
+ assert.match(html,/text:not\(\[data-engine-text-depth\]\)/);
+ assert.match(html,/feMergeNode in="SourceGraphic"/);
+ assert.match(html,/orbitron-variable.ttf/);
+ const font=readFileSync(new URL('../../public/fonts/orbitron-variable.ttf',import.meta.url));
+ assert.equal(font.readUInt32BE(0),0x00010000);
+ assert.match(readFileSync(new URL('../../public/fonts/orbitron-OFL.txt',import.meta.url),'utf8'),/SIL OPEN FONT LICENSE/);
+ for(const name of ['scene.tsx','QuickFlowIntro.tsx','../style2-lab.tsx']){
+  assert.match(readFileSync(new URL(name,import.meta.url),'utf8'),/<EngineTypography\/>/);
+ }
+ assert.ok(textBounds('WWWW',{x:0,y:0},30).width>textBounds('IIII',{x:0,y:0},30).width);
+ assert.equal(textBounds('lowercase',{x:0,y:0},30).width,textBounds('LOWERCASE',{x:0,y:0},30).width);
+});
 
 test('normal shared entry inherits compact/plain nodes and dark cards without episode dependencies',()=>{
  const html=renderToStaticMarkup(<svg><IsoNode id="new-source" role="client" {...source} label="Source" accent="#69E8FF"/><IsoNode id="focal" role="verifier" {...target} treatment="hero" label="Check" accent="#FFD477"/><RaisedCard x={100} y={500} width={600} title="Current step" lines={['Follow the request.']}/></svg>);
@@ -80,6 +99,9 @@ test('CompletePrompt renders a full prompt in one single card and supports 3-5 h
 test('QuickFlowIntro renders 10s (300-frame) Iron-Man-style intro with circuit traces, 3 crystals, texts and audio',()=>{
  assert.equal(quickFlowIntroSpec.durationInFrames,300);
  assert.equal(quickFlowIntroSpec.fps,30);
+ assert.deepEqual(CLOSING_CHAPTER_SEQUENCE,['thanks-for-watching','quickflowintro']);
+ assert.equal(quickFlowIntroChapter.id,'quickflowintro');
+ assert.equal(quickFlowIntroChapter.durationInFrames,300);
  const html=renderToStaticMarkup(<QuickFlowIntroView frame={200}/>);
  assert.match(html,/data-testid="quickflow-intro"/);
  assert.match(html,/data-intro-logo="crystals"/);
