@@ -1,3 +1,4 @@
+import {EngineTypography} from './typography';
 import React,{useId} from 'react';
 import {CueAudio} from '../audio/CueAudio';
 import type {SoundCue,SpeechGap} from '../audio/cue-plan';
@@ -25,7 +26,7 @@ export const SceneCanvas:React.FC<PreviewOptions & {id:string;frame:number;sound
    @font-face{font-family:'Chakra Petch';font-style:normal;font-weight:700;src:url('${staticFile('fonts/chakra-700-vi.woff2')}') format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+1EA0-1EF9;}
   `}</style>
   <svg data-testid={id} data-dna={sceneDesign.version} data-scene-kind={kind} data-frame={frame} data-scene={scene} viewBox="0 0 1920 1080" width="1920" height="1080" style={{filter:grayscale?'grayscale(1)':undefined,fontFamily:typography.family}}>
-   <Style2Defs/>
+   <EngineTypography/><Style2Defs/>
    <defs><radialGradient id={ambient}><stop stopColor={sceneDesign.cornerLight} stopOpacity=".38"/><stop offset="1" stopColor={sceneDesign.cornerLight} stopOpacity="0"/></radialGradient><linearGradient id={title} x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stopColor={sceneDesign.titleFrom}/><stop offset="50%" stopColor={sceneDesign.titleMid}/><stop offset="100%" stopColor={sceneDesign.titleTo}/></linearGradient></defs>
    <ellipse data-scene-ambient="true" cx="100" cy="30" rx="1220" ry="850" fill={`url(#${ambient})`}/>
    <g data-region="brand"><text x="64" y="55" fill={C.cyan} fontSize="27" fontWeight="700" letterSpacing="2">LZX — QUICKFLOW</text></g>

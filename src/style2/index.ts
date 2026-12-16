@@ -17,3 +17,4 @@ export {settle,entranceAt,viewAt} from './motion';
 export {CueAudio} from '../audio/CueAudio';
 export {resolveCueSounds} from '../audio/cue-plan';
 export type {SoundCue,SpeechGap} from '../audio/cue-plan';
+export {EngineTypography} from './typography';

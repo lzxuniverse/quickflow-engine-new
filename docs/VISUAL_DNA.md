@@ -135,6 +135,14 @@ Import `SceneCanvas`, `IsoNode`, `Connector`, `Packet`, `RoutePulse` and `Raised
 
 The independent [DefaultsExample](../src/style2/DefaultsExample.tsx), registered as `Engine-labs / QuickFlowDefaults` in the standard `src/index.tsx` Studio entry, demonstrates normal source/service icon panels with no theme override, one explicit hero, attached routes, a compact packet, a subdued ownership boundary, a continuous focus move and dark evidence/takeaway cards. It imports only the shared scene API and Remotion. It is an engine example, not a second qf2 composition or production episode. `defaults.test.tsx` and `scripts/shared-defaults-preview-check.mjs` provide focused non-exporting contract/Studio evidence.
 
+## Engine typography — owner override, 16 December 2026
+
+All in-video SVG text uses the owner's attached “CONNECT CURSOR TO CLOUD MCP” reference direction: heavy chamfered block lettering, uppercase display, magenta → violet → blue → cyan face, bright bevel rim, dark extrusion and down/right cast shadow. This supersedes the former Arial/Helvetica/Chakra and selective-headline-gradient guidance throughout this document. Text hierarchy still uses the existing sizes and scene regions. Semantic outcomes remain identifiable through words, symbols, routes and badge surfaces; text face color is now shared across roles.
+
+`EngineTypography` in `src/style2/typography.tsx` owns the scoped SVG material and font-loading barrier. `SceneCanvas`, the standalone intro and the engine lab mount it so nested text, including direct episode labels, inherits the same treatment. Intro depth layers retain their separate shadow/highlight paints. Studio controls and the external caption review panel are outside this scope. Do not add episode-local typography overrides. New standalone scene roots must mount this component inside their SVG.
+
+The bundled OFL Orbitron variable font at weight 900 approximates the reference's angular glyphs; the exact source font is not identifiable from the supplied raster image. Chakra/Segoe UI provide fallback glyph coverage. `orbitron-widths.json` stores bundled font advance widths for conservative uppercase wrapping in `textBounds`; preserve source string contents. `CompletePrompt` fits its full content in one card, using the existing minimum 20px body size when needed, and throws if content cannot fit. No narration, timeline or subtitle changes are required for this material update. Owner Studio approval remains pending; technical checks do not establish exact visual identity.
+
 ## Identity and hierarchy
 
 - Use the navy canvas, approved accent palette and existing Arial/Helvetica typography in [tokens.ts](../src/style2/tokens.ts). Use the magenta/violet/cyan gradient selectively for a short headline or brand emphasis. Horizontal, sentence-case labels take priority over display type.

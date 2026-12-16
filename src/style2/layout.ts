@@ -1,11 +1,15 @@
 import {typography,visualDefaults,type Point} from './tokens';
+import orbitronWidths from './orbitron-widths.json';
 
 export type Bounds=Point & {width:number;height:number};
 export type NodeSize=Bounds & {treatment?:'hero'|'compact';labelSide?:'above'|'below'};
 export const offsetPoint=(anchor:Point,offset:Point={x:0,y:0}):Point=>({x:anchor.x+offset.x,y:anchor.y+offset.y});
 export const textBounds=(text:string,baseline:Point,size=34):Bounds=>{
-  // Conservative Arial estimate; Studio checks use actual SVG text boxes.
-  const units=[...text].reduce((n,c)=>n+(/[ilI., ']/.test(c)?0.3:/[MW@]/.test(c)?0.9:/[A-Z]/.test(c)?0.67:0.55),0);
+  // Bundled Orbitron advance widths; normalize diacritics for fallback glyphs.
+  // Match the engine's uppercase display and reserve room for bold weight/rim.
+  const display=text.toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  const widths:Record<string,number>=orbitronWidths;
+  const units=[...display].reduce((n,c)=>n+(widths[c]??0.85),0);
   const width=units*size*1.06;
   return {x:baseline.x-width/2,y:baseline.y-size*1.12,width,height:size*1.4};
 };

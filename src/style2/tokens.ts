@@ -23,7 +23,7 @@ export const materialAt=(material:NodeMaterial,attention:number):NodeMaterial=>{
   return {...material,top:mixColor(material.top,palette.bg,quiet),front:mixColor(material.front,palette.bg,quiet),side:mixColor(material.side,palette.bg,quiet*0.5),rim:mixColor(material.rim,palette.bg,quiet)};
 };
 export const diagramRules={idleOpacity:0.95,routeWidth:3,activeWidth:3,labelSize:25,branchGap:96,compactDepth:0.1} as const;
-export const typography = {family:"'Chakra Petch', 'Segoe UI', Arial, sans-serif", headline:60, node:30, compactNode:30, label:27, detail:23} as const;
+export const typography = {family:"'Orbitron', 'Chakra Petch', 'Segoe UI', Arial, sans-serif", headline:60, node:30, compactNode:30, label:27, detail:23} as const;
 export const iso = {dx:60,dy:-30} as const;
 export type Outcome = 'pending' | 'verified' | 'rejected';
 export const outcomeColor = (outcome:Outcome) => outcome==='verified'?palette.green:outcome==='rejected'?palette.red:palette.neutral;

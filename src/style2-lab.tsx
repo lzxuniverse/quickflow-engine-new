@@ -1,3 +1,4 @@
+import {EngineTypography} from './style2/typography';
 import React from 'react';
 import {AbsoluteFill,useCurrentFrame} from 'remotion';
 import {Style2Appearance,type PreviewOptions} from './style2/appearance';
@@ -15,7 +16,7 @@ export const Style2MotionLab:React.FC<LabProps>=({glow=false,outlines=false,gray
   const s=labStateAt(useCurrentFrame(),reject);
   return <Style2Appearance glow={glow} outlines={outlines}><AbsoluteFill style={{background:C.bg,fontFamily:typography.family}}>
     <svg data-testid="style2-lab" data-glow={glow} data-outlines={outlines} style={{filter:grayscale?'grayscale(1)':undefined}} width="1920" height="1080" viewBox="0 0 1920 1080">
-      <Style2Defs/>
+      <EngineTypography/><Style2Defs/>
       <text x="80" y="65" fill={C.cyan} fontSize="27" fontWeight="800">QUICKFLOW · Style 2 branch lab</text>
       <text x="1840" y="65" textAnchor="end" fill={C.muted} fontSize="24">{s.phase}</text>
       <text x="960" y="150" textAnchor="middle" fill={C.text} fontSize="57" fontWeight="800">One platform. Two service lanes.</text>
