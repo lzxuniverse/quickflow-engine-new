@@ -13,7 +13,7 @@ Chapter plan (question → payoff; each depends on preceding chapter):
 - Failure: what if no result? compare booked and unknown.
 - Epilogue: what generalizes? reuse protocol pattern with different integrations.
 - End screen: silent overlay space.
-- CH00 Opening Hook: 32 spoken words; 12.8s
+- CH00 Opening Hook: 135 spoken tokens; engineering measured 51.233s including normal speech lead/tail windows. Problem → missing capability → protocol promise.
 - CH01 The Missing Connection: 268 spoken words; 107.2s
 - CH02 Step 1: Discover the Tool: 379 spoken words; 151.6s
 - CH03 Step 2: Decide and Call the Tool: 490 spoken words; 196.0s
@@ -21,4 +21,6 @@ Chapter plan (question → payoff; each depends on preceding chapter):
 - CH05 When Things Go Wrong: 364 spoken words; 145.6s
 - CH06 What MCP Really Does: 158 spoken words; 63.2s
 - CH07 End Screen: 0 spoken words; 0.0s + 9s silent
-Total 2042 words, 825.8s including end screen. Count whitespace-separated ttsText tokens, 150 WPM, no extra planned silence except end screen. Core chapters 2–4: 59.7% of spoken words. Mid-roll candidates after discovery or result, not inside causal exchange.
+Owner-revised total 2145 spoken tokens; estimated 867.0s including end screen. Actual engineering timeline: 873.100s including closing sequence. Count whitespace-separated ttsText tokens, 150 WPM, no extra planned silence except end screen. Core chapters 2–4: 59.7% of spoken words. Mid-roll candidates after discovery or result, not inside causal exchange.
+
+17 December owner revision: checked official MCP architecture and tools pages. The story remains an illustrative hotel scenario; its core is standardized tool discovery/call/result, explicit application responsibility and existing backend integration, not AI omniscience.

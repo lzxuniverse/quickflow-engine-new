@@ -2,6 +2,8 @@ import React from 'react';
 import {AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame} from 'remotion';
 import {
   ChapterProgress,
+  DiagramViewport,
+  raisedCardMetrics,
   Connector,
   EngineTypography,
   IsoNode,
@@ -19,6 +21,8 @@ import {
 } from '../style2';
 import {OutroThanksComposition} from '../style2/SceneLayouts';
 import {sceneRegions} from '../style2/layout';
+import {framingFor,endpoints} from './framing';
+import {pathData,routeSegment} from '../style2/motion';
 import {TransitionSound} from '../audio/TransitionSound';
 import {audioConfig} from '../audio/config';
 import {StudioReviewCaptions} from '../studio/ReviewCaptions';
@@ -26,16 +30,32 @@ import reviewCaptions from './review-captions.generated.json';
 import {
   QF3_SCENES,
   cueFrame,
-  hostBoundary,
-  nodes,
+  diagramForMoment,
+  chapterPlaybackAt,
+  replayPacketAt,
   packetStateAt,
-  routes,
   segmentAt,
   timeline,
   type Qf3Segment,
 } from './model';
 import type {ActorId, SceneVisualSpec} from './scenes.data';
 import {qf3SoundCues} from './presentation';
+import {
+  AiModelArtwork,
+  BookingSystemArtwork,
+  GuestArtwork,
+  McpClientArtwork,
+  McpServerArtwork,
+} from './McpArtwork';
+
+const chapterBridges:Record<string,string>={
+ CH01:'First, separate model knowledge from the hotel’s live records.',
+ CH02:'The actors are connected. Now discover which tool can check Room 402.',
+ CH03:'The tool is known. Now authorize and send the room-and-dates check.',
+ CH04:'The backend has answered. Return that evidence to the assistant.',
+ CH05:'A check can fail. Keep “booked” separate from “could not verify”.',
+ CH06:'Reassemble the same discovery → call → result mechanism.',
+};
 
 const EndScreen: React.FC = () => (
   <AbsoluteFill style={{background: C.bg}}>
@@ -75,15 +95,20 @@ const ArchitectureStage: React.FC<{spec: SceneVisualSpec; timing: Qf3Segment; lo
   timing,
   local,
 }) => {
-  const isActive = (id: ActorId) => spec.activeActors.includes(id);
-  const attentionOf = (id: ActorId) => (spec.heroActor === id ? 1 : isActive(id) ? 0.72 : 0.22);
-
-  const p1 = spec.packet
-    ? packetStateAt(spec.packet.route, local, cueFrame(timing, spec.packet.cueIndex ?? 0), 48)
-    : null;
-  const p2 = spec.secondaryPacket
-    ? packetStateAt(spec.secondaryPacket.route, local, cueFrame(timing, spec.secondaryPacket.cueIndex), 48)
-    : null;
+  const motion=diagramForMoment(timing,local),diagram=motion.diagram;
+  const {nodes,routes}=diagram;
+  const current=framingFor(spec,diagram),target=framingFor(spec,motion.target);
+  const previous=motion.previous&&motion.previousSpec?framingFor(motion.previousSpec,motion.previous):null;
+  const visibleActors=new Set(current.visibleActors);
+  if(previous&&motion.progress<1)for(const actor of previous.visibleActors)visibleActors.add(actor);
+  const visibilityOf=(actor:ActorId)=>current.visibleActors.has(actor)?previous&&!previous.visibleActors.has(actor)?motion.progress:1:1-motion.progress;
+  const {labelPositions,hostActors,statusAnchor,mcpAnchor,unknown,unknownCenter}=current;
+  const hostBoundary=previous&&previous.hostActors.length?Object.fromEntries(Object.entries(current.hostBoundary).map(([key,value])=>[key,previous.hostBoundary[key as keyof typeof previous.hostBoundary]+(value-previous.hostBoundary[key as keyof typeof previous.hostBoundary])*motion.progress])) as typeof current.hostBoundary:current.hostBoundary;
+  const cameraBounds=target.cameraBounds;
+  const playback=chapterPlaybackAt(timing.from+local,timing);
+  const attentionOf=(id:ActorId)=>playback.active.has(id)?1:0;
+  const p1=spec.packet?packetStateAt(spec.packet.route,local,cueFrame(timing,spec.packet.cueIndex??0),120,routes):null;
+  const p2=spec.secondaryPacket?packetStateAt(spec.secondaryPacket.route,local,cueFrame(timing,spec.secondaryPacket.cueIndex),120,routes):null;
 
   const serverReceive =
     (spec.packet?.route === 'clientToServer' && p1 ? receiveAt(local, p1.arrivalFrame) : undefined) ??
@@ -109,12 +134,20 @@ const ArchitectureStage: React.FC<{spec: SceneVisualSpec; timing: Qf3Segment; lo
     rejectedAt: spec.blockedBackend && p1 ? p1.arrivalFrame : undefined,
   });
 
-  // Dynamic backend title for CH06.S02 ("Same pattern, new tools")
+  // Dynamic backend title & artwork variant for CH06.S02 ("Same pattern, new tools")
   let bookingLabel = spec.backendLabel ?? 'Booking System';
+  let bookingVariant: 'hotel' | 'calendar' | 'database' | 'codebase' = 'hotel';
   if (spec.sceneId === 'CH06.S02') {
-    if (local >= cueFrame(timing, 3)) bookingLabel = 'Codebase';
-    else if (local >= cueFrame(timing, 2)) bookingLabel = 'Database';
-    else if (local >= cueFrame(timing, 1)) bookingLabel = 'Calendar';
+    if (local >= cueFrame(timing, 3)) {
+      bookingLabel = 'Codebase';
+      bookingVariant = 'codebase';
+    } else if (local >= cueFrame(timing, 2)) {
+      bookingLabel = 'Database';
+      bookingVariant = 'database';
+    } else if (local >= cueFrame(timing, 1)) {
+      bookingLabel = 'Calendar';
+      bookingVariant = 'calendar';
+    }
   }
 
   // Evidence card row layout (y=738..956)
@@ -123,76 +156,62 @@ const ArchitectureStage: React.FC<{spec: SceneVisualSpec; timing: Qf3Segment; lo
   const totalWidth = 1776;
   const cardWidth = Math.floor((totalWidth - cardGap * (cardCount - 1)) / Math.max(1, cardCount));
 
+  const cardStyle=[26,24,22].map(size=>({size,lineHeight:size+6,bodyTop:80})).find(style=>spec.cards.every(card=>raisedCardMetrics(card.title,card.lines,cardWidth,style.size,style.lineHeight,style.bodyTop).height<=160));
+  if(!cardStyle)throw Error(`Evidence cards exceed reserved footer in ${spec.sceneId}`);
+
   return (
-    <g data-layout="qf3-architecture" data-scene-id={spec.sceneId}>
+    <g data-layout="qf3-architecture" data-scene-id={spec.sceneId} data-topology-purpose={diagram.purpose}>
+      <DiagramViewport content={cameraBounds} previousContent={previous?.cameraBounds} viewport={{x:80,y:300,width:1760,height:470}} maxScale={1.65}>
       {/* Host System Boundary enclosing Model + MCP Client */}
-      <SystemBoundary
+      {hostActors.length>0&&<SystemBoundary
         id="qf3-host"
         x={hostBoundary.x}
         y={hostBoundary.y}
         width={hostBoundary.width}
         height={hostBoundary.height}
         label="AI Application / Host"
-      />
+        opacity={playback.active.has('host')?1:.35}
+      />}
 
-      {/* Connectors */}
-      <Connector id="qf3-user-host" points={routes.userToHost} quiet />
-      <Connector id="qf3-host-user" points={routes.hostToUser} quiet />
-      <Connector id="qf3-model-client" points={routes.modelToClient} quiet />
-      <Connector id="qf3-client-model" points={routes.clientToModel} quiet />
-      <Connector id="qf3-client-server" points={routes.clientToServer} quiet />
-      <Connector id="qf3-server-client" points={routes.serverToClient} quiet />
+      {/* One conduit per pair. Responses reverse that conduit instead of adding a loop. */}
+      {([
+        {id:'guest-model',forward:'userToHost',back:'hostToUser',visible:visibleActors.has('user')&&visibleActors.has('model')},
+        {id:'model-client',forward:'modelToClient',back:'clientToModel',visible:visibleActors.has('model')&&visibleActors.has('client')},
+        {id:'client-server',forward:'clientToServer',back:'serverToClient',visible:visibleActors.has('client')&&visibleActors.has('server')},
+        {id:'server-booking',forward:'serverToBooking',back:'bookingToServer',visible:Boolean(spec.showBackendLink)},
+      ] as const).map(link=>{
+        const primary=spec.packet?.route===link.forward||spec.packet?.route===link.back;
+        const secondary=spec.secondaryPacket?.route===link.back;
+        if(!link.visible&&!primary&&!secondary)return null;
+        const replay=playback.flows.find(flow=>flow.route===link.forward||flow.route===link.back);
+        const reverse=replay?.route===link.back;
+        const active=playback.active.has(`route:${link.forward}`)||playback.active.has(`route:${link.back}`);
+        return <Connector key={link.id} id={`qf3-${link.id}`} points={routes[reverse?link.back:link.forward]} quiet={!active} opacity={Math.min(...endpoints[link.forward].map(visibilityOf))} showArrow={active} activeOutcome={replay?.outcome} outcome={active&&replay?.outcome==='rejected'?'rejected':'pending'} blocked={link.id==='server-booking'&&Boolean(spec.blockedBackend||spec.blockedValidation)}/>;
+      })}
+      {spec.dashedUnknownLink&&<g data-testid="qf3-unknown-link" opacity={playback.active.has('model')&&playback.active.has('booking')?1:.35}>
+       {[routeSegment(unknown,0,.43),routeSegment(unknown,.57,1)].map((segment,i)=><path key={i} d={pathData(segment)} fill="none" stroke={C.amber} strokeWidth="2.5" strokeDasharray="8 8" opacity=".7"/>)}
+       <path d={`M${unknownCenter.x-9} ${unknownCenter.y-9} l18 18 m0 -18 l-18 18`} stroke={C.amber} strokeWidth="3"/>
+       <text x={unknownCenter.x} y={unknownCenter.y-35} textAnchor="middle" fontSize="24">No direct connection</text>
+      </g>}
 
-      {spec.showBackendLink && (
-        <>
-          <Connector
-            id="qf3-server-booking"
-            points={routes.serverToBooking}
-            quiet
-            blocked={Boolean(spec.blockedBackend || spec.blockedValidation)}
-          />
-          <Connector
-            id="qf3-booking-server"
-            points={routes.bookingToServer}
-            quiet
-            blocked={Boolean(spec.blockedBackend || spec.blockedValidation)}
-          />
-        </>
-      )}
-
-      {/* Dashed unknown direct link (Model -> Booking) when illustrating lack of direct connection */}
-      {spec.dashedUnknownLink && (
-        <g data-testid="qf3-unknown-link">
-          <path
-            d={`M${routes.modelToBookingUnknown[0].x} ${routes.modelToBookingUnknown[0].y} L${routes.modelToBookingUnknown[1].x} ${routes.modelToBookingUnknown[1].y} L${routes.modelToBookingUnknown[2].x} ${routes.modelToBookingUnknown[2].y}`}
-            fill="none"
-            stroke={C.amber}
-            strokeWidth="3"
-            strokeDasharray="10 10"
-            strokeOpacity="0.85"
-          />
-          <text x="1235" y="388" textAnchor="middle" fill={C.amber} fontSize="24" fontWeight="700">
-            NO DIRECT LINK · UNKNOWN
+      {/* Hook-only live prompt pill above Guest in CH00.S01 */}
+      {spec.sceneId === 'CH00.S01' && (
+        <g data-testid="qf3-hook-prompt-pill" opacity={playback.active.has('user')?1:.35}>
+          <rect x={nodes.user.x} y={nodes.user.y-48} width="248" height="40" rx="12" fill="#0B192C" stroke={C.cyan} strokeWidth="1.8" />
+          <text x={nodes.user.x+124} y={nodes.user.y-22} textAnchor="middle" fill={C.cyan} fontSize="19" fontWeight="700">
+            "ROOM 402 FREE?"
           </text>
         </g>
       )}
 
-      {/* MCP label ONLY between Client and Server */}
-      {spec.showMcpLabel && (
-        <g data-testid="qf3-mcp-bridge-label">
-          <rect x="892" y="514" width="106" height="36" rx="10" fill="#0B172B" stroke={C.cyan} strokeWidth="1.5" />
-          <text x="945" y="539" textAnchor="middle" fill={C.cyan} fontSize="22" fontWeight="800" letterSpacing="2">
-            MCP
-          </text>
-        </g>
-      )}
+      {spec.showMcpLabel&&<g data-testid="qf3-mcp-bridge-label" opacity={playback.active.has('route:clientToServer')||playback.active.has('route:serverToClient')?1:.35}><text x={mcpAnchor.x} y={mcpAnchor.y} textAnchor="middle" fontSize="26" fontWeight="700">MCP</text></g>}
 
       {/* Optional Permission Gate indicator inside Host */}
       {spec.permissionGate && spec.permissionGate !== 'none' && (
-        <g data-testid="qf3-permission-gate">
+        <g data-testid="qf3-permission-gate" opacity={playback.active.has('host')?1:.35}>
           <rect
-            x="490"
-            y="482"
+            x={hostBoundary.x+hostBoundary.width/2-130}
+            y={hostBoundary.y+60}
             width="260"
             height="34"
             rx="10"
@@ -201,8 +220,8 @@ const ArchitectureStage: React.FC<{spec: SceneVisualSpec; timing: Qf3Segment; lo
             strokeWidth="1.6"
           />
           <text
-            x="620"
-            y="505"
+            x={hostBoundary.x+hostBoundary.width/2}
+            y={hostBoundary.y+83}
             textAnchor="middle"
             fill={spec.permissionGate === 'approved' ? C.green : C.amber}
             fontSize="19"
@@ -213,144 +232,146 @@ const ArchitectureStage: React.FC<{spec: SceneVisualSpec; timing: Qf3Segment; lo
         </g>
       )}
 
-      {/* Nodes */}
+      {/* Nodes — episode-specific MCP artwork with 1:1 unstretched shapes */}
+      {visibleActors.has('user')&&(
       <IsoNode
         id="qf3-user"
+        showPorts={false}
+        enterAt={timing.from-18}
         role="client"
-        silhouette="source"
+        artwork={<GuestArtwork w={nodes.user.width} h={nodes.user.height} />}
         {...nodes.user}
         treatment={spec.heroActor === 'user' ? 'hero' : 'compact'}
         label="Guest"
         accent={C.cyan}
         attention={attentionOf('user')}
+        opacity={visibilityOf('user')}
+        labelPosition={labelPositions.user}
       />
+      )}
+      {visibleActors.has('model')&&(
       <IsoNode
         id="qf3-model"
+        showPorts={false}
+        enterAt={timing.from-18}
         role="verifier"
-        silhouette="reservation"
+        artwork={<AiModelArtwork w={nodes.model.width} h={nodes.model.height} />}
         {...nodes.model}
         treatment={spec.heroActor === 'model' ? 'hero' : 'compact'}
         label="AI Model"
         accent={C.violet}
         attention={attentionOf('model')}
+        opacity={visibilityOf('model')}
+        labelPosition={labelPositions.model}
       />
+      )}
+      {visibleActors.has('client')&&(
       <IsoNode
         id="qf3-client"
+        showPorts={false}
+        enterAt={timing.from-18}
         role="client"
-        silhouette="clock"
+        artwork={<McpClientArtwork w={nodes.client.width} h={nodes.client.height} />}
         {...nodes.client}
         treatment={spec.heroActor === 'client' ? 'hero' : 'compact'}
         label="MCP Client"
         accent={C.cyan}
         attention={attentionOf('client')}
+        opacity={visibilityOf('client')}
+        labelPosition={labelPositions.client}
         ports={nodes.client.ports.map((p) => ({
           ...p,
           receive: p.id === 'in' ? clientReceive : undefined,
         }))}
       />
+      )}
+      {visibleActors.has('server')&&(
       <IsoNode
         id="qf3-server"
+        showPorts={false}
+        enterAt={timing.from-18}
         role="verifier"
-        silhouette="shield"
+        artwork={<McpServerArtwork w={nodes.server.width} h={nodes.server.height} />}
         {...nodes.server}
         treatment={spec.heroActor === 'server' ? 'hero' : 'compact'}
         label="MCP Server"
-        accent={C.amber}
+        accent="#B7D96B"
         attention={attentionOf('server')}
+        opacity={visibilityOf('server')}
+        labelPosition={labelPositions.server}
         state={serverState}
         ports={nodes.server.ports.map((p) => ({
           ...p,
           receive: p.id === 'in' || p.id === 'in-booking' ? serverReceive : undefined,
         }))}
       />
+      )}
+      {visibleActors.has('booking')&&(
       <IsoNode
         id="qf3-booking"
+        showPorts={false}
+        enterAt={timing.from-18}
         role="server"
-        silhouette="hotel"
+        artwork={<BookingSystemArtwork variant={bookingVariant} w={nodes.booking.width} h={nodes.booking.height} />}
         {...nodes.booking}
         treatment={spec.heroActor === 'booking' ? 'hero' : 'compact'}
         label={bookingLabel}
-        accent={C.violet}
+        accent="#468CFF"
         attention={attentionOf('booking')}
+        opacity={visibilityOf('booking')}
+        labelPosition={labelPositions.booking}
         state={bookingState}
         ports={nodes.booking.ports.map((p) => ({
           ...p,
           receive: p.id === 'in' ? bookingReceive : undefined,
         }))}
       />
+      )}
 
-      {/* Booking Status Badge when applicable */}
-      {spec.bookingStatus && (
-        <OutcomeBadge
+      {/* Status remains inactive until its owner is introduced in this chapter. */}
+      {spec.bookingStatus && visibleActors.has('booking') && (
+        <g opacity={playback.active.has('booking')?1:.35}><OutcomeBadge
           id="qf3-booking-status"
-          anchor={{x: nodes.booking.x + nodes.booking.width / 2, y: nodes.booking.y - 16}}
-          offset={{x: 0, y: -16}}
+          anchor={statusAnchor}
+          offset={{x: 0, y: 0}}
           owner="qf3-booking"
           label={spec.bookingStatus}
           outcome={spec.bookingOutcome ?? 'pending'}
-        />
+        /></g>
       )}
 
-      {/* Primary Packet + RoutePulse */}
-      {spec.packet && p1 && p1.visible && (
-        <>
-          <RoutePulse
-            id="qf3-pulse-1"
-            points={p1.track}
-            progress={p1.progress}
-            moving={p1.moving}
-            outcome={spec.packet.outcome ?? 'pending'}
-          />
-          <Packet
-            id={spec.packet.id}
-            label={spec.packet.label}
-            x={p1.pos.x}
-            y={p1.pos.y}
-            outcome={spec.packet.outcome ?? 'pending'}
-          />
-        </>
-      )}
+      {/* Visual direction replays do not repeat backend work, narration or SFX. */}
+      {playback.flows.filter(flow=>endpoints[flow.route].every(actor=>visibleActors.has(actor))).map(flow=>{
+       const replay=replayPacketAt(timing.from+local,flow.start,flow.route,routes);
+       if(!replay)return null;
+       return <g key={flow.route} data-direction-replay={flow.route} data-flow-start={flow.start} data-route-progress={replay.progress} opacity={replay.opacity}>
+        <RoutePulse id={`replay-${flow.route}`} points={replay.track} progress={replay.progress} moving outcome={flow.outcome}/>
+        <Packet id={flow.id} label={`${flow.label} · direction replay`} x={replay.pos.x} y={replay.pos.y} outcome={flow.outcome} showLabel={flow.id!=='FLOW'} heading={replay.heading} showOutcomeMark={flow.outcome==='rejected'}/>
+       </g>;
+      })}
 
-      {/* Secondary Packet + RoutePulse */}
-      {spec.secondaryPacket && p2 && p2.visible && (
-        <>
-          <RoutePulse
-            id="qf3-pulse-2"
-            points={p2.track}
-            progress={p2.progress}
-            moving={p2.moving}
-            outcome={spec.secondaryPacket.outcome ?? 'pending'}
-          />
-          <Packet
-            id={spec.secondaryPacket.id}
-            label={spec.secondaryPacket.label}
-            x={p2.pos.x}
-            y={p2.pos.y}
-            outcome={spec.secondaryPacket.outcome ?? 'pending'}
-          />
-        </>
-      )}
+      </DiagramViewport>
 
-      {/* Lower Evidence / Detail Cards */}
+      {/* Lower Evidence / Detail Cards (auto-sized height with generous padding so text never clips) */}
       <g data-region="qf3-evidence-strip">
         {spec.cards.map((card, i) => {
           const isHighlighted =
-            card.highlightOnCue !== undefined ? local >= cueFrame(timing, card.highlightOnCue) : i === 0;
+            playback.active.has(`detail:${spec.sceneId}:${card.highlightOnCue??0}`);
           return (
             <RaisedCard
-              key={`${spec.sceneId}-card-${i}`}
+              key={`evidence-card-${i}`}
               x={72 + i * (cardWidth + cardGap)}
-              y={742}
+              y={810}
               width={cardWidth}
-              height={216}
               title={card.title}
               lines={card.lines}
               accent={card.accent ?? C.cyan}
               active={isHighlighted}
-              textSize={25}
-              lineHeight={40}
-              bodyTop={92}
+              textSize={cardStyle.size}
+              lineHeight={cardStyle.lineHeight}
+              bodyTop={cardStyle.bodyTop}
               order={i}
+              enterAt={timing.from-36}
             />
           );
         })}
@@ -397,12 +418,13 @@ export const Qf3: React.FC = () => {
           frame={frame}
           fps={30}
           entranceAt={timing.from}
+          headingAt={chapter.from}
           soundCues={qf3SoundCues}
           kind={spec.kind}
           scene={`${timing.chapterId} · ${chapter.title}`}
           heading={spec.heading}
-          message={spec.subtitle}
-          glow={false}
+          message={timing.from===chapter.from?(chapterBridges[timing.chapterId]??spec.subtitle):spec.subtitle}
+          glow
           outlines
           regions={sceneRegions(285, 965)}
         >
@@ -416,12 +438,13 @@ export const Qf3: React.FC = () => {
       )}
       <AbsoluteFill style={{pointerEvents: 'none'}}>
         <svg viewBox="0 0 1920 1080" width="1920" height="1080">
-          {transitionBoundaries.map((b) => (
+          <EngineTypography />
+          {transitionBoundaries.filter(b=>b.chapter).map((b) => (
             <SceneTransition key={b.frame} frame={frame} boundary={b.frame} chapter={b.chapter} />
           ))}
         </svg>
       </AbsoluteFill>
-      <TransitionSound boundaries={transitionBoundaries} />
+      <TransitionSound boundaries={transitionBoundaries.filter(b=>b.chapter)} />
       <StudioReviewCaptions cues={reviewCaptions.cues} />
       {timeline.segments.map((s) =>
         s.asset && s.audioFrom !== null && s.kind !== 'OUTRO_THANKS' ? (

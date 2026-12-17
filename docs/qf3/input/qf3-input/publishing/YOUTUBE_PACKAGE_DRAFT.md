@@ -12,7 +12,7 @@ Chapters (timestamps pending measured audio):
 - When Things Go Wrong
 - What MCP Really Does
 - End Screen
-Estimated duration: 825.8s. Mid-roll candidates: after CH02 or CH04, subject to measured timeline.
+Owner-revised estimated duration: 867.0s. Engineering measured total including closing sequence: 873.100s; see out/qf3-YouTube-Package.md for actual chapter timestamps. Mid-roll candidates: after CH02 or CH04, subject to measured timeline.
 
 Quiz
 1. Where does actual room availability come from? A. Model weights B. Booking system C. MCP client D. Tool description

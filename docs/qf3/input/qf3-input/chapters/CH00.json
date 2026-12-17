@@ -5,11 +5,12 @@
   "scenes": [
     {
       "sceneId": "CH00.S01",
-      "purpose": "Question",
-      "narrationText": "You ask an AI if room four oh two is available this weekend.",
-      "ttsText": "You ask an A I if room four oh two is available this weekend.",
+      "purpose": "Establish a concrete failed-answer risk before explaining the mechanism",
+      "narrationText": "You ask an AI whether room four oh two is free for your trip. It answers yes. But another guest booked that room five minutes ago. If the assistant never checked the hotel records, that confident answer could ruin your plans.",
+      "ttsText": "You ask an A I whether room four oh two is free for your trip. It answers yes. But another guest booked that room five minutes ago. If the assistant never checked the hotel records, that confident answer could ruin your plans.",
       "onScreenText": [
-        "Question"
+        "Confident answer ≠ live check",
+        "Illustrative hotel example"
       ],
       "visualAnchors": [
         "Question"
@@ -47,18 +48,42 @@
         }
       ],
       "layout": "User at far left; host enclosure center-left with model above client; server center-right; booking system far right. MCP label only between client and server. Reserve top for headline and bottom for short evidence labels. Focus on user and host.",
-      "initialState": "Reconstruct the recurring architecture; highlight only relevant actors. Carry forward the established example without assuming runtime state.",
+      "initialState": "All actors, edges, labels and evidence begin inactive. Spoken and workflow cues latch activation until the chapter ends.",
       "motionCues": [
         {
-          "triggerPhrase": "You ask an A I if room four oh two is available this weekend",
+          "triggerPhrase": "You ask an A I whether room four oh two is free for your trip",
           "occurrence": 1,
           "action": "reveal",
           "source": "user",
-          "target": "host",
-          "details": "Show the question leaving the user and entering the chat."
+          "target": "model",
+          "details": "Activate the named actor and relationship at this spoken phrase and retain activation to chapter end. Any repeated packet is an explanatory replay, not another backend operation."
+        },
+        {
+          "triggerPhrase": "It answers yes",
+          "occurrence": 1,
+          "action": "emphasize",
+          "source": "model",
+          "target": "user",
+          "details": "Activate the named actor and relationship at this spoken phrase and retain activation to chapter end. Any repeated packet is an explanatory replay, not another backend operation."
+        },
+        {
+          "triggerPhrase": "But another guest booked that room five minutes ago",
+          "occurrence": 1,
+          "action": "emphasize",
+          "source": "booking",
+          "target": "booking",
+          "details": "Activate the named actor and relationship at this spoken phrase and retain activation to chapter end. Any repeated packet is an explanatory replay, not another backend operation."
+        },
+        {
+          "triggerPhrase": "that confident answer could ruin your plans",
+          "occurrence": 1,
+          "action": "emphasize",
+          "source": "model",
+          "target": "user",
+          "details": "Activate the named actor and relationship at this spoken phrase and retain activation to chapter end. Any repeated packet is an explanatory replay, not another backend operation."
         }
       ],
-      "camera": "Stable wide view; modest focus shift toward active actors only.",
+      "camera": "Frame only the actors relevant to the current beat; maintain stable actor identity across the three story beats.",
       "transition": "Simple continuity cut; retain actor identities and example dates; clear obsolete packet and labels.",
       "assetPaths": [],
       "claimIds": [
@@ -66,16 +91,17 @@
         "C08"
       ],
       "acceptanceCriteria": [
-        "Show the question leaving the user and entering the chat."
+        "Make the problem, the role of a real tool, and the promise of the coming explanation readable at measured narration pace. Do not show a verified hotel result before it exists."
       ]
     },
     {
       "sceneId": "CH00.S02",
-      "purpose": "Check or guess?",
-      "narrationText": "Did it check the hotel, or just guess?",
-      "ttsText": "Did it check the hotel, or just guess?",
+      "purpose": "Show the missing capability and distinguish model, host and real backend responsibilities",
+      "narrationText": "The missing piece is not a smarter sentence. It is access to a real tool. The model can propose a check, but the application must authorize it, and the hotel booking system must supply the facts.",
+      "ttsText": "The missing piece is not a smarter sentence. It is access to a real tool. The model can propose a check, but the application must authorize it, and the hotel booking system must supply the facts.",
       "onScreenText": [
-        "Check or guess?"
+        "Model proposes · Host authorizes",
+        "Backend supplies facts"
       ],
       "visualAnchors": [
         "Check or guess?"
@@ -113,18 +139,42 @@
         }
       ],
       "layout": "User at far left; host enclosure center-left with model above client; server center-right; booking system far right. MCP label only between client and server. Reserve top for headline and bottom for short evidence labels. Focus on model and booking.",
-      "initialState": "Reconstruct the recurring architecture; highlight only relevant actors. Carry forward the established example without assuming runtime state.",
+      "initialState": "All actors, edges, labels and evidence begin inactive. Spoken and workflow cues latch activation until the chapter ends.",
       "motionCues": [
         {
-          "triggerPhrase": "Did it check the hotel, or just guess?",
+          "triggerPhrase": "The missing piece is not a smarter sentence",
           "occurrence": 1,
           "action": "reveal",
           "source": "model",
+          "target": "model",
+          "details": "Activate the named actor and relationship at this spoken phrase and retain activation to chapter end. Any repeated packet is an explanatory replay, not another backend operation."
+        },
+        {
+          "triggerPhrase": "It is access to a real tool",
+          "occurrence": 1,
+          "action": "emphasize",
+          "source": "client",
+          "target": "server",
+          "details": "Activate the named actor and relationship at this spoken phrase and retain activation to chapter end. Any repeated packet is an explanatory replay, not another backend operation."
+        },
+        {
+          "triggerPhrase": "the application must authorize it",
+          "occurrence": 1,
+          "action": "emphasize",
+          "source": "host",
+          "target": "client",
+          "details": "Activate the named actor and relationship at this spoken phrase and retain activation to chapter end. Any repeated packet is an explanatory replay, not another backend operation."
+        },
+        {
+          "triggerPhrase": "the hotel booking system must supply the facts",
+          "occurrence": 1,
+          "action": "emphasize",
+          "source": "server",
           "target": "booking",
-          "details": "Show a dashed unknown link; do not show a result yet."
+          "details": "Activate the named actor and relationship at this spoken phrase and retain activation to chapter end. Any repeated packet is an explanatory replay, not another backend operation."
         }
       ],
-      "camera": "Stable wide view; modest focus shift toward active actors only.",
+      "camera": "Frame only the actors relevant to the current beat; maintain stable actor identity across the three story beats.",
       "transition": "Simple continuity cut; retain actor identities and example dates; clear obsolete packet and labels.",
       "assetPaths": [],
       "claimIds": [
@@ -132,16 +182,17 @@
         "C08"
       ],
       "acceptanceCriteria": [
-        "Show a dashed unknown link; do not show a result yet."
+        "Make the problem, the role of a real tool, and the promise of the coming explanation readable at measured narration pace. Do not show a verified hotel result before it exists."
       ]
     },
     {
       "sceneId": "CH00.S03",
-      "purpose": "Follow the call",
-      "narrationText": "Follow one tool call through MCP and back.",
-      "ttsText": "Follow one tool call through M C P and back.",
+      "purpose": "Preview MCP discovery, call and result, then open the causal question",
+      "narrationText": "MCP gives that exchange a standard format: discover the available tool, send a call with the room and dates, and bring back the result. It does not make the model omniscient or unlock private databases. So what exactly crosses that connection, and who actually checks the room? Let us follow one request, step by step.",
+      "ttsText": "M C P gives that exchange a standard format: discover the available tool, send a call with the room and dates, and bring back the result. It does not make the model omniscient or unlock private databases. So what exactly crosses that connection, and who actually checks the room? Let us follow one request, step by step.",
       "onScreenText": [
-        "Follow the call"
+        "Discover → Call → Result",
+        "How does a real tool result reach the AI?"
       ],
       "visualAnchors": [
         "Follow the call"
@@ -179,18 +230,50 @@
         }
       ],
       "layout": "User at far left; host enclosure center-left with model above client; server center-right; booking system far right. MCP label only between client and server. Reserve top for headline and bottom for short evidence labels. Focus on client and server.",
-      "initialState": "Reconstruct the recurring architecture; highlight only relevant actors. Carry forward the established example without assuming runtime state.",
+      "initialState": "All actors, edges, labels and evidence begin inactive. Spoken and workflow cues latch activation until the chapter ends.",
       "motionCues": [
         {
-          "triggerPhrase": "Follow one tool call through M C P and back",
+          "triggerPhrase": "discover the available tool",
           "occurrence": 1,
           "action": "reveal",
           "source": "client",
           "target": "server",
-          "details": "Reveal the client-server bridge and preview a violet return path."
+          "details": "Activate the named actor and relationship at this spoken phrase and retain activation to chapter end. Any repeated packet is an explanatory replay, not another backend operation."
+        },
+        {
+          "triggerPhrase": "send a call with the room and dates",
+          "occurrence": 1,
+          "action": "emphasize",
+          "source": "client",
+          "target": "server",
+          "details": "Activate the named actor and relationship at this spoken phrase and retain activation to chapter end. Any repeated packet is an explanatory replay, not another backend operation."
+        },
+        {
+          "triggerPhrase": "bring back the result",
+          "occurrence": 1,
+          "action": "emphasize",
+          "source": "booking",
+          "target": "client",
+          "details": "Activate the named actor and relationship at this spoken phrase and retain activation to chapter end. Any repeated packet is an explanatory replay, not another backend operation."
+        },
+        {
+          "triggerPhrase": "It does not make the model omniscient or unlock private databases",
+          "occurrence": 1,
+          "action": "emphasize",
+          "source": "model",
+          "target": "booking",
+          "details": "Activate the named actor and relationship at this spoken phrase and retain activation to chapter end. Any repeated packet is an explanatory replay, not another backend operation."
+        },
+        {
+          "triggerPhrase": "Let us follow one request, step by step",
+          "occurrence": 1,
+          "action": "emphasize",
+          "source": "user",
+          "target": "host",
+          "details": "Activate the named actor and relationship at this spoken phrase and retain activation to chapter end. Any repeated packet is an explanatory replay, not another backend operation."
         }
       ],
-      "camera": "Stable wide view; modest focus shift toward active actors only.",
+      "camera": "Frame only the actors relevant to the current beat; maintain stable actor identity across the three story beats.",
       "transition": "Simple continuity cut; retain actor identities and example dates; clear obsolete packet and labels.",
       "assetPaths": [],
       "claimIds": [
@@ -198,7 +281,7 @@
         "C08"
       ],
       "acceptanceCriteria": [
-        "Reveal the client-server bridge and preview a violet return path."
+        "Make the problem, the role of a real tool, and the promise of the coming explanation readable at measured narration pace. Do not show a verified hotel result before it exists."
       ]
     }
   ]

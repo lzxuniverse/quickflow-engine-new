@@ -97,6 +97,24 @@ def deliver_captions(manifest):
     print(f"Standalone English captions: {delivery} and {out_delivery}", flush=True)
 
 
+def deliver_activation_events(manifest, sources):
+    """Measured actor introductions supplement creative cues; no speech inference."""
+    by_id = {source["id"]: source for source in sources}
+    patterns = {"host": [("application",), ("host",)], "model": [("model",), ("assistant",), ("a", "i")], "client": [("client",)], "server": [("server",), ("tool",)], "booking": [("booking",), ("booked",), ("hotel", "records")], "user": [("guest",), ("you", "ask")]}
+    events = []
+    for segment in manifest["segments"]:
+        source = by_id.get(segment["id"])
+        if not source or segment["audioFrom"] is None:
+            continue
+        words = source["words"]
+        tokens = [normalize_token(word["text"]) for word in words]
+        for actor, phrases in patterns.items():
+            for index, word in enumerate(words):
+                if any(tuple(tokens[index:index + len(phrase)]) == phrase for phrase in phrases):
+                    events.append({"chapterId": segment["chapterId"], "frame": segment["audioFrom"] + math.floor(word["startSeconds"] * 30 + .5), "ids": [actor]})
+    (ROOT / "src/qf3/activation.generated.json").write_text(json.dumps(events, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
 async def main():
     if audio.CONFIG["englishVoice"] != "en-US-GuyNeural":
         raise RuntimeError("qf3 requires the shared en-US-GuyNeural setting; no substitute")
@@ -267,6 +285,7 @@ async def main():
     }
     TIMELINE_PATH.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     deliver_captions(manifest)
+    deliver_activation_events(manifest, ordered_sources)
     print(f"qf3 measured timeline: {cursor} frames / 30 = {cursor / 30:.3f}s", flush=True)
     if cursor < 18000:
         raise RuntimeError(f"Substantive script expansion required: final qf3 is below 600 seconds ({cursor / 30:.3f}s)")
@@ -274,7 +293,11 @@ async def main():
 
 
 if __name__ == "__main__":
-    if "--captions-only" in sys.argv:
+    if "--activation-only" in sys.argv:
+        manifest = json.loads(TIMELINE_PATH.read_text(encoding="utf-8"))
+        cached_sources = json.loads(audio.MANIFEST.read_text(encoding="utf-8"))["segments"]
+        deliver_activation_events(manifest, cached_sources)
+    elif "--captions-only" in sys.argv:
         manifest = json.loads(TIMELINE_PATH.read_text(encoding="utf-8"))
         deliver_captions(manifest)
     else:

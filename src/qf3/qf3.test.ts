@@ -2,9 +2,11 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {existsSync, readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
-import {QF3_SCENES, qf3Spec, segmentAt, timeline} from './model';
+import {diagramForMoment,chapterPlaybackAt,replayPacketAt,diagramForScene,packetStateAt,QF3_SCENES, nodes, qf3Spec, routes, segmentAt, timeline} from './model';
 import {qf3SoundCues} from './presentation';
-import {CLOSING_CHAPTER_SEQUENCE} from '../style2';
+import {CLOSING_CHAPTER_SEQUENCE,raisedCardMetrics} from '../style2';
+import {routeLength} from '../style2/motion';
+import {platformSideAnchor} from '../style2/IsoPlatform';
 import {audioConfig} from '../audio/config';
 import captionConfig from '../../config/captions.json';
 import transitionConfig from '../../config/transitions.json';
@@ -84,12 +86,23 @@ test('mechanical transition SFX fits inside narration gaps and covers closing ch
   }
 });
 
-test('qf3 is registered once in src/index.tsx and mounts Vietnamese StudioReviewCaptions without burning subtitles', () => {
+test('qf3 is registered once, uses fresh MCP-specific node artwork (not qf2 silhouettes), and mounts Vietnamese StudioReviewCaptions', () => {
   const registry = readFileSync(new URL('../index.tsx', import.meta.url), 'utf8');
   assert.equal((registry.match(/id="qf3"/g) ?? []).length, 1);
   const comp = readFileSync(new URL('./Qf3.tsx', import.meta.url), 'utf8');
   assert.ok(comp.includes('StudioReviewCaptions'));
   assert.ok(!comp.includes('timeline.captions'));
+  assert.ok(!comp.includes('silhouette='), 'qf3 must use episode-specific artwork instead of qf2 silhouette presets');
+  assert.ok(comp.includes('artwork={'));
+
+  // Linear reading order and a single reversible conduit per adjacent pair.
+  const actors=[nodes.user,nodes.model,nodes.client,nodes.server,nodes.booking];
+  for(let i=1;i<actors.length;i++) assert.ok(actors[i].x>actors[i-1].x+actors[i-1].width);
+  for(const [forward,back] of [[routes.userToHost,routes.hostToUser],[routes.modelToClient,routes.clientToModel],[routes.clientToServer,routes.serverToClient],[routes.serverToBooking,routes.bookingToServer]]){
+    assert.ok(forward.length>=2);
+    assert.deepEqual(forward,[...back].reverse());
+  }
+  assert.ok(nodes.server.height >= 200);
 });
 
 test('complete configured multilingual SRT package, review captions, and out/ publishing deliverables exist and validate', () => {
@@ -119,4 +132,86 @@ test('complete configured multilingual SRT package, review captions, and out/ pu
     assert.ok(existsSync(p), `Missing delivery file ${rel}`);
     assert.ok(readFileSync(p, 'utf8').trim().length > 100);
   }
+});
+
+
+test('scene-selected layouts keep actual port relationships and packet tracks coherent',()=>{
+ const chain=diagramForScene('CH03.S04'),layers=diagramForScene('CH01.S03'),overview=diagramForScene('CH06.S03');
+ assert.ok(chain.sequential);
+ assert.ok(layers.nodes.model.x<layers.nodes.client.x);
+ assert.equal(layers.nodes.model.y,layers.nodes.client.y);
+ assert.ok(overview.nodes.booking.y>overview.nodes.server.y);
+
+ for(const id of Object.keys(QF3_SCENES)){
+  const d=diagramForScene(id);
+  for(const [forward,back] of [[d.routes.userToHost,d.routes.hostToUser],[d.routes.modelToClient,d.routes.clientToModel],[d.routes.clientToServer,d.routes.serverToClient],[d.routes.serverToBooking,d.routes.bookingToServer]]){
+   assert.deepEqual(forward,[...back].reverse(),id);
+   assert.ok(forward.every(p=>Number.isFinite(p.x)&&Number.isFinite(p.y)),id);
+  }
+  const s=QF3_SCENES[id];
+  for(const p of [s.packet,s.secondaryPacket])if(p){
+   const state=packetStateAt(p.route,24,12,48,d.routes);
+   assert.deepEqual(state.track[0],d.routes[p.route][0],id);
+   assert.deepEqual(state,packetStateAt(p.route,24,12,48,d.routes));
+  }
+ }
+});
+
+
+test('qf3 reserves packet travel space and keeps every evidence card above progress',()=>{
+ for(const [id,spec] of Object.entries(QF3_SCENES)){
+  const d=diagramForScene(id);
+  for(const route of Object.values(d.routes))assert.ok(routeLength(route)>=180,id);
+  for(const node of Object.values(d.nodes))for(const port of node.ports){
+   assert.ok(['left','right','top','bottom'].some(side=>{
+    const p=platformSideAnchor(node.width,node.height,side as 'left'|'right'|'top'|'bottom');
+    return Math.abs(p.x-port.x)<.001&&Math.abs(p.y-port.y)<.001;
+   }),id);
+  }
+  const w=Math.floor((1776-36*(spec.cards.length-1))/Math.max(1,spec.cards.length));
+  assert.ok([26,24,22].some(size=>spec.cards.every(c=>810+raisedCardMetrics(c.title,c.lines,w,size,size+6,80).height<=970)),id);
+ }
+});
+
+
+test('hook is a paced story over 30s and chapter activation persists across scene cuts then resets',()=>{
+ assert.ok(timeline.chapters[1].from>=30*30);
+ assert.ok(timeline.segments.filter(s=>s.chapterId==='CH00').every(s=>s.audioDurationSeconds>=10));
+ assert.match(QF3_SCENES['CH00.S03'].subtitle,/discovery, tool calls and returned results/);
+ for(const chapter of timeline.chapters){
+  const segments=timeline.segments.filter(s=>s.chapterId===chapter.chapterId&&QF3_SCENES[s.id]);
+  if(!segments.length)continue;
+  assert.equal(chapterPlaybackAt(chapter.from,segments[0]).active.size,0,chapter.chapterId);
+  let before=new Set<string>();
+  for(const segment of segments){
+   const state=chapterPlaybackAt(segment.from+segment.durationInFrames-1,segment);
+   for(const id of before)assert.ok(state.active.has(id),`${chapter.chapterId} forgot ${id}`);
+   before=state.active;
+   const d=diagramForScene(segment.id);
+   for(const flow of state.flows){
+    const a=replayPacketAt(flow.start+68,flow.start,flow.route,d.routes);
+    const b=replayPacketAt(flow.start+206,flow.start,flow.route,d.routes);
+    assert.deepEqual(a,b,'one cycle later preserves the same direction and geometry');
+   }
+  }
+ }
+});
+
+
+test('related scene changes preserve actor poses and do not restart a same-direction flow',()=>{
+ for(let i=1;i<timeline.segments.length;i++){
+  const current=timeline.segments[i],old=timeline.segments[i-1];
+  if(current.chapterId!==old.chapterId||!QF3_SCENES[current.id]||!QF3_SCENES[old.id])continue;
+  const a=diagramForMoment(current,0),b=diagramForMoment(current,48),prior=diagramForScene(old.id),target=diagramForScene(current.id);
+  for(const key of ['user','model','client','server','booking'] as const){
+   assert.equal(a.diagram.nodes[key].x,prior.nodes[key].x);
+   assert.equal(a.diagram.nodes[key].y,prior.nodes[key].y);
+   assert.equal(b.diagram.nodes[key].x,target.nodes[key].x);
+   assert.equal(b.diagram.nodes[key].y,target.nodes[key].y);
+  }
+ }
+ const segment=timeline.segments.find(s=>s.id==='CH00.S01')!;
+ const first=chapterPlaybackAt(230,segment).flows.find(f=>f.route==='hostToUser');
+ const later=chapterPlaybackAt(440,segment).flows.find(f=>f.route==='hostToUser');
+ assert.ok(first&&later);assert.equal(first.start,later.start);
 });

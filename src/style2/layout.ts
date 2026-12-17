@@ -1,14 +1,21 @@
 import {typography,visualDefaults,type Point} from './tokens';
-import orbitronWidths from './orbitron-widths.json';
+import readableWidths from './readable-widths.json';
+import displayWidths from './block-widths.json';
 
 export type Bounds=Point & {width:number;height:number};
+/** Fit the complete diagram tree, including labels/badges, into a reserved region. */
+export const fitDiagramView=(content:Bounds,viewport:Bounds,maxScale=1.6,padding=24)=>{
+ if(content.width<=0||content.height<=0||viewport.width<=padding*2||viewport.height<=padding*2)throw new Error('Invalid diagram camera bounds');
+ const scale=Math.min(maxScale,(viewport.width-padding*2)/content.width,(viewport.height-padding*2)/content.height);
+ return {x:viewport.x+viewport.width/2-(content.x+content.width/2)*scale,y:viewport.y+viewport.height/2-(content.y+content.height/2)*scale,scale};
+};
 export type NodeSize=Bounds & {treatment?:'hero'|'compact';labelSide?:'above'|'below'};
 export const offsetPoint=(anchor:Point,offset:Point={x:0,y:0}):Point=>({x:anchor.x+offset.x,y:anchor.y+offset.y});
-export const textBounds=(text:string,baseline:Point,size=34):Bounds=>{
-  // Bundled Orbitron advance widths; normalize diacritics for fallback glyphs.
-  // Match the engine's uppercase display and reserve room for bold weight/rim.
-  const display=text.toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-  const widths:Record<string,number>=orbitronWidths;
+export const textBounds=(text:string,baseline:Point,size=34,font:'body'|'display'='body'):Bounds=>{
+  // Arial Bold advances conservatively reserve width for regular and bold text.
+  // Preserve case: code, labels and body copy must not be forced uppercase.
+  const display=(font==='display'?text.toUpperCase():text).normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  const widths:Record<string,number>=font==='display'?displayWidths:readableWidths;
   const units=[...display].reduce((n,c)=>n+(widths[c]??0.85),0);
   const width=units*size*1.06;
   return {x:baseline.x-width/2,y:baseline.y-size*1.12,width,height:size*1.4};

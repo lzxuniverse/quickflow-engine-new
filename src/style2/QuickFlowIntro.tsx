@@ -229,13 +229,13 @@ export const QuickFlowIntroView:React.FC<{frame:number}>=({frame})=>{
         </g>
       </g>
 
-      <g data-intro-channel="true" opacity={titleT} transform={`translate(960 ${745+24*(1-titleT)}) scale(${1.32-0.32*titleT})`} style={{fontFamily:"'Orbitron', 'Chakra Petch', sans-serif"}}>
+      <g data-intro-channel="true" opacity={titleT} transform={`translate(960 ${745+24*(1-titleT)}) scale(${1.32-0.32*titleT})`} style={{fontFamily:typography.family}}>
         <text data-engine-text-depth="true" x="2" y="6" textAnchor="middle" fill="#0B071C" fontSize="82" fontWeight="900" letterSpacing={4+18*(1-titleT)}>LZX - QUICKFLOW</text>
         <text data-engine-text-depth="true" x="1" y="3" textAnchor="middle" fill="#231654" fontSize="82" fontWeight="900" letterSpacing={4+18*(1-titleT)}>LZX - QUICKFLOW</text>
         <text x="0" y="0" textAnchor="middle" fill={`url(#intro-text-grad-${uid})`} fontSize="82" fontWeight="900" letterSpacing={4+18*(1-titleT)} filter={`url(#intro-bevel-${uid})`}>LZX - QUICKFLOW</text>
       </g>
 
-      <g data-intro-slogan="true" opacity={sloganT} transform={`translate(960 ${835+20*(1-sloganT)}) scale(${1.24-0.24*sloganT})`} style={{fontFamily:"'Orbitron', 'Chakra Petch', sans-serif"}}>
+      <g data-intro-slogan="true" opacity={sloganT} transform={`translate(960 ${835+20*(1-sloganT)}) scale(${1.24-0.24*sloganT})`} style={{fontFamily:typography.family}}>
         <text data-engine-text-depth="true" x="1.5" y="4.5" textAnchor="middle" fill="#0B071C" fontSize="42" fontWeight="900" letterSpacing={3+14*(1-sloganT)}>HOW TECHNOLOGY REALLY WORKS</text>
         <text data-engine-text-depth="true" x="0.8" y="2.2" textAnchor="middle" fill="#231654" fontSize="42" fontWeight="900" letterSpacing={3+14*(1-sloganT)}>HOW TECHNOLOGY REALLY WORKS</text>
         <text x="0" y="0" textAnchor="middle" fill={`url(#intro-text-grad-${uid})`} fontSize="42" fontWeight="900" letterSpacing={3+14*(1-sloganT)} filter={`url(#intro-bevel-${uid})`}>HOW TECHNOLOGY REALLY WORKS</text>

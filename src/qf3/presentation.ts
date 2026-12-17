@@ -6,7 +6,7 @@ export const soundCuesForSegment = (timing: Qf3Segment): SoundCue[] => {
   const spec = QF3_SCENES[timing.id];
   if (!spec) return [];
   const cues: SoundCue[] = [];
-  const addTravel = (tag: string, startLocal: number, durationFrames = 48) => {
+  const addTravel = (tag: string, startLocal: number, durationFrames = 120) => {
     const finish = Math.min(startLocal + durationFrames, timing.durationInFrames - 12);
     if (finish <= startLocal) return;
     cues.push({
@@ -17,10 +17,10 @@ export const soundCuesForSegment = (timing: Qf3Segment): SoundCue[] => {
     });
   };
   if (spec.packet) {
-    addTravel('p1', cueFrame(timing, spec.packet.cueIndex ?? 0), 48);
+    addTravel('p1', cueFrame(timing, spec.packet.cueIndex ?? 0), 120);
   }
   if (spec.secondaryPacket) {
-    addTravel('p2', cueFrame(timing, spec.secondaryPacket.cueIndex), 48);
+    addTravel('p2', cueFrame(timing, spec.secondaryPacket.cueIndex), 120);
   }
   return cues;
 };

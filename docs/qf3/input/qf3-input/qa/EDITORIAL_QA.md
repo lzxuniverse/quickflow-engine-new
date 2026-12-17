@@ -6,3 +6,5 @@
 5. Visual teaching PASS: recurring actors and explicit source/target, packet directions, schema slots, permission gate, calendar and negative/error comparison; procedural primitives; no external assets. Exact phrase triggers checked.
 6. Contract PASS: 8 chapter JSON files, 38 scenes; script derived from JSON; word count and actor/trigger references checked; required files present; archive checked after export.
 Limitations: TTS, geometry, actual retention, final runtime and owner visual review unverified. Thumbnail prompt only. GE chapter times were planning targets, actual estimates derived from authored text. Model decision is example, not protocol requirement; backend swap requires integration; no guarantee of correctness.
+
+Owner revision 17 December 2026: the original hook duration/word-count PASS above is historical and superseded. CH00 now has a measured 51.233s story opening; total metadata and publishing timestamps were regenerated. No new independent editorial QA PASS is claimed.

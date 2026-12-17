@@ -18,3 +18,15 @@ export {CueAudio} from '../audio/CueAudio';
 export {resolveCueSounds} from '../audio/cue-plan';
 export type {SoundCue,SpeechGap} from '../audio/cue-plan';
 export {EngineTypography} from './typography';
+
+export {IsoPlatform} from './IsoPlatform';
+export {GlassBox,IsoPanel,isoPoint} from './isometric';
+
+export {DiagramViewport} from './staging';
+export {fitDiagramView} from './layout';
+export {raisedCardMetrics} from './presentation';
+export {platformSideAnchor} from './IsoPlatform';
+export {attachedElbowRoute} from './routing';
+export {latchedIdsAt,replayProgressAt} from './activity';
+export {directionReplayAt} from './activity';
+export {roundedRoute,routeHeadingAt} from './motion';

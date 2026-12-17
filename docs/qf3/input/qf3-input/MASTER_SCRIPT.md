@@ -2,23 +2,23 @@
 
 ## CH00 — Opening Hook
 
-### CH00.S01 — Question
+### CH00.S01 — Establish a concrete failed-answer risk before explaining the mechanism
 
-You ask an AI if room four oh two is available this weekend.
+You ask an AI whether room four oh two is free for your trip. It answers yes. But another guest booked that room five minutes ago. If the assistant never checked the hotel records, that confident answer could ruin your plans.
 
-TTS: You ask an A I if room four oh two is available this weekend.
+TTS: You ask an A I whether room four oh two is free for your trip. It answers yes. But another guest booked that room five minutes ago. If the assistant never checked the hotel records, that confident answer could ruin your plans.
 
-### CH00.S02 — Check or guess?
+### CH00.S02 — Show the missing capability and distinguish model, host and real backend responsibilities
 
-Did it check the hotel, or just guess?
+The missing piece is not a smarter sentence. It is access to a real tool. The model can propose a check, but the application must authorize it, and the hotel booking system must supply the facts.
 
-TTS: Did it check the hotel, or just guess?
+TTS: The missing piece is not a smarter sentence. It is access to a real tool. The model can propose a check, but the application must authorize it, and the hotel booking system must supply the facts.
 
-### CH00.S03 — Follow the call
+### CH00.S03 — Preview MCP discovery, call and result, then open the causal question
 
-Follow one tool call through MCP and back.
+MCP gives that exchange a standard format: discover the available tool, send a call with the room and dates, and bring back the result. It does not make the model omniscient or unlock private databases. So what exactly crosses that connection, and who actually checks the room? Let us follow one request, step by step.
 
-TTS: Follow one tool call through M C P and back.
+TTS: M C P gives that exchange a standard format: discover the available tool, send a call with the room and dates, and bring back the result. It does not make the model omniscient or unlock private databases. So what exactly crosses that connection, and who actually checks the room? Let us follow one request, step by step.
 
 ## CH01 — The Missing Connection
 
