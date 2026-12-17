@@ -12,7 +12,7 @@ export const platformSideAnchor=(width:number,height:number,side:'left'|'right'|
 /** Shared reference-directed layered foundation; fits inside node artwork bounds.
  * Accent and activity belong to the caller; no episode symbols or timing here.
  */
-export const IsoPlatform:React.FC<{width:number;height:number;accent:string;hero?:boolean;focus?:number;processing?:number}>=({width,height,accent,hero=false,focus=0,processing=0})=>{
+const IsoPlatformView:React.FC<{width:number;height:number;accent:string;hero?:boolean;focus?:number;processing?:number}>=({width,height,accent,hero=false,focus=0,processing=0})=>{
  const id=`platform-${useId().replace(/[^a-zA-Z0-9_-]/g,'')}`;
  const {glow,outlines}=useAppearance();
  const deck='M16 28 L105 1 Q120 -4 135 1 L224 28 Q240 34 224 42 L135 77 Q120 83 105 77 L16 42 Q0 35 16 28Z';
@@ -40,3 +40,5 @@ export const IsoPlatform:React.FC<{width:number;height:number;accent:string;hero
   {processing>0&&<path data-platform-processing="true" d="M20 35 L108 2 Q120 -2 132 2 L220 35 L132 71 Q120 76 108 71Z" fill="none" stroke={accent} strokeWidth="2" pathLength="1" strokeDasharray=".18 .82" strokeDashoffset={-processing} opacity={processing}/>}
  </g>;
 };
+
+export const IsoPlatform=React.memo(IsoPlatformView);

@@ -116,6 +116,8 @@ Follow [adaptive diagram topology in VISUAL_DNA.md](docs/VISUAL_DNA.md#adaptive-
 
 ## Canonical visual direction
 
+All videos follow the [engine-wide transition hierarchy](docs/VISUAL_DNA.md#transition-hierarchy--engine-wide-owner-rule-17-december-2026): chapter boundaries use the shared visual transition and configured chapter sound; related scenes within a chapter preserve diagram continuity without automatic wipes or chapter stingers. Nearly unchanged shots may have no visible transition. A real context change may use a simple cut or explicitly authored effect. AG/CX must apply the same narrative boundary selection to visuals and transition audio; scene IDs alone do not justify an effect.
+
 Follow the latest [chapter activation and repeated-direction override](docs/VISUAL_DNA.md#chapter-activation-and-repeated-direction--latest-owner-override-17-december-2026) and [opening story pacing rule](docs/EPISODE_FORMAT.md#opening-story-pacing--owner-update-17-december-2026). These supersede earlier focus-decay and blanket non-looping conventions for the explained workflow; preserve one-shot operation/audio semantics and all render restrictions.
 
 QuickFlow Product Flow, implemented through the existing Style 2 API, is the engine default for future QuickFlow compositions. Read [docs/VISUAL_DNA.md](docs/VISUAL_DNA.md) before production work. Reuse its tokens, frame-based motion helpers and typed SVG diagram components; keep episode content and timing in the composition. `qf2` is the active production webhook episode. Its prototype sources remain on disk, unregistered.

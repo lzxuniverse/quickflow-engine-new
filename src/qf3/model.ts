@@ -123,7 +123,7 @@ export const packetStateAt = (
 const layeredScenes=new Set(['CH01.S03','CH02.S04','CH02.S05','CH03.S03']);
 const overviewScenes=new Set(['CH00.S02','CH01.S01','CH01.S04','CH04.S05','CH06.S03']);
 const place=(key:ActorKey,x:number,y:number,height=240)=>anchorNode(key,{...nodes[key],x,y:y+platformSideAnchor(260,height,'left').y-platformSideAnchor(nodes[key].width,height,'left').y,height});
-export const diagramForScene=(sceneId:string)=>{
+const buildDiagramForScene=(sceneId:string)=>{
  let actors:DiagramNodes={...nodes},purpose='Follow the measured request or response in processing order',reading='Sequential request / response',sequential=true,verticalModelClient=false;
  if(sceneId==='CH00.S01'){
   actors={...nodes,user:place('user',80,400),model:place('model',840,400),booking:place('booking',1610,400)};purpose='A confident answer is not evidence of a live hotel check';sequential=false;
@@ -140,6 +140,13 @@ export const diagramForScene=(sceneId:string)=>{
   purpose='Compare model knowledge with independent live data without implying a real connection';reading='Model knowledge versus live records';sequential=false;
  }
  return {nodes:actors,routes:routeSet(actors),hostBoundary,purpose,reading,sequential,verticalModelClient};
+};
+
+const sceneGeometryCache=new Map<string,ReturnType<typeof buildDiagramForScene>>();
+export const diagramForScene=(sceneId:string)=>{
+ let geometry=sceneGeometryCache.get(sceneId);
+ if(!geometry){geometry=buildDiagramForScene(sceneId);sceneGeometryCache.set(sceneId,geometry);}
+ return geometry;
 };
 
 export const routeActors={userToHost:['user','model'],hostToUser:['model','user'],modelToClient:['model','client'],clientToModel:['client','model'],clientToServer:['client','server'],serverToClient:['server','client'],serverToBooking:['server','booking'],bookingToServer:['booking','server']} as const;
@@ -164,7 +171,8 @@ export const chapterPlaybackAt=(frame:number,timing:Qf3Segment)=>{
    flows.push({route:packet.route,id:packet.id,label:packet.label,outcome:packet.outcome??'pending',start});
   }
  }
- const active=latchedIdsAt(frame,events);
+ const active=latchedIdsAt(frame,events),began=new Map<string,number>();
+ for(const event of events)if(event.frame<=frame)for(const id of event.ids)began.set(id,Math.min(began.get(id)??Infinity,event.frame));
  const latest=new Map<string,(typeof flows)[number]>();
  for(const flow of flows.filter(f=>f.start<=frame).sort((a,b)=>a.start-b.start)){
   const key=routePair(flow.route),previous=latest.get(key);
@@ -173,7 +181,7 @@ export const chapterPlaybackAt=(frame:number,timing:Qf3Segment)=>{
    if(previous.id==='FLOW'&&flow.id!=='FLOW')latest.set(key,{...flow,start:previous.start});
   }else latest.set(key,flow);
  }
- return {active,flows:[...latest.values()]};
+ return {active,began,flows:[...latest.values()]};
 };
 export const replayPacketAt=(frame:number,start:number,route:RouteKey,sceneRoutes:Record<RouteKey,readonly Point[]>)=>{
  const track=dockTrack(sceneRoutes[route]);
@@ -186,6 +194,7 @@ export const diagramForMoment=(timing:Qf3Segment,local:number)=>{
  const target=diagramForScene(timing.id),index=timeline.segments.findIndex(s=>s.id===timing.id),prior=timeline.segments[index-1];
  if(!prior||prior.chapterId!==timing.chapterId||!QF3_SCENES[prior.id])return {diagram:target,target,previous:null,previousSpec:null,progress:1};
  const previous=diagramForScene(prior.id),progress=reveal(local,0,48);
+ if(progress>=1)return {diagram:target,target,previous,previousSpec:QF3_SCENES[prior.id],progress};
  const actors=Object.fromEntries(Object.entries(target.nodes).map(([key,node])=>{
   const actor=key as ActorKey,old=previous.nodes[actor];
   return [key,anchorNode(actor,{...node,x:old.x+(node.x-old.x)*progress,y:old.y+(node.y-old.y)*progress})];

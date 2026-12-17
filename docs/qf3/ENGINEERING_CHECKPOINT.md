@@ -20,3 +20,14 @@ Fixed a confirmed reverse-message defect: the old marker showed a literal right-
 Related scenes now interpolate actor positions and attached geometry/camera for 48 frames, with actor/line visibility coupled. No wipe or mechanical chapter stinger is triggered by a normal intra-chapter scene change. Actor labels stay stable. Chapter-opening context connects discovery, authorization/call, result, failure cases and the epilogue to the same example.
 
 Verification: TypeScript and 28 tests passed. Browser frame 300→301 showed leftward x with a 180-degree chevron; a sampled packet was within 0.001 source unit of its visible path. Frames 472 and 473 had identical Model/camera poses; frame 474 began the continuous move with no transition panel. Studio playback crossed frames 450→551 without page errors. Checks are scoped to these affected mechanics and representative moments, not a full-video or independent visual-quality audit. No composition export.
+
+
+## Transition and smoothness review in Studio
+
+Reviewed all 39 timeline boundaries in the browser: 30 intra-chapter boundaries had no overlay or immediate camera/common-actor pose jump; all 9 chapter/closing boundaries had their transition. Played representative packet-loop, intra-chapter camera, chapter-reset, failure-flow, OutroThanks-entry and QuickFlowIntro-entry windows; additionally followed Intro to local frame 277 where logo and text are settled. No page errors. This is boundary coverage plus representative playback, not a full 14-minute continuous playback or export.
+
+Found and repaired a one-frame emphasis jump (node opacity 0.38 → 1). Added a 12-frame eased activation ramp shared by block glow/opacity, lines, badges and cards, preserving chapter-long activation. Browser samples now show 0.38 at activation, then 0.477 / 0.69 / 0.903 and 1, remaining at 1 afterward.
+
+Reduced repeated SVG/JSX work using stable appearance context, memoized artwork/platforms/font resources/scene chrome/audio trees, and cached settled scene geometry/framing. A final lightweight sample in Edge at 1600×1050 observed 146 distinct frame updates over 4.982s (timeline frames 260–410), about 29 updates/s. It still observed an occasional two-frame step; this is not a guarantee of uninterrupted 30fps on every machine. Source motion remains deterministic.
+
+Final verification: TypeScript and 29 tests passed; rules/code diff whitespace check passed. Narration, caption timing, episode duration and one-active-composition rule unchanged. No rendering, exporting or publishing.

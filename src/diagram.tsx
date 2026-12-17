@@ -9,7 +9,7 @@ import {IsoPlatform} from './style2/IsoPlatform';
 import {edgeLabelPoint,type EdgeLabelSpec,type RoutePort} from './style2/routing';
 import {nodeLabelAnchor,nodeArtworkBounds,textBounds,offsetPoint,type Bounds} from './style2/layout';
 /** Include once inside each composition's SVG. All resources are editable. */
-export const Style2Defs = () => <defs>
+const Style2DefsView = () => <defs>
   <linearGradient id="style2-title" x1="0" x2="1"><stop stopColor={C.cyan}/><stop offset="1" stopColor={C.violet}/></linearGradient>
   <filter id="style2-shadow" x="-30%" y="-60%" width="170%" height="250%"><feGaussianBlur stdDeviation={light.castBlur}/></filter>
   {(['pending','verified','rejected'] as const).map(state=><marker key={state} id={`style2-arrow-${state}`} markerWidth="18" markerHeight="18" viewBox="0 0 18 18" refX="27" refY="9" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 2 L15 9 L1 16Z" fill={outcomeColor(state)}/></marker>)}
@@ -31,7 +31,7 @@ export const IsoBlock:React.FC<{x:number;y:number;width:number;height:number;acc
   </g>;
 };
 /** Plain screen-facing names; enclosures belong to packets and states. */
-export const NodeLabel:React.FC<Point & {title:string;subtitle?:string;accent:string;compact?:boolean;owner?:string;anchor?:Point}> = ({x,y,title,subtitle,owner}) => <g data-label-owner={owner} data-label-style="plain">
+const NodeLabelView:React.FC<Point & {title:string;subtitle?:string;accent:string;compact?:boolean;owner?:string;anchor?:Point}> = ({x,y,title,subtitle,owner}) => <g data-label-owner={owner} data-label-style="plain">
  <text x={x} y={y} textAnchor="middle" fill="#F2F6FC" fontSize={typography.node} fontWeight="600">{title}</text>
  {subtitle&&<text x={x} y={y+31} textAnchor="middle" fill="#C2D0E1" fontSize="25">{subtitle}</text>}
 </g>;
@@ -59,7 +59,7 @@ export const IsoNode:React.FC<NodeProps> = ({id,role,x,y,width:w,height:h,accent
  const material=materialAt(identityMaterial,focus),hero=treatment==='hero';
  const anchor=labelPosition??nodeLabelAnchor({x,y,width:w,height:h,treatment,labelSide},labelOffset);
  const depth=hero?0.65:diagramRules.compactDepth;
- return <g data-testid={id} data-role={role} data-treatment={treatment} data-state={state.phase} data-attention={attention} data-active={focus>=.65} opacity={opacity*entrance.opacity*(.38+.62*focus)} style={{filter:focus>=.65?`drop-shadow(0 0 ${3+focus*4}px ${accent}55)`:undefined}}>
+ return <g data-testid={id} data-role={role} data-treatment={treatment} data-state={state.phase} data-attention={attention} data-active={focus>=.65} opacity={opacity*entrance.opacity*(.38+.62*focus)} style={{filter:focus>0?`drop-shadow(0 0 ${7*focus}px color-mix(in srgb, ${accent} ${33*focus}%, transparent))`:undefined}}>
   <g transform={`translate(${x} ${y})`}>
    <IsoPlatform width={w} height={h} accent={accent} hero={hero} focus={focus} processing={state.processing}/>
    <g data-testid={`${id}-artwork`} data-processing={state.processing} opacity={0.88+0.12*focus} transform={`translate(0 ${-h*.03+(hero?12:5)*(1-assembly)+entrance.y*.2})`}>
@@ -78,7 +78,7 @@ export const EdgeLabel:React.FC<{route:readonly Point[];label:EdgeLabelSpec;id?:
   const point=edgeLabelPoint(route,label);
   return <text data-edge-label={id} x={point.x} y={point.y} textAnchor="middle" fill={C.muted} fontSize={diagramRules.labelSize} fontWeight="600" paintOrder="stroke" stroke={C.bg} strokeWidth="7" strokeLinejoin="round">{label.text}</text>;
 };
-export const Connector:React.FC<{id:string;points:readonly Point[];reveal?:number;outcome?:Outcome;quiet?:boolean;dashed?:boolean;activeProgress?:number;activeOutcome?:Outcome;label?:EdgeLabelSpec;blocked?:boolean;showArrow?:boolean;opacity?:number}> = ({id,points,reveal=1,outcome='pending',quiet=true,dashed=false,activeProgress=0,activeOutcome='pending',label,blocked=false,showArrow=!quiet,opacity=1}) => {
+export const Connector:React.FC<{id:string;points:readonly Point[];reveal?:number;outcome?:Outcome;quiet?:boolean;dashed?:boolean;activeProgress?:number;activeOutcome?:Outcome;label?:EdgeLabelSpec;blocked?:boolean;showArrow?:boolean;opacity?:number;emphasis?:number}> = ({id,points,reveal=1,outcome='pending',quiet=true,dashed=false,activeProgress=0,activeOutcome='pending',label,blocked=false,showArrow=!quiet,opacity=1,emphasis=quiet?0:1}) => {
  const {glow}=useAppearance();
  const marker=`route-arrow-${useId().replace(/:/g,'')}`;
  const visible=routeSegment(points,0,Math.max(0,Math.min(1,reveal)));
@@ -87,7 +87,7 @@ export const Connector:React.FC<{id:string;points:readonly Point[];reveal?:numbe
  return <g data-route={id} opacity={opacity}>
   <defs><marker id={marker} markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 2 L10 6 L1 10" fill="none" stroke={outcome==='pending'?visualDefaults.routeArrow:color} strokeWidth="2"/></marker></defs>
   {glow&&<path data-route-light="conduit" d={pathData(visible)} fill="none" stroke={color} strokeWidth="9" opacity=".09"/>}
-  <path data-testid={id} d={pathData(visible)} fill="none" stroke={outcome==='rejected'?C.red:quiet?color:visualDefaults.activeRoute} strokeWidth={quiet?diagramRules.routeWidth:4} opacity={quiet?.48:1} strokeDasharray={dashed?'5 7':undefined}/>
+  <path data-testid={id} d={pathData(visible)} fill="none" stroke={outcome==='rejected'?C.red:mixColor(color,visualDefaults.activeRoute,emphasis)} strokeWidth={diagramRules.routeWidth+emphasis} opacity={.48+.52*emphasis} strokeDasharray={dashed?'5 7':undefined}/>
   <path d={pathData(arrow)} fill="none" stroke="transparent" strokeWidth="1" markerEnd={showArrow&&!blocked&&reveal>=1?`url(#${marker})`:undefined}/>
   {activeProgress>0&&<path data-testid={`${id}-active`} d={pathData(visible)} fill="none" stroke={activeOutcome==='rejected'?C.red:visualDefaults.activeRoute} strokeOpacity=".7" strokeWidth={diagramRules.activeWidth} pathLength="1" strokeDasharray="1" strokeDashoffset={1-Math.min(1,activeProgress)}/>}
   {visible.length>2&&visible.slice(1,-1).map((p,i)=><circle key={i} data-route-junction="true" cx={p.x} cy={p.y} r="3.5" fill={visualDefaults.activeRoute} opacity=".8"/>)}
@@ -191,3 +191,6 @@ export const ComparisonPanel:React.FC<Point & {opacity:number;title:string;descr
   })}
 </g>;
 };
+
+export const Style2Defs=React.memo(Style2DefsView);
+export const NodeLabel=React.memo(NodeLabelView);

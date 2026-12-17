@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import fs from 'node:fs';
 import {EngineTypography} from './typography';
-import {directionReplayAt,latchedIdsAt,replayProgressAt} from './activity';
+import {activationAmountAt,directionReplayAt,latchedIdsAt,replayProgressAt} from './activity';
 import {Style2Appearance} from './appearance';
 import {IsoNode,Connector,Packet,RaisedCard,CompletePrompt,HOT_PROMPT_LANGUAGES,RoutePulse,attachedRoute,nodeLabelAnchor,labeledNodeBounds,diagramRules,visualDefaults,entranceAt,viewAt,resolveCueSounds,OpeningEmphasis,ResultCard,OutroThanks,QuickFlowIntroView,quickFlowIntroSpec,quickFlowIntroChapter,CLOSING_CHAPTER_SEQUENCE} from './index';
 import {fitDiagramView,containsBounds,textBounds} from './layout';
@@ -159,4 +159,15 @@ test('rounded route heading follows velocity and replay reposition is invisible'
  assert.equal(directionReplayAt(137,0)?.opacity,0);
  assert.equal(directionReplayAt(138,0)?.opacity,0);
  assert.ok((directionReplayAt(158,0)?.opacity??0)>0);
+});
+
+
+test('latched emphasis rises smoothly and stays on without flashing or decaying',()=>{
+ assert.equal(activationAmountAt(15,undefined),0);
+ assert.equal(activationAmountAt(14,15),0);
+ assert.equal(activationAmountAt(15,15),0);
+ assert.ok(activationAmountAt(18,15)>0&&activationAmountAt(18,15)<.5);
+ assert.equal(activationAmountAt(21,15),.5);
+ assert.equal(activationAmountAt(27,15),1);
+ assert.equal(activationAmountAt(1000,15),1);
 });

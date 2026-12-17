@@ -21,14 +21,14 @@ const Robot:React.FC<{x:number;y:number;scale?:number;accent?:string}>=({x,y,sca
   <rect x="-15" y="10" width="11" height="12" rx="3" fill={accent}/>
  </g>;
 };
-export const GuestArtwork:React.FC<{w?:number;h?:number}>=({w=320,h=260})=><Assembly w={w} h={h}>
+const GuestArtworkView:React.FC<{w?:number;h?:number}>=({w=320,h=260})=><Assembly w={w} h={h}>
  <g data-qf3-art="guest">
   <g fill="#5D9CFF" opacity=".5">{Array.from({length:70},(_,i)=>{const a=i%14,b=Math.floor(i/14);return <circle key={i} cx={-130+a*16} cy={-80-b*8-Math.sin(a*.2)*24} r=".9"/>;})}</g>
   <g transform="translate(-6 0)"><Robot x={0} y={-5}/><Robot x={-95} y={29} scale={.48}/><Robot x={84} y={-24} scale={.48} accent="#B7DE65"/></g>
   <path d="M-86 50 L-35 73 L14 48" stroke="#2874DA" strokeWidth="3" fill="none"/>
  </g>
 </Assembly>;
-export const AiModelArtwork:React.FC<{w?:number;h?:number}>=({w=360,h=280})=><Assembly w={w} h={h}>
+const AiModelArtworkView:React.FC<{w?:number;h?:number}>=({w=360,h=280})=><Assembly w={w} h={h}>
  <g data-qf3-art="ai-model">
   <ellipse cy="53" rx="145" ry="73" fill="none" stroke="#2766D4" strokeDasharray="3 5" opacity=".55"/>
   <ellipse cy="53" rx="128" ry="63" fill="none" stroke="#3989FF" opacity=".24"/>
@@ -40,7 +40,7 @@ export const AiModelArtwork:React.FC<{w?:number;h?:number}>=({w=360,h=280})=><As
   {[[-130,52],[124,49],[0,121]].map(([x,y],i)=><g key={i}><circle cx={x} cy={y} r="5" fill="#45D9FF"/><circle cx={x} cy={y} r="12" fill="#159AFF" opacity=".14"/></g>)}
  </g>
 </Assembly>;
-export const McpClientArtwork:React.FC<{w?:number;h?:number}>=({w=350,h=230})=><Assembly w={w} h={h}>
+const McpClientArtworkView:React.FC<{w?:number;h?:number}>=({w=350,h=230})=><Assembly w={w} h={h}>
  <g data-qf3-art="mcp-client">
   {[-80,-25,30,85].map((x,i)=><IsoPanel key={i} x={x} y={15} width={44} height={103+i%2*18} accent={['#3796FF','#A6D85C','#8A68F4','#4DA2FF'][i]}>
    <rect x="9" y="-78" width="26" height="36" rx="4" fill="#0B1933" stroke="#557BAA"/>
@@ -49,7 +49,7 @@ export const McpClientArtwork:React.FC<{w?:number;h?:number}>=({w=350,h=230})=><
   </IsoPanel>)}
  </g>
 </Assembly>;
-export const McpServerArtwork:React.FC<{w?:number;h?:number}>=({w=390,h=260})=><Assembly w={w} h={h}>
+const McpServerArtworkView:React.FC<{w?:number;h?:number}>=({w=390,h=260})=><Assembly w={w} h={h}>
  <g data-qf3-art="mcp-server">
   <IsoPanel x={-80} y={-30} width={186} height={136} accent="#B2DE69">
    <path d="M18 -112 l7 6 -7 6 M31 -98 h9" stroke="#BDDF7D" strokeWidth="3" fill="none"/>
@@ -61,7 +61,7 @@ export const McpServerArtwork:React.FC<{w?:number;h?:number}>=({w=390,h=260})=><
   </g>)}
  </g>
 </Assembly>;
-export const BookingSystemArtwork:React.FC<{variant?:'hotel'|'calendar'|'database'|'codebase';w?:number;h?:number}>=({variant='hotel',w=390,h=240})=><Assembly w={w} h={h}>
+const BookingSystemArtworkView:React.FC<{variant?:'hotel'|'calendar'|'database'|'codebase';w?:number;h?:number}>=({variant='hotel',w=390,h=240})=><Assembly w={w} h={h}>
  <g data-qf3-art={`booking-${variant}`}>
   <GlassBox x={-65} y={-55} width={125} depth={115} height={96} accent="#4DA9FF"/>
   <g opacity=".9">{[[-43,-27],[-3,-27],[-43,13],[-3,13]].map(([x,y],i)=><g key={i}>
@@ -71,3 +71,10 @@ export const BookingSystemArtwork:React.FC<{variant?:'hotel'|'calendar'|'databas
   <g transform="translate(0 -118)"><rect x="-29" y="-12" width="58" height="22" rx="5" fill="#16355C" stroke="#7ACBFF"/><text y="4" textAnchor="middle" fontSize="14" fill="white">{variant==='hotel'?'402':variant==='calendar'?'CAL':variant==='database'?'DB':'REPO'}</text></g>
  </g>
 </Assembly>;
+
+// Actor artwork changes only with its content/size, not with packet frames.
+export const GuestArtwork=React.memo(GuestArtworkView);
+export const AiModelArtwork=React.memo(AiModelArtworkView);
+export const McpClientArtwork=React.memo(McpClientArtworkView);
+export const McpServerArtwork=React.memo(McpServerArtworkView);
+export const BookingSystemArtwork=React.memo(BookingSystemArtworkView);

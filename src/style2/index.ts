@@ -30,3 +30,4 @@ export {attachedElbowRoute} from './routing';
 export {latchedIdsAt,replayProgressAt} from './activity';
 export {directionReplayAt} from './activity';
 export {roundedRoute,routeHeadingAt} from './motion';
+export {activationAmountAt} from './activity';

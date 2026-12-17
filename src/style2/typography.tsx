@@ -3,7 +3,7 @@ import {staticFile,delayRender,continueRender,cancelRender} from 'remotion';
 import {typography} from './tokens';
 
 /** Shared readable video text; Studio controls and review captions stay outside. */
-export const EngineTypography:React.FC=()=>{
+const EngineTypographyView:React.FC=()=>{
  const id=`qf-type-${useId().replace(/[^a-zA-Z0-9_-]/g,'')}`;
  const [handle]=useState(()=>delayRender('Load headline display font'));
  useEffect(()=>{let alive=true;document.fonts.load('900 32px "QuickFlow Block"').then(()=>{if(alive)continueRender(handle);}).catch(e=>{if(alive)cancelRender(e);});return()=>{alive=false;continueRender(handle);};},[handle]);
@@ -47,3 +47,5 @@ export const EngineTypography:React.FC=()=>{
   <g data-engine-typography={id}/>
  </>;
 };
+
+export const EngineTypography=React.memo(EngineTypographyView);

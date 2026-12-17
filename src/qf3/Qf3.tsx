@@ -1,4 +1,4 @@
-import React from 'react';
+import React,{useMemo} from 'react';
 import {AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame} from 'remotion';
 import {
   ChapterProgress,
@@ -16,6 +16,7 @@ import {
   SceneTransition,
   SystemBoundary,
   activityAt,
+  activationAmountAt,
   palette as C,
   receiveAt,
 } from '../style2';
@@ -57,6 +58,28 @@ const chapterBridges:Record<string,string>={
  CH06:'Reassemble the same discovery → call → result mechanism.',
 };
 
+const transitionBoundaries = timeline.segments.slice(1).map((s, i) => ({
+    frame: s.from,
+    chapter: s.chapter !== timeline.segments[i].chapter,
+  }));
+
+const Qf3SourceAudio=React.memo(()=><>
+ <TransitionSound boundaries={transitionBoundaries.filter(b=>b.chapter)}/>
+      {timeline.segments.map((s) =>
+        s.asset && s.audioFrom !== null && s.kind !== 'OUTRO_THANKS' ? (
+          <Sequence
+            key={s.id}
+            from={s.audioFrom}
+            durationInFrames={Math.ceil(s.audioDurationSeconds * 30)}
+            layout="none"
+            name={`Guy · ${s.id}`}
+          >
+            <Audio src={staticFile(s.asset)} volume={1} />
+          </Sequence>
+        ) : null,
+      )}
+</>);
+
 const EndScreen: React.FC = () => (
   <AbsoluteFill style={{background: C.bg}}>
     <svg data-testid="qf3-end-screen" viewBox="0 0 1920 1080" width="1920" height="1080">
@@ -97,8 +120,9 @@ const ArchitectureStage: React.FC<{spec: SceneVisualSpec; timing: Qf3Segment; lo
 }) => {
   const motion=diagramForMoment(timing,local),diagram=motion.diagram;
   const {nodes,routes}=diagram;
-  const current=framingFor(spec,diagram),target=framingFor(spec,motion.target);
-  const previous=motion.previous&&motion.previousSpec?framingFor(motion.previousSpec,motion.previous):null;
+  const current=useMemo(()=>framingFor(spec,diagram),[spec,diagram]);
+  const target=useMemo(()=>framingFor(spec,motion.target),[spec,motion.target]);
+  const previous=useMemo(()=>motion.previous&&motion.previousSpec?framingFor(motion.previousSpec,motion.previous):null,[motion.previousSpec,motion.previous]);
   const visibleActors=new Set(current.visibleActors);
   if(previous&&motion.progress<1)for(const actor of previous.visibleActors)visibleActors.add(actor);
   const visibilityOf=(actor:ActorId)=>current.visibleActors.has(actor)?previous&&!previous.visibleActors.has(actor)?motion.progress:1:1-motion.progress;
@@ -106,7 +130,8 @@ const ArchitectureStage: React.FC<{spec: SceneVisualSpec; timing: Qf3Segment; lo
   const hostBoundary=previous&&previous.hostActors.length?Object.fromEntries(Object.entries(current.hostBoundary).map(([key,value])=>[key,previous.hostBoundary[key as keyof typeof previous.hostBoundary]+(value-previous.hostBoundary[key as keyof typeof previous.hostBoundary])*motion.progress])) as typeof current.hostBoundary:current.hostBoundary;
   const cameraBounds=target.cameraBounds;
   const playback=chapterPlaybackAt(timing.from+local,timing);
-  const attentionOf=(id:ActorId)=>playback.active.has(id)?1:0;
+  const levelOf=(id:string)=>activationAmountAt(timing.from+local,playback.began.get(id),12);
+  const attentionOf=(id:ActorId)=>levelOf(id);
   const p1=spec.packet?packetStateAt(spec.packet.route,local,cueFrame(timing,spec.packet.cueIndex??0),120,routes):null;
   const p2=spec.secondaryPacket?packetStateAt(spec.secondaryPacket.route,local,cueFrame(timing,spec.secondaryPacket.cueIndex),120,routes):null;
 
@@ -170,7 +195,7 @@ const ArchitectureStage: React.FC<{spec: SceneVisualSpec; timing: Qf3Segment; lo
         width={hostBoundary.width}
         height={hostBoundary.height}
         label="AI Application / Host"
-        opacity={playback.active.has('host')?1:.35}
+        opacity={.35+.65*levelOf('host')}
       />}
 
       {/* One conduit per pair. Responses reverse that conduit instead of adding a loop. */}
@@ -186,9 +211,9 @@ const ArchitectureStage: React.FC<{spec: SceneVisualSpec; timing: Qf3Segment; lo
         const replay=playback.flows.find(flow=>flow.route===link.forward||flow.route===link.back);
         const reverse=replay?.route===link.back;
         const active=playback.active.has(`route:${link.forward}`)||playback.active.has(`route:${link.back}`);
-        return <Connector key={link.id} id={`qf3-${link.id}`} points={routes[reverse?link.back:link.forward]} quiet={!active} opacity={Math.min(...endpoints[link.forward].map(visibilityOf))} showArrow={active} activeOutcome={replay?.outcome} outcome={active&&replay?.outcome==='rejected'?'rejected':'pending'} blocked={link.id==='server-booking'&&Boolean(spec.blockedBackend||spec.blockedValidation)}/>;
+        return <Connector key={link.id} id={`qf3-${link.id}`} points={routes[reverse?link.back:link.forward]} quiet={!active} emphasis={Math.max(levelOf(`route:${link.forward}`),levelOf(`route:${link.back}`))} opacity={Math.min(...endpoints[link.forward].map(visibilityOf))} showArrow={active} activeOutcome={replay?.outcome} outcome={active&&replay?.outcome==='rejected'?'rejected':'pending'} blocked={link.id==='server-booking'&&Boolean(spec.blockedBackend||spec.blockedValidation)}/>;
       })}
-      {spec.dashedUnknownLink&&<g data-testid="qf3-unknown-link" opacity={playback.active.has('model')&&playback.active.has('booking')?1:.35}>
+      {spec.dashedUnknownLink&&<g data-testid="qf3-unknown-link" opacity={.35+.65*Math.min(levelOf('model'),levelOf('booking'))}>
        {[routeSegment(unknown,0,.43),routeSegment(unknown,.57,1)].map((segment,i)=><path key={i} d={pathData(segment)} fill="none" stroke={C.amber} strokeWidth="2.5" strokeDasharray="8 8" opacity=".7"/>)}
        <path d={`M${unknownCenter.x-9} ${unknownCenter.y-9} l18 18 m0 -18 l-18 18`} stroke={C.amber} strokeWidth="3"/>
        <text x={unknownCenter.x} y={unknownCenter.y-35} textAnchor="middle" fontSize="24">No direct connection</text>
@@ -196,7 +221,7 @@ const ArchitectureStage: React.FC<{spec: SceneVisualSpec; timing: Qf3Segment; lo
 
       {/* Hook-only live prompt pill above Guest in CH00.S01 */}
       {spec.sceneId === 'CH00.S01' && (
-        <g data-testid="qf3-hook-prompt-pill" opacity={playback.active.has('user')?1:.35}>
+        <g data-testid="qf3-hook-prompt-pill" opacity={.35+.65*levelOf('user')}>
           <rect x={nodes.user.x} y={nodes.user.y-48} width="248" height="40" rx="12" fill="#0B192C" stroke={C.cyan} strokeWidth="1.8" />
           <text x={nodes.user.x+124} y={nodes.user.y-22} textAnchor="middle" fill={C.cyan} fontSize="19" fontWeight="700">
             "ROOM 402 FREE?"
@@ -204,11 +229,11 @@ const ArchitectureStage: React.FC<{spec: SceneVisualSpec; timing: Qf3Segment; lo
         </g>
       )}
 
-      {spec.showMcpLabel&&<g data-testid="qf3-mcp-bridge-label" opacity={playback.active.has('route:clientToServer')||playback.active.has('route:serverToClient')?1:.35}><text x={mcpAnchor.x} y={mcpAnchor.y} textAnchor="middle" fontSize="26" fontWeight="700">MCP</text></g>}
+      {spec.showMcpLabel&&<g data-testid="qf3-mcp-bridge-label" opacity={.35+.65*Math.max(levelOf('route:clientToServer'),levelOf('route:serverToClient'))}><text x={mcpAnchor.x} y={mcpAnchor.y} textAnchor="middle" fontSize="26" fontWeight="700">MCP</text></g>}
 
       {/* Optional Permission Gate indicator inside Host */}
       {spec.permissionGate && spec.permissionGate !== 'none' && (
-        <g data-testid="qf3-permission-gate" opacity={playback.active.has('host')?1:.35}>
+        <g data-testid="qf3-permission-gate" opacity={.35+.65*levelOf('host')}>
           <rect
             x={hostBoundary.x+hostBoundary.width/2-130}
             y={hostBoundary.y+60}
@@ -330,7 +355,7 @@ const ArchitectureStage: React.FC<{spec: SceneVisualSpec; timing: Qf3Segment; lo
 
       {/* Status remains inactive until its owner is introduced in this chapter. */}
       {spec.bookingStatus && visibleActors.has('booking') && (
-        <g opacity={playback.active.has('booking')?1:.35}><OutcomeBadge
+        <g opacity={.35+.65*levelOf('booking')}><OutcomeBadge
           id="qf3-booking-status"
           anchor={statusAnchor}
           offset={{x: 0, y: 0}}
@@ -367,6 +392,7 @@ const ArchitectureStage: React.FC<{spec: SceneVisualSpec; timing: Qf3Segment; lo
               lines={card.lines}
               accent={card.accent ?? C.cyan}
               active={isHighlighted}
+              emphasis={levelOf(`detail:${spec.sceneId}:${card.highlightOnCue??0}`)}
               textSize={cardStyle.size}
               lineHeight={cardStyle.lineHeight}
               bodyTop={cardStyle.bodyTop}
@@ -387,11 +413,6 @@ export const Qf3: React.FC = () => {
   if (timeline.voice !== audioConfig.englishVoice) {
     throw Error('qf3 voice differs from fixed channel voice; regenerate, never substitute.');
   }
-
-  const transitionBoundaries = timeline.segments.slice(1).map((s, i) => ({
-    frame: s.from,
-    chapter: s.chapter !== timeline.segments[i].chapter,
-  }));
 
   const narratedChapters = timeline.chapters
     .filter((c) => c.kind !== 'END_SCREEN' && c.kind !== 'OUTRO_THANKS' && c.kind !== 'QUICKFLOW_INTRO')
@@ -444,21 +465,9 @@ export const Qf3: React.FC = () => {
           ))}
         </svg>
       </AbsoluteFill>
-      <TransitionSound boundaries={transitionBoundaries.filter(b=>b.chapter)} />
+
       <StudioReviewCaptions cues={reviewCaptions.cues} />
-      {timeline.segments.map((s) =>
-        s.asset && s.audioFrom !== null && s.kind !== 'OUTRO_THANKS' ? (
-          <Sequence
-            key={s.id}
-            from={s.audioFrom}
-            durationInFrames={Math.ceil(s.audioDurationSeconds * 30)}
-            layout="none"
-            name={`Guy · ${s.id}`}
-          >
-            <Audio src={staticFile(s.asset)} volume={1} />
-          </Sequence>
-        ) : null,
-      )}
+      <Qf3SourceAudio />
     </>
   );
 };
