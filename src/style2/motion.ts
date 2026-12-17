@@ -29,6 +29,24 @@ export const routeSegment = (points:readonly Point[],from:number,to:number):read
 };
 export const eventPulse = (frame:number,start:number,duration:number) => frame<start?0:Math.max(0,1-(frame-start)/duration);
 export const routeLength=(points:readonly Point[])=>points.slice(1).reduce((sum,p,i)=>sum+Math.hypot(p.x-points[i].x,p.y-points[i].y),0);
+/** One sampled rounded centerline for the visible stroke, packet and leading light. */
+export const roundedRoute=(input:readonly Point[],radius=18):readonly Point[]=>{
+ const p=input.filter((v,i)=>i===0||Math.hypot(v.x-input[i-1].x,v.y-input[i-1].y)>.01);
+ if(p.length<3)return p;
+ const out:Point[]=[p[0]];
+ for(let i=1;i<p.length-1;i++){
+  const a=p[i-1],b=p[i],c=p[i+1],ab=Math.hypot(b.x-a.x,b.y-a.y),bc=Math.hypot(c.x-b.x,c.y-b.y);
+  const r=Math.min(radius,ab*.4,bc*.4);
+  const entry={x:b.x-(b.x-a.x)*r/ab,y:b.y-(b.y-a.y)*r/ab},exit={x:b.x+(c.x-b.x)*r/bc,y:b.y+(c.y-b.y)*r/bc};
+  out.push(entry);
+  for(let j=1;j<=12;j++){const t=j/12,u=1-t;out.push({x:u*u*entry.x+2*u*t*b.x+t*t*exit.x,y:u*u*entry.y+2*u*t*b.y+t*t*exit.y});}
+ }
+ out.push(p.at(-1)!);return out;
+};
+export const routeHeadingAt=(points:readonly Point[],progress:number)=>{
+ const delta=2/Math.max(1,routeLength(points)),a=pointOnRoute(points,Math.max(0,progress-delta)),b=pointOnRoute(points,Math.min(1,progress+delta));
+ return Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI;
+};
 
 /** One-shot ease-out settling; no springs, idle loops or randomness. */
 export const settle=(frame:number,at:number,duration=18)=>{

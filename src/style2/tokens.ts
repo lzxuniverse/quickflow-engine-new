@@ -1,6 +1,6 @@
 /** Canonical QuickFlow Style 2 tokens. See docs/VISUAL_DNA.md. */
 export const palette = {
-  bg:'#101D32', text:'#FFFFFF', muted:'#DCEBFF',
+  bg:'#030916', text:'#FFFFFF', muted:'#DCEBFF',
   pink:'#FF6BFF', violet:'#C0AEFF', cyan:'#62F2FF',
   amber:'#FFD97D',
   green:'#62F5B0', red:'#FF8CA6', neutral:'#E4F0FF',
@@ -23,7 +23,7 @@ export const materialAt=(material:NodeMaterial,attention:number):NodeMaterial=>{
   return {...material,top:mixColor(material.top,palette.bg,quiet),front:mixColor(material.front,palette.bg,quiet),side:mixColor(material.side,palette.bg,quiet*0.5),rim:mixColor(material.rim,palette.bg,quiet)};
 };
 export const diagramRules={idleOpacity:0.95,routeWidth:3,activeWidth:3,labelSize:25,branchGap:96,compactDepth:0.1} as const;
-export const typography = {family:"'Orbitron', 'Chakra Petch', 'Segoe UI', Arial, sans-serif", headline:60, node:30, compactNode:30, label:27, detail:23} as const;
+export const typography = {family:"Arial, Helvetica, sans-serif", headline:60, node:30, compactNode:30, label:27, detail:23} as const;
 export const iso = {dx:60,dy:-30} as const;
 export type Outcome = 'pending' | 'verified' | 'rejected';
 export const outcomeColor = (outcome:Outcome) => outcome==='verified'?palette.green:outcome==='rejected'?palette.red:palette.neutral;
@@ -31,16 +31,16 @@ export type Point = Readonly<{x:number;y:number}>;
 
 /** Default hierarchy shared by normal new-video scenes; identity colors remain episode data. */
 export const visualDefaults={
- nodeTreatment:'compact' as const, labelGap:40, labelCenterOffset:8,
- idleRoute:'#BFD6EE', routeArrow:'#D6EBFF', activeRoute:'#5CF4FF', packetLead:'#68FAFF',
+ nodeTreatment:'compact' as const, labelGap:72, labelCenterOffset:8,
+ idleRoute:'#356598', routeArrow:'#8ACBFF', activeRoute:'#5CF4FF', packetLead:'#68FAFF',
  cardTop:'#162844',cardBottom:'#0E1B31',cardText:'#F2F7FF',badge:'#18314A',
  boundaryFill:'#243C60',boundaryStroke:'#7FA2CC',boundaryWidth:1.5,
 } as const;
 
 /** Reference-inspired polish expressed in QuickFlow brand colors, never semantic success green. */
 export const sceneDesign={
- version:'quickflow-product-flow-2026-12', headlineSize:76, openingSize:80,
- headingTracking:1.0, edge:'#4B6F99', cornerLight:'#2B5CE0',
+ version:'quickflow-isometric-glass-2026-12', headlineSize:76, openingSize:80,
+ headingTracking:1.0, edge:'#4B6F99', cornerLight:'#0A1A38',
  titleFrom:'#FF3DF2',titleMid:'#A86BFF',titleTo:'#00EEFF',panelRadius:22,
 } as const;
 export const motionTiming={enterSeconds:0.6,staggerSeconds:0.12,focusSeconds:0.4,viewSeconds:0.8} as const;

@@ -1,3 +1,4 @@
+import {roundedRoute,routeHeadingAt,pointOnRoute} from './motion';
 import React from 'react';
 import {renderToStaticMarkup} from 'react-dom/server';
 import {test} from 'node:test';
@@ -5,36 +6,47 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import fs from 'node:fs';
 import {EngineTypography} from './typography';
+import {activationAmountAt,directionReplayAt,latchedIdsAt,replayProgressAt} from './activity';
+import {Style2Appearance} from './appearance';
 import {IsoNode,Connector,Packet,RaisedCard,CompletePrompt,HOT_PROMPT_LANGUAGES,RoutePulse,attachedRoute,nodeLabelAnchor,labeledNodeBounds,diagramRules,visualDefaults,entranceAt,viewAt,resolveCueSounds,OpeningEmphasis,ResultCard,OutroThanks,QuickFlowIntroView,quickFlowIntroSpec,quickFlowIntroChapter,CLOSING_CHAPTER_SEQUENCE} from './index';
-import {containsBounds,textBounds} from './layout';
+import {fitDiagramView,containsBounds,textBounds} from './layout';
 
 const source={x:100,y:200,width:140,height:100,ports:[{id:'out',x:140,y:50,direction:'out' as const}]};
 const target={x:500,y:200,width:140,height:100,ports:[{id:'in',x:0,y:50,direction:'in' as const}]};
 
-test('engine typography scopes all nested SVG labels and bundles its licensed font',()=>{
+test('engine typography keeps nested labels flat, readable and case-preserving',()=>{
  const html=renderToStaticMarkup(<svg><EngineTypography/><g><text>Nested label</text></g></svg>);
  assert.match(html,/data-engine-typography=/);
- assert.match(html,/font-weight:900 !important/);
- assert.match(html,/text-transform:uppercase !important/);
- assert.match(html,/text:not\(\[data-engine-text-depth\]\)/);
- assert.match(html,/feMergeNode in="SourceGraphic"/);
- assert.match(html,/orbitron-variable.ttf/);
- const font=readFileSync(new URL('../../public/fonts/orbitron-variable.ttf',import.meta.url));
- assert.equal(font.readUInt32BE(0),0x00010000);
- assert.match(readFileSync(new URL('../../public/fonts/orbitron-OFL.txt',import.meta.url),'utf8'),/SIL OPEN FONT LICENSE/);
+ assert.match(html,/font-family:Arial, Helvetica, sans-serif !important/);
+ assert.match(html,/text-transform:none !important/);
+ assert.match(html,/filter:none !important/);
+ assert.match(html,/stroke:none !important/);
+ assert.match(html,/\[data-heading-line\]/);
+ assert.match(html,/QuickFlow Block/);
+ assert.match(html,/feSpecularLighting/);
+ assert.match(html,/data-layout=&quot;outro-thanks&quot;|data-layout="outro-thanks"/);
  for(const name of ['scene.tsx','QuickFlowIntro.tsx','../style2-lab.tsx']){
   assert.match(readFileSync(new URL(name,import.meta.url),'utf8'),/<EngineTypography\/>/);
  }
  assert.ok(textBounds('WWWW',{x:0,y:0},30).width>textBounds('IIII',{x:0,y:0},30).width);
- assert.equal(textBounds('lowercase',{x:0,y:0},30).width,textBounds('LOWERCASE',{x:0,y:0},30).width);
+ assert.ok(textBounds('lowercase',{x:0,y:0},30).width<textBounds('LOWERCASE',{x:0,y:0},30).width);
 });
 
 test('normal shared entry inherits compact/plain nodes and dark cards without episode dependencies',()=>{
  const html=renderToStaticMarkup(<svg><IsoNode id="new-source" role="client" {...source} label="Source" accent="#69E8FF"/><IsoNode id="focal" role="verifier" {...target} treatment="hero" label="Check" accent="#FFD477"/><RaisedCard x={100} y={500} width={600} title="Current step" lines={['Follow the request.']}/></svg>);
  assert.match(html,/data-treatment="compact"/);assert.match(html,/data-treatment="hero"/);
  assert.match(html,/data-label-style="plain"/);assert.match(html,/data-card-material="dark-glass"/);
+ assert.equal((html.match(/data-engine-platform="layered-isometric"/g)??[]).length,2);
+ assert.equal((html.match(/data-platform-orbit="focus"/g)??[]).length,1);
+ const resources=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
+ assert.equal(new Set(resources).size,resources.length,'shared foundations must not collide in one scene');
+ const unlit=renderToStaticMarkup(<Style2Appearance glow={false} outlines={false}><svg><IsoNode id="unlit" role="client" {...source} label="Source" accent="#69E8FF"/></svg></Style2Appearance>);
+ assert.match(unlit,/data-engine-platform="layered-isometric"/);
+ assert.ok(!unlit.includes('data-platform-light="bloom"'));
+ assert.ok(!html.includes('NaN')&&!unlit.includes('NaN'));
+
  assert.ok(!html.includes('data-label-plate')&&!html.includes('data-owner-leader'));
- const p=nodeLabelAnchor(source);assert.equal(p.y,source.y+source.height+40);
+ const p=nodeLabelAnchor(source);assert.equal(p.y,source.y+source.height+72);
  assert.ok(containsBounds(labeledNodeBounds(source,'Source'),textBounds('Source',p,30)));
  for(const name of ['index.ts','DefaultsExample.tsx'])assert.ok(!readFileSync(new URL(name,import.meta.url),'utf8').includes('qf2'));
 });
@@ -108,4 +120,54 @@ test('QuickFlowIntro renders 10s (300-frame) Iron-Man-style intro with circuit t
  assert.match(html,/LZX - QUICKFLOW/);
  assert.match(html,/HOW TECHNOLOGY REALLY WORKS/);
  assert.ok(fs.existsSync('public/audio/engine/intro-ironman.wav'));
+});
+
+
+test('diagram camera fits and centers a whole group inside its reserved viewport',()=>{
+ const content={x:50,y:200,width:700,height:500},view={x:80,y:300,width:1760,height:470};
+ const pose=fitDiagramView(content,view,1.65);
+ const projected={x:content.x*pose.scale+pose.x,y:content.y*pose.scale+pose.y,width:content.width*pose.scale,height:content.height*pose.scale};
+ assert.ok(containsBounds(view,projected));
+ assert.ok(Math.abs(projected.x+projected.width/2-view.x-view.width/2)<1e-8);
+ assert.ok(Math.abs(projected.y+projected.height/2-view.y-view.height/2)<1e-8);
+});
+
+
+test('chapter activation latches and direction replay stays deterministic without rerunning work',()=>{
+ const events=[{frame:12,ids:['actor-A','edge-A-B']},{frame:90,ids:['actor-B']}];
+ assert.equal(latchedIdsAt(0,events).size,0);
+ assert.ok(latchedIdsAt(150,events).has('actor-A'));
+ assert.ok(latchedIdsAt(150,events).has('edge-A-B'));
+ assert.ok(latchedIdsAt(150,events).has('actor-B'));
+ assert.equal(latchedIdsAt(0,events).size,0,'reverse seek must not retain mutable state');
+ assert.equal(replayProgressAt(11,12),null);
+ assert.equal(replayProgressAt(101,12),1);
+ assert.equal(replayProgressAt(102,12),0);
+ assert.equal(replayProgressAt(160,12),replayProgressAt(250,12));
+});
+
+
+test('rounded route heading follows velocity and replay reposition is invisible',()=>{
+ const route=roundedRoute([{x:500,y:0},{x:250,y:0},{x:250,y:200},{x:0,y:200}]);
+ assert.deepEqual(route[0],{x:500,y:0});assert.deepEqual(route.at(-1),{x:0,y:200});
+ for(let i=1;i<99;i++){
+  const p=i/100,a=pointOnRoute(route,p-.0001),b=pointOnRoute(route,p+.0001),h=routeHeadingAt(route,p)*Math.PI/180;
+  assert.ok((b.x-a.x)*Math.cos(h)+(b.y-a.y)*Math.sin(h)>0);
+ }
+ assert.equal(directionReplayAt(119,0)?.opacity,0);
+ assert.equal(directionReplayAt(120,0)?.opacity,0);
+ assert.equal(directionReplayAt(137,0)?.opacity,0);
+ assert.equal(directionReplayAt(138,0)?.opacity,0);
+ assert.ok((directionReplayAt(158,0)?.opacity??0)>0);
+});
+
+
+test('latched emphasis rises smoothly and stays on without flashing or decaying',()=>{
+ assert.equal(activationAmountAt(15,undefined),0);
+ assert.equal(activationAmountAt(14,15),0);
+ assert.equal(activationAmountAt(15,15),0);
+ assert.ok(activationAmountAt(18,15)>0&&activationAmountAt(18,15)<.5);
+ assert.equal(activationAmountAt(21,15),.5);
+ assert.equal(activationAmountAt(27,15),1);
+ assert.equal(activationAmountAt(1000,15),1);
 });

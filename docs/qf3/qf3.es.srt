@@ -1,0 +1,1126 @@
+1
+00:00:00,500 --> 00:00:03,433
+Le preguntas a una IA si la habitación 402 está
+libre para tu viaje.
+
+2
+00:00:04,267 --> 00:00:05,367
+Responde que sí.
+
+3
+00:00:06,233 --> 00:00:08,833
+Pero otro huésped reservó esa habitación hace
+cinco minutos.
+
+4
+00:00:09,667 --> 00:00:12,867
+Si el asistente nunca consultó los registros del
+hotel, esa respuesta tan segura
+
+5
+00:00:12,867 --> 00:00:14,400
+podría arruinar tus planes.
+
+6
+00:00:16,267 --> 00:00:18,633
+Lo que falta no es una frase más inteligente.
+
+7
+00:00:19,467 --> 00:00:21,233
+Es acceso a una herramienta real.
+
+8
+00:00:22,067 --> 00:00:25,500
+El modelo puede proponer una consulta, pero la
+aplicación debe autorizarla
+
+9
+00:00:25,500 --> 00:00:28,433
+y el sistema de reservas del hotel debe aportar
+los hechos.
+
+10
+00:00:30,300 --> 00:00:33,533
+MCP estandariza ese intercambio: descubrir
+
+11
+00:00:33,533 --> 00:00:37,467
+la herramienta disponible, enviar una llamada
+con la habitación y las fechas, y recibir el
+resultado.
+
+12
+00:00:38,300 --> 00:00:41,867
+No vuelve omnisciente al modelo ni desbloquea
+bases de datos privadas.
+
+13
+00:00:42,700 --> 00:00:46,533
+¿Qué cruza exactamente esa conexión y quién
+consulta realmente la habitación?
+
+14
+00:00:47,367 --> 00:00:49,833
+Sigamos una solicitud, paso a paso.
+
+15
+00:00:51,733 --> 00:00:55,767
+MCP da a una aplicación de IA una forma estándar
+de usar herramientas externas.
+
+16
+00:00:56,600 --> 00:00:59,200
+El sistema del hotel proporciona la respuesta
+real.
+
+17
+00:01:00,067 --> 00:01:02,933
+MCP significa Model Context Protocol.
+
+18
+00:01:04,833 --> 00:01:07,867
+Imagina que un huésped reservó la habitación 402
+hace cinco minutos.
+
+19
+00:01:08,733 --> 00:01:12,133
+Un modelo de lenguaje puede saber qué es un
+hotel y entender
+
+20
+00:01:12,133 --> 00:01:13,967
+exactamente a qué te refieres con un fin de
+semana.
+
+21
+00:01:14,833 --> 00:01:18,167
+Ninguna de esas capacidades le dice si existe
+esa nueva reserva.
+
+22
+00:01:19,033 --> 00:01:21,933
+Esa información es privada del sistema del hotel
+a menos que
+
+23
+00:01:21,933 --> 00:01:23,767
+la aplicación tenga una forma de recuperarla.
+
+24
+00:01:24,633 --> 00:01:27,767
+Una frase fluida por sí sola no es prueba de que
+se haya verificado.
+
+25
+00:01:29,667 --> 00:01:31,867
+Empieza por la persona que hace la pregunta.
+
+26
+00:01:32,733 --> 00:01:36,633
+Luego viene la aplicación: la interfaz de chat y
+el software detrás.
+
+27
+00:01:37,500 --> 00:01:39,467
+Llamamos host a esta aplicación.
+
+28
+00:01:40,333 --> 00:01:44,033
+Coordina al modelo y gestiona la conexión con
+herramientas externas.
+
+29
+00:01:44,900 --> 00:01:48,167
+El modelo puede ejecutarse en otro lugar, así
+que el recuadro del diagrama
+
+30
+00:01:48,167 --> 00:01:51,600
+representa coordinación, no necesariamente la
+misma computadora.
+
+31
+00:01:53,500 --> 00:01:57,100
+Dentro de esa aplicación hay un conector llamado
+MCP client.
+
+32
+00:01:57,933 --> 00:02:02,600
+Al otro lado de la conexión está el MCP server,
+que ofrece capacidades específicas.
+
+33
+00:02:03,433 --> 00:02:07,367
+Detrás del servidor está el sistema de reservas,
+donde se mantienen los registros.
+
+34
+00:02:08,233 --> 00:02:11,233
+El servidor necesita una integración real con
+ese sistema.
+
+35
+00:02:12,100 --> 00:02:15,333
+MCP no crea esa integración ni concede acceso
+por sí solo
+
+36
+00:02:15,333 --> 00:02:16,867
+a registros privados.
+
+37
+00:02:18,767 --> 00:02:22,300
+En este ejemplo, supone que el hotel configuró
+una conexión autorizada
+
+38
+00:02:22,467 --> 00:02:23,600
+de solo lectura.
+
+39
+00:02:24,467 --> 00:02:27,700
+El huésped quiere consultar una estancia del
+viernes 18 de diciembre al
+
+40
+00:02:27,700 --> 00:02:30,400
+domingo 20 de diciembre de 2026.
+
+41
+00:02:31,233 --> 00:02:34,333
+Todos los registros y definiciones de
+herramientas que ves son simulados.
+
+42
+00:02:35,200 --> 00:02:37,933
+Seguiremos la misma habitación y las mismas
+fechas de principio a fin.
+
+43
+00:02:39,833 --> 00:02:43,367
+Antes de que la aplicación pueda preguntar algo
+al hotel, necesita saber
+
+44
+00:02:43,367 --> 00:02:44,900
+qué capacidades se ofrecen.
+
+45
+00:02:45,767 --> 00:02:48,367
+Piensa en abrir un menú antes de hacer un
+pedido.
+
+46
+00:02:49,233 --> 00:02:52,600
+El menú te dice qué puedes pedir, no si la
+cocina ya
+
+47
+00:02:52,600 --> 00:02:54,067
+ha preparado tu comida.
+
+48
+00:02:54,933 --> 00:02:58,567
+En nuestro caso, el menú describe operaciones,
+no habitaciones de hotel.
+
+49
+00:02:59,433 --> 00:03:02,467
+Puede incluir varias herramientas, pero nos
+centraremos en una.
+
+50
+00:03:04,367 --> 00:03:06,700
+El cliente envía una solicitud llamada
+tools/list.
+
+51
+00:03:07,567 --> 00:03:11,100
+Ese es el nombre real del método MCP, mostrado
+en la conexión.
+
+52
+00:03:11,967 --> 00:03:15,033
+El servidor responde con las herramientas
+disponibles para ese cliente.
+
+53
+00:03:15,867 --> 00:03:19,000
+En este ejemplo la aplicación ya sabe con qué
+servidor
+
+54
+00:03:19,000 --> 00:03:20,833
+contactar y que admite herramientas.
+
+55
+00:03:21,667 --> 00:03:25,100
+Un cliente también puede reutilizar una lista en
+caché válida, así que
+
+56
+00:03:25,100 --> 00:03:27,833
+el descubrimiento no ocurre necesariamente en
+cada pregunta.
+
+57
+00:03:29,733 --> 00:03:30,800
+Aquí está nuestra herramienta.
+
+58
+00:03:31,633 --> 00:03:33,500
+Su nombre es check_availability.
+
+59
+00:03:34,367 --> 00:03:37,367
+Su descripción indica que comprueba si una
+habitación específica está
+
+60
+00:03:37,367 --> 00:03:38,900
+disponible para una estancia dada.
+
+61
+00:03:39,733 --> 00:03:42,733
+Nota la diferencia entre esta descripción y una
+respuesta.
+
+62
+00:03:43,600 --> 00:03:46,167
+La descripción explica qué hace la operación.
+
+63
+00:03:47,000 --> 00:03:49,267
+No dice si alguna habitación está libre.
+
+64
+00:03:50,133 --> 00:03:53,400
+La aplicación puede presentar esta definición al
+modelo como una
+
+65
+00:03:53,400 --> 00:03:54,367
+acción disponible.
+
+66
+00:03:56,267 --> 00:03:58,967
+La definición también contiene un inputSchema.
+
+67
+00:03:59,833 --> 00:04:03,667
+Un esquema describe la forma de la información
+que espera una herramienta.
+
+68
+00:04:04,500 --> 00:04:08,600
+Nuestro ejemplo requiere tres campos:
+room_number, check_in y check_out.
+
+69
+00:04:09,467 --> 00:04:10,433
+Cada uno es texto.
+
+70
+00:04:11,300 --> 00:04:14,067
+Las fechas usan año, mes y día en ese orden.
+
+71
+00:04:14,933 --> 00:04:18,267
+El número de habitación es texto porque un hotel
+también podría usar
+
+72
+00:04:18,267 --> 00:04:19,267
+una etiqueta como 402A.
+
+73
+00:04:21,167 --> 00:04:22,667
+¿Por qué necesitamos ambas fechas?
+
+74
+00:04:23,500 --> 00:04:26,233
+Una habitación puede estar libre el viernes y
+reservada el sábado.
+
+75
+00:04:27,100 --> 00:04:29,767
+Un número de habitación por sí solo no describe
+toda la estancia.
+
+76
+00:04:30,633 --> 00:04:34,567
+El esquema da a la aplicación y al modelo una
+descripción común de entradas.
+
+77
+00:04:35,400 --> 00:04:38,833
+Reduce la necesidad de un formato de
+descubrimiento propio por herramienta,
+
+78
+00:04:39,033 --> 00:04:42,100
+pero alguien aún debe implementar la integración
+del hotel y adaptar
+
+79
+00:04:42,100 --> 00:04:43,967
+la definición a la interfaz del modelo.
+
+80
+00:04:45,900 --> 00:04:48,533
+En este punto no se ha realizado ninguna
+comprobación de disponibilidad.
+
+81
+00:04:49,400 --> 00:04:52,867
+La aplicación aprendió cómo hacerle una pregunta
+al sistema del hotel.
+
+82
+00:04:53,733 --> 00:04:55,367
+Todavía no conoce la respuesta.
+
+83
+00:04:56,200 --> 00:04:59,267
+Mantén la definición en pantalla al pasar al
+siguiente paso,
+
+84
+00:04:59,533 --> 00:05:03,433
+porque esos campos vacíos pronto serán los
+argumentos de una solicitud real.
+
+85
+00:05:05,333 --> 00:05:07,133
+Ahora volvamos a la pregunta del huésped.
+
+86
+00:05:08,000 --> 00:05:11,233
+El modelo recibe la pregunta y la definición de
+la herramienta disponible
+
+87
+00:05:11,233 --> 00:05:12,367
+desde la aplicación.
+
+88
+00:05:13,233 --> 00:05:16,800
+En este flujo, el modelo identifica
+check_availability como la
+
+89
+00:05:16,800 --> 00:05:17,867
+acción adecuada.
+
+90
+00:05:18,733 --> 00:05:22,900
+Esa elección pertenece al modelo y a la
+aplicación, no al protocolo MCP.
+
+91
+00:05:23,767 --> 00:05:26,433
+Otras aplicaciones pueden seleccionar
+herramientas de otra manera.
+
+92
+00:05:27,300 --> 00:05:30,967
+MCP no impone un algoritmo de decisión
+particular.
+
+93
+00:05:32,833 --> 00:05:35,233
+La frase "este fin de semana" necesita un
+significado concreto.
+
+94
+00:05:36,067 --> 00:05:39,467
+En nuestro ejemplo la aplicación confirma las
+fechas previstas con el
+
+95
+00:05:39,467 --> 00:05:40,667
+huésped antes de continuar.
+
+96
+00:05:41,533 --> 00:05:44,800
+El huésped confirma del viernes 18 al domingo
+20.
+
+97
+00:05:45,633 --> 00:05:49,733
+El modelo ahora puede proponer la habitación y
+ambas fechas como argumentos.
+
+98
+00:05:50,567 --> 00:05:53,467
+Estos son los valores que llenan los espacios
+que vimos antes.
+
+99
+00:05:55,333 --> 00:05:58,500
+La aplicación comprueba que la operación
+propuesta esté permitida.
+
+100
+00:05:59,333 --> 00:06:02,767
+Este ejemplo asume que el huésped autorizó la
+consulta de solo lectura.
+
+101
+00:06:03,633 --> 00:06:07,133
+Que una herramienta aparezca listada no
+significa que todo uso esté permitido.
+
+102
+00:06:08,000 --> 00:06:11,533
+El host coordina los permisos, y el servidor
+
+103
+00:06:11,533 --> 00:06:13,500
+debe aplicar sus propias reglas de acceso.
+
+104
+00:06:14,333 --> 00:06:17,500
+Estamos comprobando disponibilidad, no creando
+una reserva ni
+
+105
+00:06:17,500 --> 00:06:18,733
+modificando un registro de habitación.
+
+106
+00:06:20,633 --> 00:06:23,833
+El host entrega la solicitud aprobada a su MCP
+client.
+
+107
+00:06:24,700 --> 00:06:27,633
+El cliente envía el método llamado tools/call al
+servidor.
+
+108
+00:06:28,467 --> 00:06:32,400
+El mensaje identifica check_availability e
+incluye los tres argumentos.
+
+109
+00:06:33,233 --> 00:06:35,900
+Observa dónde empieza el protocolo
+estandarizado.
+
+110
+00:06:36,733 --> 00:06:40,500
+Es el enlace entre el MCP client y el MCP
+server.
+
+111
+00:06:41,367 --> 00:06:44,500
+La interfaz del modelo a un lado y la
+integración del hotel al otro
+
+112
+00:06:44,500 --> 00:06:46,200
+pueden usar formatos diferentes.
+
+113
+00:06:48,067 --> 00:06:51,300
+Una solicitud también tiene un identificador,
+para que la aplicación
+
+114
+00:06:51,300 --> 00:06:54,033
+asocie una respuesta con la operación que la
+produjo.
+
+115
+00:06:54,867 --> 00:06:57,300
+Mostraremos el ID de solicitud 2 para esta
+llamada.
+
+116
+00:06:58,167 --> 00:07:01,533
+Los mensajes reales llevan información
+adicional, que omitimos
+
+117
+00:07:01,533 --> 00:07:03,467
+en nuestros diagramas por claridad.
+
+118
+00:07:04,300 --> 00:07:07,267
+Lo importante es que ambos extremos acuerdan el
+significado del
+
+119
+00:07:07,267 --> 00:07:08,600
+método y sus campos.
+
+120
+00:07:10,500 --> 00:07:13,733
+El servidor recibe la solicitud y localiza la
+implementación de
+
+121
+00:07:13,733 --> 00:07:14,533
+la herramienta indicada.
+
+122
+00:07:15,400 --> 00:07:17,767
+Valida las entradas antes de usarlas.
+
+123
+00:07:18,633 --> 00:07:22,467
+Una fecha bien formada no basta si la salida es
+anterior a la llegada.
+
+124
+00:07:23,333 --> 00:07:27,400
+El servidor también verifica si el llamador
+tiene permiso para esos datos.
+
+125
+00:07:28,267 --> 00:07:31,900
+Estas validaciones pertenecen a la
+implementación real, no al modelo
+
+126
+00:07:31,900 --> 00:07:32,967
+adivinando qué es seguro.
+
+127
+00:07:34,833 --> 00:07:38,433
+La implementación ahora consulta al sistema de
+reservas usando
+
+128
+00:07:38,433 --> 00:07:39,500
+su propia integración.
+
+129
+00:07:40,367 --> 00:07:43,267
+Pregunta por la habitación 402 para las dos
+noches que empiezan el
+
+130
+00:07:43,267 --> 00:07:44,400
+viernes y el sábado.
+
+131
+00:07:45,267 --> 00:07:47,800
+El domingo es la fecha de salida, no una tercera
+noche.
+
+132
+00:07:48,667 --> 00:07:52,133
+En nuestro hotel simulado, el sistema de
+reservas revisa sus registros
+
+133
+00:07:52,133 --> 00:07:53,067
+para ambas noches.
+
+134
+00:07:53,933 --> 00:07:56,000
+Ambas están libres en el momento de esta
+comprobación.
+
+135
+00:07:57,900 --> 00:08:00,533
+Este es el primer momento del flujo en que se
+conoce la
+
+136
+00:08:00,533 --> 00:08:02,067
+disponibilidad real.
+
+137
+00:08:02,933 --> 00:08:06,533
+El modelo no la inventó y el protocolo no la
+calculó.
+
+138
+00:08:07,367 --> 00:08:09,467
+El sistema del hotel realizó la comprobación.
+
+139
+00:08:10,300 --> 00:08:14,200
+El servidor obtuvo un resultado que ahora puede
+volver a la aplicación.
+
+140
+00:08:15,033 --> 00:08:17,833
+Una reserva posterior aún podría cambiar ese
+resultado.
+
+141
+00:08:19,700 --> 00:08:23,100
+El sistema de reservas devuelve su respuesta a
+la herramienta.
+
+142
+00:08:23,967 --> 00:08:28,067
+Nuestro ejemplo informa que la habitación 402
+está disponible para esas fechas.
+
+143
+00:08:28,933 --> 00:08:32,767
+El servidor empaqueta esa información en un
+resultado de herramienta MCP.
+
+144
+00:08:33,633 --> 00:08:36,500
+Puede incluir contenido legible y datos
+estructurados.
+
+145
+00:08:37,333 --> 00:08:40,600
+Aquí usamos un campo estructurado llamado
+available con valor true,
+
+146
+00:08:40,867 --> 00:08:42,700
+junto con el número de habitación y las fechas.
+
+147
+00:08:44,567 --> 00:08:48,000
+La respuesta regresa por el mismo límite de
+protocolo, del
+
+148
+00:08:48,000 --> 00:08:49,067
+servidor al cliente.
+
+149
+00:08:49,900 --> 00:08:53,333
+Lleva el identificador de la llamada original,
+el número 2.
+
+150
+00:08:54,200 --> 00:08:56,933
+El cliente puede asociarla con la solicitud
+pendiente.
+
+151
+00:08:57,800 --> 00:09:01,800
+El resultado también indica que la herramienta
+no reportó error de ejecución.
+
+152
+00:09:02,667 --> 00:09:06,467
+Ese es un hecho distinto al valor de
+disponibilidad dentro del resultado.
+
+153
+00:09:08,367 --> 00:09:11,667
+La aplicación recibe el resultado y entrega la
+información relevante
+
+154
+00:09:11,667 --> 00:09:12,933
+al modelo.
+
+155
+00:09:13,800 --> 00:09:16,867
+La forma exacta de hacerlo depende de la
+interfaz del modelo.
+
+156
+00:09:17,700 --> 00:09:20,867
+El modelo ahora tiene algo que no tenía al
+inicio: un resultado
+
+157
+00:09:20,867 --> 00:09:23,233
+del sistema del hotel para las fechas
+solicitadas.
+
+158
+00:09:24,067 --> 00:09:27,333
+La aplicación debe revisar los datos devueltos
+antes de confiar en ellos.
+
+159
+00:09:29,267 --> 00:09:31,633
+El modelo convierte el resultado en una frase.
+
+160
+00:09:32,467 --> 00:09:35,300
+La habitación 402 está disponible del 18 al 20
+de diciembre,
+
+161
+00:09:35,300 --> 00:09:39,000
+según el sistema del hotel en el momento de la
+consulta.
+
+162
+00:09:39,867 --> 00:09:42,000
+Nota que la respuesta incluye las fechas.
+
+163
+00:09:42,833 --> 00:09:45,367
+No afirma que la habitación haya sido reservada.
+
+164
+00:09:46,233 --> 00:09:48,767
+A la herramienta solo se le pidió comprobar
+disponibilidad.
+
+165
+00:09:50,667 --> 00:09:53,600
+Compara la respuesta que podríamos haber
+generado antes de la llamada
+
+166
+00:09:53,600 --> 00:09:55,133
+con la respuesta que podemos generar ahora.
+
+167
+00:09:55,967 --> 00:09:57,567
+Ambas pueden sonar seguras.
+
+168
+00:09:58,433 --> 00:10:01,567
+Solo la segunda tiene detrás la ruta de datos
+ilustrada.
+
+169
+00:10:02,400 --> 00:10:05,500
+Incluso esa ruta no garantiza que cada registro
+del backend sea
+
+170
+00:10:05,500 --> 00:10:08,167
+correcto o que el modelo lo resuma a la
+perfección.
+
+171
+00:10:09,000 --> 00:10:12,333
+El valor es que la aplicación tiene un resultado
+concreto que usar
+
+172
+00:10:12,333 --> 00:10:13,533
+y puede conservar su fuente.
+
+173
+00:10:15,400 --> 00:10:17,600
+La misma habitación podría reservarse un minuto
+después.
+
+174
+00:10:18,467 --> 00:10:21,267
+Una consulta es una foto del momento, no un
+bloqueo de inventario.
+
+175
+00:10:22,133 --> 00:10:25,233
+Si el huésped quiere reservar, esa es una acción
+separada
+
+176
+00:10:25,233 --> 00:10:26,967
+con sus propias reglas y permisos.
+
+177
+00:10:27,800 --> 00:10:31,100
+En este episodio nuestro flujo termina en la
+respuesta, no en una reserva.
+
+178
+00:10:32,967 --> 00:10:36,033
+Repitamos la misma pregunta con tres problemas
+diferentes.
+
+179
+00:10:36,867 --> 00:10:41,100
+Son resultados alternativos, no eventos de
+nuestra llamada exitosa.
+
+180
+00:10:41,933 --> 00:10:45,133
+Primero, supone que el huésped dice "este fin de
+semana" pero nunca
+
+181
+00:10:45,133 --> 00:10:46,333
+confirma qué noches.
+
+182
+00:10:47,167 --> 00:10:50,633
+El modelo no debe elegir fechas en silencio
+cuando el sentido es incierto.
+
+183
+00:10:51,500 --> 00:10:54,533
+La aplicación puede hacer una breve pregunta de
+aclaración en lugar
+
+184
+00:10:54,533 --> 00:10:56,200
+de enviar una solicitud incompleta.
+
+185
+00:10:58,100 --> 00:11:01,200
+Supone en cambio que llega al servidor una
+solicitud con fecha de salida
+
+186
+00:11:01,200 --> 00:11:02,833
+anterior a la de entrada.
+
+187
+00:11:03,700 --> 00:11:06,400
+Los campos están presentes, pero la estancia es
+imposible.
+
+188
+00:11:07,233 --> 00:11:09,033
+El servidor rechaza la entrada.
+
+189
+00:11:09,900 --> 00:11:12,900
+Un error de ejecución puede describir qué falló
+para que la
+
+190
+00:11:12,900 --> 00:11:15,067
+aplicación pida fechas corregidas.
+
+191
+00:11:15,900 --> 00:11:18,533
+No es una afirmación sobre si la habitación está
+reservada.
+
+192
+00:11:20,433 --> 00:11:24,100
+Ahora imagina que las fechas son válidas pero no
+se puede alcanzar el backend.
+
+193
+00:11:24,933 --> 00:11:28,133
+El servidor intenta consultarlo y no recibe una
+respuesta utilizable.
+
+194
+00:11:29,000 --> 00:11:32,500
+Nuestro ejemplo reporta un error de ejecución
+explicando
+
+195
+00:11:32,500 --> 00:11:34,467
+que el sistema de reservas no está disponible.
+
+196
+00:11:35,333 --> 00:11:39,233
+Un tiempo de espera o fallo de protocolo también
+impediría un resultado útil.
+
+197
+00:11:40,067 --> 00:11:42,567
+Ninguno de estos resultados nos indica el estado
+de la habitación.
+
+198
+00:11:44,467 --> 00:11:47,567
+Hay otra posibilidad que no es un fallo en
+absoluto.
+
+199
+00:11:48,433 --> 00:11:51,567
+El sistema de reservas responde con normalidad y
+dice que la habitación
+
+200
+00:11:51,567 --> 00:11:53,400
+ya está reservada en una de las noches
+solicitadas.
+
+201
+00:11:54,267 --> 00:11:57,767
+La herramienta devuelve available: false, sin
+error de ejecución.
+
+202
+00:11:58,633 --> 00:12:01,667
+Es una comprobación exitosa con una respuesta de
+negocio negativa.
+
+203
+00:12:02,500 --> 00:12:06,200
+La aplicación puede decirle al huésped que no
+está disponible esas fechas.
+
+204
+00:12:08,100 --> 00:12:10,000
+Pon ambos resultados lado a lado.
+
+205
+00:12:10,867 --> 00:12:13,867
+A la izquierda, la consulta se completó y la
+respuesta es no.
+
+206
+00:12:14,700 --> 00:12:17,633
+A la derecha, la consulta falló y el estado es
+desconocido.
+
+207
+00:12:18,467 --> 00:12:21,333
+La bandera de error describe la ejecución de la
+herramienta.
+
+208
+00:12:22,167 --> 00:12:24,867
+El campo de disponibilidad describe la
+habitación del hotel.
+
+209
+00:12:25,700 --> 00:12:27,367
+Responden preguntas diferentes.
+
+210
+00:12:28,233 --> 00:12:32,233
+Nunca conviertas un estado desconocido en un
+resultado de habitación ocupada.
+
+211
+00:12:34,133 --> 00:12:37,467
+Una respuesta útil ante un fallo es simple: no
+pude verificar
+
+212
+00:12:37,467 --> 00:12:40,467
+la habitación 402 porque el sistema de reservas
+no respondió.
+
+213
+00:12:41,333 --> 00:12:42,667
+Por favor, inténtalo más tarde.
+
+214
+00:12:43,500 --> 00:12:46,833
+Esa respuesta satisface menos que un resultado
+confirmado, pero es
+
+215
+00:12:46,833 --> 00:12:48,200
+más precisa que adivinar.
+
+216
+00:12:49,033 --> 00:12:52,233
+La aplicación puede ofrecer reintentar cuando
+convenga, sin
+
+217
+00:12:52,233 --> 00:12:54,133
+fingir que el intento fallido tuvo éxito.
+
+218
+00:12:56,033 --> 00:12:57,767
+Volvamos a nuestra pregunta inicial.
+
+219
+00:12:58,633 --> 00:13:02,433
+¿Cómo sabe una aplicación de IA si la habitación
+402 está disponible?
+
+220
+00:13:03,267 --> 00:13:06,533
+Aprende qué herramienta puede responder, la
+solicita con las
+
+221
+00:13:06,533 --> 00:13:08,967
+entradas correctas y recibe el resultado.
+
+222
+00:13:09,800 --> 00:13:12,633
+El modelo ayuda a elegir la acción y explicar la
+respuesta.
+
+223
+00:13:13,500 --> 00:13:16,500
+El sistema del hotel proporciona la
+disponibilidad real.
+
+224
+00:13:18,367 --> 00:13:20,633
+Este patrón es útil más allá de los hoteles.
+
+225
+00:13:21,500 --> 00:13:23,767
+Una herramienta de calendario puede consultar
+una cita.
+
+226
+00:13:24,600 --> 00:13:26,833
+Una herramienta de base de datos puede recuperar
+un registro.
+
+227
+00:13:27,667 --> 00:13:29,533
+Una herramienta de código puede inspeccionar un
+archivo.
+
+228
+00:13:30,400 --> 00:13:34,233
+Cada una necesita su propia capacidad de
+servidor, integración y permisos.
+
+229
+00:13:35,067 --> 00:13:38,367
+Pero la aplicación puede usar el mismo patrón de
+comunicación MCP
+
+230
+00:13:38,367 --> 00:13:41,167
+en lugar de inventar un protocolo nuevo para
+cada una.
+
+231
+00:13:43,067 --> 00:13:44,433
+Recuerda el límite.
+
+232
+00:13:45,267 --> 00:13:47,000
+El modelo propone una acción.
+
+233
+00:13:47,867 --> 00:13:49,700
+La aplicación la coordina.
+
+234
+00:13:50,567 --> 00:13:52,967
+MCP estandariza el intercambio.
+
+235
+00:13:53,800 --> 00:13:56,133
+El sistema externo proporciona los hechos.
+
+236
+00:13:56,967 --> 00:14:00,333
+Así es como una aplicación de IA pasa de una
+respuesta plausible a
+
+237
+00:14:00,333 --> 00:14:02,167
+una respuesta fundamentada en un resultado de
+herramienta.
+
+238
+00:14:12,633 --> 00:14:13,733
+Gracias por ver el video.
+
+239
+00:14:14,567 --> 00:14:18,133
+Si esto te ayudó a entender el flujo, dale me
+gusta, suscríbete y
+
+240
+00:14:18,133 --> 00:14:19,233
+compártelo con tu equipo.
+
+241
+00:14:20,067 --> 00:14:21,733
+Nos vemos en el próximo QuickFlow.

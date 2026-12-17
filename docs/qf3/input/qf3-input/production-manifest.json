@@ -1,0 +1,44 @@
+{
+  "schemaVersion": "1.0",
+  "productionId": "qf3",
+  "topic": "How MCP Lets AI Use Real Tools",
+  "title": "How MCP Lets AI Use Real Tools",
+  "contentPillar": "AI & Agent Architectures",
+  "language": "en",
+  "estimatedDurationSeconds": 867.0,
+  "spokenWordCount": 2145,
+  "chapters": [
+    "chapters/CH00.json",
+    "chapters/CH01.json",
+    "chapters/CH02.json",
+    "chapters/CH03.json",
+    "chapters/CH04.json",
+    "chapters/CH05.json",
+    "chapters/CH06.json",
+    "chapters/CH07.json"
+  ],
+  "implementationPromptApplicability": "NOT APPLICABLE",
+  "assets": [
+    {
+      "path": "assets/THUMBNAIL_SPEC.md",
+      "purpose": "CEO thumbnail generation prompt",
+      "status": "READY"
+    }
+  ],
+  "missingAssets": [],
+  "sourceReferences": [
+    "https://modelcontextprotocol.io/specification/2026-07-28",
+    "https://modelcontextprotocol.io/specification/2026-07-28/architecture",
+    "https://modelcontextprotocol.io/specification/2026-07-28/server/tools",
+    "https://modelcontextprotocol.io/specification/2026-07-28/basic",
+    "https://modelcontextprotocol.io/specification/2026-07-28/changelog"
+  ],
+  "editorialQaStatus": "PASS",
+  "outstandingTechnicalRequirements": [
+    "Generate TTS and measure timeline",
+    "Implement Remotion scenes and owner visual review",
+    "CEO generates thumbnail separately"
+  ],
+  "packageStatus": "READY",
+  "rulesVersion": "1.0"
+}

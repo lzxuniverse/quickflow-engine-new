@@ -1,0 +1,6 @@
+QuickFlow Block Black, 2026.
+Renamed derivative of Orbitron under the SIL Open Font License 1.1.
+Original polygonal A-Z/a-z and digit replacements by QuickFlow contributors.
+Extended glyphs and punctuation retain upstream Orbitron outlines.
+See orbitron-OFL.txt for upstream copyright and full license.
+Rebuild: python scripts/build-block-font.py (fonttools required).

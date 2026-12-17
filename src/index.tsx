@@ -5,11 +5,14 @@ import {QuickFlowIntro,quickFlowIntroSpec} from './style2/QuickFlowIntro';
 import {OutroThanksComposition} from './style2/SceneLayouts';
 import {Qf2} from './qf2/Qf2';
 import {qf2Spec} from './qf2/model';
+import {Qf3} from './qf3/Qf3';
+import {qf3Spec} from './qf3/model';
 
 const Root = () => <>
   <Folder name="Engine-labs"><Composition id="QuickFlowDefaults" width={1920} height={1080} fps={30} durationInFrames={180} component={DefaultsExample}/><Composition id="Style2MotionLab" width={1920} height={1080} fps={30} durationInFrames={360} component={Style2MotionLab} defaultProps={{glow:false,outlines:false,grayscale:false,reject:true}}/></Folder>
   <Composition {...quickFlowIntroSpec} component={QuickFlowIntro}/>
   <Composition id="OutroThanks" width={1920} height={1080} fps={30} durationInFrames={317} component={OutroThanksComposition}/>
   <Composition {...qf2Spec} id="qf2" component={Qf2}/>
+  <Composition {...qf3Spec} id="qf3" component={Qf3}/>
 </>;
 registerRoot(Root);

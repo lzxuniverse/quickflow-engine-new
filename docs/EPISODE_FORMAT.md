@@ -143,3 +143,8 @@ Full standalone English prompt to complete:
 > Implement [desired outcome] using [the mechanism explained in the episode]. Before editing, inspect the relevant [workflow] and the codebase's existing conventions, dependencies and tests. Adapt the solution to that codebase. Limit changes to [scope]; preserve [relevant behavior] and respect [specific constraints]. The implementation must [concrete acceptance criterion describing observable behavior]. Verify it with [relevant test or verification procedure, including the important failure case]. Report the changes, verification performed and any blocker.
 
 Replace the bracketed fields with complete episode-specific instructions. The final prompt must stand on its own and match the implementation goal and mechanism taught on screen.
+
+
+## Opening story pacing — owner update, 17 December 2026
+
+For new or explicitly revised official openings, provide at least 30 seconds of substantive, measured story: establish a concrete problem and stakes, show the missing capability or solution direction, then pose the mechanism question that the episode will answer. Do not compress the hook into a few fast generic diagram cuts or extend it with empty holds. Maintain the episode's technical meaning and distinguish illustrative story data from verified real-world results. qf3's revised hook follows confident-but-unverified answer → authorized real tool access → MCP discovery/call/result, measured at 51.233s. Older unrevised episodes are not automatically rebuilt.

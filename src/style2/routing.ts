@@ -6,17 +6,24 @@ export type PortEndpoint={node:PortOwner;port:string};
 export const portPoint=(node:PortOwner,id:string):Point=>{
   const port=node.ports.find(p=>p.id===id);
   if(!port) throw new Error(`Unknown connection port: ${id}`);
-  return {x:node.x+port.x,y:node.y+port.y};
+  return {x:Math.round((node.x+port.x)*1000)/1000,y:Math.round((node.y+port.y)*1000)/1000};
 };
 /** Manual waypoints only: no auto-layout, shared endpoint ownership. */
-export const attachedRoute=(from:PortEndpoint,to:PortEndpoint,via:readonly Point[]=[]):readonly Point[]=>{
+export const attachedRoute=(from:PortEndpoint,to:PortEndpoint,via:readonly Point[]=[],options:{geometry?:'orthogonal'|'projected'}={}):readonly Point[]=>{
   const source=from.node.ports.find(p=>p.id===from.port),target=to.node.ports.find(p=>p.id===to.port);
   if(source?.direction!=='out' || target?.direction!=='in') throw new Error('Routes must connect an output to an input');
   const points=[portPoint(from.node,from.port),...via,portPoint(to.node,to.port)];
   for(let i=1;i<points.length;i++) {
-    if(points[i-1].x!==points[i].x && points[i-1].y!==points[i].y) throw new Error('Add an orthogonal waypoint for each turn');
+    if(!Number.isFinite(points[i].x)||!Number.isFinite(points[i].y)||!Number.isFinite(points[i-1].x)||!Number.isFinite(points[i-1].y)) throw new Error('Route points must be finite');
+    if(options.geometry!=='projected'&&points[i-1].x!==points[i].x && points[i-1].y!==points[i].y) throw new Error('Add an orthogonal waypoint for each turn');
   }
   return points;
+};
+/** A single orthogonal lane between actual ports; no independent endpoint coordinates. */
+export const attachedElbowRoute=(from:PortEndpoint,to:PortEndpoint):readonly Point[]=>{
+ const a=portPoint(from.node,from.port),b=portPoint(to.node,to.port);
+ const via=a.x===b.x||a.y===b.y?[]:[{x:(a.x+b.x)/2,y:a.y},{x:(a.x+b.x)/2,y:b.y}];
+ return attachedRoute(from,to,via);
 };
 export type EdgeLabelSpec={text:string;segment?:number;position?:number;side?:'above'|'below';offset?:number};
 export const edgeLabelPoint=(points:readonly Point[],label:EdgeLabelSpec):Point=>{

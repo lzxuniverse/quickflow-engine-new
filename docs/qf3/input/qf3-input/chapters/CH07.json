@@ -1,0 +1,37 @@
+{
+  "chapterId": "CH07",
+  "title": "End Screen",
+  "kind": "END_SCREEN",
+  "scenes": [
+    {
+      "sceneId": "CH07.S01",
+      "purpose": "Silent 9-second YouTube end screen",
+      "narrationText": "",
+      "ttsText": "",
+      "onScreenText": [],
+      "visualAnchors": [],
+      "visualMode": "END_SCREEN",
+      "preferredComponents": [],
+      "actors": [],
+      "layout": "Dark navy canvas; reserve two video slots and subscribe area for YouTube overlays.",
+      "initialState": "Clean end screen, no narration.",
+      "motionCues": [
+        {
+          "triggerPhrase": null,
+          "occurrence": 1,
+          "action": "hold",
+          "source": null,
+          "target": null,
+          "details": "Hold layout for exactly 9 seconds."
+        }
+      ],
+      "camera": "Static",
+      "transition": "Cut from epilogue; end after nine seconds.",
+      "assetPaths": [],
+      "claimIds": [],
+      "acceptanceCriteria": [
+        "Silent nine-second end screen with clear overlay space."
+      ]
+    }
+  ]
+}

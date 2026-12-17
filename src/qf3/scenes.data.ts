@@ -1,0 +1,598 @@
+import {palette as C, type Outcome} from '../style2/tokens';
+
+export type ActorId = 'user' | 'host' | 'model' | 'client' | 'server' | 'booking';
+
+export type EvidenceCardSpec = {
+  title: string;
+  lines: readonly string[];
+  accent?: string;
+  outcome?: Outcome;
+  highlightOnCue?: number;
+};
+
+export type SceneVisualSpec = {
+  sceneId: string;
+  heading: string;
+  subtitle: string;
+  kind: 'opening' | 'architecture' | 'evidence' | 'results';
+  heroActor?: ActorId;
+  activeActors: readonly ActorId[];
+  dashedUnknownLink?: boolean;
+  showMcpLabel?: boolean;
+  showBackendLink?: boolean;
+  blockedBackend?: boolean;
+  blockedValidation?: boolean;
+  permissionGate?: 'pending' | 'approved' | 'none';
+  packet?: {
+    id: string;
+    label: string;
+    route: 'userToHost' | 'hostToUser' | 'modelToClient' | 'clientToModel' | 'clientToServer' | 'serverToClient' | 'serverToBooking' | 'bookingToServer';
+    outcome?: Outcome;
+    cueIndex?: number;
+  };
+  secondaryPacket?: {
+    id: string;
+    label: string;
+    route: 'serverToClient' | 'clientToModel' | 'bookingToServer' | 'hostToUser';
+    outcome?: Outcome;
+    cueIndex: number;
+  };
+  bookingStatus?: string;
+  bookingOutcome?: Outcome;
+  backendLabel?: string;
+  cards: readonly EvidenceCardSpec[];
+};
+
+export const QF3_SCENES: Record<string, SceneVisualSpec> = {
+  'CH00.S01': {
+    sceneId:'CH00.S01',heading:'CONFIDENT ANSWER. NO LIVE CHECK.',subtitle:'Illustrative story: a fluent yes can disagree with real hotel records',kind:'opening',heroActor:'model',
+    activeActors:['user','model','booking'],dashedUnknownLink:true,showMcpLabel:false,showBackendLink:false,
+    packet:{id:'Q1',label:'Room 402?',route:'userToHost',cueIndex:0},bookingStatus:'Booked five minutes ago · Example',
+    cards:[{title:'The Risk',lines:['The assistant says yes','But did it check the hotel?']},{title:'The Missing Evidence',lines:['A recent booking changes the answer','A fluent sentence is not a live record'],highlightOnCue:2}],
+  },
+  'CH00.S02': {
+    sceneId:'CH00.S02',heading:'A REAL TOOL. NOT A BETTER GUESS.',subtitle:'Model proposes · Application authorizes · Backend supplies the facts',kind:'opening',heroActor:'host',
+    activeActors:['model','host','client','server','booking'],showMcpLabel:true,showBackendLink:true,
+    permissionGate:'pending',
+    cards:[{title:'Model + Application',lines:['Choose a tool for the question','Authorize the check before execution'],highlightOnCue:2},{title:'Real Tool + Backend',lines:['Use an existing authorized integration','Read hotel records, not model memory'],highlightOnCue:3}],
+  },
+  'CH00.S03': {
+    sceneId:'CH00.S03',heading:'HOW DOES A REAL RESULT REACH AI?',subtitle:'MCP standardizes discovery, tool calls and returned results',kind:'opening',heroActor:'server',
+    activeActors:['client','server','booking'],showMcpLabel:true,showBackendLink:true,
+    packet:{id:'CALL',label:'Tool call',route:'clientToServer',cueIndex:1},
+    secondaryPacket:{id:'RES',label:'Tool result',route:'serverToClient',outcome:'verified',cueIndex:2},
+    cards:[{title:'The Promise',lines:['Discover → Call → Result','Follow one room and one request']},{title:'What MCP Does Not Do',lines:['It does not grant private database access','The backend still performs the real check'],highlightOnCue:3}],
+  },
+  'CH01.S01': {
+    sceneId: 'CH01.S01',
+    heading: 'MODEL CONTEXT PROTOCOL',
+    subtitle: 'Standard way for an AI application to use external tools',
+    kind: 'architecture',
+    heroActor: 'server',
+    activeActors: ['host', 'client', 'server', 'booking'],
+    showMcpLabel: true,
+    showBackendLink: true,
+    packet: {id: 'MCP', label: 'Protocol Bridge', route: 'clientToServer', outcome: 'pending', cueIndex: 0},
+    cards: [
+      {title: 'MCP Role', lines: ['Standardizes tool discovery & calls', 'Lives between MCP Client and MCP Server'], accent: C.cyan},
+      {title: 'Data Source', lines: ['Hotel Booking System holds real records', 'MCP connects — it does not invent facts'], accent: C.violet},
+    ],
+  },
+  'CH01.S02': {
+    sceneId: 'CH01.S02',
+    heading: 'LANGUAGE IS NOT LIVE DATA',
+    subtitle: 'Model weights are static; live room calendars change constantly',
+    kind: 'evidence',
+    heroActor: 'model',
+    activeActors: ['model', 'booking'],
+    dashedUnknownLink: true,
+    showMcpLabel: false,
+    showBackendLink: false,
+    bookingStatus: 'Live updates',
+    cards: [
+      {title: 'AI Model Weights', lines: ['Trained on past text', 'Cannot see a booking made 5 minutes ago'], accent: C.violet},
+      {title: 'Booking System', lines: ['New reservation arrives in real time', 'Model status remains: Unknown'], accent: C.amber, highlightOnCue: 1},
+    ],
+  },
+  'CH01.S03': {
+    sceneId: 'CH01.S03',
+    heading: 'AI APPLICATION / HOST',
+    subtitle: 'The host coordinates the user chat, the AI model, and permissions',
+    kind: 'architecture',
+    heroActor: 'host',
+    activeActors: ['user', 'host', 'model', 'client'],
+    showMcpLabel: false,
+    showBackendLink: false,
+    packet: {id: 'Q1', label: 'User Prompt', route: 'userToHost', outcome: 'pending', cueIndex: 0},
+    cards: [
+      {title: 'AI Application (Host)', lines: ['Owns conversation & permission gates', 'Coordinates model and MCP client'], accent: C.cyan},
+      {title: 'AI Model', lines: ['Logically coordinated component', 'Proposes actions; does not open sockets'], accent: C.violet, highlightOnCue: 1},
+    ],
+  },
+  'CH01.S04': {
+    sceneId: 'CH01.S04',
+    heading: 'CLIENT / SERVER / BOOKING SYSTEM',
+    subtitle: 'MCP labels only the link between MCP Client and MCP Server',
+    kind: 'architecture',
+    heroActor: 'server',
+    activeActors: ['client', 'server', 'booking'],
+    showMcpLabel: true,
+    showBackendLink: true,
+    packet: {id: 'MCP', label: 'MCP Link', route: 'clientToServer', outcome: 'pending', cueIndex: 0},
+    cards: [
+      {title: 'MCP Client & Server', lines: ['Client lives inside the Host', 'Server exposes specific hotel tools'], accent: C.cyan},
+      {title: 'Separate Backend Link', lines: ['Server talks to Booking System', 'Backend API is separate from MCP'], accent: C.violet, highlightOnCue: 2},
+    ],
+  },
+  'CH01.S05': {
+    sceneId: 'CH01.S05',
+    heading: 'ILLUSTRATIVE WORKFLOW',
+    subtitle: 'Simulated read-only check · Room 402 · Dec 18–20, 2026',
+    kind: 'architecture',
+    heroActor: 'host',
+    activeActors: ['user', 'host', 'model', 'client', 'server', 'booking'],
+    showMcpLabel: true,
+    showBackendLink: true,
+    permissionGate: 'approved',
+    bookingStatus: 'Dec 18–20',
+    cards: [
+      {title: 'Scope: Read-Only Check', lines: ['Authorized availability lookup only', 'No booking or payment side effects'], accent: C.cyan},
+      {title: 'Example Dates', lines: ['Room 402 · Check-in: 2026-12-18', 'Check-out: 2026-12-20 (Simulated)'], accent: C.amber, highlightOnCue: 1},
+    ],
+  },
+  'CH02.S01': {
+    sceneId: 'CH02.S01',
+    heading: 'DISCOVER CAPABILITIES',
+    subtitle: 'Like reading a menu before ordering — operations, not room data',
+    kind: 'evidence',
+    heroActor: 'client',
+    activeActors: ['client', 'server'],
+    showMcpLabel: true,
+    showBackendLink: false,
+    packet: {id: 'LIST', label: 'Discover Tools', route: 'clientToServer', outcome: 'pending', cueIndex: 0},
+    cards: [
+      {title: 'Capability Menu', lines: ['Client asks what operations exist', 'Reveals tool definitions, not room state'], accent: C.cyan},
+      {title: 'Focus Tool', lines: ['Server may offer multiple tools', 'We follow one: check_availability'], accent: C.violet, highlightOnCue: 3},
+    ],
+  },
+  'CH02.S02': {
+    sceneId: 'CH02.S02',
+    heading: 'TOOLS/LIST',
+    subtitle: 'Actual MCP method name sent from Client to Server',
+    kind: 'evidence',
+    heroActor: 'server',
+    activeActors: ['client', 'server'],
+    showMcpLabel: true,
+    showBackendLink: false,
+    packet: {id: '1', label: 'tools/list', route: 'clientToServer', outcome: 'pending', cueIndex: 0},
+    secondaryPacket: {id: '1', label: 'Tool List', route: 'serverToClient', outcome: 'verified', cueIndex: 2},
+    cards: [
+      {title: 'Request · tools/list', lines: ['Method: tools/list over MCP', 'Server replies with available tools'], accent: C.cyan},
+      {title: 'Optional Client Cache', lines: ['Client may reuse a valid cached list', 'Discovery need not repeat every turn'], accent: C.violet, highlightOnCue: 3},
+    ],
+  },
+  'CH02.S03': {
+    sceneId: 'CH02.S03',
+    heading: 'CHECK_AVAILABILITY',
+    subtitle: 'Tool definition travels through Client and Host to the AI Model',
+    kind: 'evidence',
+    heroActor: 'model',
+    activeActors: ['server', 'client', 'host', 'model'],
+    showMcpLabel: true,
+    showBackendLink: false,
+    packet: {id: 'DEF', label: 'Tool Definition', route: 'serverToClient', outcome: 'pending', cueIndex: 0},
+    secondaryPacket: {id: 'DEF', label: 'check_availability', route: 'clientToModel', outcome: 'pending', cueIndex: 2},
+    bookingStatus: 'Not queried',
+    cards: [
+      {title: 'Tool Definition', lines: ['name: check_availability', 'description: Check room status for dates'], accent: C.cyan},
+      {title: 'Room Status Still Unknown', lines: ['Model now knows the tool exists', 'No hotel query has happened yet'], accent: C.amber, highlightOnCue: 4},
+    ],
+  },
+  'CH02.S04': {
+    sceneId: 'CH02.S04',
+    heading: 'INPUTSCHEMA',
+    subtitle: 'Structured contract telling the model which fields are required',
+    kind: 'evidence',
+    heroActor: 'model',
+    activeActors: ['server', 'client', 'model'],
+    showMcpLabel: true,
+    showBackendLink: false,
+    cards: [
+      {title: 'inputSchema (JSON Schema)', lines: ['room_number: string (required)', 'check_in: string · check_out: string'], accent: C.cyan},
+      {title: 'Why Schema Matters', lines: ['Prevents vague free-text arguments', 'Defines exact types before calling'], accent: C.violet, highlightOnCue: 2},
+    ],
+  },
+  'CH02.S05': {
+    sceneId: 'CH02.S05',
+    heading: 'REQUIRED INPUTS',
+    subtitle: 'Friday & Saturday nights map to check_in and check_out strings',
+    kind: 'evidence',
+    heroActor: 'model',
+    activeActors: ['model', 'booking'],
+    showMcpLabel: false,
+    showBackendLink: false,
+    bookingStatus: 'Fri + Sat',
+    cards: [
+      {title: 'Calendar Semantics', lines: ['Fri Dec 18 + Sat Dec 19 occupied nights', 'Sun Dec 20 = check_out date'], accent: C.amber},
+      {title: 'Empty Schema Slots', lines: ['room_number: [ ] · check_in: [ ]', 'check_out: [ ] · Still no result'], accent: C.cyan, highlightOnCue: 2},
+    ],
+  },
+  'CH02.S06': {
+    sceneId: 'CH02.S06',
+    heading: 'DEFINITION ≠ RESULT',
+    subtitle: 'Knowing how to call a tool does not give you the hotel’s answer',
+    kind: 'evidence',
+    heroActor: 'client',
+    activeActors: ['model', 'client', 'server', 'booking'],
+    showMcpLabel: true,
+    showBackendLink: false,
+    bookingStatus: 'Unknown',
+    cards: [
+      {title: 'What Discovery Gives', lines: ['Tool name + description + inputSchema', 'Read-only capability contract'], accent: C.cyan},
+      {title: 'What Discovery Does NOT Give', lines: ['No live availability for Room 402', 'Booking System untouched'], accent: C.amber, highlightOnCue: 1},
+    ],
+  },
+  'CH03.S01': {
+    sceneId: 'CH03.S01',
+    heading: 'MODEL CHOOSES',
+    subtitle: 'Guest question + tool definition converge at the AI Model',
+    kind: 'architecture',
+    heroActor: 'model',
+    activeActors: ['user', 'host', 'model'],
+    showMcpLabel: false,
+    showBackendLink: false,
+    packet: {id: 'Q1', label: 'Question + Schema', route: 'userToHost', outcome: 'pending', cueIndex: 0},
+    cards: [
+      {title: 'Model Decision', lines: ['Matches guest question to check_availability', 'Proposes a structured tool call'], accent: C.violet},
+      {title: 'Boundary Kept', lines: ['Model outputs a proposal only', 'Host still controls execution'], accent: C.cyan, highlightOnCue: 3},
+    ],
+  },
+  'CH03.S02': {
+    sceneId: 'CH03.S02',
+    heading: 'CONFIRM THE DATES',
+    subtitle: 'Ambiguous "this weekend" resolved to explicit ISO dates',
+    kind: 'architecture',
+    heroActor: 'host',
+    activeActors: ['host', 'user', 'model'],
+    showMcpLabel: false,
+    showBackendLink: false,
+    packet: {id: 'DATES', label: 'Dec 18 → Dec 20', route: 'hostToUser', outcome: 'verified', cueIndex: 0},
+    cards: [
+      {title: 'Clarified Arguments', lines: ['room_number: "402"', 'check_in: "2026-12-18" · check_out: "2026-12-20"'], accent: C.cyan},
+      {title: 'Explicit Over Guessed', lines: ['Host confirms exact dates with guest', 'Schema slots now completely filled'], accent: C.green, highlightOnCue: 2},
+    ],
+  },
+  'CH03.S03': {
+    sceneId: 'CH03.S03',
+    heading: 'AUTHORIZED READ ONLY',
+    subtitle: 'Host permission gate approves the read-only check before dispatch',
+    kind: 'architecture',
+    heroActor: 'host',
+    activeActors: ['model', 'host', 'client'],
+    showMcpLabel: false,
+    showBackendLink: false,
+    permissionGate: 'approved',
+    packet: {id: 'REQ', label: 'Proposed Call', route: 'modelToClient', outcome: 'verified', cueIndex: 0},
+    cards: [
+      {title: 'Host Permission Gate', lines: ['Checks policy & user consent', 'Allows read-only availability query'], accent: C.green},
+      {title: 'No Write Action', lines: ['Cannot create or alter a reservation', 'Host remains the security boundary'], accent: C.amber, highlightOnCue: 2},
+    ],
+  },
+  'CH03.S04': {
+    sceneId: 'CH03.S04',
+    heading: 'TOOLS/CALL',
+    subtitle: 'MCP Client sends the structured invocation across the MCP link',
+    kind: 'architecture',
+    heroActor: 'client',
+    activeActors: ['host', 'client', 'server'],
+    showMcpLabel: true,
+    showBackendLink: false,
+    packet: {id: '2', label: 'tools/call', route: 'clientToServer', outcome: 'pending', cueIndex: 0},
+    cards: [
+      {title: 'Payload Excerpt (MCP)', lines: ['method: "tools/call"', 'name: "check_availability"'], accent: C.cyan},
+      {title: 'Arguments Sent', lines: ['room_number: "402"', 'check_in: "2026-12-18", check_out: "2026-12-20"'], accent: C.violet, highlightOnCue: 2},
+    ],
+  },
+  'CH03.S05': {
+    sceneId: 'CH03.S05',
+    heading: 'REQUEST ID: 2',
+    subtitle: 'JSON-RPC correlation ID links this request to its future reply',
+    kind: 'evidence',
+    heroActor: 'client',
+    activeActors: ['client', 'server'],
+    showMcpLabel: true,
+    showBackendLink: false,
+    packet: {id: '2', label: 'id: 2 · tools/call', route: 'clientToServer', outcome: 'pending', cueIndex: 0},
+    cards: [
+      {title: 'Payload Excerpt', lines: ['id: 2 · method: "tools/call"', 'Correlates response to pending call'], accent: C.cyan},
+      {title: 'Not Full Wire Dump', lines: ['Focuses on key protocol fields', 'Client tracks pending ID 2'], accent: C.amber, highlightOnCue: 2},
+    ],
+  },
+  'CH03.S06': {
+    sceneId: 'CH03.S06',
+    heading: 'VALIDATE INPUTS',
+    subtitle: 'MCP Server verifies schema, date ordering, and access before querying',
+    kind: 'architecture',
+    heroActor: 'server',
+    activeActors: ['server'],
+    showMcpLabel: true,
+    showBackendLink: true,
+    cards: [
+      {title: 'Server Validation Gate', lines: ['Room 402 exists · Check-in < Check-out', 'Read-only access scope verified'], accent: C.amber},
+      {title: 'Pass to Backend', lines: ['Valid request proceeds to hotel lookup', 'Malformed inputs would stop here'], accent: C.green, highlightOnCue: 2},
+    ],
+  },
+  'CH03.S07': {
+    sceneId: 'CH03.S07',
+    heading: 'QUERY BOOKING RECORDS',
+    subtitle: 'Server queries the hotel Booking System over its separate backend link',
+    kind: 'architecture',
+    heroActor: 'booking',
+    activeActors: ['server', 'booking'],
+    showMcpLabel: true,
+    showBackendLink: true,
+    bookingStatus: 'Fri Free · Sat Free',
+    packet: {id: 'SQL', label: 'Query Room 402', route: 'serverToBooking', outcome: 'pending', cueIndex: 0},
+    cards: [
+      {title: 'Separate Backend Link', lines: ['MCP Server → Hotel Booking System', 'Standard hotel API / DB query (not MCP)'], accent: C.violet},
+      {title: 'Room 402 Calendar', lines: ['Fri Dec 18: Free · Sat Dec 19: Free', 'Sun Dec 20: Check-out'], accent: C.green, highlightOnCue: 2},
+    ],
+  },
+  'CH03.S08': {
+    sceneId: 'CH03.S08',
+    heading: 'SOURCE OF TRUTH',
+    subtitle: 'Availability originates in the Booking System — no reservation is created',
+    kind: 'architecture',
+    heroActor: 'booking',
+    activeActors: ['booking', 'server'],
+    showMcpLabel: true,
+    showBackendLink: true,
+    bookingStatus: 'available: true',
+    bookingOutcome: 'verified',
+    packet: {id: 'OK', label: 'available: true', route: 'bookingToServer', outcome: 'verified', cueIndex: 0},
+    cards: [
+      {title: 'Live Record Returned', lines: ['Booking System reports: available = true', 'Originates from real hotel records'], accent: C.green},
+      {title: 'Read-Only Guarantee', lines: ['Zero writes to hotel database', 'Room 402 is NOT reserved'], accent: C.amber, highlightOnCue: 2},
+    ],
+  },
+  'CH04.S01': {
+    sceneId: 'CH04.S01',
+    heading: 'AVAILABLE: TRUE',
+    subtitle: 'MCP Server packages the backend answer into a structured tool result',
+    kind: 'evidence',
+    heroActor: 'server',
+    activeActors: ['booking', 'server'],
+    showMcpLabel: true,
+    showBackendLink: true,
+    bookingStatus: 'available: true',
+    bookingOutcome: 'verified',
+    packet: {id: 'RES', label: 'available: true', route: 'bookingToServer', outcome: 'verified', cueIndex: 0},
+    cards: [
+      {title: 'Structured Tool Result', lines: ['room_number: "402" · available: true', 'dates: 2026-12-18 → 2026-12-20'], accent: C.green},
+      {title: 'Provenance Retained', lines: ['Source: Hotel Booking System', 'Checked at query timestamp'], accent: C.violet, highlightOnCue: 2},
+    ],
+  },
+  'CH04.S02': {
+    sceneId: 'CH04.S02',
+    heading: 'RESULT ID: 2',
+    subtitle: 'Violet response returns on MCP, matching pending Request ID 2',
+    kind: 'architecture',
+    heroActor: 'client',
+    activeActors: ['server', 'client'],
+    showMcpLabel: true,
+    showBackendLink: false,
+    packet: {id: '2', label: 'id: 2 · isError: false', route: 'serverToClient', outcome: 'verified', cueIndex: 0},
+    cards: [
+      {title: 'Matched Response (MCP)', lines: ['id: 2 matches pending tools/call', 'available: true · room_number: "402"'], accent: C.violet},
+      {title: 'Execution Status', lines: ['isError: false (tool succeeded)', 'Separate from domain availability value'], accent: C.green, highlightOnCue: 2},
+    ],
+  },
+  'CH04.S03': {
+    sceneId: 'CH04.S03',
+    heading: 'GROUNDED CONTEXT',
+    subtitle: 'Host validates the tool result and places it into the AI Model context',
+    kind: 'architecture',
+    heroActor: 'model',
+    activeActors: ['client', 'host', 'model'],
+    showMcpLabel: false,
+    showBackendLink: false,
+    packet: {id: '2', label: 'Tool Result', route: 'clientToModel', outcome: 'verified', cueIndex: 0},
+    cards: [
+      {title: 'Original Question', lines: ['Guest asked about Room 402', 'Dec 18–20, 2026'], accent: C.cyan},
+      {title: 'Grounded Tool Evidence', lines: ['available: true (from Booking System)', 'Model now drafts answer from evidence'], accent: C.green, highlightOnCue: 1},
+    ],
+  },
+  'CH04.S04': {
+    sceneId: 'CH04.S04',
+    heading: 'ANSWER WITH EVIDENCE',
+    subtitle: 'Final chat reply cites dates and source — and notes room is not reserved',
+    kind: 'results',
+    heroActor: 'user',
+    activeActors: ['model', 'host', 'user'],
+    showMcpLabel: false,
+    showBackendLink: false,
+    packet: {id: 'ANS', label: 'Grounded Reply', route: 'hostToUser', outcome: 'verified', cueIndex: 0},
+    cards: [
+      {title: 'AI Chat Reply', lines: ['"Room 402 is available Dec 18–20, 2026"', 'Sourced from the hotel booking check'], accent: C.green},
+      {title: 'Status: Not Reserved', lines: ['Read-only check completed', 'Booking requires a separate action'], accent: C.amber, highlightOnCue: 2},
+    ],
+  },
+  'CH04.S05': {
+    sceneId: 'CH04.S05',
+    heading: 'EVIDENCE, NOT CERTAINTY',
+    subtitle: 'Grounded answers beat guesses, yet remain snapshots at check time',
+    kind: 'evidence',
+    heroActor: 'host',
+    activeActors: ['booking', 'host', 'model'],
+    showMcpLabel: true,
+    showBackendLink: true,
+    cards: [
+      {title: 'Unsupported Guess', lines: ['No tool call · No provenance', 'Fluent text without hotel data'], accent: C.red},
+      {title: 'Sourced Snapshot', lines: ['Backed by live check at timestamp T', 'Evidence — not an eternal guarantee'], accent: C.green, highlightOnCue: 1},
+    ],
+  },
+  'CH04.S06': {
+    sceneId: 'CH04.S06',
+    heading: 'CHECK ≠ RESERVATION',
+    subtitle: 'Another guest can book Room 402 moments after an availability check',
+    kind: 'evidence',
+    heroActor: 'booking',
+    activeActors: ['booking', 'user'],
+    showMcpLabel: false,
+    showBackendLink: true,
+    bookingStatus: 'Can change',
+    cards: [
+      {title: 'Time Advances', lines: ['Check at T0: Room 402 free', 'At T1: Another guest may reserve it'], accent: C.amber},
+      {title: 'No Lock Held', lines: ['Read-only lookup holds no inventory', 'Checking availability ≠ booking'], accent: C.violet, highlightOnCue: 1},
+    ],
+  },
+  'CH05.S01': {
+    sceneId: 'CH05.S01',
+    heading: 'MISSING DATES',
+    subtitle: 'Alternate branch: incomplete inputs trigger clarification, not a tool call',
+    kind: 'evidence',
+    heroActor: 'model',
+    activeActors: ['model', 'host', 'user'],
+    showMcpLabel: true,
+    showBackendLink: false,
+    packet: {id: 'ASK', label: 'Need Dates', route: 'hostToUser', outcome: 'pending', cueIndex: 0},
+    cards: [
+      {title: 'Incomplete Schema Slots', lines: ['room_number: "402"', 'check_in: [missing] · check_out: [missing]'], accent: C.amber},
+      {title: 'No MCP Call Sent', lines: ['Client stays idle — no guessed dates', 'Host asks guest to clarify dates'], accent: C.cyan, highlightOnCue: 2},
+    ],
+  },
+  'CH05.S02': {
+    sceneId: 'CH05.S02',
+    heading: 'INVALID DATE RANGE',
+    subtitle: 'Server validation gate stops bad dates before touching the backend',
+    kind: 'evidence',
+    heroActor: 'server',
+    activeActors: ['client', 'server'],
+    showMcpLabel: true,
+    showBackendLink: true,
+    blockedValidation: true,
+    packet: {id: 'ERR', label: 'check_out < check_in', route: 'clientToServer', outcome: 'rejected', cueIndex: 0},
+    secondaryPacket: {id: 'ERR', label: 'Validation Error', route: 'serverToClient', outcome: 'rejected', cueIndex: 2},
+    cards: [
+      {title: 'Rejected at Server Gate', lines: ['check_in: 2026-12-20 · check_out: 2026-12-18', 'Stopped before Booking System'], accent: C.red},
+      {title: 'Structured Error Return', lines: ['isError: true · Invalid date range', 'Backend protected from bad query'], accent: C.amber, highlightOnCue: 2},
+    ],
+  },
+  'CH05.S03': {
+    sceneId: 'CH05.S03',
+    heading: 'BACKEND UNAVAILABLE',
+    subtitle: 'Disconnected booking database returns an error — never a guessed status',
+    kind: 'evidence',
+    heroActor: 'booking',
+    activeActors: ['server', 'booking', 'client'],
+    showMcpLabel: true,
+    showBackendLink: true,
+    blockedBackend: true,
+    bookingStatus: 'Offline',
+    bookingOutcome: 'rejected',
+    packet: {id: 'QRY', label: 'Backend Timeout', route: 'serverToBooking', outcome: 'rejected', cueIndex: 0},
+    secondaryPacket: {id: 'ERR', label: 'isError: true', route: 'serverToClient', outcome: 'rejected', cueIndex: 2},
+    cards: [
+      {title: 'Backend Unreachable', lines: ['Query stops at disconnected database', 'No availability value returned'], accent: C.red},
+      {title: 'Tool Error Packet', lines: ['isError: true · Service unavailable', 'Status is UNKNOWN, not free or booked'], accent: C.amber, highlightOnCue: 2},
+    ],
+  },
+  'CH05.S04': {
+    sceneId: 'CH05.S04',
+    heading: 'AVAILABLE: FALSE',
+    subtitle: 'A booked room is a successful tool response (isError: false)',
+    kind: 'evidence',
+    heroActor: 'booking',
+    activeActors: ['booking', 'server', 'client'],
+    showMcpLabel: true,
+    showBackendLink: true,
+    bookingStatus: 'Occupied',
+    bookingOutcome: 'pending',
+    packet: {id: 'RES', label: 'available: false', route: 'bookingToServer', outcome: 'pending', cueIndex: 0},
+    secondaryPacket: {id: 'RES', label: 'isError: false', route: 'serverToClient', outcome: 'verified', cueIndex: 2},
+    cards: [
+      {title: 'Occupied Night Found', lines: ['Room 402 already booked on Sat Dec 19', 'Booking System returns: available = false'], accent: C.violet},
+      {title: 'Successful Tool Execution', lines: ['isError: false · Not a system error', 'Real negative answer from source of truth'], accent: C.cyan, highlightOnCue: 2},
+    ],
+  },
+  'CH05.S05': {
+    sceneId: 'CH05.S05',
+    heading: 'BOOKED ≠ UNKNOWN',
+    subtitle: 'Distinguish a confirmed "no" from a failed availability check',
+    kind: 'evidence',
+    heroActor: 'server',
+    activeActors: ['server', 'client', 'host'],
+    showMcpLabel: true,
+    showBackendLink: false,
+    cards: [
+      {title: 'Confirmed Booked (OK)', lines: ['isError: false · available: false', 'Tool succeeded — room is occupied'], accent: C.violet},
+      {title: 'Failed Check (Error)', lines: ['isError: true · no availability value', 'Tool failed — status is UNKNOWN'], accent: C.red, highlightOnCue: 2},
+    ],
+  },
+  'CH05.S06': {
+    sceneId: 'CH05.S06',
+    heading: 'COULD NOT VERIFY',
+    subtitle: 'When the check fails, the assistant reports the failure honestly',
+    kind: 'results',
+    heroActor: 'user',
+    activeActors: ['host', 'user'],
+    showMcpLabel: false,
+    showBackendLink: false,
+    packet: {id: 'MSG', label: 'Could not verify', route: 'hostToUser', outcome: 'rejected', cueIndex: 0},
+    cards: [
+      {title: 'Honest Failure Reply', lines: ['"I could not verify Room 402 right now."', 'No invented "free" or "booked" answer'], accent: C.amber},
+      {title: 'Safe Fallback', lines: ['Retry option remains manual / inactive', 'Preserves user trust under failure'], accent: C.cyan, highlightOnCue: 2},
+    ],
+  },
+  'CH06.S01': {
+    sceneId: 'CH06.S01',
+    heading: 'DISCOVER → CALL → RESULT',
+    subtitle: 'Three clean stages connect the AI application to live hotel records',
+    kind: 'results',
+    heroActor: 'server',
+    activeActors: ['user', 'host', 'model', 'client', 'server', 'booking'],
+    showMcpLabel: true,
+    showBackendLink: true,
+    bookingStatus: 'Source of Truth',
+    bookingOutcome: 'verified',
+    packet: {id: 'MCP', label: '1 · 2 · 3 Flow', route: 'clientToServer', outcome: 'verified', cueIndex: 0},
+    cards: [
+      {title: '1 · Discover', lines: ['tools/list + inputSchema', 'Learn available operations'], accent: C.cyan},
+      {title: '2 · Call', lines: ['tools/call + Request ID', 'Host approves · Server validates'], accent: C.amber, highlightOnCue: 1},
+      {title: '3 · Result', lines: ['Booking System answers', 'Grounded reply returns'], accent: C.green, highlightOnCue: 2},
+    ],
+  },
+  'CH06.S02': {
+    sceneId: 'CH06.S02',
+    heading: 'SAME PATTERN, NEW TOOLS',
+    subtitle: 'Swap the MCP Server & backend — the client-server contract stays identical',
+    kind: 'results',
+    heroActor: 'server',
+    activeActors: ['client', 'server', 'booking'],
+    showMcpLabel: true,
+    showBackendLink: true,
+    backendLabel: 'External System',
+    cards: [
+      {title: 'Calendar Tool', lines: ['check_appointment', 'Reads live schedule'], accent: C.cyan, highlightOnCue: 1},
+      {title: 'Database Tool', lines: ['query_record', 'Reads structured rows'], accent: C.violet, highlightOnCue: 2},
+      {title: 'Codebase Tool', lines: ['search_files', 'Inspects live repository'], accent: C.green, highlightOnCue: 3},
+    ],
+  },
+  'CH06.S03': {
+    sceneId: 'CH06.S03',
+    heading: 'MODEL DECIDES. MCP CONNECTS.',
+    subtitle: 'Clear architectural boundaries turn language models into grounded assistants',
+    kind: 'results',
+    heroActor: 'host',
+    activeActors: ['user', 'host', 'model', 'client', 'server', 'booking'],
+    showMcpLabel: true,
+    showBackendLink: true,
+    bookingStatus: 'Room 402 · Live',
+    bookingOutcome: 'verified',
+    cards: [
+      {title: 'Model & Host', lines: ['Model proposes the call', 'Host gates access'], accent: C.violet},
+      {title: 'MCP Bridge', lines: ['Client ↔ Server standard', 'Discover · Call · Result'], accent: C.cyan, highlightOnCue: 2},
+      {title: 'External System', lines: ['Owns live Room 402 data', 'Real facts, not guesses'], accent: C.green, highlightOnCue: 3},
+    ],
+  },
+};

@@ -1,6 +1,27 @@
 import {reveal,eventPulse} from './motion';
 
 export type ActivityPhase='idle'|'receiving'|'processing'|'resolved'|'rejected';
+/** Chapter-local, seek-safe activation: an introduced detail never unlatches. */
+export const latchedIdsAt=(frame:number,events:readonly {frame:number;ids:readonly string[]}[])=>
+ new Set(events.filter(event=>event.frame<=frame).flatMap(event=>event.ids));
+/** A latched detail fades into emphasis once, without a one-frame brightness flash. */
+export const activationAmountAt=(frame:number,firstAt:number|undefined,duration=12)=>
+ firstAt===undefined?0:reveal(frame,firstAt,duration);
+/** Explanatory replay only. Does not repeat a state transition, operation or sound. */
+export const replayProgressAt=(frame:number,start:number,duration=90,firstPass=duration)=>{
+ if(duration<=0||firstPass<=0)throw new Error('Replay durations must be positive');
+ if(frame<start)return null;
+ const elapsed=frame-start;
+ return elapsed<firstPass?elapsed/Math.max(1,firstPass-1):((elapsed-firstPass)%duration)/Math.max(1,duration-1);
+};
+/** Hide the reposition between passes; steady arc-length travel, no visible teleport. */
+export const directionReplayAt=(frame:number,start:number,travelFrames=120,gapFrames=18)=>{
+ if(frame<start)return null;
+ const phase=(frame-start)%(travelFrames+gapFrames);
+ const progress=Math.min(1,phase/Math.max(1,travelFrames-1));
+ const fade=phase>=travelFrames?0:Math.max(0,Math.min(1,phase/10,(travelFrames-1-phase)/10));
+ return {progress,opacity:fade*fade*(3-2*fade)};
+};
 export type ReceiveCue={port:number;travel:number;intensity:number};
 export const receiveAt=(frame:number,at:number):ReceiveCue=>({
   port:eventPulse(frame,at,16),travel:reveal(frame,at,16),

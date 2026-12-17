@@ -1,0 +1,478 @@
+{
+  "chapterId": "CH01",
+  "title": "The Missing Connection",
+  "kind": "PROLOGUE",
+  "scenes": [
+    {
+      "sceneId": "CH01.S01",
+      "purpose": "Model Context Protocol",
+      "narrationText": "MCP gives an AI application a standard way to use external tools. The hotel system supplies the actual answer. MCP stands for Model Context Protocol.",
+      "ttsText": "M C P gives an A I application a standard way to use external tools. The hotel system supplies the actual answer. M C P stands for Model Context Protocol.",
+      "onScreenText": [
+        "Model Context Protocol"
+      ],
+      "visualAnchors": [
+        "Model Context Protocol"
+      ],
+      "visualMode": "A",
+      "preferredComponents": [
+        "Actor cards",
+        "Directional connectors",
+        "State labels"
+      ],
+      "actors": [
+        {
+          "id": "user",
+          "description": "Guest silhouette and chat bubble, neutral white; question or answer state."
+        },
+        {
+          "id": "host",
+          "description": "AI Application / Host, navy enclosure coordinating model and client; permission and validation gates."
+        },
+        {
+          "id": "model",
+          "description": "AI Model, violet faceted node; unknown, proposed action, or grounded context."
+        },
+        {
+          "id": "client",
+          "description": "MCP Client, cyan connector inside host; outgoing request and incoming response."
+        },
+        {
+          "id": "server",
+          "description": "MCP Server, metallic service node; tool definition, validation and execution states."
+        },
+        {
+          "id": "booking",
+          "description": "Booking System, metallic database and room 402 calendar; unknown, free, booked or unreachable."
+        }
+      ],
+      "layout": "User at far left; host enclosure center-left with model above client; server center-right; booking system far right. MCP label only between client and server. Reserve top for headline and bottom for short evidence labels. Focus on client and server.",
+      "initialState": "Reconstruct the recurring architecture; highlight only relevant actors. Carry forward the established example without assuming runtime state.",
+      "motionCues": [
+        {
+          "triggerPhrase": "M C P gives an A I application a standard way to use external tools",
+          "occurrence": 1,
+          "action": "reveal",
+          "source": "client",
+          "target": "server",
+          "details": "Connect client and server; highlight booking as separate data source."
+        },
+        {
+          "triggerPhrase": "The hotel system supplies the actual answer",
+          "occurrence": 1,
+          "action": "emphasize",
+          "source": "client",
+          "target": "server",
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: The hotel system supplies the actual answer. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "triggerPhrase": "M C P stands for Model Context Protocol",
+          "occurrence": 1,
+          "action": "emphasize",
+          "source": "client",
+          "target": "server",
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: M C P stands for Model Context Protocol. Keep unrelated actors dim; do not introduce a new result."
+        }
+      ],
+      "camera": "Stable wide view; modest focus shift toward active actors only.",
+      "transition": "Simple continuity cut; retain actor identities and example dates; clear obsolete packet and labels.",
+      "assetPaths": [],
+      "claimIds": [
+        "C01",
+        "C02",
+        "C08"
+      ],
+      "acceptanceCriteria": [
+        "Connect client and server; highlight booking as separate data source."
+      ]
+    },
+    {
+      "sceneId": "CH01.S02",
+      "purpose": "Language is not live data",
+      "narrationText": "Imagine a guest booked room four oh two five minutes ago. A language model might know what a hotel is, and it might understand exactly what you mean by a weekend. Neither ability tells it whether that new reservation exists. The information is private to the hotel system unless the application has a way to retrieve it. A fluent sentence alone is not evidence that a check happened.",
+      "ttsText": "Imagine a guest booked room four oh two five minutes ago. A language model might know what a hotel is, and it might understand exactly what you mean by a weekend. Neither ability tells it whether that new reservation exists. The information is private to the hotel system unless the application has a way to retrieve it. A fluent sentence alone is not evidence that a check happened.",
+      "onScreenText": [
+        "Language is not live data"
+      ],
+      "visualAnchors": [
+        "Language is not live data"
+      ],
+      "visualMode": "A",
+      "preferredComponents": [
+        "Actor cards",
+        "Directional connectors",
+        "State labels"
+      ],
+      "actors": [
+        {
+          "id": "user",
+          "description": "Guest silhouette and chat bubble, neutral white; question or answer state."
+        },
+        {
+          "id": "host",
+          "description": "AI Application / Host, navy enclosure coordinating model and client; permission and validation gates."
+        },
+        {
+          "id": "model",
+          "description": "AI Model, violet faceted node; unknown, proposed action, or grounded context."
+        },
+        {
+          "id": "client",
+          "description": "MCP Client, cyan connector inside host; outgoing request and incoming response."
+        },
+        {
+          "id": "server",
+          "description": "MCP Server, metallic service node; tool definition, validation and execution states."
+        },
+        {
+          "id": "booking",
+          "description": "Booking System, metallic database and room 402 calendar; unknown, free, booked or unreachable."
+        }
+      ],
+      "layout": "User at far left; host enclosure center-left with model above client; server center-right; booking system far right. MCP label only between client and server. Reserve top for headline and bottom for short evidence labels. Focus on model and booking.",
+      "initialState": "Reconstruct the recurring architecture; highlight only relevant actors. Carry forward the established example without assuming runtime state.",
+      "motionCues": [
+        {
+          "triggerPhrase": "Imagine a guest booked room four oh two five minutes ago",
+          "occurrence": 1,
+          "action": "reveal",
+          "source": "model",
+          "target": "booking",
+          "details": "Show a new reservation appearing only inside the booking system; model remains marked unknown."
+        },
+        {
+          "triggerPhrase": "A language model might know what a hotel is, and it might understand exactly what you mean by a weekend",
+          "occurrence": 1,
+          "action": "emphasize",
+          "source": "model",
+          "target": "booking",
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: A language model might know what a hotel is, and it might understand exactly what you mean by a weekend. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "triggerPhrase": "Neither ability tells it whether that new reservation exists",
+          "occurrence": 1,
+          "action": "emphasize",
+          "source": "model",
+          "target": "booking",
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: Neither ability tells it whether that new reservation exists. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "triggerPhrase": "The information is private to the hotel system unless the application has a way to retrieve it",
+          "occurrence": 1,
+          "action": "emphasize",
+          "source": "model",
+          "target": "booking",
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: The information is private to the hotel system unless the application has a way to retrieve it. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "triggerPhrase": "A fluent sentence alone is not evidence that a check happened",
+          "occurrence": 1,
+          "action": "emphasize",
+          "source": "model",
+          "target": "booking",
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: A fluent sentence alone is not evidence that a check happened. Keep unrelated actors dim; do not introduce a new result."
+        }
+      ],
+      "camera": "Stable wide view; modest focus shift toward active actors only.",
+      "transition": "Simple continuity cut; retain actor identities and example dates; clear obsolete packet and labels.",
+      "assetPaths": [],
+      "claimIds": [
+        "C01",
+        "C02",
+        "C08"
+      ],
+      "acceptanceCriteria": [
+        "Show a new reservation appearing only inside the booking system; model remains marked unknown."
+      ]
+    },
+    {
+      "sceneId": "CH01.S03",
+      "purpose": "AI Application / Host",
+      "narrationText": "Start with the person asking the question. Next comes the application, the chat interface and the software behind it. We call this application the host. It coordinates the model and manages the connection to external tools. The model may run elsewhere, so the box around it in our diagram represents coordination, not necessarily the same computer.",
+      "ttsText": "Start with the person asking the question. Next comes the application, the chat interface and the software behind it. We call this application the host. It coordinates the model and manages the connection to external tools. The model may run elsewhere, so the box around it in our diagram represents coordination, not necessarily the same computer.",
+      "onScreenText": [
+        "AI Application / Host"
+      ],
+      "visualAnchors": [
+        "AI Application / Host"
+      ],
+      "visualMode": "A",
+      "preferredComponents": [
+        "Actor cards",
+        "Directional connectors",
+        "State labels"
+      ],
+      "actors": [
+        {
+          "id": "user",
+          "description": "Guest silhouette and chat bubble, neutral white; question or answer state."
+        },
+        {
+          "id": "host",
+          "description": "AI Application / Host, navy enclosure coordinating model and client; permission and validation gates."
+        },
+        {
+          "id": "model",
+          "description": "AI Model, violet faceted node; unknown, proposed action, or grounded context."
+        },
+        {
+          "id": "client",
+          "description": "MCP Client, cyan connector inside host; outgoing request and incoming response."
+        },
+        {
+          "id": "server",
+          "description": "MCP Server, metallic service node; tool definition, validation and execution states."
+        },
+        {
+          "id": "booking",
+          "description": "Booking System, metallic database and room 402 calendar; unknown, free, booked or unreachable."
+        }
+      ],
+      "layout": "User at far left; host enclosure center-left with model above client; server center-right; booking system far right. MCP label only between client and server. Reserve top for headline and bottom for short evidence labels. Focus on user and host.",
+      "initialState": "Reconstruct the recurring architecture; highlight only relevant actors. Carry forward the established example without assuming runtime state.",
+      "motionCues": [
+        {
+          "triggerPhrase": "Start with the person asking the question",
+          "occurrence": 1,
+          "action": "reveal",
+          "source": "user",
+          "target": "host",
+          "details": "Reveal host boundary, with model as logically coordinated component."
+        },
+        {
+          "triggerPhrase": "Next comes the application, the chat interface and the software behind it",
+          "occurrence": 1,
+          "action": "emphasize",
+          "source": "user",
+          "target": "host",
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: Next comes the application, the chat interface and the software behind it. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "triggerPhrase": "We call this application the host",
+          "occurrence": 1,
+          "action": "emphasize",
+          "source": "user",
+          "target": "host",
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: We call this application the host. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "triggerPhrase": "It coordinates the model and manages the connection to external tools",
+          "occurrence": 1,
+          "action": "emphasize",
+          "source": "user",
+          "target": "host",
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: It coordinates the model and manages the connection to external tools. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "triggerPhrase": "The model may run elsewhere, so the box around it in our diagram represents coordination, not necessarily the same computer",
+          "occurrence": 1,
+          "action": "emphasize",
+          "source": "user",
+          "target": "host",
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: The model may run elsewhere, so the box around it in our diagram represents coordination, not necessarily the same computer. Keep unrelated actors dim; do not introduce a new result."
+        }
+      ],
+      "camera": "Stable wide view; modest focus shift toward active actors only.",
+      "transition": "Simple continuity cut; retain actor identities and example dates; clear obsolete packet and labels.",
+      "assetPaths": [],
+      "claimIds": [
+        "C01",
+        "C02",
+        "C08"
+      ],
+      "acceptanceCriteria": [
+        "Reveal host boundary, with model as logically coordinated component."
+      ]
+    },
+    {
+      "sceneId": "CH01.S04",
+      "purpose": "Client / Server / Booking System",
+      "narrationText": "Inside that application is a connector called the MCP client. Across the connection is the MCP server, which offers specific capabilities. Behind the server is the booking system, where room records are maintained. The server needs an actual integration with that system. MCP does not create that integration or grant access to private records by itself.",
+      "ttsText": "Inside that application is a connector called the M C P client. Across the connection is the M C P server, which offers specific capabilities. Behind the server is the booking system, where room records are maintained. The server needs an actual integration with that system. M C P does not create that integration or grant access to private records by itself.",
+      "onScreenText": [
+        "Client / Server / Booking System"
+      ],
+      "visualAnchors": [
+        "Client / Server / Booking System"
+      ],
+      "visualMode": "A",
+      "preferredComponents": [
+        "Actor cards",
+        "Directional connectors",
+        "State labels"
+      ],
+      "actors": [
+        {
+          "id": "user",
+          "description": "Guest silhouette and chat bubble, neutral white; question or answer state."
+        },
+        {
+          "id": "host",
+          "description": "AI Application / Host, navy enclosure coordinating model and client; permission and validation gates."
+        },
+        {
+          "id": "model",
+          "description": "AI Model, violet faceted node; unknown, proposed action, or grounded context."
+        },
+        {
+          "id": "client",
+          "description": "MCP Client, cyan connector inside host; outgoing request and incoming response."
+        },
+        {
+          "id": "server",
+          "description": "MCP Server, metallic service node; tool definition, validation and execution states."
+        },
+        {
+          "id": "booking",
+          "description": "Booking System, metallic database and room 402 calendar; unknown, free, booked or unreachable."
+        }
+      ],
+      "layout": "User at far left; host enclosure center-left with model above client; server center-right; booking system far right. MCP label only between client and server. Reserve top for headline and bottom for short evidence labels. Focus on client and server.",
+      "initialState": "Reconstruct the recurring architecture; highlight only relevant actors. Carry forward the established example without assuming runtime state.",
+      "motionCues": [
+        {
+          "triggerPhrase": "Inside that application is a connector called the M C P client",
+          "occurrence": 1,
+          "action": "reveal",
+          "source": "client",
+          "target": "server",
+          "details": "Reveal client and server, then separate backend link; label only client-server link MCP."
+        },
+        {
+          "triggerPhrase": "Across the connection is the M C P server, which offers specific capabilities",
+          "occurrence": 1,
+          "action": "emphasize",
+          "source": "client",
+          "target": "server",
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: Across the connection is the M C P server, which offers specific capabilities. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "triggerPhrase": "Behind the server is the booking system, where room records are maintained",
+          "occurrence": 1,
+          "action": "emphasize",
+          "source": "client",
+          "target": "server",
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: Behind the server is the booking system, where room records are maintained. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "triggerPhrase": "The server needs an actual integration with that system",
+          "occurrence": 1,
+          "action": "emphasize",
+          "source": "client",
+          "target": "server",
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: The server needs an actual integration with that system. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "triggerPhrase": "M C P does not create that integration or grant access to private records by itself",
+          "occurrence": 1,
+          "action": "emphasize",
+          "source": "client",
+          "target": "server",
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: M C P does not create that integration or grant access to private records by itself. Keep unrelated actors dim; do not introduce a new result."
+        }
+      ],
+      "camera": "Stable wide view; modest focus shift toward active actors only.",
+      "transition": "Simple continuity cut; retain actor identities and example dates; clear obsolete packet and labels.",
+      "assetPaths": [],
+      "claimIds": [
+        "C01",
+        "C02",
+        "C08"
+      ],
+      "acceptanceCriteria": [
+        "Reveal client and server, then separate backend link; label only client-server link MCP."
+      ]
+    },
+    {
+      "sceneId": "CH01.S05",
+      "purpose": "Illustrative workflow",
+      "narrationText": "For this example, assume the hotel has configured an authorized, read only connection. The guest wants to check a stay from Friday, December eighteenth, to Sunday, December twentieth, twenty twenty six. All records and tool definitions you see are simulated. We will follow the same room and dates all the way through.",
+      "ttsText": "For this example, assume the hotel has configured an authorized, read only connection. The guest wants to check a stay from Friday, December eighteenth, to Sunday, December twentieth, twenty twenty six. All records and tool definitions you see are simulated. We will follow the same room and dates all the way through.",
+      "onScreenText": [
+        "Illustrative workflow"
+      ],
+      "visualAnchors": [
+        "Illustrative workflow"
+      ],
+      "visualMode": "A",
+      "preferredComponents": [
+        "Actor cards",
+        "Directional connectors",
+        "State labels"
+      ],
+      "actors": [
+        {
+          "id": "user",
+          "description": "Guest silhouette and chat bubble, neutral white; question or answer state."
+        },
+        {
+          "id": "host",
+          "description": "AI Application / Host, navy enclosure coordinating model and client; permission and validation gates."
+        },
+        {
+          "id": "model",
+          "description": "AI Model, violet faceted node; unknown, proposed action, or grounded context."
+        },
+        {
+          "id": "client",
+          "description": "MCP Client, cyan connector inside host; outgoing request and incoming response."
+        },
+        {
+          "id": "server",
+          "description": "MCP Server, metallic service node; tool definition, validation and execution states."
+        },
+        {
+          "id": "booking",
+          "description": "Booking System, metallic database and room 402 calendar; unknown, free, booked or unreachable."
+        }
+      ],
+      "layout": "User at far left; host enclosure center-left with model above client; server center-right; booking system far right. MCP label only between client and server. Reserve top for headline and bottom for short evidence labels. Focus on host and booking.",
+      "initialState": "Reconstruct the recurring architecture; highlight only relevant actors. Carry forward the established example without assuming runtime state.",
+      "motionCues": [
+        {
+          "triggerPhrase": "For this example, assume the hotel has configured an authorized, read only connection",
+          "occurrence": 1,
+          "action": "reveal",
+          "source": "host",
+          "target": "booking",
+          "details": "Show authorized read-only indicator and date strip Dec 18–20, 2026; persistent simulation label."
+        },
+        {
+          "triggerPhrase": "The guest wants to check a stay from Friday, December eighteenth, to Sunday, December twentieth, twenty twenty six",
+          "occurrence": 1,
+          "action": "emphasize",
+          "source": "host",
+          "target": "booking",
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: The guest wants to check a stay from Friday, December eighteenth, to Sunday, December twentieth, twenty twenty six. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "triggerPhrase": "All records and tool definitions you see are simulated",
+          "occurrence": 1,
+          "action": "emphasize",
+          "source": "host",
+          "target": "booking",
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: All records and tool definitions you see are simulated. Keep unrelated actors dim; do not introduce a new result."
+        },
+        {
+          "triggerPhrase": "We will follow the same room and dates all the way through",
+          "occurrence": 1,
+          "action": "emphasize",
+          "source": "host",
+          "target": "booking",
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: We will follow the same room and dates all the way through. Keep unrelated actors dim; do not introduce a new result."
+        }
+      ],
+      "camera": "Stable wide view; modest focus shift toward active actors only.",
+      "transition": "Simple continuity cut; retain actor identities and example dates; clear obsolete packet and labels.",
+      "assetPaths": [],
+      "claimIds": [
+        "C01",
+        "C02",
+        "C08"
+      ],
+      "acceptanceCriteria": [
+        "Show authorized read-only indicator and date strip Dec 18–20, 2026; persistent simulation label."
+      ]
+    }
+  ]
+}
