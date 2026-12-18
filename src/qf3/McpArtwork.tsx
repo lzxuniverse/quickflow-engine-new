@@ -51,13 +51,13 @@ const McpClientArtworkView:React.FC<{w?:number;h?:number}>=({w=350,h=230})=><Ass
 </Assembly>;
 const McpServerArtworkView:React.FC<{w?:number;h?:number}>=({w=390,h=260})=><Assembly w={w} h={h}>
  <g data-qf3-art="mcp-server">
-  <IsoPanel x={-80} y={-30} width={186} height={136} accent="#B2DE69">
-   <path d="M18 -112 l7 6 -7 6 M31 -98 h9" stroke="#BDDF7D" strokeWidth="3" fill="none"/>
+  <IsoPanel x={-80} y={-30} width={186} height={136} accent="#68D8F2">
+   <path d="M18 -112 l7 6 -7 6 M31 -98 h9" stroke="#68D8F2" strokeWidth="3" fill="none"/>
    {Array.from({length:9},(_,i)=><g key={i} stroke={i%3===0?'#658CC5':'#3A557F'} strokeWidth="2.5"><path d={`M18 ${-81+i*8} h4 M30 ${-81+i*8} h${72+(i%3)*20} M${110+(i%3)*20} ${-81+i*8} h19`}/></g>)}
   </IsoPanel>
   {[[-60,30,39],[-10,65,53],[66,46,43]].map(([x,y,h],i)=><g key={i}>
-   <GlassBox x={x} y={y} width={32} depth={32} height={h} accent={i===1?'#B8DE69':'#487DB6'}/>
-   {[.25,.55,.8].map(t=>{const p=isoPoint(x+5,y+33,h*t);return <path key={t} d={`M${p.x} ${p.y} l15 7.5`} stroke={i===1?'#A3CB62':'#608EC2'} strokeWidth="2"/>;})}
+   <GlassBox x={x} y={y} width={32} depth={32} height={h} accent={i===1?'#68D8F2':'#487DB6'}/>
+   {[.25,.55,.8].map(t=>{const p=isoPoint(x+5,y+33,h*t);return <path key={t} d={`M${p.x} ${p.y} l15 7.5`} stroke={i===1?'#68D8F2':'#608EC2'} strokeWidth="2"/>;})}
   </g>)}
  </g>
 </Assembly>;

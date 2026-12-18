@@ -18,7 +18,8 @@
       "preferredComponents": [
         "Actor cards",
         "Directional connectors",
-        "State labels"
+        "State labels",
+        "MechanismPanel"
       ],
       "actors": [
         {
@@ -46,8 +47,8 @@
           "description": "Booking System, metallic database and room 402 calendar; unknown, free, booked or unreachable."
         }
       ],
-      "layout": "User at far left; host enclosure center-left with model above client; server center-right; booking system far right. MCP label only between client and server. Reserve top for headline and bottom for short evidence labels. Focus on client and server.",
-      "initialState": "Reconstruct the recurring architecture; highlight only relevant actors. Carry forward the established example without assuming runtime state.",
+      "layout": "Readable semantic panel beside focused actors; full-width two-state comparison for CH05.S05. Episode field/cue data: src/qf3/teaching.ts.",
+      "initialState": "Reconstruct the recurring architecture; highlight only relevant actors. Carry forward the established example without assuming runtime state. Same Room 402 and Dec 18–20 example; MCP call/result use id 2. Direction loops are illustrative, not additional executions.",
       "motionCues": [
         {
           "triggerPhrase": "Return to our opening question",
@@ -93,7 +94,8 @@
       ],
       "acceptanceCriteria": [
         "Replay three labeled stages, then highlight booking as data source."
-      ]
+      ],
+      "textPresentation": "One headline; essential attached actor/state labels; cue-revealed mechanism data OR one short takeaway. No subtitle paraphrase, persistent context/replay paragraph, or simultaneous footer card row. Narration supplies explanation."
     },
     {
       "sceneId": "CH06.S02",
@@ -110,7 +112,8 @@
       "preferredComponents": [
         "Actor cards",
         "Directional connectors",
-        "State labels"
+        "State labels",
+        "MechanismPanel"
       ],
       "actors": [
         {
@@ -138,8 +141,8 @@
           "description": "Booking System, metallic database and room 402 calendar; unknown, free, booked or unreachable."
         }
       ],
-      "layout": "User at far left; host enclosure center-left with model above client; server center-right; booking system far right. MCP label only between client and server. Reserve top for headline and bottom for short evidence labels. Focus on server and booking.",
-      "initialState": "Reconstruct the recurring architecture; highlight only relevant actors. Carry forward the established example without assuming runtime state.",
+      "layout": "Readable semantic panel beside focused actors; full-width two-state comparison for CH05.S05. Episode field/cue data: src/qf3/teaching.ts.",
+      "initialState": "Reconstruct the recurring architecture; highlight only relevant actors. Carry forward the established example without assuming runtime state. Same Room 402 and Dec 18–20 example; MCP call/result use id 2. Direction loops are illustrative, not additional executions.",
       "motionCues": [
         {
           "triggerPhrase": "This pattern is useful beyond hotels",
@@ -201,7 +204,8 @@
       ],
       "acceptanceCriteria": [
         "Swap backend and tool card sequentially for calendar, database, codebase; preserve client-server link."
-      ]
+      ],
+      "textPresentation": "One headline; essential attached actor/state labels; cue-revealed mechanism data OR one short takeaway. No subtitle paraphrase, persistent context/replay paragraph, or simultaneous footer card row. Narration supplies explanation."
     },
     {
       "sceneId": "CH06.S03",
@@ -309,7 +313,8 @@
       ],
       "acceptanceCriteria": [
         "Return to room 402 and highlight roles in sequence; resolve opening question."
-      ]
+      ],
+      "textPresentation": "One headline; essential attached actor/state labels; cue-revealed mechanism data OR one short takeaway. No subtitle paraphrase, persistent context/replay paragraph, or simultaneous footer card row. Narration supplies explanation."
     }
   ]
 }

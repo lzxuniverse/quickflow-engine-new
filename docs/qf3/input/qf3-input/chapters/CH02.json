@@ -18,7 +18,8 @@
       "preferredComponents": [
         "Actor cards",
         "Directional connectors",
-        "State labels"
+        "State labels",
+        "MechanismPanel"
       ],
       "actors": [
         {
@@ -46,8 +47,8 @@
           "description": "Booking System, metallic database and room 402 calendar; unknown, free, booked or unreachable."
         }
       ],
-      "layout": "User at far left; host enclosure center-left with model above client; server center-right; booking system far right. MCP label only between client and server. Reserve top for headline and bottom for short evidence labels. Focus on client and server.",
-      "initialState": "Reconstruct the recurring architecture; highlight only relevant actors. Carry forward the established example without assuming runtime state.",
+      "layout": "Readable semantic panel beside focused actors; full-width two-state comparison for CH05.S05. Episode field/cue data: src/qf3/teaching.ts.",
+      "initialState": "Reconstruct the recurring architecture; highlight only relevant actors. Carry forward the established example without assuming runtime state. Same Room 402 and Dec 18–20 example; MCP call/result use id 2. Direction loops are illustrative, not additional executions.",
       "motionCues": [
         {
           "triggerPhrase": "Before the application can ask the hotel anything, it needs to know which capabilities are offered",
@@ -99,7 +100,9 @@
       ],
       "acceptanceCriteria": [
         "Send cyan menu request; reveal tool cards, not room data."
-      ]
+      ],
+      "textPresentation": "One headline; essential attached actor/state labels; cue-revealed mechanism data OR one short takeaway. No subtitle paraphrase, persistent context/replay paragraph, or simultaneous footer card row. Narration supplies explanation.",
+      "schemaPresentation": "Show required parameter types, not empty form slots. Tool definition is not an execution result. Before execution label availability as not checked. Use Tool definition for the delivery annotation; DEF/CONTEXT are not protocol methods."
     },
     {
       "sceneId": "CH02.S02",
@@ -116,7 +119,8 @@
       "preferredComponents": [
         "Actor cards",
         "Directional connectors",
-        "State labels"
+        "State labels",
+        "MechanismPanel"
       ],
       "actors": [
         {
@@ -144,8 +148,8 @@
           "description": "Booking System, metallic database and room 402 calendar; unknown, free, booked or unreachable."
         }
       ],
-      "layout": "User at far left; host enclosure center-left with model above client; server center-right; booking system far right. MCP label only between client and server. Reserve top for headline and bottom for short evidence labels. Focus on client and server.",
-      "initialState": "Reconstruct the recurring architecture; highlight only relevant actors. Carry forward the established example without assuming runtime state.",
+      "layout": "Readable semantic panel beside focused actors; full-width two-state comparison for CH05.S05. Episode field/cue data: src/qf3/teaching.ts.",
+      "initialState": "Reconstruct the recurring architecture; highlight only relevant actors. Carry forward the established example without assuming runtime state. Same Room 402 and Dec 18–20 example; MCP call/result use id 2. Direction loops are illustrative, not additional executions.",
       "motionCues": [
         {
           "triggerPhrase": "The client sends a request named tools list",
@@ -197,7 +201,9 @@
       ],
       "acceptanceCriteria": [
         "Move request to server then violet list response to client; show cached list as optional inset."
-      ]
+      ],
+      "textPresentation": "One headline; essential attached actor/state labels; cue-revealed mechanism data OR one short takeaway. No subtitle paraphrase, persistent context/replay paragraph, or simultaneous footer card row. Narration supplies explanation.",
+      "schemaPresentation": "Show required parameter types, not empty form slots. Tool definition is not an execution result. Before execution label availability as not checked. Use Tool definition for the delivery annotation; DEF/CONTEXT are not protocol methods."
     },
     {
       "sceneId": "CH02.S03",
@@ -214,7 +220,8 @@
       "preferredComponents": [
         "Actor cards",
         "Directional connectors",
-        "State labels"
+        "State labels",
+        "MechanismPanel"
       ],
       "actors": [
         {
@@ -242,8 +249,8 @@
           "description": "Booking System, metallic database and room 402 calendar; unknown, free, booked or unreachable."
         }
       ],
-      "layout": "User at far left; host enclosure center-left with model above client; server center-right; booking system far right. MCP label only between client and server. Reserve top for headline and bottom for short evidence labels. Focus on server and model.",
-      "initialState": "Reconstruct the recurring architecture; highlight only relevant actors. Carry forward the established example without assuming runtime state.",
+      "layout": "Readable semantic panel beside focused actors; full-width two-state comparison for CH05.S05. Episode field/cue data: src/qf3/teaching.ts.",
+      "initialState": "Reconstruct the recurring architecture; highlight only relevant actors. Carry forward the established example without assuming runtime state. Same Room 402 and Dec 18–20 example; MCP call/result use id 2. Direction loops are illustrative, not additional executions.",
       "motionCues": [
         {
           "triggerPhrase": "Here is our tool",
@@ -311,7 +318,9 @@
       ],
       "acceptanceCriteria": [
         "Expand definition card and move copy through client and host to model; keep room status unknown."
-      ]
+      ],
+      "textPresentation": "One headline; essential attached actor/state labels; cue-revealed mechanism data OR one short takeaway. No subtitle paraphrase, persistent context/replay paragraph, or simultaneous footer card row. Narration supplies explanation.",
+      "schemaPresentation": "Show required parameter types, not empty form slots. Tool definition is not an execution result. Before execution label availability as not checked. Use Tool definition for the delivery annotation; DEF/CONTEXT are not protocol methods."
     },
     {
       "sceneId": "CH02.S04",
@@ -319,7 +328,7 @@
       "narrationText": "The definition also contains an input schema. A schema is a description of the shape of the information a tool expects. Our example requires three fields: room number, check in, and check out. Each is text. The dates use year, month, and day in that order. The room number is text because a hotel could also use a label such as four oh two A.",
       "ttsText": "The definition also contains an input schema. A schema is a description of the shape of the information a tool expects. Our example requires three fields: room number, check in, and check out. Each is text. The dates use year, month, and day in that order. The room number is text because a hotel could also use a label such as four oh two A.",
       "onScreenText": [
-        "inputSchema"
+        "Input schema"
       ],
       "visualAnchors": [
         "inputSchema"
@@ -328,7 +337,8 @@
       "preferredComponents": [
         "Actor cards",
         "Directional connectors",
-        "State labels"
+        "State labels",
+        "MechanismPanel"
       ],
       "actors": [
         {
@@ -356,8 +366,8 @@
           "description": "Booking System, metallic database and room 402 calendar; unknown, free, booked or unreachable."
         }
       ],
-      "layout": "User at far left; host enclosure center-left with model above client; server center-right; booking system far right. MCP label only between client and server. Reserve top for headline and bottom for short evidence labels. Focus on server and model.",
-      "initialState": "Reconstruct the recurring architecture; highlight only relevant actors. Carry forward the established example without assuming runtime state.",
+      "layout": "Readable semantic panel beside focused actors; full-width two-state comparison for CH05.S05. Episode field/cue data: src/qf3/teaching.ts.",
+      "initialState": "Reconstruct the recurring architecture; highlight only relevant actors. Carry forward the established example without assuming runtime state. Same Room 402 and Dec 18–20 example; MCP call/result use id 2. Direction loops are illustrative, not additional executions.",
       "motionCues": [
         {
           "triggerPhrase": "The definition also contains an input schema",
@@ -417,7 +427,9 @@
       ],
       "acceptanceCriteria": [
         "Reveal three required field slots room_number, check_in, check_out; mark string types."
-      ]
+      ],
+      "textPresentation": "One headline; essential attached actor/state labels; cue-revealed mechanism data OR one short takeaway. No subtitle paraphrase, persistent context/replay paragraph, or simultaneous footer card row. Narration supplies explanation.",
+      "schemaPresentation": "Show required parameter types, not empty form slots. Tool definition is not an execution result. Before execution label availability as not checked. Use Tool definition for the delivery annotation; DEF/CONTEXT are not protocol methods."
     },
     {
       "sceneId": "CH02.S05",
@@ -434,7 +446,8 @@
       "preferredComponents": [
         "Actor cards",
         "Directional connectors",
-        "State labels"
+        "State labels",
+        "MechanismPanel"
       ],
       "actors": [
         {
@@ -462,8 +475,8 @@
           "description": "Booking System, metallic database and room 402 calendar; unknown, free, booked or unreachable."
         }
       ],
-      "layout": "User at far left; host enclosure center-left with model above client; server center-right; booking system far right. MCP label only between client and server. Reserve top for headline and bottom for short evidence labels. Focus on model and booking.",
-      "initialState": "Reconstruct the recurring architecture; highlight only relevant actors. Carry forward the established example without assuming runtime state.",
+      "layout": "Readable semantic panel beside focused actors; full-width two-state comparison for CH05.S05. Episode field/cue data: src/qf3/teaching.ts.",
+      "initialState": "Reconstruct the recurring architecture; highlight only relevant actors. Carry forward the established example without assuming runtime state. Same Room 402 and Dec 18–20 example; MCP call/result use id 2. Direction loops are illustrative, not additional executions.",
       "motionCues": [
         {
           "triggerPhrase": "Why do we need both dates? A room can be free on Friday and booked on Saturday",
@@ -507,7 +520,9 @@
       ],
       "acceptanceCriteria": [
         "Show Friday and Saturday occupancy cells; then highlight three schema slots, not a result."
-      ]
+      ],
+      "textPresentation": "One headline; essential attached actor/state labels; cue-revealed mechanism data OR one short takeaway. No subtitle paraphrase, persistent context/replay paragraph, or simultaneous footer card row. Narration supplies explanation.",
+      "schemaPresentation": "Show required parameter types, not empty form slots. Tool definition is not an execution result. Before execution label availability as not checked. Use Tool definition for the delivery annotation; DEF/CONTEXT are not protocol methods."
     },
     {
       "sceneId": "CH02.S06",
@@ -524,7 +539,8 @@
       "preferredComponents": [
         "Actor cards",
         "Directional connectors",
-        "State labels"
+        "State labels",
+        "MechanismPanel"
       ],
       "actors": [
         {
@@ -552,8 +568,8 @@
           "description": "Booking System, metallic database and room 402 calendar; unknown, free, booked or unreachable."
         }
       ],
-      "layout": "User at far left; host enclosure center-left with model above client; server center-right; booking system far right. MCP label only between client and server. Reserve top for headline and bottom for short evidence labels. Focus on model and client.",
-      "initialState": "Reconstruct the recurring architecture; highlight only relevant actors. Carry forward the established example without assuming runtime state.",
+      "layout": "Readable semantic panel beside focused actors; full-width two-state comparison for CH05.S05. Episode field/cue data: src/qf3/teaching.ts.",
+      "initialState": "Reconstruct the recurring architecture; highlight only relevant actors. Carry forward the established example without assuming runtime state. Same Room 402 and Dec 18–20 example; MCP call/result use id 2. Direction loops are illustrative, not additional executions.",
       "motionCues": [
         {
           "triggerPhrase": "At this point no availability check has happened",
@@ -597,7 +613,9 @@
       ],
       "acceptanceCriteria": [
         "Keep definition card and empty slots; backend remains unknown."
-      ]
+      ],
+      "textPresentation": "One headline; essential attached actor/state labels; cue-revealed mechanism data OR one short takeaway. No subtitle paraphrase, persistent context/replay paragraph, or simultaneous footer card row. Narration supplies explanation.",
+      "schemaPresentation": "Show required parameter types, not empty form slots. Tool definition is not an execution result. Before execution label availability as not checked. Use Tool definition for the delivery annotation; DEF/CONTEXT are not protocol methods."
     }
   ]
 }

@@ -84,7 +84,8 @@
       ],
       "acceptanceCriteria": [
         "Connect client and server; highlight booking as separate data source."
-      ]
+      ],
+      "textPresentation": "One headline; essential attached actor/state labels; cue-revealed mechanism data OR one short takeaway. No subtitle paraphrase, persistent context/replay paragraph, or simultaneous footer card row. Narration supplies explanation."
     },
     {
       "sceneId": "CH01.S02",
@@ -183,7 +184,8 @@
       ],
       "acceptanceCriteria": [
         "Show a new reservation appearing only inside the booking system; model remains marked unknown."
-      ]
+      ],
+      "textPresentation": "One headline; essential attached actor/state labels; cue-revealed mechanism data OR one short takeaway. No subtitle paraphrase, persistent context/replay paragraph, or simultaneous footer card row. Narration supplies explanation."
     },
     {
       "sceneId": "CH01.S03",
@@ -282,7 +284,8 @@
       ],
       "acceptanceCriteria": [
         "Reveal host boundary, with model as logically coordinated component."
-      ]
+      ],
+      "textPresentation": "One headline; essential attached actor/state labels; cue-revealed mechanism data OR one short takeaway. No subtitle paraphrase, persistent context/replay paragraph, or simultaneous footer card row. Narration supplies explanation."
     },
     {
       "sceneId": "CH01.S04",
@@ -381,7 +384,8 @@
       ],
       "acceptanceCriteria": [
         "Reveal client and server, then separate backend link; label only client-server link MCP."
-      ]
+      ],
+      "textPresentation": "One headline; essential attached actor/state labels; cue-revealed mechanism data OR one short takeaway. No subtitle paraphrase, persistent context/replay paragraph, or simultaneous footer card row. Narration supplies explanation."
     },
     {
       "sceneId": "CH01.S05",
@@ -472,7 +476,8 @@
       ],
       "acceptanceCriteria": [
         "Show authorized read-only indicator and date strip Dec 18–20, 2026; persistent simulation label."
-      ]
+      ],
+      "textPresentation": "One headline; essential attached actor/state labels; cue-revealed mechanism data OR one short takeaway. No subtitle paraphrase, persistent context/replay paragraph, or simultaneous footer card row. Narration supplies explanation."
     }
   ]
 }

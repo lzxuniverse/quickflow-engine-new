@@ -1,3 +1,4 @@
+import {CanonicalHeadlineLab} from './style2/canonical/CanonicalHeadlineLab';
 import {registerRoot,Composition,Folder} from 'remotion';
 import {DefaultsExample} from './style2/DefaultsExample';
 import {Style2MotionLab} from './style2-lab';
@@ -9,7 +10,7 @@ import {Qf3} from './qf3/Qf3';
 import {qf3Spec} from './qf3/model';
 
 const Root = () => <>
-  <Folder name="Engine-labs"><Composition id="QuickFlowDefaults" width={1920} height={1080} fps={30} durationInFrames={180} component={DefaultsExample}/><Composition id="Style2MotionLab" width={1920} height={1080} fps={30} durationInFrames={360} component={Style2MotionLab} defaultProps={{glow:false,outlines:false,grayscale:false,reject:true}}/></Folder>
+  <Folder name="Engine-labs"><Composition id="CanonicalHeadlineLab" width={1920} height={1080} fps={30} durationInFrames={450} component={CanonicalHeadlineLab}/><Composition id="QuickFlowDefaults" width={1920} height={1080} fps={30} durationInFrames={180} component={DefaultsExample}/><Composition id="Style2MotionLab" width={1920} height={1080} fps={30} durationInFrames={360} component={Style2MotionLab} defaultProps={{glow:false,outlines:false,grayscale:false,reject:true}}/></Folder>
   <Composition {...quickFlowIntroSpec} component={QuickFlowIntro}/>
   <Composition id="OutroThanks" width={1920} height={1080} fps={30} durationInFrames={317} component={OutroThanksComposition}/>
   <Composition {...qf2Spec} id="qf2" component={Qf2}/>

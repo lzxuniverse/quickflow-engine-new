@@ -1,9 +1,11 @@
+import {BadgeFrame,type BadgeTemplate} from './style2/templates';
 import React,{useId} from 'react';
 import {palette as C, iso, outcomeColor, typography, light, mixColor, materialAt, diagramRules, baseMaterial, visualDefaults, type NodeMaterial, type NodeRole, type Outcome, type Point} from './style2/tokens';
 import {pathData,routeLength,routeSegment} from './style2/motion';
 import {activityAt,type ActivityVisual,type ReceiveCue} from './style2/activity';
 import {DimensionalObject} from './style2/objects';
-import {useEntrance} from './style2/staging';
+import {useEntrance,useStageTiming} from './style2/staging';
+import {artworkPoseAt} from './style2/attachments';
 import {useAppearance} from './style2/appearance';
 import {IsoPlatform} from './style2/IsoPlatform';
 import {edgeLabelPoint,type EdgeLabelSpec,type RoutePort} from './style2/routing';
@@ -31,10 +33,10 @@ export const IsoBlock:React.FC<{x:number;y:number;width:number;height:number;acc
   </g>;
 };
 /** Plain screen-facing names; enclosures belong to packets and states. */
-const NodeLabelView:React.FC<Point & {title:string;subtitle?:string;accent:string;compact?:boolean;owner?:string;anchor?:Point}> = ({x,y,title,subtitle,owner}) => <g data-label-owner={owner} data-label-style="plain">
+const NodeLabelView:React.FC<Point & {title:string;subtitle?:string;accent:string;compact?:boolean;owner?:string;anchor?:Point}> = ({x,y,title,subtitle,owner,anchor}) => {x=anchor?.x??x;y=anchor?.y??y;return <g data-attachment-owner={owner} data-attachment-space="platform" data-label-owner={owner} data-label-style="plain">
  <text x={x} y={y} textAnchor="middle" fill="#F2F6FC" fontSize={typography.node} fontWeight="600">{title}</text>
  {subtitle&&<text x={x} y={y+31} textAnchor="middle" fill="#C2D0E1" fontSize="25">{subtitle}</text>}
-</g>;
+</g>;};
 export type NodePort = RoutePort & {reaction?:number;receive?:ReceiveCue;outcome?:Outcome;stopSymbol?:boolean};
 export const Port:React.FC<Point & {color:string;id?:string;direction?:'in'|'out';reaction?:number;outcome?:Outcome;stopSymbol?:boolean;housing?:boolean}> = ({x,y,color,id,direction,reaction=0,outcome='pending',stopSymbol=true,housing=false}) => <g data-port={id} data-direction={direction} data-x={x} data-y={y} data-reaction={reaction}>
   {housing&&<g data-port-housing="physical"><ellipse cx={x+7} cy={y-3} rx="13" ry="15" fill="#225573" stroke={color} strokeWidth="2"/><ellipse cx={x} cy={y} rx="12" ry="15" fill="#123248" stroke={color} strokeWidth="3"/><ellipse cx={x-2} cy={y-2} rx="8" ry="10" fill={color} fillOpacity=".35"/></g>}
@@ -48,21 +50,23 @@ export type NodeProps = Point & {
  label:string;subtitle?:string;labelPosition?:Point;labelOffset?:Point;ports:readonly NodePort[];
  silhouette?:'reservation'|'source'|'shield'|'clock'|'hotel';objectTitle?:string;
  treatment?:'hero'|'compact';labelSide?:'above'|'below';attention?:number;
- opacity?:number;assembly?:number;activity?:NodeActivity;state?:ActivityVisual;material?:NodeMaterial;
+ activeSince?:number;opacity?:number;assembly?:number;activity?:NodeActivity;state?:ActivityVisual;material?:NodeMaterial;
  /** Episode artwork in a normalized 200 x 220 view; the engine owns transform and emphasis. */
  artwork?:React.ReactNode;showPorts?:boolean;enterAt?:number;order?:number;children?:React.ReactNode;
 };
 /** New nodes are compact unless the episode explicitly chooses hero depth. */
-export const IsoNode:React.FC<NodeProps> = ({id,role,x,y,width:w,height:h,accent,label,subtitle,labelPosition,labelOffset,ports,silhouette,objectTitle,treatment=visualDefaults.nodeTreatment,labelSide='below',attention=0,opacity=1,assembly=1,activity={},state=activityAt(0,{}),material:identityMaterial=baseMaterial,artwork,showPorts=true,enterAt,order=0,children}) => {
+export const IsoNode:React.FC<NodeProps> = ({id,role,x,y,width:w,height:h,accent,label,subtitle,labelPosition,labelOffset,ports,silhouette,objectTitle,treatment=visualDefaults.nodeTreatment,labelSide='below',attention=0,activeSince,opacity=1,assembly=1,activity={},state=activityAt(0,{}),material:identityMaterial=baseMaterial,artwork,showPorts=true,enterAt,order=0,children}) => {
  const entrance=useEntrance(enterAt,order);
+ const stage=useStageTiming(),appearance=useAppearance();
  const focus=Math.max(0,Math.min(1,Math.max(attention,state.focus,state.receive.intensity)));
+ const live=artworkPoseAt(w,h,stage.frame,stage.fps,activeSince??(attention>0?stage.origin:undefined),focus,-h*.03+(treatment==='hero'?12:5)*(1-assembly)+entrance.y*.2);
  const material=materialAt(identityMaterial,focus),hero=treatment==='hero';
  const anchor=labelPosition??nodeLabelAnchor({x,y,width:w,height:h,treatment,labelSide},labelOffset);
  const depth=hero?0.65:diagramRules.compactDepth;
- return <g data-testid={id} data-role={role} data-treatment={treatment} data-state={state.phase} data-attention={attention} data-active={focus>=.65} opacity={opacity*entrance.opacity*(.38+.62*focus)} style={{filter:focus>0?`drop-shadow(0 0 ${7*focus}px color-mix(in srgb, ${accent} ${33*focus}%, transparent))`:undefined}}>
+ return <g data-testid={id} data-role={role} data-treatment={treatment} data-state={state.phase} data-attention={attention} data-active={focus>=.65} opacity={opacity*entrance.opacity*(.38+.62*focus)} style={{filter:focus>0?`drop-shadow(0 0 ${7*focus}px color-mix(in srgb, ${visualDefaults.activeArtworkGlow} ${33*focus}%, transparent))`:undefined}}>
   <g transform={`translate(${x} ${y})`}>
    <IsoPlatform width={w} height={h} accent={accent} hero={hero} focus={focus} processing={state.processing}/>
-   <g data-testid={`${id}-artwork`} data-processing={state.processing} opacity={0.88+0.12*focus} transform={`translate(0 ${-h*.03+(hero?12:5)*(1-assembly)+entrance.y*.2})`}>
+   <g data-testid={`${id}-artwork`} data-processing={state.processing} data-active-artwork={focus>0} data-artwork-glow={live.glow} data-artwork-scale={live.scale} opacity={0.88+0.12*focus} style={appearance.glow&&live.glow>0?{filter:`drop-shadow(0 0 ${5+9*live.glow}px ${visualDefaults.activeArtworkGlow})`}:undefined} transform={live.transform}>
     {artwork?<g data-node-artwork="custom" transform={`scale(${w/200} ${h/220})`}>{artwork}</g>:<DimensionalObject kind={silhouette??(role==='client'?'terminal':role==='server'?'stack':'module')} width={w} height={h} material={material} accent={accent} hero={hero} title={objectTitle}/>}
     {state.processing>0&&<path d={`M14 12 H${w-14}`} stroke={material.rim} strokeWidth="3" opacity={state.processing*.7}/>}
     {(activity.sendIntensity??0)>0&&<path d={`M18 ${18+(h-36)*(activity.sendSweep??0)} H${w-18}`} stroke={material.lit} strokeWidth="3" opacity={activity.sendIntensity}/>}
@@ -78,7 +82,7 @@ export const EdgeLabel:React.FC<{route:readonly Point[];label:EdgeLabelSpec;id?:
   const point=edgeLabelPoint(route,label);
   return <text data-edge-label={id} x={point.x} y={point.y} textAnchor="middle" fill={C.muted} fontSize={diagramRules.labelSize} fontWeight="600" paintOrder="stroke" stroke={C.bg} strokeWidth="7" strokeLinejoin="round">{label.text}</text>;
 };
-export const Connector:React.FC<{id:string;points:readonly Point[];reveal?:number;outcome?:Outcome;quiet?:boolean;dashed?:boolean;activeProgress?:number;activeOutcome?:Outcome;label?:EdgeLabelSpec;blocked?:boolean;showArrow?:boolean;opacity?:number;emphasis?:number}> = ({id,points,reveal=1,outcome='pending',quiet=true,dashed=false,activeProgress=0,activeOutcome='pending',label,blocked=false,showArrow=!quiet,opacity=1,emphasis=quiet?0:1}) => {
+export const Connector:React.FC<{id:string;points:readonly Point[];reveal?:number;outcome?:Outcome;quiet?:boolean;dashed?:boolean;activeProgress?:number;activeOutcome?:Outcome;label?:EdgeLabelSpec;blocked?:boolean;showArrow?:boolean;opacity?:number;emphasis?:number}> = ({id,points,reveal=1,outcome='pending',quiet=true,dashed=false,activeProgress=0,activeOutcome='pending',label,blocked=false,showArrow=false,opacity=1,emphasis=quiet?0:1}) => {
  const {glow}=useAppearance();
  const marker=`route-arrow-${useId().replace(/:/g,'')}`;
  const visible=routeSegment(points,0,Math.max(0,Math.min(1,reveal)));
@@ -106,14 +110,20 @@ export const OutcomeMark:React.FC<Point & {outcome:Outcome;size?:number}> = ({x,
   {outcome==='rejected'?<path d="M-5 -11 H5 L11 -5 V5 L5 11 H-5 L-11 5 V-5Z" fill={C.bg} stroke={C.red}/>:<circle r="11" fill={C.bg} stroke={C.green}/>}
   <path d={outcome==='verified'?'M-5 0 L-1 4 L6 -4':'M-4 -4 L4 4 M4 -4 L-4 4'} fill="none" stroke={outcomeColor(outcome)} strokeWidth="2.5"/>
 </g>;
-export const packetSize={width:44,height:64} as const;
-export const Packet:React.FC<Point & {id:string;outcome:Outcome;origin?:string;label?:string;showOutcomeMark?:boolean;heading?:number;showLabel?:boolean}>=({id,x,y,outcome,origin,heading,showLabel=true,label=`Message ${id}`,showOutcomeMark=false})=><g data-testid={`packet-${id}`} data-message-label={label} data-origin={origin} data-x={x} data-y={y} transform={`translate(${x} ${y})`}>
+export const packetSize={width:44,height:72} as const;
+export const Packet:React.FC<Point & {id:string;outcome:Outcome;origin?:string;label?:string;caption?:string;badgeTemplate?:BadgeTemplate;showOutcomeMark?:boolean;heading?:number;showLabel?:boolean}>=({id,x,y,outcome,origin,heading,caption,badgeTemplate='bracket',showLabel=true,label=`Message ${id}`,showOutcomeMark=false})=><g data-testid={`packet-${id}`} data-attachment-owner={`packet-${id}`} data-attachment-space="packet" data-message-label={label} data-origin={origin} data-x={x} data-y={y} transform={`translate(${x} ${y})`}>
  <title>{label}</title>
+ {caption&&<text data-packet-caption="true" x="0" y="-35" textAnchor="middle" fontSize="26" fontWeight="700">{caption}</text>}
 
- <rect x="-22" y="-16" width="44" height="32" rx="5" fill="#244358" stroke="#B7D9E5" strokeWidth="2"/>
- {heading===undefined?<path d="M-20 -13 L0 3 L20 -13 M-20 13 L-7 1 M20 13 L7 1" fill="none" stroke="#D2E9F1" strokeWidth="2"/>:<path data-packet-direction="true" data-heading={heading} d="M-8 -5 L0 0 L-8 5" transform={`translate(${4*Math.cos(heading*Math.PI/180)} ${4*Math.sin(heading*Math.PI/180)}) rotate(${heading})`} fill="none" stroke="#BAF3FF" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>}
- {showLabel&&<><rect x={-Math.max(44,textBounds(id,{x:0,y:0},20).width+18)/2} y="22" width={Math.max(44,textBounds(id,{x:0,y:0},20).width+18)} height="26" rx="9" fill="#1B3044" stroke="#718CA3" strokeWidth="1"/>
- <text x="0" y="41" textAnchor="middle" fill="white" fontSize="20" fontWeight="700">{id}</text></>}
+ <g data-packet-material="glass-data" data-heading={heading} strokeLinejoin="round">
+  <path d="M0 -19 L21 -8 L0 4 L-21 -8Z" fill="#A6F1FF" stroke="#D8FAFF" strokeWidth="1.4"/>
+  <path d="M-21 -8 L0 4 V21 L-21 9Z" fill="#1682D3" stroke="#72DFFF" strokeWidth="1.4"/>
+  <path d="M0 4 L21 -8 V9 L0 21Z" fill="#2451AD" stroke="#72DFFF" strokeWidth="1.4"/>
+  <path d="M-10 -8 L0 -13 L10 -8 L0 -2Z" fill="#EEFDFF"/>
+  <path d="M-15 1 L-6 6 M-15 6 L-6 11" stroke="#B3F4FF" strokeWidth="1.5" strokeLinecap="round"/>
+ </g>
+ {showLabel&&<><BadgeFrame x={-Math.max(44,textBounds(id,{x:0,y:0},20).width+(badgeTemplate==='signal'?44:18))/2} y={29} width={Math.max(44,textBounds(id,{x:0,y:0},20).width+(badgeTemplate==='signal'?44:18))} height={26} template={badgeTemplate} accent={outcomeColor(outcome)}/>
+ <text x="0" y="42" dominantBaseline="central" textAnchor="middle" fill="white" fontSize="20" fontWeight="700">{id}</text></>}
  {showOutcomeMark&&<OutcomeMark x={28} y={-18} outcome={outcome}/>}
 </g>;
 export const FocusSweep:React.FC<Point & {opacity:number;angle:number;radius?:number;color?:string;clip?:Bounds}> = ({x,y,opacity,angle,radius=220,color=C.neutral,clip}) => {
@@ -125,7 +135,7 @@ export const FocusSweep:React.FC<Point & {opacity:number;angle:number;radius?:nu
     <path d={`M${x-radius*0.72} ${y-radius*0.59} A${radius} ${radius*0.82} 0 0 1 ${x+radius*0.86} ${y-radius*0.27}`} fill="none" stroke={color} strokeWidth="5" strokeLinecap="round" transform={`rotate(${angle} ${x} ${y})`}/>
   </g>;
 };
-export const OutcomeBadge:React.FC<{x?:number;y?:number;anchor?:Point;offset?:Point;owner?:string;id:string;outcome:Outcome;label:string;detail?:string}> = ({id,x=0,y=0,anchor,offset,owner,outcome,label,detail}) => {
+export const OutcomeBadge:React.FC<{x?:number;y?:number;anchor?:Point;offset?:Point;owner?:string;id:string;outcome:Outcome;label:string;detail?:string;template?:BadgeTemplate}> = ({id,x=0,y=0,anchor,offset,owner,outcome,label,detail,template='glass'}) => {
   const p=anchor?offsetPoint(anchor,offset):{x,y};
   const shadowId=`badge-shadow-${useId().replace(/:/g,'')}`;
   const labelW=textBounds(label,p,24).width;
@@ -133,17 +143,18 @@ export const OutcomeBadge:React.FC<{x?:number;y?:number;anchor?:Point;offset?:Po
   const width=Math.max(labelW,detailW)+48,top=p.y-31,height=detail?84:50,rx=detail?18:25;
   const accent=outcomeColor(outcome);
 
-  return <g data-testid={id} data-badge-owner={owner} data-anchor-x={anchor?.x} data-anchor-y={anchor?.y}>
+  return <g data-testid={id} data-attachment-owner={owner} data-attachment-space="anchor" data-badge-owner={owner} data-anchor-x={anchor?.x} data-anchor-y={anchor?.y}>
     <defs><filter id={shadowId} x="-25%" y="-40%" width="150%" height="200%"><feGaussianBlur stdDeviation="5"/></filter></defs>
     <rect x={p.x-width/2} y={top+4} width={width} height={height} rx={rx} fill="#040A14" opacity="0.48" filter={`url(#${shadowId})`}/>
-    <rect data-outcome-plate="true" x={p.x-width/2} y={top} width={width} height={height} rx={rx} fill={visualDefaults.badge} stroke={accent} strokeWidth="1.8"/>
+    <BadgeFrame x={p.x-width/2} y={top} width={width} height={height} template={template} accent={accent}/>
     <text x={p.x} y={detail?top+32:top+33} textAnchor="middle" fill={C.text} fontSize="24" fontWeight="600" letterSpacing="0.2">{label}</text>
     {detail&&<text x={p.x} y={top+63} textAnchor="middle" fill={C.muted} fontSize="20" fontWeight="500">{detail}</text>}
   </g>;
 };
-export const SystemBoundary:React.FC<Point & {id?:string;width:number;height:number;label:string;opacity?:number;level?:0|1;children?:React.ReactNode}> = ({id,x,y,width,height,label,opacity=1,level=0,children}) => <g data-boundary={id??label} data-level={level} opacity={opacity}>
+export const SystemBoundary:React.FC<Point & {id?:string;width:number;height:number;label:string;opacity?:number;level?:0|1;titleTemplate?:BadgeTemplate|'plain';children?:React.ReactNode}> = ({id,x,y,width,height,label,opacity=1,level=0,titleTemplate='plain',children}) => <g data-boundary={id??label} data-level={level} opacity={opacity}>
  <rect data-boundary-body="true" x={x} y={y} width={width} height={height} rx={level?18:24} fill={visualDefaults.boundaryFill} fillOpacity=".14" stroke={visualDefaults.boundaryStroke} strokeOpacity=".75" strokeWidth={visualDefaults.boundaryWidth} strokeDasharray={level?'7 8':undefined}/>
- <text data-group-title={id??label} x={x+24} y={y+42} fill="#CBE0FA" fontSize="24" fontWeight="600">{label}</text>
+ {titleTemplate!=='plain'&&<BadgeFrame x={x+width/2-Math.min(width-24,textBounds(label,{x:0,y:0},24).width+36)/2} y={y+14} width={Math.min(width-24,textBounds(label,{x:0,y:0},24).width+36)} height={40} template={titleTemplate} accent="#70CADA"/>}
+ <text data-group-title={id??label} data-attachment-owner={id??label} data-attachment-space="boundary" x={x+width/2} y={y+42} textAnchor="middle" fill="#CBE0FA" fontSize="24" fontWeight="600">{label}</text>
  {children}
 </g>;
 export type SignatureShape = 'diamond'|'bar'|'circle'|'triangle';

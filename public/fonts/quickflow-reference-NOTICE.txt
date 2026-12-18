@@ -1,0 +1,7 @@
+QuickFlow Reference Black, 2026.
+Renamed derivative of Orbitron under SIL Open Font License 1.1.
+Original polygonal replacement capitals and digits drawn by QuickFlow contributors.
+Punctuation and extended glyphs retain upstream Orbitron outlines.
+See orbitron-OFL.txt for full license and upstream copyright.
+Rebuild: python scripts/build-block-font.py (fonttools required).
+Reference-directed custom face; no claim of source-font identification.

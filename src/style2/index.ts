@@ -31,3 +31,20 @@ export {latchedIdsAt,replayProgressAt} from './activity';
 export {directionReplayAt} from './activity';
 export {roundedRoute,routeHeadingAt} from './motion';
 export {activationAmountAt} from './activity';
+
+export {artworkPoseAt,artworkAttachmentAt} from './attachments';
+
+export {MechanismPanel} from './MechanismPanel';
+export type {MechanismField,MechanismPanelProps} from './MechanismPanel';
+
+export {BadgeFrame,TemplateIcon,TEMPLATE_CATALOG} from './templates';
+export type {BadgeTemplate,CardTemplate,PanelTemplate,TemplateIconKind} from './templates';
+
+export {CanonicalHeadline,canonicalHeadlineStyle,layoutCanonicalHeadline,measureCanonicalLine,canonicalGlyphCoverage,canonicalGlyphs,CANONICAL_REFERENCE_CHARACTERS,normalizeCanonicalText} from './canonical';
+export type {CanonicalHeadlineProps,CanonicalHeadlineAnimation,CanonicalLayoutOptions,CanonicalAlign,CanonicalGlyph} from './canonical';
+
+export {TakeawayCard} from './presentation';
+
+export {ReadableHeadline} from './ReadableHeadline';
+
+export {ChannelName} from './ChannelName';

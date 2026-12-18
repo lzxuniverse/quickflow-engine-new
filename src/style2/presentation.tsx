@@ -1,32 +1,43 @@
+import {TemplateIcon,type CardTemplate,type TemplateIconKind} from './templates';
 import React,{useId} from 'react';
 import {palette as C,mixColor,visualDefaults,sceneDesign,type Point} from './tokens';
 import {reveal} from './motion';
 import {useEntrance} from './staging';
 import {textBounds} from './layout';
 
-export const raisedCardMetrics=(title:string,lines:readonly string[],width:number,textSize=27,lineHeight=47,bodyTop=100)=>{
- const titles=wrapPrompt(title,width-58,32),body=lines.flatMap(line=>line.trim()?wrapPrompt(line,width-58,textSize):['']);
+export const raisedCardMetrics=(title:string,lines:readonly string[],width:number,textSize=27,lineHeight=47,bodyTop=100,template:CardTemplate='glass')=>{
+ const displayTitle=template==='step'?title.replace(/^\d+\s*[·.:-]\s*/, ''):title;
+ const titles=wrapPrompt(displayTitle,width-(template==='icon-row'||template==='step'?108:58),32),body=lines.flatMap(line=>line.trim()?wrapPrompt(line,width-58,textSize):['']);
  const first=bodyTop+(titles.length-1)*34;
  return {titles,body,first,height:Math.max(80+lines.length*lineHeight,first+(body.length-1)*lineHeight+24)};
 };
 
 /** Default front-facing dark glass information card. */
-export const RaisedCard:React.FC<{x:number;y:number;width:number;title:string;lines:readonly string[];accent?:string;active?:boolean;emphasis?:number;height?:number;textSize?:number;lineHeight?:number;bodyTop?:number;enterAt?:number;order?:number}>=({x,y,width,title,lines,accent=C.cyan,active=false,emphasis=active?1:0,height,textSize=27,lineHeight=47,bodyTop=100,enterAt,order=0})=>{
+export const RaisedCard:React.FC<{x:number;y:number;width:number;title:string;lines:readonly string[];accent?:string;active?:boolean;emphasis?:number;height?:number;textSize?:number;lineHeight?:number;bodyTop?:number;enterAt?:number;order?:number;template?:CardTemplate;icon?:TemplateIconKind}>=({x,y,width,title,lines,template='glass',icon='data',accent=C.cyan,active=false,emphasis=active?1:0,height,textSize=27,lineHeight=47,bodyTop=100,enterAt,order=0})=>{
  const entrance=useEntrance(enterAt,order);
  const id=`card-${useId().replace(/:/g,'')}`;
- const {titles,body,first,height:measuredHeight}=raisedCardMetrics(title,lines,width,textSize,lineHeight,bodyTop);
+ const {titles,body,first,height:measuredHeight}=raisedCardMetrics(title,lines,width,textSize,lineHeight,bodyTop,template);
  const h=height??measuredHeight;
- return <g data-card={title} data-card-material="dark-glass" data-card-active={active} opacity={entrance.opacity*(.42+.58*emphasis)} transform={`translate(0 ${entrance.y})`}>
+ return <g data-card={title} data-card-material="dark-glass" data-card-template={template} data-card-active={active} opacity={entrance.opacity*(.42+.58*emphasis)} transform={`translate(0 ${entrance.y})`}>
   <defs>
    <linearGradient id={id} x1="0" y1="0" x2="1" y2="1"><stop stopColor="#22416B" stopOpacity=".72"/><stop offset=".55" stopColor="#132846" stopOpacity=".66"/><stop offset="1" stopColor="#1B3C64" stopOpacity=".74"/></linearGradient>
    <linearGradient id={`${id}-edge`} x1="0" y1="0" x2="1" y2="1"><stop stopColor={accent}/><stop offset=".5" stopColor="#8FD4FF"/><stop offset="1" stopColor={C.violet}/></linearGradient>
   </defs>
   <rect data-card-face="true" x={x} y={y} width={width} height={h} rx="20" fill={`url(#${id})`} stroke={active?`url(#${id}-edge)`:'#4A6E99'} strokeOpacity={.55+.35*emphasis} strokeWidth={1.25+.75*emphasis}/>
   <path d={`M${x+22} ${y+1.5} H${x+width-22}`} stroke="#DDF7FF" strokeOpacity={active ? 0.45 : 0.2} strokeWidth="1.5"/>
-  {titles.map((line,i)=><text key={i} x={x+28} y={y+48+i*34} fill="white" fontSize="31" fontWeight="700">{line}</text>)}
+  {template==='status'&&<path d={`M${x+4} ${y+18} V${y+h-18}`} stroke={accent} strokeWidth="5" strokeLinecap="round"/>}
+  {template==='icon-row'&&<TemplateIcon kind={icon} x={x+24} y={y+23} size={34} accent={accent}/>}
+  {template==='step'&&<g><rect x={x+20} y={y+19} width="42" height="42" rx="8" fill="#075A9D" stroke={accent}/><text x={x+41} y={y+48} textAnchor="middle" fontSize="25" fontWeight="700">{String(order+1).padStart(2,'0')}</text></g>}
+  {titles.map((line,i)=><text key={i} x={x+(template==='icon-row'||template==='step'?78:28)} y={y+48+i*34} fill="white" fontSize="31" fontWeight="700">{line}</text>)}
   {body.map((line,i)=><text key={i} x={x+28} y={y+first+i*lineHeight} fill={visualDefaults.cardText} fontSize={textSize} fontWeight="500">{line}</text>)}
  </g>;
 };
+
+/** One bounded takeaway, using the shared card material and spacing. */
+export const TakeawayCard:React.FC<{x:number;y:number;width:number;title:string;summary:string;accent?:string;template?:CardTemplate;icon?:TemplateIconKind}>=({x,y,width,title,summary,accent=C.cyan,template='icon-row',icon='result'})=>(
+ <RaisedCard x={x} y={y} width={width} title={title} lines={[summary]} accent={accent}
+   template={template} icon={icon} active emphasis={1} textSize={28} lineHeight={34} bodyTop={86}/>
+);
 
 export const wrapPrompt=(prompt:string,width:number,size:number,display=false)=>{
   const lines:string[]=[];

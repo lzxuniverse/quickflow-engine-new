@@ -1,3 +1,5 @@
+import {ChannelName} from './ChannelName';
+import {ReadableHeadline} from './ReadableHeadline';
 import {EngineTypography} from './typography';
 import React,{useId} from 'react';
 import {AbsoluteFill,Audio,staticFile,useCurrentFrame} from 'remotion';
@@ -107,21 +109,6 @@ export const QuickFlowIntroView:React.FC<{frame:number}>=({frame})=>{
           <stop offset="60%" stopColor="#8F2BFF"/>
           <stop offset="100%" stopColor={surge>0.4?'#FF5CFF':'#D624FF'}/>
         </linearGradient>
-        <linearGradient id={`intro-text-grad-${uid}`} x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stopColor="#FF3BF5"/>
-          <stop offset="32%" stopColor="#C24DFF"/>
-          <stop offset="60%" stopColor="#6278FF"/>
-          <stop offset="100%" stopColor="#00E8FF"/>
-        </linearGradient>
-        <filter id={`intro-bevel-${uid}`} x="-10%" y="-20%" width="120%" height="150%">
-          <feGaussianBlur in="SourceAlpha" stdDeviation="2" result="blur"/>
-          <feSpecularLighting in="blur" surfaceScale="4.5" specularConstant="0.9" specularExponent="20" lightingColor="#FFFFFF" result="spec">
-            <feDistantLight azimuth="235" elevation="52"/>
-          </feSpecularLighting>
-          <feComposite in="spec" in2="SourceAlpha" operator="in" result="specClip"/>
-          <feComposite in="SourceGraphic" in2="specClip" operator="arithmetic" k1="0" k2="1" k3="0.62" k4="0" result="litFace"/>
-          <feDropShadow dx="2" dy="6" stdDeviation="2.5" floodColor="#03020B" floodOpacity="0.9"/>
-        </filter>
         <linearGradient id={`intro-beam-${uid}`} x1="0" y1="1" x2="0" y2="0">
           <stop offset="0%" stopColor="#72FFFF" stopOpacity="0.65"/>
           <stop offset="100%" stopColor="#72FFFF" stopOpacity="0"/>
@@ -230,15 +217,11 @@ export const QuickFlowIntroView:React.FC<{frame:number}>=({frame})=>{
       </g>
 
       <g data-intro-channel="true" opacity={titleT} transform={`translate(960 ${745+24*(1-titleT)}) scale(${1.32-0.32*titleT})`} style={{fontFamily:typography.family}}>
-        <text data-engine-text-depth="true" x="2" y="6" textAnchor="middle" fill="#0B071C" fontSize="82" fontWeight="900" letterSpacing={4+18*(1-titleT)}>LZX - QUICKFLOW</text>
-        <text data-engine-text-depth="true" x="1" y="3" textAnchor="middle" fill="#231654" fontSize="82" fontWeight="900" letterSpacing={4+18*(1-titleT)}>LZX - QUICKFLOW</text>
-        <text x="0" y="0" textAnchor="middle" fill={`url(#intro-text-grad-${uid})`} fontSize="82" fontWeight="900" letterSpacing={4+18*(1-titleT)} filter={`url(#intro-bevel-${uid})`}>LZX - QUICKFLOW</text>
+        <ChannelName x={-720} y={-110} width={1440}/>
       </g>
 
       <g data-intro-slogan="true" opacity={sloganT} transform={`translate(960 ${835+20*(1-sloganT)}) scale(${1.24-0.24*sloganT})`} style={{fontFamily:typography.family}}>
-        <text data-engine-text-depth="true" x="1.5" y="4.5" textAnchor="middle" fill="#0B071C" fontSize="42" fontWeight="900" letterSpacing={3+14*(1-sloganT)}>HOW TECHNOLOGY REALLY WORKS</text>
-        <text data-engine-text-depth="true" x="0.8" y="2.2" textAnchor="middle" fill="#231654" fontSize="42" fontWeight="900" letterSpacing={3+14*(1-sloganT)}>HOW TECHNOLOGY REALLY WORKS</text>
-        <text x="0" y="0" textAnchor="middle" fill={`url(#intro-text-grad-${uid})`} fontSize="42" fontWeight="900" letterSpacing={3+14*(1-sloganT)} filter={`url(#intro-bevel-${uid})`}>HOW TECHNOLOGY REALLY WORKS</text>
+        <ReadableHeadline role="closing" text="HOW TECHNOLOGY REALLY WORKS" x={-800} y={-54} fontSize={42} maxWidth={1600} maxHeight={90} maxLines={1}/>
       </g>
     </svg>
   </AbsoluteFill>;

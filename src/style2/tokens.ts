@@ -31,7 +31,8 @@ export type Point = Readonly<{x:number;y:number}>;
 
 /** Default hierarchy shared by normal new-video scenes; identity colors remain episode data. */
 export const visualDefaults={
- nodeTreatment:'compact' as const, labelGap:72, labelCenterOffset:8,
+ activeArtworkGlow:'#56CFFF',
+ nodeTreatment:'compact' as const, labelGap:50, labelCenterOffset:0,
  idleRoute:'#356598', routeArrow:'#8ACBFF', activeRoute:'#5CF4FF', packetLead:'#68FAFF',
  cardTop:'#162844',cardBottom:'#0E1B31',cardText:'#F2F7FF',badge:'#18314A',
  boundaryFill:'#243C60',boundaryStroke:'#7FA2CC',boundaryWidth:1.5,
@@ -39,7 +40,7 @@ export const visualDefaults={
 
 /** Reference-inspired polish expressed in QuickFlow brand colors, never semantic success green. */
 export const sceneDesign={
- version:'quickflow-isometric-glass-2026-12', headlineSize:76, openingSize:80,
+ version:'quickflow-isometric-glass-2026-12', headlineSize:54, openingSize:54,
  headingTracking:1.0, edge:'#4B6F99', cornerLight:'#0A1A38',
  titleFrom:'#FF3DF2',titleMid:'#A86BFF',titleTo:'#00EEFF',panelRadius:22,
 } as const;

@@ -16,14 +16,14 @@ export const framingFor=(spec:SceneVisualSpec,diagram:ReturnType<typeof diagramF
  const actorBounds=(key:keyof typeof nodes)=>unionBounds([nodeArtworkBounds(nodes[key]),textBounds(names[key],labelPositions[key],30)]);
  const hostActors=(['model','client'] as const).filter(key=>visibleActors.has(key));
  const hostBoundary=hostActors.length?fitBoundary(hostActors.map(actorBounds),40,spec.permissionGate&&spec.permissionGate!=='none'?108:60):{x:0,y:0,width:0,height:0};
- const statusAnchor={x:nodes.booking.x+nodes.booking.width/2,y:nodes.booking.y+15};
- const mcpAnchor=edgeLabelPoint(routes.clientToServer,{text:'MCP',offset:40});
+ const statusAnchor={x:nodes.booking.x+nodes.booking.width/2,y:nodes.booking.y-28};
+ const mcpAnchor=edgeLabelPoint(routes.clientToServer,{text:'MCP',offset:56});
  const unknown=[routes.modelToBookingUnknown[0],routes.modelToBookingUnknown[3]];
  const unknownCenter={x:(unknown[0].x+unknown[1].x)/2,y:(unknown[0].y+unknown[1].y)/2};
  const bounds=Object.keys(nodes).filter(key=>visibleActors.has(key as ActorId)).map(key=>actorBounds(key as keyof typeof nodes));
  if(hostActors.length)bounds.push(hostBoundary);
- if(spec.bookingStatus&&visibleActors.has('booking'))bounds.push({x:statusAnchor.x-200,y:statusAnchor.y-35,width:400,height:60});
- if(spec.showMcpLabel)bounds.push({x:mcpAnchor.x-65,y:mcpAnchor.y-28,width:130,height:45});
+ if(spec.bookingStatus&&visibleActors.has('booking')){const width=Math.max(400,textBounds(spec.bookingStatus,{x:0,y:0},24).width+80);bounds.push({x:statusAnchor.x-width/2,y:statusAnchor.y-60,width,height:110});}
+ if(spec.showMcpLabel)bounds.push({x:Math.min(nodes.client.x+nodes.client.width,nodes.server.x)-65,y:mcpAnchor.y-28,width:Math.abs(nodes.server.x-nodes.client.x-nodes.client.width)+130,height:110});
  if(spec.dashedUnknownLink)bounds.push({x:unknownCenter.x-210,y:unknownCenter.y-60,width:420,height:70});
  return {visibleActors,labelPositions,hostActors,hostBoundary,statusAnchor,mcpAnchor,unknown,unknownCenter,cameraBounds:unionBounds(bounds)};
 };

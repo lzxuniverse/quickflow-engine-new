@@ -124,7 +124,7 @@ const layeredScenes=new Set(['CH01.S03','CH02.S04','CH02.S05','CH03.S03']);
 const overviewScenes=new Set(['CH00.S02','CH01.S01','CH01.S04','CH04.S05','CH06.S03']);
 const place=(key:ActorKey,x:number,y:number,height=240)=>anchorNode(key,{...nodes[key],x,y:y+platformSideAnchor(260,height,'left').y-platformSideAnchor(nodes[key].width,height,'left').y,height});
 const buildDiagramForScene=(sceneId:string)=>{
- let actors:DiagramNodes={...nodes},purpose='Follow the measured request or response in processing order',reading='Sequential request / response',sequential=true,verticalModelClient=false;
+ let actors:DiagramNodes={user:place('user',70,400),model:place('model',590,400),client:place('client',1110,400),server:place('server',1630,400),booking:place('booking',2150,400)},purpose='Follow the measured request or response in processing order',reading='Sequential request / response',sequential=true,verticalModelClient=false;
  if(sceneId==='CH00.S01'){
   actors={...nodes,user:place('user',80,400),model:place('model',840,400),booking:place('booking',1610,400)};purpose='A confident answer is not evidence of a live hotel check';sequential=false;
  }else if(layeredScenes.has(sceneId)){
@@ -160,7 +160,8 @@ export const chapterPlaybackAt=(frame:number,timing:Qf3Segment)=>{
   const spec=QF3_SCENES[segment.id];if(!spec)continue;
   for(const cue of segment.cues){
    const at=segment.from+cue.startFrame;
-   const route=(Object.keys(routeActors) as RouteKey[]).find(key=>routeActors[key][0]===cue.source&&routeActors[key][1]===cue.target);
+   let route=(Object.keys(routeActors) as RouteKey[]).find(key=>routeActors[key][0]===cue.source&&routeActors[key][1]===cue.target);
+   if(segment.id==='CH03.S02'&&cue.index>=2)route='userToHost';
    events.push({frame:at,ids:[...expand(cue.source),...expand(cue.target),`detail:${segment.id}:${cue.index}`,...(route?[`route:${route}`]:[])]});
    if(route)flows.push({route,id:'FLOW',label:'Connection direction',outcome:'pending',start:at});
    // Real message identities below override a generic direction marker at the same cue.
@@ -176,15 +177,17 @@ export const chapterPlaybackAt=(frame:number,timing:Qf3Segment)=>{
  const latest=new Map<string,(typeof flows)[number]>();
  for(const flow of flows.filter(f=>f.start<=frame).sort((a,b)=>a.start-b.start)){
   const key=routePair(flow.route),previous=latest.get(key);
+  if(flow.id==='FLOW'&&previous&&previous.id!=='FLOW')continue;
   if(previous?.route===flow.route){
    // A repeated cue must not rewind the packet already moving on this conduit.
-   if(previous.id==='FLOW'&&flow.id!=='FLOW')latest.set(key,{...flow,start:previous.start});
-  }else latest.set(key,flow);
+   if(flow.id!=='FLOW')latest.set(key,{...flow,start:previous.start});
+  }else latest.set(key,flow.id==='FLOW'&&previous?{...flow,id:previous.id,label:previous.label,outcome:previous.outcome}:flow);
  }
  return {active,began,flows:[...latest.values()]};
 };
-export const replayPacketAt=(frame:number,start:number,route:RouteKey,sceneRoutes:Record<RouteKey,readonly Point[]>)=>{
- const track=dockTrack(sceneRoutes[route]);
+export const replayPacketAt=(frame:number,start:number,route:RouteKey,sceneRoutes:Record<RouteKey,readonly Point[]>,captionClearance=0)=>{
+ const points=sceneRoutes[route],length=routeLength(points),inset=Math.min(.2,captionClearance/Math.max(1,length));
+ const track=captionClearance>0?routeSegment(points,inset,1-inset):dockTrack(points);
  const replay=directionReplayAt(frame,start,120,18);
  return replay===null?null:{track,...replay,pos:pointOnRoute(track,replay.progress),heading:routeHeadingAt(track,replay.progress)};
 };

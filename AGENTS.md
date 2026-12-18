@@ -130,6 +130,22 @@ Use the same `IsoNode` for hero and compact treatments. Derive connector endpoin
 
 New scenes follow the implemented [shared diagram/card defaults and placement contract](docs/VISUAL_DNA.md#placement-contract): compact secondary objects, one hero focal node, plain screen-facing node names, attached packet/state badges, shared layered isometric foundations per the 17 December owner override in VISUAL_DNA, no hanging node-label leaders, fitted group bounds and separate heading/content/footer regions. Use meaningful message identities, frame-based transitions and the full on-screen implementation prompt. Keep operation effects clear of labels and group titles. The normal new-video scene API is `src/style2/index.ts`; the canonical Visual DNA remains authoritative.
 
+## Annotation ownership and attachment (ENGINE)
+
+Every diagram name, caption and badge must declare its semantic owner and derive position from that owner's current frame pose. Use platform-based `nodeLabelAnchor` for stationary node names; use shared `artworkAttachmentAt` for upright annotations following floating/rotating/scaling artwork; use `Packet.caption` and the built-in identity badge for moving messages. Route labels describe the route and use current route geometry, never impersonate a moving object's label. Group titles and permission badges derive from the current group boundary. Keep annotations inside the same camera/visibility context as their owner; do not use episode-specific fixed screen offsets for moving objects. Reserve annotation and motion bounds in framing. The implementation and defaults live in `src/style2/attachments.ts`, `src/diagram.tsx` and the canonical [Visual DNA](docs/VISUAL_DNA.md); future videos must reuse them. When correcting an attachment defect, update the shared mechanism and all affected scenes in the active video rather than patching a single timestamp.
+
+## Mechanism explanations (ENGINE)
+
+For conceptual workflow videos, moving packet icons show direction but do not substitute for the message meaning. Pair the focused actors with readable cue-driven fields using shared `MechanismPanel` when explaining definitions, arguments, validation or results. Keep transaction IDs and domain inputs consistent; distinguish a counterexample from the main dataset. Explanatory direction loops must be visibly identified as illustrative and must never imply additional tool execution. Reveal outcome data only at its narration cue, including footer copy and state badges. When comparing business outcomes with execution errors, make both states explicit and separate (for example, a two-panel comparison). Keep episode values and cue selection in the episode; shared components contain no episode labels or coordinates. Source of truth for visual rules remains [VISUAL_DNA.md](docs/VISUAL_DNA.md).
+
+## Flexible annotation and card templates (ENGINE)
+
+Use [docs/TEMPLATE_CATALOG.md](docs/TEMPLATE_CATALOG.md) for the owner's badge/text and card references, implemented variants and selection rules. Choose templates intentionally by chapter/scene information role; vary protocol labels, capability rows, ordered steps, payloads and status/comparison panels without random selection or changing a known object's identity. Reuse shared BadgeFrame, RaisedCard and MechanismPanel template APIs, retain readable typography and owner-derived anchors, and measure wrapping with the selected variant. Do not invent percentages or chart data to match a reference. Record episode choices in its presentation/template plan; shared components contain no episode labels. The canonical Visual DNA and NEVER AUTO RENDER rule remain authoritative.
+
+## Canonical display typography (ENGINE)
+
+Use shared `CanonicalHeadline` for video display headlines, channel names, OpeningEmphasis, OutroThanks and QuickFlowIntro. The authoritative reference, API, vector glyph provenance, material and integration rules are [docs/CANONICAL_HEADLINE.md](docs/CANONICAL_HEADLINE.md). This owner requirement supersedes prior Arial/QuickFlow Block/QuickFlow Reference display-font overrides; ordinary annotations/card/body text remain readable Arial. Do not approximate canonical headlines with a replacement font, CSS-only gradient or new raster per phrase. Keep glyph geometry, whole-line brand gradients, material and measurement centralized. Unsupported glyphs must be handled explicitly. Normal scene titles use the single shared cap-height token and fixed fit mode; wrap balanced phrases instead of shrinking each title independently. Do not add scene-specific font-size overrides. Use the existing CanonicalHeadlineLab for owner inspection; do not create duplicate episode revisions or run media exports.
+
 ## Permanent rule: NEVER AUTO RENDER
 
 AG (Antigravity) and CX (CodeX) must never initiate rendering or exporting on their own. Build, preview, QA, and bug-fix requests authorize source changes and live Remotion Studio preview only. Never invoke video renders, still exports, frame-sequence exports, or indirect rendering through scripts, CI, other agents, or external services. Rendering requires a separate explicit request from the project owner for a named composition. Development and validation commands must not render or export media.
@@ -157,3 +173,62 @@ Future videos inherit Style 2 and the fixed English narrator without inheriting 
 For subtitle build/update/delivery tasks, CX/AG automatically supplies the full language set in [config/captions.json](config/captions.json), following the canonical [multilingual subtitle policy](docs/VISUAL_DNA.md#default-multilingual-subtitle-package). Keep English as the source; reuse unchanged translations and copy timing changes without retranslating. Use one lightweight SRT structure/timestamp check, with no video QA, ASR, back-translation or review loop. Do not trigger subtitle work for unrelated video edits. Owner overrides take precedence.
 
 Every narrated production video must include the shared [Vietnamese Studio review panel](docs/VISUAL_DNA.md#vietnamese-studio-preview) during production: default CC on, Vietnamese selected, normal 1x playback, with owner controls. These defaults come from `config/captions.json`, not episode-specific settings. CX/AG maintains the review translation as the script/timing changes, reusing unaffected passages. The panel must remain outside the composition DOM and disabled in all rendering contexts. Preparing this reading aid does not trigger video QA, audio analysis or the full publication-language package.
+
+
+## On-screen text density (ENGINE, owner update)
+Use one primary teaching surface per moment: diagram plus a necessary data panel, or diagram plus one short takeaway. Do not stack subtitle paraphrases, context paragraphs, replay explanations and footer cards over the same idea. Narration carries explanation; screen text identifies actors, essential state and the data currently being discussed. Hide unrevealed panel rows rather than displaying dim paragraphs. Shared MechanismPanel supports `concise` to omit repeated eyebrow/note copy and reveal fields at their cues. Use a brief first-use qualifier where examples require it; do not repeat a long qualification on every scene. Direction replay is a visual convention, not repeated backend execution; explain it in production metadata or a brief first-use introduction when necessary, never a permanent footer sentence. This supersedes earlier requirements for a persistent replay disclaimer. Avoid decorative labels and redundant card rows; retain meaningful protocol values and failure distinctions.
+
+
+Takeaway presentation: use shared `TakeawayCard` / `RaisedCard` with a readable title, one summary, padding, quiet background and complete border. A decorative dash beside loose text is not a badge or card template. Keep one takeaway visible, select the existing variant by teaching purpose, and keep its complete surface above the progress footer.
+
+
+Audience chapter labels: `SceneCanvas.scene` is internal metadata only and must not automatically appear in the picture. Use optional `chapterLabel` for a meaningful audience-facing section name. Do not expose CH00/CH01, scene IDs, phase codes, or editorial labels such as Opening Hook. Omit the label when it adds no orientation beyond the headline.
+
+
+## Headline typography owner override — 2026-12-18
+Reserve the special vector gradient CanonicalHeadline style exclusively for the channel name LZX — QUICKFLOW. Audience-facing headlines, opening statements, closing thanks, CTA and intro slogan use shared ReadableHeadline: Arial/Helvetica sans-serif, solid near-white, natural word spacing, no bevel/extrusion/gradient. Standard scene headlines retain a consistent 54px size and wrap within their reserved lane; do not vary size per chapter. This supersedes earlier requirements to apply canonical vector styling to every display heading. CanonicalHeadlineLab remains a typography development reference, not the production headline default.
+
+
+Annotation restraint (owner correction): SystemBoundary titles default to plain, centered readable text inside the existing boundary; do not nest a miniature decorative title frame inside the enclosing frame. OutcomeBadge defaults to the quiet rounded glass surface with sufficient padding. State text should read as a complete badge, without dotted underlines, micro-tabs or corner ornaments competing with it. Other catalog variants remain opt-in for a meaningful role, not mandatory decoration of every label. qf3 uses the quiet state surface throughout.
+
+
+Diagram legibility: do not squeeze a wide multi-actor topology into a narrow side column to accommodate a detail panel. Give the overview full content width and move its concise data companion below it (`MechanismStrip`), or author a focused shot of the relevant group. Preserve readable node names and packet identities; fit-to-bounds alone is not proof of readability. Keep summaries above the progress footer, without stacking additional cards.
+
+
+Do not add a free-floating “Illustrative example” caption or equivalent generic production qualifier to the composition. Keep example provenance in narration/source metadata, or attach a brief qualifier to the relevant object only when it changes interpretation. This supersedes the earlier qf3 standalone Hook qualifier; do not remove meaningful state, input or outcome labels.
+
+
+Headline punctuation: use one natural phrase without decorative sentence-breaking periods or a trailing full stop. Rewrite fragmented slogans rather than merely deleting punctuation. Preserve meaningful protocol punctuation inside identifiers/values; do not strip dots globally from technical content. This applies to future authored headlines and revisions.
+
+
+Channel identity owner override: production channel names use `ChannelName`, displaying the exact owner-provided `public/images/channel-name.png` (source E:/Media/QL-Profile/cards/channel-name.png). Preserve the original pixels, alpha and aspect ratio; the component's SVG viewport excludes transparent margins only. No reconstructed font, extra blur, shadow or recoloring. Shared scene chrome, episode closing screen and QuickFlowIntro use this component. This supersedes the earlier vector channel-name requirement; ordinary headlines remain ReadableHeadline.
+
+
+Tool-definition semantics: present schema as parameter names, types, constraints and requiredness, not empty form slots. Qualify pre-execution status as “Availability not checked” (or the domain equivalent), not a bare Unknown attached to the backend. Identify tool-definition delivery in plain language; internal DEF/CONTEXT abbreviations are not MCP method names. Distinguish tool-specific parameter contracts from protocol-wide requirements.
+
+
+Headline family refinement: ReadableHeadline uses locally bundled Inter Tight ExtraBold (800), near-white, gentle positive tracking0.01em and the existing consistent54px scene size. Body/annotations retain Arial. Load the original variable font before frame readiness; do not synthesize bold, stretch glyphs, add extrusion or return to gradient headlines. Source: Google Fonts ofl/intertight; SIL OFL license bundled beside the font. ChannelName remains the owner-supplied image. This supersedes the Arial-only headline default.
+
+
+Headline color refinement: shared ReadableHeadline uses solid soft cyan #78DEEE to distinguish headings from near-white body text. Retain Inter Tight ExtraBold800, stable scene sizing and natural spacing. No gradient, glow or extrusion on headlines; channel artwork remains unchanged. This supersedes the previous near-white headline color.
+
+
+Active artwork orbit: shared artworkPoseAt adds a slow8-second elliptical orbit and shallow yaw (12px lateral,5px depth,9degree shear,14% depth compression), alongside existing bob, scale and lighting. This creates visible turning of authored flat artwork without an unreadable upside-down/mirrored spin. Apply only after activation, preserve latched state, and keep platforms/ports/names fixed. Attached badges use the same pose mapping. No wall-clock/CSS animation or scene-specific transforms.
+
+
+Owner correction — full360degree rotation: active artwork completes a vertical-axis turn every12seconds, including front, edge and reversed face, rather than shallow yaw/elliptical orbit. Shared frame-based pose projects the flat artwork through a cosine horizontal scale with a small depth shear. This is a turning2D artwork surface, not newly generated3D geometry. Platforms/ports/names stay fixed; attached annotations remain upright. This supersedes the preceding bounded-yaw/orbit rule.
+
+
+360degree flat-artwork correction: preserve a visible edge surface at quarter turns. The shared pose exposes turnDepth (22% node width at edge-on) and a minimal3.5% source silhouette; IsoNode draws shared SVG-use depth slices behind episode artwork. Never let an active artwork collapse to a zero-width sheet. This is an SVG extrusion approximation, not a genuine3D model; domain-accurate side/back geometry requires episode-authored3D assets. Platform/labels remain stable.
+
+
+Owner override — cancel artwork rotation: remove360degree turn, yaw, orbit and extrusion layers. Active icons use a smooth continuous uniform zoom1.00–1.12 over4.8seconds, with existing vertical bob and breathing light. Inactive artwork stays still. Platforms, routes and names remain fixed; badges use the exact uniform-scale pose. This supersedes all earlier rotation/volume instructions.
+
+
+Active artwork zoom amplitude owner update: use a continuous70%–130% uniform-scale cycle (4.8seconds), smoothly entering from100% on activation. This replaces the previous100%–112% range. Keep no rotation or extrusion, retain bob/light, and keep attached badges on the same pose. Check enlarged artwork against heading, group title and node label clearance.
+
+
+Owner amplitude correction: active artwork zoom is50%–100%, with a smooth4.8second cosine cycle starting at100%, shrinking to50%, then returning to100%. This replaces70%–130%; no rotation/extrusion. Inactive artwork remains100% and stationary.
+
+
+Active icon lighting uses the shared cool cyan visualDefaults.activeArtworkGlow (#56CFFF), independently of identity/status accents. Do not use yellow/orange/lime halos for ordinary active blocks. qf3 MCP Server artwork/platform highlights also use cool cyan. Semantic warning/error colors remain reserved for actual warning/error information.
