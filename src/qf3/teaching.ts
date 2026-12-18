@@ -12,8 +12,8 @@ export const lessonAt=(spec:SceneVisualSpec,timing:Qf3Segment,local:number):Less
   if(id==='CH02.S01'||id==='CH02.S02')return make('1 · Discover the tool',[
    ['Client → Server','tools/list · id: 1',0],['Server → Client','Tool name + description + schema',2],['Available tool','check_availability',2],
   ],'A tool definition is not a room-status result.');
-  return make('Definition · no result yet',[
-   ['Tool name','check_availability'],['room_number · required','string · [not filled yet]',id==='CH02.S04'?2:0],['check_in · required','string · YYYY-MM-DD',id==='CH02.S04'?2:0],['check_out · required','string · YYYY-MM-DD',id==='CH02.S04'?2:0],
+  return make('Tool definition — not a result',[
+   ['Tool name','check_availability'],['room_number · required','Required text value',id==='CH02.S04'?2:0],['check_in · required','string · YYYY-MM-DD',id==='CH02.S04'?2:0],['check_out · required','string · YYYY-MM-DD',id==='CH02.S04'?2:0],
   ],'Expected inputs only. No hotel query has run.');
  }
  if(id==='CH03.S01')return make('Model proposes an action',[
@@ -70,7 +70,8 @@ export const lessonAt=(spec:SceneVisualSpec,timing:Qf3Segment,local:number):Less
 };
 export const packetMeaning=(chapter:string,route:string)=>{
  if(route==='clientToServer')return chapter==='CH02'?'LIST':'CALL';
- if(route==='serverToClient')return chapter==='CH02'?'DEF':'RESULT';
+ if(chapter==='CH02'&&(route==='serverToClient'||route==='clientToModel'))return 'Tool definition';
+ if(route==='serverToClient')return 'RESULT';
  if(route==='serverToBooking')return 'QUERY';
  if(route==='bookingToServer')return 'RECORD';
  if(route==='hostToUser')return 'REPLY';

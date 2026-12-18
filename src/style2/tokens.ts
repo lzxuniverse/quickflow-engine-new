@@ -31,6 +31,7 @@ export type Point = Readonly<{x:number;y:number}>;
 
 /** Default hierarchy shared by normal new-video scenes; identity colors remain episode data. */
 export const visualDefaults={
+ activeArtworkGlow:'#56CFFF',
  nodeTreatment:'compact' as const, labelGap:50, labelCenterOffset:0,
  idleRoute:'#356598', routeArrow:'#8ACBFF', activeRoute:'#5CF4FF', packetLead:'#68FAFF',
  cardTop:'#162844',cardBottom:'#0E1B31',cardText:'#F2F7FF',badge:'#18314A',

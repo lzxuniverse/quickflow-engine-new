@@ -193,3 +193,42 @@ Annotation restraint (owner correction): SystemBoundary titles default to plain,
 
 
 Diagram legibility: do not squeeze a wide multi-actor topology into a narrow side column to accommodate a detail panel. Give the overview full content width and move its concise data companion below it (`MechanismStrip`), or author a focused shot of the relevant group. Preserve readable node names and packet identities; fit-to-bounds alone is not proof of readability. Keep summaries above the progress footer, without stacking additional cards.
+
+
+Do not add a free-floating “Illustrative example” caption or equivalent generic production qualifier to the composition. Keep example provenance in narration/source metadata, or attach a brief qualifier to the relevant object only when it changes interpretation. This supersedes the earlier qf3 standalone Hook qualifier; do not remove meaningful state, input or outcome labels.
+
+
+Headline punctuation: use one natural phrase without decorative sentence-breaking periods or a trailing full stop. Rewrite fragmented slogans rather than merely deleting punctuation. Preserve meaningful protocol punctuation inside identifiers/values; do not strip dots globally from technical content. This applies to future authored headlines and revisions.
+
+
+Channel identity owner override: production channel names use `ChannelName`, displaying the exact owner-provided `public/images/channel-name.png` (source E:/Media/QL-Profile/cards/channel-name.png). Preserve the original pixels, alpha and aspect ratio; the component's SVG viewport excludes transparent margins only. No reconstructed font, extra blur, shadow or recoloring. Shared scene chrome, episode closing screen and QuickFlowIntro use this component. This supersedes the earlier vector channel-name requirement; ordinary headlines remain ReadableHeadline.
+
+
+Tool-definition semantics: present schema as parameter names, types, constraints and requiredness, not empty form slots. Qualify pre-execution status as “Availability not checked” (or the domain equivalent), not a bare Unknown attached to the backend. Identify tool-definition delivery in plain language; internal DEF/CONTEXT abbreviations are not MCP method names. Distinguish tool-specific parameter contracts from protocol-wide requirements.
+
+
+Headline family refinement: ReadableHeadline uses locally bundled Inter Tight ExtraBold (800), near-white, gentle positive tracking0.01em and the existing consistent54px scene size. Body/annotations retain Arial. Load the original variable font before frame readiness; do not synthesize bold, stretch glyphs, add extrusion or return to gradient headlines. Source: Google Fonts ofl/intertight; SIL OFL license bundled beside the font. ChannelName remains the owner-supplied image. This supersedes the Arial-only headline default.
+
+
+Headline color refinement: shared ReadableHeadline uses solid soft cyan #78DEEE to distinguish headings from near-white body text. Retain Inter Tight ExtraBold800, stable scene sizing and natural spacing. No gradient, glow or extrusion on headlines; channel artwork remains unchanged. This supersedes the previous near-white headline color.
+
+
+Active artwork orbit: shared artworkPoseAt adds a slow8-second elliptical orbit and shallow yaw (12px lateral,5px depth,9degree shear,14% depth compression), alongside existing bob, scale and lighting. This creates visible turning of authored flat artwork without an unreadable upside-down/mirrored spin. Apply only after activation, preserve latched state, and keep platforms/ports/names fixed. Attached badges use the same pose mapping. No wall-clock/CSS animation or scene-specific transforms.
+
+
+Owner correction — full360degree rotation: active artwork completes a vertical-axis turn every12seconds, including front, edge and reversed face, rather than shallow yaw/elliptical orbit. Shared frame-based pose projects the flat artwork through a cosine horizontal scale with a small depth shear. This is a turning2D artwork surface, not newly generated3D geometry. Platforms/ports/names stay fixed; attached annotations remain upright. This supersedes the preceding bounded-yaw/orbit rule.
+
+
+360degree flat-artwork correction: preserve a visible edge surface at quarter turns. The shared pose exposes turnDepth (22% node width at edge-on) and a minimal3.5% source silhouette; IsoNode draws shared SVG-use depth slices behind episode artwork. Never let an active artwork collapse to a zero-width sheet. This is an SVG extrusion approximation, not a genuine3D model; domain-accurate side/back geometry requires episode-authored3D assets. Platform/labels remain stable.
+
+
+Owner override — cancel artwork rotation: remove360degree turn, yaw, orbit and extrusion layers. Active icons use a smooth continuous uniform zoom1.00–1.12 over4.8seconds, with existing vertical bob and breathing light. Inactive artwork stays still. Platforms, routes and names remain fixed; badges use the exact uniform-scale pose. This supersedes all earlier rotation/volume instructions.
+
+
+Active artwork zoom amplitude owner update: use a continuous70%–130% uniform-scale cycle (4.8seconds), smoothly entering from100% on activation. This replaces the previous100%–112% range. Keep no rotation or extrusion, retain bob/light, and keep attached badges on the same pose. Check enlarged artwork against heading, group title and node label clearance.
+
+
+Owner amplitude correction: active artwork zoom is50%–100%, with a smooth4.8second cosine cycle starting at100%, shrinking to50%, then returning to100%. This replaces70%–130%; no rotation/extrusion. Inactive artwork remains100% and stationary.
+
+
+Active icon lighting uses the shared cool cyan visualDefaults.activeArtworkGlow (#56CFFF), independently of identity/status accents. Do not use yellow/orange/lime halos for ordinary active blocks. qf3 MCP Server artwork/platform highlights also use cool cyan. Semantic warning/error colors remain reserved for actual warning/error information.

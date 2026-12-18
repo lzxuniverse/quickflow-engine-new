@@ -105,3 +105,9 @@ Automatic wrapping now resolves equal-scale candidates by avoiding single-word o
 
 ## Headline typography owner override — 2026-12-18
 Reserve the special vector gradient CanonicalHeadline style exclusively for the channel name LZX — QUICKFLOW. Audience-facing headlines, opening statements, closing thanks, CTA and intro slogan use shared ReadableHeadline: Arial/Helvetica sans-serif, solid near-white, natural word spacing, no bevel/extrusion/gradient. Standard scene headlines retain a consistent 54px size and wrap within their reserved lane; do not vary size per chapter. This supersedes earlier requirements to apply canonical vector styling to every display heading. CanonicalHeadlineLab remains a typography development reference, not the production headline default.
+
+
+Channel identity owner override: production channel names use `ChannelName`, displaying the exact owner-provided `public/images/channel-name.png` (source E:/Media/QL-Profile/cards/channel-name.png). Preserve the original pixels, alpha and aspect ratio; the component's SVG viewport excludes transparent margins only. No reconstructed font, extra blur, shadow or recoloring. Shared scene chrome, episode closing screen and QuickFlowIntro use this component. This supersedes the earlier vector channel-name requirement; ordinary headlines remain ReadableHeadline.
+
+
+Headline family refinement: ReadableHeadline uses locally bundled Inter Tight ExtraBold (800), near-white, gentle positive tracking0.01em and the existing consistent54px scene size. Body/annotations retain Arial. Load the original variable font before frame readiness; do not synthesize bold, stretch glyphs, add extrusion or return to gradient headlines. Source: Google Fonts ofl/intertight; SIL OFL license bundled beside the font. ChannelName remains the owner-supplied image. This supersedes the Arial-only headline default.

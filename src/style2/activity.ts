@@ -55,5 +55,5 @@ export const activeArtworkAt=(frame:number,fps:number,firstAt:number|undefined,s
  const amount=firstAt===undefined?0:Math.max(0,Math.min(1,strength))*reveal(age,0,24);
  if(amount===0)return {y:0,angle:0,scale:1,glow:0};
  const phase=age/Math.max(1,fps)*Math.PI*2/4.8;
- return {y:-12*amount*Math.sin(phase),angle:2*amount*Math.sin(phase),scale:1+.055*amount*(1-Math.cos(phase))/2,glow:amount*(.55+.45*(1-Math.cos(phase))/2)};
+ return {y:-12*amount*Math.sin(phase),angle:0,scale:1-.50*amount*(1-Math.cos(phase))/2,glow:amount*(.55+.45*(1-Math.cos(phase))/2)};
 };

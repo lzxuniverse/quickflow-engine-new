@@ -1,5 +1,5 @@
+import {ChannelName} from './ChannelName';
 import {ReadableHeadline} from './ReadableHeadline';
-import {CanonicalHeadline} from './canonical';
 import {EngineTypography} from './typography';
 import React,{useId} from 'react';
 import {AbsoluteFill,Audio,staticFile,useCurrentFrame} from 'remotion';
@@ -217,7 +217,7 @@ export const QuickFlowIntroView:React.FC<{frame:number}>=({frame})=>{
       </g>
 
       <g data-intro-channel="true" opacity={titleT} transform={`translate(960 ${745+24*(1-titleT)}) scale(${1.32-0.32*titleT})`} style={{fontFamily:typography.family}}>
-        <CanonicalHeadline role="channel" text="LZX - QUICKFLOW" x={-720} y={-110} fontSize={82} maxWidth={1440} maxHeight={140} maxLines={1}/>
+        <ChannelName x={-720} y={-110} width={1440}/>
       </g>
 
       <g data-intro-slogan="true" opacity={sloganT} transform={`translate(960 ${835+20*(1-sloganT)}) scale(${1.24-0.24*sloganT})`} style={{fontFamily:typography.family}}>

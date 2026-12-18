@@ -63,10 +63,10 @@ export const IsoNode:React.FC<NodeProps> = ({id,role,x,y,width:w,height:h,accent
  const material=materialAt(identityMaterial,focus),hero=treatment==='hero';
  const anchor=labelPosition??nodeLabelAnchor({x,y,width:w,height:h,treatment,labelSide},labelOffset);
  const depth=hero?0.65:diagramRules.compactDepth;
- return <g data-testid={id} data-role={role} data-treatment={treatment} data-state={state.phase} data-attention={attention} data-active={focus>=.65} opacity={opacity*entrance.opacity*(.38+.62*focus)} style={{filter:focus>0?`drop-shadow(0 0 ${7*focus}px color-mix(in srgb, ${accent} ${33*focus}%, transparent))`:undefined}}>
+ return <g data-testid={id} data-role={role} data-treatment={treatment} data-state={state.phase} data-attention={attention} data-active={focus>=.65} opacity={opacity*entrance.opacity*(.38+.62*focus)} style={{filter:focus>0?`drop-shadow(0 0 ${7*focus}px color-mix(in srgb, ${visualDefaults.activeArtworkGlow} ${33*focus}%, transparent))`:undefined}}>
   <g transform={`translate(${x} ${y})`}>
    <IsoPlatform width={w} height={h} accent={accent} hero={hero} focus={focus} processing={state.processing}/>
-   <g data-testid={`${id}-artwork`} data-processing={state.processing} data-active-artwork={focus>0} data-artwork-glow={live.glow} opacity={0.88+0.12*focus} style={appearance.glow&&live.glow>0?{filter:`drop-shadow(0 0 ${5+9*live.glow}px ${accent})`}:undefined} transform={live.transform}>
+   <g data-testid={`${id}-artwork`} data-processing={state.processing} data-active-artwork={focus>0} data-artwork-glow={live.glow} data-artwork-scale={live.scale} opacity={0.88+0.12*focus} style={appearance.glow&&live.glow>0?{filter:`drop-shadow(0 0 ${5+9*live.glow}px ${visualDefaults.activeArtworkGlow})`}:undefined} transform={live.transform}>
     {artwork?<g data-node-artwork="custom" transform={`scale(${w/200} ${h/220})`}>{artwork}</g>:<DimensionalObject kind={silhouette??(role==='client'?'terminal':role==='server'?'stack':'module')} width={w} height={h} material={material} accent={accent} hero={hero} title={objectTitle}/>}
     {state.processing>0&&<path d={`M14 12 H${w-14}`} stroke={material.rim} strokeWidth="3" opacity={state.processing*.7}/>}
     {(activity.sendIntensity??0)>0&&<path d={`M18 ${18+(h-36)*(activity.sendSweep??0)} H${w-18}`} stroke={material.lit} strokeWidth="3" opacity={activity.sendIntensity}/>}

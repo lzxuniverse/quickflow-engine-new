@@ -182,7 +182,7 @@ test('active artwork motion is bounded, deterministic and inactive artwork stays
  assert.deepEqual(activeArtworkAt(0,30,0,1),{y:0,angle:0,scale:1,glow:0});
  for(let frame=0;frame<600;frame++){
   const pose=activeArtworkAt(frame,30,0,1);
-  assert.ok(Math.abs(pose.y)<=12&&Math.abs(pose.angle)<=2&&pose.scale>=1&&pose.scale<=1.055&&pose.glow<=1);
+  assert.ok(Math.abs(pose.y)<=12&&Math.abs(pose.angle)<=2&&pose.scale>=.5&&pose.scale<=1&&pose.glow<=1);
   assert.deepEqual(pose,activeArtworkAt(frame,30,0,1));
  }
  const html=renderToStaticMarkup(<svg><Connector id="traffic" points={[{x:0,y:0},{x:200,y:0}]} quiet={false}/><Packet id="request" x={80} y={0} outcome="pending" heading={180}/></svg>);
@@ -233,4 +233,12 @@ test('badge and card template families preserve content and explicit geometry',(
   const html=renderToStaticMarkup(<svg><RaisedCard x={20} y={30} width={600} title="Tool result" lines={['isError: false','available: true']} template={template}/></svg>);
   assert.match(html,new RegExp(`data-card-template="${template}"`));assert.match(html,/>Tool result<\/text>/);assert.match(html,/>available: true<\/text>/);
  }
+});
+
+
+test('active artwork zoom loops without rotation or flattening',()=>{
+ const small=artworkPoseAt(260,240,72,30,0,1),large=artworkPoseAt(260,240,144,30,0,1);
+ assert.ok(Math.abs(small.scale-.5)<1e-9);assert.ok(Math.abs(large.scale-1)<1e-9);
+ assert.equal(large.angle,0);assert.ok(!large.transform.includes('rotate')&&!large.transform.includes('skew'));
+ assert.equal(artworkPoseAt(260,240,72,30,undefined,1).scale,1);
 });

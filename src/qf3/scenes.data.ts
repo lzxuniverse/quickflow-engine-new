@@ -45,13 +45,13 @@ export type SceneVisualSpec = {
 
 export const QF3_SCENES: Record<string, SceneVisualSpec> = {
   'CH00.S01': {
-    sceneId:'CH00.S01',heading:'CONFIDENT ANSWER. NO LIVE CHECK.',subtitle:'Illustrative story: a fluent yes can disagree with real hotel records',kind:'opening',heroActor:'model',
+    sceneId:'CH00.S01',heading:'THE AI SAYS YES WITHOUT CHECKING',subtitle:'Illustrative story: a fluent yes can disagree with real hotel records',kind:'opening',heroActor:'model',
     activeActors:['user','model','booking'],dashedUnknownLink:true,showMcpLabel:false,showBackendLink:false,
     packet:{id:'Q1',label:'Room 402?',route:'userToHost',cueIndex:0},secondaryPacket:{id:'ANS',label:'Unchecked yes',route:'hostToUser',outcome:'pending',cueIndex:1},bookingStatus:'Booked five minutes ago · Example',
     cards:[{title:'The Risk',lines:['The assistant says yes','But did it check the hotel?']},{title:'The Missing Evidence',lines:['A recent booking changes the answer','A fluent sentence is not a live record'],highlightOnCue:2}],
   },
   'CH00.S02': {
-    sceneId:'CH00.S02',heading:'A REAL TOOL. NOT A BETTER GUESS.',subtitle:'Model proposes · Application authorizes · Backend supplies the facts',kind:'opening',heroActor:'host',
+    sceneId:'CH00.S02',heading:'CHECK REAL DATA WITH A TOOL',subtitle:'Model proposes · Application authorizes · Backend supplies the facts',kind:'opening',heroActor:'host',
     activeActors:['model','host','client','server','booking'],showMcpLabel:true,showBackendLink:true,
     permissionGate:'pending',
     cards:[{title:'Model + Application',lines:['Choose a tool for the question','Authorize the check before execution'],highlightOnCue:2},{title:'Real Tool + Backend',lines:['Use an existing authorized integration','Read hotel records, not model memory'],highlightOnCue:3}],
@@ -182,7 +182,7 @@ export const QF3_SCENES: Record<string, SceneVisualSpec> = {
     showBackendLink: false,
     packet: {id: 'DEF', label: 'Tool Definition', route: 'serverToClient', outcome: 'pending', cueIndex: 0},
     secondaryPacket: {id: 'DEF', label: 'check_availability', route: 'clientToModel', outcome: 'pending', cueIndex: 2},
-    bookingStatus: 'Not queried',
+    bookingStatus: 'Availability not checked',
     cards: [
       {title: 'Tool Definition', lines: ['name: check_availability', 'description: Check room status for dates'], accent: C.cyan},
       {title: 'Room Status Still Unknown', lines: ['Model now knows the tool exists', 'No hotel query has happened yet'], accent: C.amber, highlightOnCue: 4},
@@ -214,7 +214,7 @@ export const QF3_SCENES: Record<string, SceneVisualSpec> = {
     bookingStatus: 'Fri + Sat',
     cards: [
       {title: 'Calendar Semantics', lines: ['Fri Dec 18 + Sat Dec 19 occupied nights', 'Sun Dec 20 = check_out date'], accent: C.amber},
-      {title: 'Empty Schema Slots', lines: ['room_number: [ ] · check_in: [ ]', 'check_out: [ ] · Still no result'], accent: C.cyan, highlightOnCue: 2},
+      {title: 'Required Argument Types', lines: ['room_number: text · check_in: date text', 'check_out: date text · No check performed'], accent: C.cyan, highlightOnCue: 2},
     ],
   },
   'CH02.S06': {
@@ -226,7 +226,7 @@ export const QF3_SCENES: Record<string, SceneVisualSpec> = {
     activeActors: ['model', 'client', 'server', 'booking'],
     showMcpLabel: true,
     showBackendLink: false,
-    bookingStatus: 'Unknown',
+    bookingStatus: 'Availability not checked',
     cards: [
       {title: 'What Discovery Gives', lines: ['Tool name + description + inputSchema', 'Read-only capability contract'], accent: C.cyan},
       {title: 'What Discovery Does NOT Give', lines: ['No live availability for Room 402', 'Booking System untouched'], accent: C.amber, highlightOnCue: 1},
@@ -581,7 +581,7 @@ export const QF3_SCENES: Record<string, SceneVisualSpec> = {
   },
   'CH06.S03': {
     sceneId: 'CH06.S03',
-    heading: 'MODEL DECIDES. MCP CONNECTS.',
+    heading: 'THE MODEL DECIDES AND MCP CONNECTS',
     subtitle: 'Clear architectural boundaries turn language models into grounded assistants',
     kind: 'results',
     heroActor: 'host',

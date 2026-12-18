@@ -1,5 +1,5 @@
+import {ChannelName} from '../style2/ChannelName';
 import {ReadableHeadline} from '../style2/ReadableHeadline';
-import {CanonicalHeadline} from '../style2/canonical';
 import {templatesFor} from './template-plan';
 import {BadgeFrame} from '../style2/templates';
 import {reveal} from '../style2/motion';
@@ -85,7 +85,7 @@ const EndScreen: React.FC = () => (
     <svg data-testid="qf3-end-screen" viewBox="0 0 1920 1080" width="1920" height="1080">
       <EngineTypography />
       <g data-region="brand">
-        <CanonicalHeadline role="channel" text="LZX — QUICKFLOW" x={64} y={20} fontSize={27} maxWidth={640} maxHeight={48} maxLines={1} align="left"/>
+        <ChannelName x={64} y={20} width={360}/>
       </g>
       <ReadableHeadline text="MCP ZERO TO HERO • EPISODE 1" x={80} y={99} fontSize={54} fit="fixed" maxWidth={1760} maxHeight={140} maxLines={1}/>
       <text x="960" y="230" textAnchor="middle" fill={C.muted} fontSize="28" fontWeight="500">
@@ -310,7 +310,7 @@ const ArchitectureStage: React.FC<{spec: SceneVisualSpec; timing: Qf3Segment; lo
         {...nodes.server}
         treatment={spec.heroActor === 'server' ? 'hero' : 'compact'}
         label="MCP Server"
-        accent="#B7D96B"
+        accent="#56CFFF"
         attention={attentionOf('server')}
         activeSince={playback.began.get('server')}
         opacity={visibilityOf('server')}
@@ -364,14 +364,13 @@ const ArchitectureStage: React.FC<{spec: SceneVisualSpec; timing: Qf3Segment; lo
        if(!replay)return null;
        return <g key={flow.route} data-direction-replay={flow.route} data-flow-start={flow.start} data-route-progress={replay.progress} opacity={replay.opacity}>
         <RoutePulse id={`replay-${flow.route}`} points={replay.track} progress={replay.progress} moving outcome={flow.outcome}/>
-        <Packet badgeTemplate={flow.outcome==='rejected'?'signal':flow.route==='clientToServer'||flow.route==='serverToClient'?'bracket':'tag'} caption={spec.sceneId==='CH03.S02'?(flow.route==='userToHost'?'CONFIRM':'ASK'):packetMeaning(timing.chapterId,flow.route)} id={flow.id} label={`${flow.label} · direction replay`} x={replay.pos.x} y={replay.pos.y} outcome={flow.outcome} showLabel={flow.id!=='FLOW'} heading={replay.heading} showOutcomeMark={flow.outcome==='rejected'}/>
+        <Packet badgeTemplate={flow.outcome==='rejected'?'signal':flow.route==='clientToServer'||flow.route==='serverToClient'?'bracket':'tag'} caption={spec.sceneId==='CH03.S02'?(flow.route==='userToHost'?'CONFIRM':'ASK'):packetMeaning(timing.chapterId,flow.route)} id={flow.id} label={`${flow.label} · direction replay`} x={replay.pos.x} y={replay.pos.y} outcome={flow.outcome} showLabel={flow.id!=='FLOW'&&!(timing.chapterId==='CH02'&&flow.id==='DEF')} heading={replay.heading} showOutcomeMark={flow.outcome==='rejected'}/>
        </g>;
       })}
 
       </DiagramViewport>}
       </g>
 
-      {timing.chapterId==='CH00'&&<text x="80" y="270" fontSize="20" fill="#ACC1D8">Illustrative example</text>}
       {lesson&&spec.sceneId!=='CH05.S05'&&<g opacity={reveal(local,0,18)}><MechanismStrip x={80} y={800} width={1760} height={170} frame={local} template={templates.panel} icon={templates.icon} accent={templates.accent} {...lesson}/></g>}
       {spec.sceneId==='CH05.S05'&&local<24&&priorLesson&&<g opacity={1-reveal(local,0,24)}><MechanismStrip x={80} y={800} width={1760} height={170} frame={Infinity} template={priorTemplates.panel} icon={priorTemplates.icon} accent={priorTemplates.accent} {...priorLesson}/></g>}
       {spec.sceneId!=='CH05.S05'&&motion.previousSpec?.sceneId==='CH05.S05'&&local<24&&comparisonAt(timing).map((state,i)=><g key={state.title} opacity={1-reveal(local,0,24)}><MechanismPanel concise x={80+i*910} y={300} width={850} height={470} frame={Infinity} template="status" accent={i===0?'#50CFFF':'#FFAF7E'} {...state}/></g>)}

@@ -46,3 +46,5 @@ export type {CanonicalHeadlineProps,CanonicalHeadlineAnimation,CanonicalLayoutOp
 export {TakeawayCard} from './presentation';
 
 export {ReadableHeadline} from './ReadableHeadline';
+
+export {ChannelName} from './ChannelName';

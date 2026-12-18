@@ -1,4 +1,4 @@
-import {CanonicalHeadline} from './canonical';
+import {ChannelName} from './ChannelName';
 import {ReadableHeadline} from './ReadableHeadline';
 import {EngineTypography} from './typography';
 import React,{useId} from 'react';
@@ -32,7 +32,7 @@ const SceneChrome=React.memo(({kind,chapterLabel,heading,message,headingAt}:{kin
    <g data-scene-floor="isometric-atmosphere" fill="none" stroke="#1D3B67" strokeWidth="1" opacity=".07">
     {Array.from({length:8},(_,i)=><path key={i} d={`M${-300+i*320} 270 l1400 700 M${500+i*320} 270 l-1400 700`}/>)}
    </g>
-   <g data-region="brand"><CanonicalHeadline role="channel" text="LZX — QUICKFLOW" x={64} y={20} fontSize={27} maxWidth={640} maxHeight={48} maxLines={1} align="left"/></g>
+   <g data-region="brand"><ChannelName x={64} y={20} width={360}/></g>
    <MotionGroup at={headingAt}>
     <g data-region="heading">
      <>{chapterLabel&&<text data-chapter-label="true" x="1848" y="65" textAnchor="end" fill="#DCEBFF" fontSize="24" fontWeight="600">{chapterLabel}</text>}</>

@@ -13,6 +13,10 @@ const EngineTypographyView:React.FC=()=>{
     stroke:none !important;filter:none !important;text-shadow:none !important;
     text-transform:none !important;letter-spacing:normal !important;
    }
+   ${scope} [data-readable-headline] text {
+    font-family:'QuickFlow Headline', Arial, sans-serif !important;
+    font-weight:800 !important;letter-spacing:0.01em !important;fill:#78DEEE !important;
+   }
    ${scope} [data-engine-text-depth] {display:none !important;}
    ${scope} [data-region="heading"] text:not([data-readable-headline] text) {fill:#B9CBE0 !important;}
    ${scope} [data-card] text {font-weight:500 !important;}

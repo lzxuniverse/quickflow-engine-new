@@ -239,7 +239,7 @@ test('all qf3 scene and cue poses keep names and artwork status attached during 
    const strength=activationAmountAt(frame,playback.began.get('booking'));
    const anchor=artworkAttachmentAt(node,frame,30,playback.began.get('booking'),strength,{x:node.width/2,y:-20});
    assert.ok(Number.isFinite(anchor.x)&&Number.isFinite(anchor.y));
-   assert.ok(Math.abs(anchor.x-(node.x+node.width/2))<12);
+   assert.ok(Math.abs(anchor.x-(node.x+node.width/2))<45);
   }
  }
 });

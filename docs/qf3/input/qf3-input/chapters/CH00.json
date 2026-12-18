@@ -9,7 +9,7 @@
       "narrationText": "You ask an AI whether room four oh two is free for your trip. It answers yes. But another guest booked that room five minutes ago. If the assistant never checked the hotel records, that confident answer could ruin your plans.",
       "ttsText": "You ask an A I whether room four oh two is free for your trip. It answers yes. But another guest booked that room five minutes ago. If the assistant never checked the hotel records, that confident answer could ruin your plans.",
       "onScreenText": [
-        "Confident answer ≠ live check",
+        "The AI says yes without checking",
         "Illustrative hotel example"
       ],
       "visualAnchors": [

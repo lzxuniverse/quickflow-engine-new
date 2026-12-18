@@ -101,7 +101,8 @@
       "acceptanceCriteria": [
         "Send cyan menu request; reveal tool cards, not room data."
       ],
-      "textPresentation": "One headline; essential attached actor/state labels; cue-revealed mechanism data OR one short takeaway. No subtitle paraphrase, persistent context/replay paragraph, or simultaneous footer card row. Narration supplies explanation."
+      "textPresentation": "One headline; essential attached actor/state labels; cue-revealed mechanism data OR one short takeaway. No subtitle paraphrase, persistent context/replay paragraph, or simultaneous footer card row. Narration supplies explanation.",
+      "schemaPresentation": "Show required parameter types, not empty form slots. Tool definition is not an execution result. Before execution label availability as not checked. Use Tool definition for the delivery annotation; DEF/CONTEXT are not protocol methods."
     },
     {
       "sceneId": "CH02.S02",
@@ -201,7 +202,8 @@
       "acceptanceCriteria": [
         "Move request to server then violet list response to client; show cached list as optional inset."
       ],
-      "textPresentation": "One headline; essential attached actor/state labels; cue-revealed mechanism data OR one short takeaway. No subtitle paraphrase, persistent context/replay paragraph, or simultaneous footer card row. Narration supplies explanation."
+      "textPresentation": "One headline; essential attached actor/state labels; cue-revealed mechanism data OR one short takeaway. No subtitle paraphrase, persistent context/replay paragraph, or simultaneous footer card row. Narration supplies explanation.",
+      "schemaPresentation": "Show required parameter types, not empty form slots. Tool definition is not an execution result. Before execution label availability as not checked. Use Tool definition for the delivery annotation; DEF/CONTEXT are not protocol methods."
     },
     {
       "sceneId": "CH02.S03",
@@ -317,7 +319,8 @@
       "acceptanceCriteria": [
         "Expand definition card and move copy through client and host to model; keep room status unknown."
       ],
-      "textPresentation": "One headline; essential attached actor/state labels; cue-revealed mechanism data OR one short takeaway. No subtitle paraphrase, persistent context/replay paragraph, or simultaneous footer card row. Narration supplies explanation."
+      "textPresentation": "One headline; essential attached actor/state labels; cue-revealed mechanism data OR one short takeaway. No subtitle paraphrase, persistent context/replay paragraph, or simultaneous footer card row. Narration supplies explanation.",
+      "schemaPresentation": "Show required parameter types, not empty form slots. Tool definition is not an execution result. Before execution label availability as not checked. Use Tool definition for the delivery annotation; DEF/CONTEXT are not protocol methods."
     },
     {
       "sceneId": "CH02.S04",
@@ -425,7 +428,8 @@
       "acceptanceCriteria": [
         "Reveal three required field slots room_number, check_in, check_out; mark string types."
       ],
-      "textPresentation": "One headline; essential attached actor/state labels; cue-revealed mechanism data OR one short takeaway. No subtitle paraphrase, persistent context/replay paragraph, or simultaneous footer card row. Narration supplies explanation."
+      "textPresentation": "One headline; essential attached actor/state labels; cue-revealed mechanism data OR one short takeaway. No subtitle paraphrase, persistent context/replay paragraph, or simultaneous footer card row. Narration supplies explanation.",
+      "schemaPresentation": "Show required parameter types, not empty form slots. Tool definition is not an execution result. Before execution label availability as not checked. Use Tool definition for the delivery annotation; DEF/CONTEXT are not protocol methods."
     },
     {
       "sceneId": "CH02.S05",
@@ -517,7 +521,8 @@
       "acceptanceCriteria": [
         "Show Friday and Saturday occupancy cells; then highlight three schema slots, not a result."
       ],
-      "textPresentation": "One headline; essential attached actor/state labels; cue-revealed mechanism data OR one short takeaway. No subtitle paraphrase, persistent context/replay paragraph, or simultaneous footer card row. Narration supplies explanation."
+      "textPresentation": "One headline; essential attached actor/state labels; cue-revealed mechanism data OR one short takeaway. No subtitle paraphrase, persistent context/replay paragraph, or simultaneous footer card row. Narration supplies explanation.",
+      "schemaPresentation": "Show required parameter types, not empty form slots. Tool definition is not an execution result. Before execution label availability as not checked. Use Tool definition for the delivery annotation; DEF/CONTEXT are not protocol methods."
     },
     {
       "sceneId": "CH02.S06",
@@ -609,7 +614,8 @@
       "acceptanceCriteria": [
         "Keep definition card and empty slots; backend remains unknown."
       ],
-      "textPresentation": "One headline; essential attached actor/state labels; cue-revealed mechanism data OR one short takeaway. No subtitle paraphrase, persistent context/replay paragraph, or simultaneous footer card row. Narration supplies explanation."
+      "textPresentation": "One headline; essential attached actor/state labels; cue-revealed mechanism data OR one short takeaway. No subtitle paraphrase, persistent context/replay paragraph, or simultaneous footer card row. Narration supplies explanation.",
+      "schemaPresentation": "Show required parameter types, not empty form slots. Tool definition is not an execution result. Before execution label availability as not checked. Use Tool definition for the delivery annotation; DEF/CONTEXT are not protocol methods."
     }
   ]
 }
