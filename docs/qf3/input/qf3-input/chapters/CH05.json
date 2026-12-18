@@ -18,7 +18,8 @@
       "preferredComponents": [
         "Actor cards",
         "Directional connectors",
-        "State labels"
+        "State labels",
+        "MechanismPanel"
       ],
       "actors": [
         {
@@ -46,8 +47,8 @@
           "description": "Booking System, metallic database and room 402 calendar; unknown, free, booked or unreachable."
         }
       ],
-      "layout": "User at far left; host enclosure center-left with model above client; server center-right; booking system far right. MCP label only between client and server. Reserve top for headline and bottom for short evidence labels. Focus on model and user.",
-      "initialState": "Reconstruct the recurring architecture; highlight only relevant actors. Alternative branch; reset prior outcome.",
+      "layout": "Readable semantic panel beside focused actors; full-width two-state comparison for CH05.S05. Episode field/cue data: src/qf3/teaching.ts.",
+      "initialState": "Reconstruct the recurring architecture; highlight only relevant actors. Alternative branch; reset prior outcome. Same Room 402 and Dec 18–20 example; MCP call/result use id 2. Direction loops are illustrative, not additional executions.",
       "motionCues": [
         {
           "triggerPhrase": "Let us replay the same question with three different problems",
@@ -100,7 +101,8 @@
       ],
       "acceptanceCriteria": [
         "Reset to alternate branch; show empty date slots and clarification; no call leaves client."
-      ]
+      ],
+      "textPresentation": "One headline; essential attached actor/state labels; cue-revealed mechanism data OR one short takeaway. No subtitle paraphrase, persistent context/replay paragraph, or simultaneous footer card row. Narration supplies explanation."
     },
     {
       "sceneId": "CH05.S02",
@@ -117,7 +119,8 @@
       "preferredComponents": [
         "Actor cards",
         "Directional connectors",
-        "State labels"
+        "State labels",
+        "MechanismPanel"
       ],
       "actors": [
         {
@@ -145,8 +148,8 @@
           "description": "Booking System, metallic database and room 402 calendar; unknown, free, booked or unreachable."
         }
       ],
-      "layout": "User at far left; host enclosure center-left with model above client; server center-right; booking system far right. MCP label only between client and server. Reserve top for headline and bottom for short evidence labels. Focus on client and server.",
-      "initialState": "Reconstruct the recurring architecture; highlight only relevant actors. Alternative branch; reset prior outcome.",
+      "layout": "Readable semantic panel beside focused actors; full-width two-state comparison for CH05.S05. Episode field/cue data: src/qf3/teaching.ts.",
+      "initialState": "Reconstruct the recurring architecture; highlight only relevant actors. Alternative branch; reset prior outcome. Same Room 402 and Dec 18–20 example; MCP call/result use id 2. Direction loops are illustrative, not additional executions.",
       "motionCues": [
         {
           "triggerPhrase": "Suppose instead that a request reaches the server with a checkout date earlier than the check in date",
@@ -199,7 +202,8 @@
       ],
       "acceptanceCriteria": [
         "Send invalid date example; red validation gate stops before backend; return error."
-      ]
+      ],
+      "textPresentation": "One headline; essential attached actor/state labels; cue-revealed mechanism data OR one short takeaway. No subtitle paraphrase, persistent context/replay paragraph, or simultaneous footer card row. Narration supplies explanation."
     },
     {
       "sceneId": "CH05.S03",
@@ -216,7 +220,8 @@
       "preferredComponents": [
         "Actor cards",
         "Directional connectors",
-        "State labels"
+        "State labels",
+        "MechanismPanel"
       ],
       "actors": [
         {
@@ -244,8 +249,8 @@
           "description": "Booking System, metallic database and room 402 calendar; unknown, free, booked or unreachable."
         }
       ],
-      "layout": "User at far left; host enclosure center-left with model above client; server center-right; booking system far right. MCP label only between client and server. Reserve top for headline and bottom for short evidence labels. Focus on server and booking.",
-      "initialState": "Reconstruct the recurring architecture; highlight only relevant actors. Alternative branch; reset prior outcome.",
+      "layout": "Readable semantic panel beside focused actors; full-width two-state comparison for CH05.S05. Episode field/cue data: src/qf3/teaching.ts.",
+      "initialState": "Reconstruct the recurring architecture; highlight only relevant actors. Alternative branch; reset prior outcome. Same Room 402 and Dec 18–20 example; MCP call/result use id 2. Direction loops are illustrative, not additional executions.",
       "motionCues": [
         {
           "triggerPhrase": "Now imagine the dates are valid but the booking system cannot be reached",
@@ -298,7 +303,8 @@
       ],
       "acceptanceCriteria": [
         "Show query stopping at disconnected backend; return red error packet, no availability value."
-      ]
+      ],
+      "textPresentation": "One headline; essential attached actor/state labels; cue-revealed mechanism data OR one short takeaway. No subtitle paraphrase, persistent context/replay paragraph, or simultaneous footer card row. Narration supplies explanation."
     },
     {
       "sceneId": "CH05.S04",
@@ -315,7 +321,8 @@
       "preferredComponents": [
         "Actor cards",
         "Directional connectors",
-        "State labels"
+        "State labels",
+        "MechanismPanel"
       ],
       "actors": [
         {
@@ -343,8 +350,8 @@
           "description": "Booking System, metallic database and room 402 calendar; unknown, free, booked or unreachable."
         }
       ],
-      "layout": "User at far left; host enclosure center-left with model above client; server center-right; booking system far right. MCP label only between client and server. Reserve top for headline and bottom for short evidence labels. Focus on booking and client.",
-      "initialState": "Reconstruct the recurring architecture; highlight only relevant actors. Alternative branch; reset prior outcome.",
+      "layout": "Readable semantic panel beside focused actors; full-width two-state comparison for CH05.S05. Episode field/cue data: src/qf3/teaching.ts.",
+      "initialState": "Reconstruct the recurring architecture; highlight only relevant actors. Alternative branch; reset prior outcome. Same Room 402 and Dec 18–20 example; MCP call/result use id 2. Direction loops are illustrative, not additional executions.",
       "motionCues": [
         {
           "triggerPhrase": "There is another possibility that is not a failure at all",
@@ -397,7 +404,8 @@
       ],
       "acceptanceCriteria": [
         "Show one occupied night and violet successful response; isError false; no red error styling."
-      ]
+      ],
+      "textPresentation": "One headline; essential attached actor/state labels; cue-revealed mechanism data OR one short takeaway. No subtitle paraphrase, persistent context/replay paragraph, or simultaneous footer card row. Narration supplies explanation."
     },
     {
       "sceneId": "CH05.S05",
@@ -414,7 +422,8 @@
       "preferredComponents": [
         "Actor cards",
         "Directional connectors",
-        "State labels"
+        "State labels",
+        "MechanismPanel"
       ],
       "actors": [
         {
@@ -442,8 +451,8 @@
           "description": "Booking System, metallic database and room 402 calendar; unknown, free, booked or unreachable."
         }
       ],
-      "layout": "User at far left; host enclosure center-left with model above client; server center-right; booking system far right. MCP label only between client and server. Reserve top for headline and bottom for short evidence labels. Focus on server and host.",
-      "initialState": "Reconstruct the recurring architecture; highlight only relevant actors. Alternative branch; reset prior outcome.",
+      "layout": "Readable semantic panel beside focused actors; full-width two-state comparison for CH05.S05. Episode field/cue data: src/qf3/teaching.ts.",
+      "initialState": "Reconstruct the recurring architecture; highlight only relevant actors. Alternative branch; reset prior outcome. Same Room 402 and Dec 18–20 example; MCP call/result use id 2. Direction loops are illustrative, not additional executions.",
       "motionCues": [
         {
           "triggerPhrase": "Put the two outcomes side by side",
@@ -512,7 +521,8 @@
       ],
       "acceptanceCriteria": [
         "Compare successful negative card with failed check card; use labels and distinct colors."
-      ]
+      ],
+      "textPresentation": "One headline; essential attached actor/state labels; cue-revealed mechanism data OR one short takeaway. No subtitle paraphrase, persistent context/replay paragraph, or simultaneous footer card row. Narration supplies explanation."
     },
     {
       "sceneId": "CH05.S06",
@@ -529,7 +539,8 @@
       "preferredComponents": [
         "Actor cards",
         "Directional connectors",
-        "State labels"
+        "State labels",
+        "MechanismPanel"
       ],
       "actors": [
         {
@@ -557,8 +568,8 @@
           "description": "Booking System, metallic database and room 402 calendar; unknown, free, booked or unreachable."
         }
       ],
-      "layout": "User at far left; host enclosure center-left with model above client; server center-right; booking system far right. MCP label only between client and server. Reserve top for headline and bottom for short evidence labels. Focus on host and user.",
-      "initialState": "Reconstruct the recurring architecture; highlight only relevant actors. Alternative branch; reset prior outcome.",
+      "layout": "Readable semantic panel beside focused actors; full-width two-state comparison for CH05.S05. Episode field/cue data: src/qf3/teaching.ts.",
+      "initialState": "Reconstruct the recurring architecture; highlight only relevant actors. Alternative branch; reset prior outcome. Same Room 402 and Dec 18–20 example; MCP call/result use id 2. Direction loops are illustrative, not additional executions.",
       "motionCues": [
         {
           "triggerPhrase": "A useful reply in the failure case is simple: I could not verify room four oh two because the booking system did not respond",
@@ -603,7 +614,8 @@
       ],
       "acceptanceCriteria": [
         "Show honest failure reply; optional retry button remains inactive; no invented status."
-      ]
+      ],
+      "textPresentation": "One headline; essential attached actor/state labels; cue-revealed mechanism data OR one short takeaway. No subtitle paraphrase, persistent context/replay paragraph, or simultaneous footer card row. Narration supplies explanation."
     }
   ]
 }

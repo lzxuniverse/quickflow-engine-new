@@ -1,3 +1,11 @@
+import {templatesFor} from './template-plan';
+import React from 'react';
+import {renderToStaticMarkup} from 'react-dom/server';
+import {MechanismPanel,MechanismStrip} from '../style2/MechanismPanel';
+import {lessonAt,comparisonAt} from './teaching';
+import {artworkAttachmentAt} from '../style2/attachments';
+import {activationAmountAt} from '../style2/activity';
+import {framingFor} from './framing';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {existsSync, readFileSync} from 'node:fs';
@@ -169,7 +177,7 @@ test('qf3 reserves packet travel space and keeps every evidence card above progr
    }),id);
   }
   const w=Math.floor((1776-36*(spec.cards.length-1))/Math.max(1,spec.cards.length));
-  assert.ok([26,24,22].some(size=>spec.cards.every(c=>810+raisedCardMetrics(c.title,c.lines,w,size,size+6,80).height<=970)),id);
+  assert.ok([26,24,22].some(size=>spec.cards.every(c=>810+raisedCardMetrics(c.title,c.lines,w,size,size+6,80,templatesFor(spec).card).height<=970)),id);
  }
 });
 
@@ -214,4 +222,60 @@ test('related scene changes preserve actor poses and do not restart a same-direc
  const first=chapterPlaybackAt(230,segment).flows.find(f=>f.route==='hostToUser');
  const later=chapterPlaybackAt(440,segment).flows.find(f=>f.route==='hostToUser');
  assert.ok(first&&later);assert.equal(first.start,later.start);
+});
+
+test('all qf3 scene and cue poses keep names and artwork status attached during moves',()=>{
+ for(const segment of timeline.segments){
+  const spec=QF3_SCENES[segment.id];
+  if(!spec)continue;
+  const samples=new Set([0,1,24,47,48,segment.durationInFrames-1,...segment.cues.map(c=>c.startFrame)]);
+  for(const local of samples){
+   if(!Number.isFinite(local)||local<0||local>=segment.durationInFrames)continue;
+   const frame=segment.from+local,moment=diagramForMoment(segment,local),framing=framingFor(spec,moment.diagram);
+   for(const [id,node] of Object.entries(moment.diagram.nodes)){
+    assert.equal(framing.labelPositions[id as keyof typeof framing.labelPositions].x,node.x+node.width/2,`${segment.id} ${id}`);
+   }
+   const playback=chapterPlaybackAt(frame,segment),node=moment.diagram.nodes.booking;
+   const strength=activationAmountAt(frame,playback.began.get('booking'));
+   const anchor=artworkAttachmentAt(node,frame,30,playback.began.get('booking'),strength,{x:node.width/2,y:-20});
+   assert.ok(Number.isFinite(anchor.x)&&Number.isFinite(anchor.y));
+   assert.ok(Math.abs(anchor.x-(node.x+node.width/2))<12);
+  }
+ }
+});
+
+test('semantic panels fit all scene/cue states and preserve the single transaction inputs',()=>{
+ let count=0;
+ for(const segment of timeline.segments){
+  const spec=QF3_SCENES[segment.id];if(!spec)continue;
+  for(const local of [0,...segment.cues.map(c=>c.startFrame),segment.durationInFrames-1]){
+   const lesson=lessonAt(spec,segment,local);if(!lesson)continue;count++;
+   const html=renderToStaticMarkup(React.createElement('svg',null,React.createElement(MechanismPanel,{x:1140,y:300,width:700,height:470,frame:local,template:templatesFor(spec).panel,icon:templatesFor(spec).icon,...lesson})));
+   assert.ok(!html.includes('NaN'));assert.match(html,/data-mechanism-panel=/);
+   renderToStaticMarkup(React.createElement('svg',null,React.createElement(MechanismStrip,{x:80,y:800,width:1760,height:170,frame:local,...lesson})));
+  }
+ }
+ assert.ok(count>100);
+ const compare=timeline.segments.find(s=>s.id==='CH05.S05')!;
+ for(const lesson of comparisonAt(compare))renderToStaticMarkup(React.createElement('svg',null,React.createElement(MechanismPanel,{x:80,y:300,width:850,height:470,frame:compare.durationInFrames,...lesson})));
+
+ const dates=timeline.segments.find(s=>s.id==='CH03.S02')!;
+ const before=chapterPlaybackAt(dates.from+dates.cues[1].startFrame+1,dates).flows.find(f=>f.id==='DATES');
+ const after=chapterPlaybackAt(dates.from+dates.cues[3].startFrame+1,dates).flows.find(f=>f.id==='DATES');
+ assert.equal(before?.route,'hostToUser');assert.equal(after?.route,'userToHost');
+ const query=timeline.segments.find(s=>s.id==='CH03.S07')!;
+ const lesson=lessonAt(QF3_SCENES[query.id],query,0)!;
+ for(const field of lesson.fields.filter(f=>f.value==='FREE'))assert.equal(field.at,query.cues[4].startFrame);
+ const request=timeline.segments.find(s=>s.id==='CH02.S02')!;
+ const flow=chapterPlaybackAt(request.from+request.durationInFrames-2,request).flows.find(f=>f.route==='serverToClient');
+ assert.equal(flow?.id,'1');
+});
+
+test('qf3 authors multiple template families by teaching purpose, with no random selection',()=>{
+ const plans=Object.values(QF3_SCENES).map(templatesFor);
+ assert.equal(new Set(plans.map(p=>p.panel)).size,5);
+ assert.equal(new Set(plans.map(p=>p.card)).size,4);
+ assert.equal(templatesFor(QF3_SCENES['CH03.S04']).panel,'terminal');
+ assert.equal(templatesFor(QF3_SCENES['CH06.S01']).card,'step');
+ assert.equal(templatesFor(QF3_SCENES['CH05.S03']).panel,'status');
 });

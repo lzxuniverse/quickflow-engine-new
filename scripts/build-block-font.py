@@ -1,4 +1,4 @@
-"""Build the reference-directed QuickFlow Block face. Requires fonttools.
+"""Build the reference-directed QuickFlow Reference face. Requires fonttools.
 
 Original polygonal A-Z/0-9; OFL Orbitron supplies punctuation and extended
 coverage. The derivative is renamed and retains the upstream license.
@@ -58,6 +58,21 @@ shapes = {
  '8': [outer,box(205,175,290,100),box(205,425,290,100)],
  '9': [[(0,0),(0,190),(495,190),(495,255),(95,255),(0,350),(0,605),(95,700),(605,700),(700,605),(700,95),(605,0)],box(205,400,290,115)],
 }
+# Readable flat display revision: taller proportions and open counters.
+shapes['E']=[[(0,0),(0,700),(700,700),(700,535),(185,535),(185,435),(590,435),(590,270),(185,270),(185,165),(700,165),(700,0)]]
+shapes['W']=[[(0,700),(185,700),(255,245),(350,470),(445,245),(515,700),(700,700),(575,0),(405,0),(350,165),(295,0),(125,0)]]
+shapes['M']=[[(0,0),(0,700),(180,700),(350,440),(520,700),(700,700),(700,0),(515,0),(515,355),(350,115),(185,355),(185,0)]]
+shapes['P'][1]=box(205,400,290,140)
+shapes['R'][1]=box(205,400,290,140)
+# Reference silhouette: triangular A, tall O counters, wider diagonal letters.
+shapes['A']=[[(0,0),(235,700),(465,700),(700,0),(485,0),(440,155),(260,155),(215,0)],[(305,315),(395,315),(350,465)]]
+shapes['O']=[outer,box(240,175,220,350,15)]
+shapes['0']=shapes['O']
+shapes['D']=[[(0,0),(0,700),(580,700),(700,580),(700,120),(580,0)],box(220,175,230,350,10)]
+shapes['C']=[[(105,0),(0,105),(0,595),(105,700),(595,700),(700,595),(700,445),(490,445),(490,500),(210,500),(210,200),(490,200),(490,255),(700,255),(700,105),(595,0)]]
+shapes['M']=[[(0,0),(0,700),(190,700),(350,445),(510,700),(700,700),(700,0),(495,0),(495,345),(350,120),(205,345),(205,0)]]
+shapes['W']=[[(0,700),(205,700),(270,270),(350,520),(430,270),(495,700),(700,700),(565,0),(405,0),(350,190),(295,0),(135,0)]]
+proportions={'A':1.05,'C':.86,'D':.86,'E':.88,'F':.84,'H':.93,'L':.82,'M':1.12,'N':.98,'O':.80,'P':.86,'R':.92,'S':.88,'W':1.40,'0':.80}
 # Use a single winding convention independent of how the polygon was authored.
 def contour(pen, points, counter=False):
     area=sum(x*y2-x2*y for (x,y),(x2,y2) in zip(points, points[1:]+points[:1]))
@@ -69,14 +84,15 @@ def contour(pen, points, counter=False):
 
 cmap=font.getBestCmap()
 for char, contours in shapes.items():
+    stretch=proportions.get(char,.88)
     pen=TTGlyphPen(None)
     for i, points in enumerate(contours):
-        contour(pen,[(x+25,round(y*720/700)) for x,y in points],counter=i>0)
+        contour(pen,[(round(x*stretch)+25,round(y*720/700)) for x,y in points],counter=i>0)
     glyph=pen.glyph()
     name=cmap[ord(char)]
     font['glyf'][name]=glyph
     glyph.recalcBounds(font['glyf'])
-    font['hmtx'][name]=(max(x for points in contours for x,y in points)+75,25)
+    font['hmtx'][name]=(round(max(x for points in contours for x,y in points)*stretch)+85,25)
     # Lowercase source strings have matching block glyphs even without CSS.
     if char.isalpha():
         lower=cmap.get(ord(char.lower()))
@@ -84,11 +100,11 @@ for char, contours in shapes.items():
             font['glyf'][lower]=glyph
             font['hmtx'][lower]=font['hmtx'][name]
 
-for nid, value in {1:'QuickFlow Block',2:'Black',3:'QuickFlowBlock-Black-1.0',4:'QuickFlow Block Black',6:'QuickFlowBlock-Black',16:'QuickFlow Block',17:'Black'}.items():
+for nid, value in {1:'QuickFlow Reference',2:'Black',3:'QuickFlowReference-Black-1.0',4:'QuickFlow Reference Black',6:'QuickFlowReference-Black',16:'QuickFlow Reference',17:'Black'}.items():
     font['name'].removeNames(nameID=nid)
     font['name'].setName(value,nid,3,1,0x409)
 font['OS/2'].usWeightClass=900
-font.save(ROOT/'public/fonts/quickflow-block.ttf')
+font.save(ROOT/'public/fonts/quickflow-reference.ttf')
 widths={chr(code):round(font['hmtx'][name][0]/1000,5) for code,name in cmap.items()}
 (ROOT/'src/style2/block-widths.json').write_text(json.dumps(widths,ensure_ascii=False,sort_keys=True)+'\n',encoding='utf-8')
-print('Built QuickFlow Block and matching advance widths.')
+print('Built QuickFlow Reference and matching advance widths.')

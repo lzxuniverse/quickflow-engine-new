@@ -33,7 +33,7 @@ export type SceneVisualSpec = {
   secondaryPacket?: {
     id: string;
     label: string;
-    route: 'serverToClient' | 'clientToModel' | 'bookingToServer' | 'hostToUser';
+    route: 'serverToClient' | 'clientToModel' | 'bookingToServer' | 'hostToUser' | 'userToHost';
     outcome?: Outcome;
     cueIndex: number;
   };
@@ -47,7 +47,7 @@ export const QF3_SCENES: Record<string, SceneVisualSpec> = {
   'CH00.S01': {
     sceneId:'CH00.S01',heading:'CONFIDENT ANSWER. NO LIVE CHECK.',subtitle:'Illustrative story: a fluent yes can disagree with real hotel records',kind:'opening',heroActor:'model',
     activeActors:['user','model','booking'],dashedUnknownLink:true,showMcpLabel:false,showBackendLink:false,
-    packet:{id:'Q1',label:'Room 402?',route:'userToHost',cueIndex:0},bookingStatus:'Booked five minutes ago · Example',
+    packet:{id:'Q1',label:'Room 402?',route:'userToHost',cueIndex:0},secondaryPacket:{id:'ANS',label:'Unchecked yes',route:'hostToUser',outcome:'pending',cueIndex:1},bookingStatus:'Booked five minutes ago · Example',
     cards:[{title:'The Risk',lines:['The assistant says yes','But did it check the hotel?']},{title:'The Missing Evidence',lines:['A recent booking changes the answer','A fluent sentence is not a live record'],highlightOnCue:2}],
   },
   'CH00.S02': {
@@ -190,7 +190,7 @@ export const QF3_SCENES: Record<string, SceneVisualSpec> = {
   },
   'CH02.S04': {
     sceneId: 'CH02.S04',
-    heading: 'INPUTSCHEMA',
+    heading: 'INPUT SCHEMA',
     subtitle: 'Structured contract telling the model which fields are required',
     kind: 'evidence',
     heroActor: 'model',
@@ -199,7 +199,7 @@ export const QF3_SCENES: Record<string, SceneVisualSpec> = {
     showBackendLink: false,
     cards: [
       {title: 'inputSchema (JSON Schema)', lines: ['room_number: string (required)', 'check_in: string · check_out: string'], accent: C.cyan},
-      {title: 'Why Schema Matters', lines: ['Prevents vague free-text arguments', 'Defines exact types before calling'], accent: C.violet, highlightOnCue: 2},
+      {title: 'Why Schema Matters', lines: ['Defines expected argument structure', 'Defines exact types before calling'], accent: C.violet, highlightOnCue: 2},
     ],
   },
   'CH02.S05': {
@@ -256,7 +256,8 @@ export const QF3_SCENES: Record<string, SceneVisualSpec> = {
     activeActors: ['host', 'user', 'model'],
     showMcpLabel: false,
     showBackendLink: false,
-    packet: {id: 'DATES', label: 'Dec 18 → Dec 20', route: 'hostToUser', outcome: 'verified', cueIndex: 0},
+    packet: {id: 'DATES', label: 'Which exact dates?', route: 'hostToUser', outcome: 'pending', cueIndex: 1},
+    secondaryPacket: {id: 'DATES', label: 'Guest confirms Dec 18–20', route: 'userToHost', outcome: 'verified', cueIndex: 2},
     cards: [
       {title: 'Clarified Arguments', lines: ['room_number: "402"', 'check_in: "2026-12-18" · check_out: "2026-12-20"'], accent: C.cyan},
       {title: 'Explicit Over Guessed', lines: ['Host confirms exact dates with guest', 'Schema slots now completely filled'], accent: C.green, highlightOnCue: 2},
@@ -332,10 +333,10 @@ export const QF3_SCENES: Record<string, SceneVisualSpec> = {
     showMcpLabel: true,
     showBackendLink: true,
     bookingStatus: 'Fri Free · Sat Free',
-    packet: {id: 'SQL', label: 'Query Room 402', route: 'serverToBooking', outcome: 'pending', cueIndex: 0},
+    packet: {id: 'QRY', label: 'Query Room 402', route: 'serverToBooking', outcome: 'pending', cueIndex: 0},
     cards: [
       {title: 'Separate Backend Link', lines: ['MCP Server → Hotel Booking System', 'Standard hotel API / DB query (not MCP)'], accent: C.violet},
-      {title: 'Room 402 Calendar', lines: ['Fri Dec 18: Free · Sat Dec 19: Free', 'Sun Dec 20: Check-out'], accent: C.green, highlightOnCue: 2},
+      {title: 'Room 402 Calendar', lines: ['Fri Dec 18: Free · Sat Dec 19: Free', 'Sun Dec 20: Check-out'], accent: C.green, highlightOnCue: 4},
     ],
   },
   'CH03.S08': {
@@ -351,8 +352,8 @@ export const QF3_SCENES: Record<string, SceneVisualSpec> = {
     bookingOutcome: 'verified',
     packet: {id: 'OK', label: 'available: true', route: 'bookingToServer', outcome: 'verified', cueIndex: 0},
     cards: [
-      {title: 'Live Record Returned', lines: ['Booking System reports: available = true', 'Originates from real hotel records'], accent: C.green},
-      {title: 'Read-Only Guarantee', lines: ['Zero writes to hotel database', 'Room 402 is NOT reserved'], accent: C.amber, highlightOnCue: 2},
+      {title: 'Simulated Record Returned', lines: ['Booking System reports: available = true', 'From simulated hotel records'], accent: C.green},
+      {title: 'Configured Read-Only Example', lines: ['This tool performs no database writes', 'Room 402 is NOT reserved'], accent: C.amber, highlightOnCue: 2},
     ],
   },
   'CH04.S01': {
@@ -375,7 +376,7 @@ export const QF3_SCENES: Record<string, SceneVisualSpec> = {
   'CH04.S02': {
     sceneId: 'CH04.S02',
     heading: 'RESULT ID: 2',
-    subtitle: 'Violet response returns on MCP, matching pending Request ID 2',
+    subtitle: 'Tool response returns on MCP, matching pending Request ID 2',
     kind: 'architecture',
     heroActor: 'client',
     activeActors: ['server', 'client'],
@@ -587,7 +588,7 @@ export const QF3_SCENES: Record<string, SceneVisualSpec> = {
     activeActors: ['user', 'host', 'model', 'client', 'server', 'booking'],
     showMcpLabel: true,
     showBackendLink: true,
-    bookingStatus: 'Room 402 · Live',
+    bookingStatus: 'Room 402 · Simulated',
     bookingOutcome: 'verified',
     cards: [
       {title: 'Model & Host', lines: ['Model proposes the call', 'Host gates access'], accent: C.violet},

@@ -1,3 +1,5 @@
+import {BadgeFrame,TEMPLATE_CATALOG} from './templates';
+import {artworkPoseAt,artworkAttachmentAt} from './attachments';
 import {roundedRoute,routeHeadingAt,pointOnRoute} from './motion';
 import React from 'react';
 import {renderToStaticMarkup} from 'react-dom/server';
@@ -6,9 +8,9 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import fs from 'node:fs';
 import {EngineTypography} from './typography';
-import {activationAmountAt,directionReplayAt,latchedIdsAt,replayProgressAt} from './activity';
+import {activeArtworkAt,activationAmountAt,directionReplayAt,latchedIdsAt,replayProgressAt} from './activity';
 import {Style2Appearance} from './appearance';
-import {IsoNode,Connector,Packet,RaisedCard,CompletePrompt,HOT_PROMPT_LANGUAGES,RoutePulse,attachedRoute,nodeLabelAnchor,labeledNodeBounds,diagramRules,visualDefaults,entranceAt,viewAt,resolveCueSounds,OpeningEmphasis,ResultCard,OutroThanks,QuickFlowIntroView,quickFlowIntroSpec,quickFlowIntroChapter,CLOSING_CHAPTER_SEQUENCE} from './index';
+import {IsoNode,SystemBoundary,Connector,Packet,RaisedCard,CompletePrompt,HOT_PROMPT_LANGUAGES,RoutePulse,attachedRoute,nodeLabelAnchor,labeledNodeBounds,diagramRules,visualDefaults,entranceAt,viewAt,resolveCueSounds,OpeningEmphasis,ResultCard,OutroThanks,QuickFlowIntroView,quickFlowIntroSpec,quickFlowIntroChapter,CLOSING_CHAPTER_SEQUENCE} from './index';
 import {fitDiagramView,containsBounds,textBounds} from './layout';
 
 const source={x:100,y:200,width:140,height:100,ports:[{id:'out',x:140,y:50,direction:'out' as const}]};
@@ -21,10 +23,13 @@ test('engine typography keeps nested labels flat, readable and case-preserving',
  assert.match(html,/text-transform:none !important/);
  assert.match(html,/filter:none !important/);
  assert.match(html,/stroke:none !important/);
- assert.match(html,/\[data-heading-line\]/);
- assert.match(html,/QuickFlow Block/);
- assert.match(html,/feSpecularLighting/);
- assert.match(html,/data-layout=&quot;outro-thanks&quot;|data-layout="outro-thanks"/);
+
+ assert.ok(!html.includes('QuickFlow Reference'));
+
+
+
+ assert.ok(!html.includes('feSpecularLighting'));
+
  for(const name of ['scene.tsx','QuickFlowIntro.tsx','../style2-lab.tsx']){
   assert.match(readFileSync(new URL(name,import.meta.url),'utf8'),/<EngineTypography\/>/);
  }
@@ -46,7 +51,7 @@ test('normal shared entry inherits compact/plain nodes and dark cards without ep
  assert.ok(!html.includes('NaN')&&!unlit.includes('NaN'));
 
  assert.ok(!html.includes('data-label-plate')&&!html.includes('data-owner-leader'));
- const p=nodeLabelAnchor(source);assert.equal(p.y,source.y+source.height+72);
+ const p=nodeLabelAnchor(source);assert.equal(p.y,source.y+source.height+50);
  assert.ok(containsBounds(labeledNodeBounds(source,'Source'),textBounds('Source',p,30)));
  for(const name of ['index.ts','DefaultsExample.tsx'])assert.ok(!readFileSync(new URL(name,import.meta.url),'utf8').includes('qf2'));
 });
@@ -170,4 +175,62 @@ test('latched emphasis rises smoothly and stays on without flashing or decaying'
  assert.equal(activationAmountAt(21,15),.5);
  assert.equal(activationAmountAt(27,15),1);
  assert.equal(activationAmountAt(1000,15),1);
+});
+
+test('active artwork motion is bounded, deterministic and inactive artwork stays still',()=>{
+ assert.deepEqual(activeArtworkAt(150,30,undefined,1),{y:0,angle:0,scale:1,glow:0});
+ assert.deepEqual(activeArtworkAt(0,30,0,1),{y:0,angle:0,scale:1,glow:0});
+ for(let frame=0;frame<600;frame++){
+  const pose=activeArtworkAt(frame,30,0,1);
+  assert.ok(Math.abs(pose.y)<=12&&Math.abs(pose.angle)<=2&&pose.scale>=1&&pose.scale<=1.055&&pose.glow<=1);
+  assert.deepEqual(pose,activeArtworkAt(frame,30,0,1));
+ }
+ const html=renderToStaticMarkup(<svg><Connector id="traffic" points={[{x:0,y:0},{x:200,y:0}]} quiet={false}/><Packet id="request" x={80} y={0} outcome="pending" heading={180}/></svg>);
+ assert.ok(!html.includes('marker-end=')&&!html.includes('data-packet-direction='));
+ assert.match(html,/data-packet-material="glass-data"/);
+});
+
+test('node names share platform center and packet badges reserve a visual gap',()=>{
+ const anchor=nodeLabelAnchor({x:100,y:200,width:260,height:240});
+ assert.equal(anchor.x,230);
+ assert.equal(anchor.y,490);
+ const html=renderToStaticMarkup(<svg><Packet id="2" x={50} y={50} outcome="pending"/></svg>);
+ assert.match(html,/translate\(-22 29\)/);
+ assert.match(html,/y="42" dominant-baseline="central" text-anchor="middle"/);
+});
+
+test('packet caption and identity share the moving object coordinate system',()=>{
+ const html=renderToStaticMarkup(<svg><Packet id="2" caption="MCP" x={320} y={100} outcome="pending"/></svg>);
+ assert.match(html,/transform="translate\(320 100\)"/);
+ assert.match(html,/data-packet-caption="true" x="0" y="-35" text-anchor="middle"/);
+ assert.match(html,/>MCP<\/text>/);
+ const source=readFileSync(new URL('../qf3/Qf3.tsx',import.meta.url),'utf8');
+ assert.ok(!source.includes('qf3-mcp-bridge-label'));
+});
+
+test('artwork attachments use the exact floating, scaling and rotating artwork pose',()=>{
+ const node={x:130,y:240,width:260,height:240},local={x:130,y:-20};
+ for(let frame=0;frame<600;frame++){
+  const pose=artworkPoseAt(node.width,node.height,frame,30,0,1),point=pose.point(local);
+  const anchor=artworkAttachmentAt(node,frame,30,0,1,local);
+  assert.equal(anchor.x,node.x+point.x);assert.equal(anchor.y,node.y+point.y);
+  assert.ok(Number.isFinite(anchor.x)&&Number.isFinite(anchor.y));
+ }
+});
+
+test('group titles center on their own current boundary rather than a fixed left inset',()=>{
+ const html=renderToStaticMarkup(<svg><SystemBoundary id="host" x={100} y={200} width={500} height={400} label="AI Application / Host"/></svg>);
+ assert.match(html,/data-group-title="host" data-attachment-owner="host" data-attachment-space="boundary" x="350" y="242" text-anchor="middle"/);
+});
+
+test('badge and card template families preserve content and explicit geometry',()=>{
+ for(const template of Object.keys(TEMPLATE_CATALOG.badges) as (keyof typeof TEMPLATE_CATALOG.badges)[]){
+  const html=renderToStaticMarkup(<svg><BadgeFrame x={20} y={30} width={160} height={40} template={template}/></svg>);
+  assert.match(html,new RegExp(`data-badge-template="${template}"`));
+  assert.match(html,/transform="translate\(20 30\)"/);assert.ok(!html.includes('NaN'));
+ }
+ for(const template of Object.keys(TEMPLATE_CATALOG.cards) as (keyof typeof TEMPLATE_CATALOG.cards)[]){
+  const html=renderToStaticMarkup(<svg><RaisedCard x={20} y={30} width={600} title="Tool result" lines={['isError: false','available: true']} template={template}/></svg>);
+  assert.match(html,new RegExp(`data-card-template="${template}"`));assert.match(html,/>Tool result<\/text>/);assert.match(html,/>available: true<\/text>/);
+ }
 });

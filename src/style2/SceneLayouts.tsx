@@ -1,3 +1,4 @@
+import {ReadableHeadline} from './ReadableHeadline';
 import React,{useId} from 'react';
 import {AbsoluteFill,Audio,staticFile} from 'remotion';
 import {RaisedCard} from './presentation';
@@ -11,7 +12,7 @@ import {Connector} from '../diagram';
 export const OpeningEmphasis:React.FC<{statement:string;detail:string;at?:number;icon?:React.ReactNode}>=({statement,detail,at,icon})=><MotionGroup at={at}>
  <g data-layout="opening-emphasis">
   {icon&&<g transform="translate(905 340)">{icon}</g>}
-  <text x="960" y="520" textAnchor="middle" fill="white" fontSize="72" fontWeight="800" letterSpacing="-2">{statement}</text>
+  <ReadableHeadline text={statement} x={80} y={430} fontSize={72} maxWidth={1760} maxHeight={130} maxLines={2}/>
   {wrapPrompt(detail,1200,32).map((line,i)=><text key={i} x="960" y={600+i*44} textAnchor="middle" fill={C.muted} fontSize="32">{line}</text>)}
  </g>
 </MotionGroup>;
@@ -54,26 +55,21 @@ export const OutroThanks:React.FC<{headline?:string;cta?:string;closingLine?:str
  closingLine='SEE YOU IN THE NEXT QUICKFLOW',
  at,
 })=>{
- const key=useId().replace(/:/g,''),grad=`outro-grad-${key}`,glow=`outro-glow-${key}`;
+ const key=useId().replace(/:/g,''),glow=`outro-glow-${key}`;
  return <MotionGroup at={at}>
   <g data-layout="outro-thanks">
    <defs>
-    <linearGradient id={grad} x1="0" y1="0" x2="1" y2="0">
-     <stop offset="0%" stopColor={sceneDesign.titleFrom}/>
-     <stop offset="50%" stopColor={sceneDesign.titleMid}/>
-     <stop offset="100%" stopColor={sceneDesign.titleTo}/>
-    </linearGradient>
     <filter id={glow} x="-20%" y="-40%" width="140%" height="180%">
      <feGaussianBlur stdDeviation="7" result="blur"/>
      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
    </defs>
-   <text x="960" y="395" textAnchor="middle" fill={`url(#${grad})`} stroke={`url(#${grad})`} strokeWidth="2.8" strokeLinejoin="round" paintOrder="stroke fill" fontSize="92" fontWeight="700" letterSpacing="2" style={{textTransform:'uppercase'}}>{headline}</text>
+   <ReadableHeadline role="closing" text={headline} x={80} y={282} fontSize={105} maxWidth={1760} maxHeight={150} maxLines={1}/>
    <g filter={`url(#${glow})`}>
     <rect x="400" y="450" width="1120" height="114" rx="57" fill="#0B182E" fillOpacity="0.65" stroke={sceneDesign.titleTo} strokeWidth="4"/>
    </g>
-   <text x="960" y="530" textAnchor="middle" fill={`url(#${grad})`} stroke={`url(#${grad})`} strokeWidth="2.2" strokeLinejoin="round" paintOrder="stroke fill" fontSize="66" fontWeight="700" letterSpacing="3" style={{textTransform:'uppercase'}}>{cta}</text>
-   <text x="960" y="645" textAnchor="middle" fill={`url(#${grad})`} stroke={`url(#${grad})`} strokeWidth="1.6" strokeLinejoin="round" paintOrder="stroke fill" fontSize="48" fontWeight="700" letterSpacing="2" style={{textTransform:'uppercase'}}>{closingLine}</text>
+   <ReadableHeadline role="closing" text={cta} x={440} y={468} fontSize={56} maxWidth={1040} maxHeight={82} maxLines={1}/>
+   <ReadableHeadline role="closing" text={closingLine} x={130} y={586} fontSize={48} maxWidth={1660} maxHeight={108} maxLines={1}/>
   </g>
  </MotionGroup>;
 };
