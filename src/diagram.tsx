@@ -59,13 +59,14 @@ export const IsoNode:React.FC<NodeProps> = ({id,role,x,y,width:w,height:h,accent
  const entrance=useEntrance(enterAt,order);
  const stage=useStageTiming(),appearance=useAppearance();
  const focus=Math.max(0,Math.min(1,Math.max(attention,state.focus,state.receive.intensity)));
+ const receiveFlash=Math.max(state.receive.intensity,...ports.map(p=>p.receive?.intensity??0));
  const live=artworkPoseAt(w,h,stage.frame,stage.fps,activeSince??(attention>0?stage.origin:undefined),focus,-h*.03+(treatment==='hero'?12:5)*(1-assembly)+entrance.y*.2);
  const material=materialAt(identityMaterial,focus),hero=treatment==='hero';
  const anchor=labelPosition??nodeLabelAnchor({x,y,width:w,height:h,treatment,labelSide},labelOffset);
  const depth=hero?0.65:diagramRules.compactDepth;
  return <g data-testid={id} data-role={role} data-treatment={treatment} data-state={state.phase} data-attention={attention} data-active={focus>=.65} opacity={opacity*entrance.opacity*(.38+.62*focus)} style={{filter:focus>0?`drop-shadow(0 0 ${7*focus}px color-mix(in srgb, ${visualDefaults.activeArtworkGlow} ${33*focus}%, transparent))`:undefined}}>
   <g transform={`translate(${x} ${y})`}>
-   <IsoPlatform width={w} height={h} accent={accent} hero={hero} focus={focus} processing={state.processing}/>
+   <IsoPlatform width={w} height={h} accent={accent} hero={hero} focus={focus} processing={state.processing} receive={receiveFlash}/>
    <g data-testid={`${id}-artwork`} data-processing={state.processing} data-active-artwork={focus>0} data-artwork-glow={live.glow} data-artwork-scale={live.scale} opacity={0.88+0.12*focus} style={appearance.glow&&live.glow>0?{filter:`drop-shadow(0 0 ${5+9*live.glow}px ${visualDefaults.activeArtworkGlow})`}:undefined} transform={live.transform}>
     {artwork?<g data-node-artwork="custom" transform={`scale(${w/200} ${h/220})`}>{artwork}</g>:<DimensionalObject kind={silhouette??(role==='client'?'terminal':role==='server'?'stack':'module')} width={w} height={h} material={material} accent={accent} hero={hero} title={objectTitle}/>}
     {state.processing>0&&<path d={`M14 12 H${w-14}`} stroke={material.rim} strokeWidth="3" opacity={state.processing*.7}/>}

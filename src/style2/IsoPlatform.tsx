@@ -12,11 +12,12 @@ export const platformSideAnchor=(width:number,height:number,side:'left'|'right'|
 /** Shared reference-directed layered foundation; fits inside node artwork bounds.
  * Accent and activity belong to the caller; no episode symbols or timing here.
  */
-const IsoPlatformView:React.FC<{width:number;height:number;accent:string;hero?:boolean;focus?:number;processing?:number}>=({width,height,accent,hero=false,focus=0,processing=0})=>{
+const IsoPlatformView:React.FC<{width:number;height:number;accent:string;hero?:boolean;focus?:number;processing?:number;receive?:number}>=({width,height,accent,hero=false,focus=0,processing=0,receive=0})=>{
  const id=`platform-${useId().replace(/[^a-zA-Z0-9_-]/g,'')}`;
  const {glow,outlines}=useAppearance();
  const deck='M16 28 L105 1 Q120 -4 135 1 L224 28 Q240 34 224 42 L135 77 Q120 83 105 77 L16 42 Q0 35 16 28Z';
  const rim=mixColor(accent,'#FFFFFF',.35);
+ const flash=Math.max(0,Math.min(1,receive));
  return <g data-engine-platform="layered-isometric" data-platform-emphasis={hero?'hero':'compact'} transform={`translate(${-width*.07} ${height-width*.49}) scale(${width*1.14/240})`}>
   <defs>
    <linearGradient id={`${id}-face`} x1="0" y1="0" x2="0" y2="1"><stop stopColor="#1C2C4D"/><stop offset="1" stopColor="#050C1C"/></linearGradient>
@@ -31,10 +32,14 @@ const IsoPlatformView:React.FC<{width:number;height:number;accent:string;hero?:b
   {[22,12,0].map((dy,i)=><g key={dy} transform={`translate(0 ${dy})`}>
    <path d="M8 35 V47 Q9 53 18 57 L105 92 Q120 98 135 92 L222 57 Q232 52 232 47 V35 L135 72 Q120 79 105 72Z" fill={`url(#${id}-face)`} stroke={outlines?'#28436E':'none'} strokeWidth="1"/>
    <path d={deck} fill={i===2?`url(#${id}-glass)`:'#0A1429'} stroke={outlines?(i===2?'#607DA8':'#304C77'):'none'} strokeWidth="1.3"/>
-   <path d="M9 46 Q10 51 19 55 L105 89 Q120 95 135 89 L221 55 Q231 50 231 46" fill="none" stroke={accent} strokeOpacity={.28+focus*.45} strokeWidth={i===0?2:1}/>
+   <path d="M9 46 Q10 51 19 55 L105 89 Q120 95 135 89 L221 55 Q231 50 231 46" fill="none" stroke={flash>0?mixColor(accent,'#FFFFFF',flash*.45):accent} strokeOpacity={Math.min(1,.28+focus*.45+flash*.65)} strokeWidth={(i===0?2:1)+flash*1.4}/>
   </g>)}
-  <path d="M25 34 L108 7 Q120 3 132 7 L215 34 L132 68 Q120 73 108 68Z" fill="none" stroke={rim} strokeOpacity=".24"/>
-  {glow&&<path data-platform-light="bloom" d="M12 49 L107 87 Q120 92 133 87 L228 49" fill="none" stroke={accent} strokeWidth="5" opacity={.14+focus*.3} filter={`url(#${id}-bloom)`}/>}
+  <path d="M25 34 L108 7 Q120 3 132 7 L215 34 L132 68 Q120 73 108 68Z" fill="none" stroke={rim} strokeOpacity={Math.min(1,.24+flash*.65)} strokeWidth={1+flash*1.2}/>
+  {glow&&<path data-platform-light="bloom" d="M12 49 L107 87 Q120 92 133 87 L228 49" fill="none" stroke={accent} strokeWidth={5+flash*3} opacity={Math.min(1,.14+focus*.3+flash*.55)} filter={`url(#${id}-bloom)`}/>}
+  {flash>0&&<g data-platform-receive="true">
+   {glow&&<path d={deck} fill="none" stroke={accent} strokeWidth="6" strokeOpacity={flash*.6} filter={`url(#${id}-bloom)`}/>}
+   <path d={deck} fill="none" stroke={rim} strokeWidth="2.5" strokeOpacity={flash*.95}/>
+  </g>}
   <path d="M39 42 L74 55 M170 55 L202 42" stroke={accent} strokeOpacity=".5" strokeWidth="1.2" fill="none"/>
   <path d="M86 65 L104 72" stroke={rim} strokeWidth="3" strokeLinecap="round"/>
   {processing>0&&<path data-platform-processing="true" d="M20 35 L108 2 Q120 -2 132 2 L220 35 L132 71 Q120 76 108 71Z" fill="none" stroke={accent} strokeWidth="2" pathLength="1" strokeDasharray=".18 .82" strokeDashoffset={-processing} opacity={processing}/>}

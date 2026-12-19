@@ -8,9 +8,9 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import fs from 'node:fs';
 import {EngineTypography} from './typography';
-import {activeArtworkAt,activationAmountAt,directionReplayAt,latchedIdsAt,replayProgressAt} from './activity';
+import {activeArtworkAt,activationAmountAt,directionReplayAt,latchedIdsAt,replayProgressAt,replayArrivalAt,activityAt} from './activity';
 import {Style2Appearance} from './appearance';
-import {IsoNode,SystemBoundary,Connector,Packet,RaisedCard,CompletePrompt,HOT_PROMPT_LANGUAGES,RoutePulse,attachedRoute,nodeLabelAnchor,labeledNodeBounds,diagramRules,visualDefaults,entranceAt,viewAt,resolveCueSounds,OpeningEmphasis,ResultCard,OutroThanks,QuickFlowIntroView,quickFlowIntroSpec,quickFlowIntroChapter,CLOSING_CHAPTER_SEQUENCE} from './index';
+import {IsoNode,SystemBoundary,Connector,Packet,RaisedCard,CompletePrompt,HOT_PROMPT_LANGUAGES,RoutePulse,attachedRoute,nodeLabelAnchor,labeledNodeBounds,diagramRules,visualDefaults,entranceAt,viewAt,resolveCueSounds,OpeningEmphasis,ResultCard,OutroThanks,QuickFlowIntroView,quickFlowIntroSpec,quickFlowIntroChapter,CLOSING_CHAPTER_SEQUENCE,SceneCanvas,channelBranding,resolveChannelBranding,isChannelBrandVisible} from './index';
 import {fitDiagramView,containsBounds,textBounds} from './layout';
 
 const source={x:100,y:200,width:140,height:100,ports:[{id:'out',x:140,y:50,direction:'out' as const}]};
@@ -182,7 +182,7 @@ test('active artwork motion is bounded, deterministic and inactive artwork stays
  assert.deepEqual(activeArtworkAt(0,30,0,1),{y:0,angle:0,scale:1,glow:0});
  for(let frame=0;frame<600;frame++){
   const pose=activeArtworkAt(frame,30,0,1);
-  assert.ok(Math.abs(pose.y)<=12&&Math.abs(pose.angle)<=2&&pose.scale>=.5&&pose.scale<=1&&pose.glow<=1);
+  assert.ok(Math.abs(pose.y)<=12&&Math.abs(pose.angle)<=2&&pose.scale>=.7&&pose.scale<=1&&pose.glow<=1);
   assert.deepEqual(pose,activeArtworkAt(frame,30,0,1));
  }
  const html=renderToStaticMarkup(<svg><Connector id="traffic" points={[{x:0,y:0},{x:200,y:0}]} quiet={false}/><Packet id="request" x={80} y={0} outcome="pending" heading={180}/></svg>);
@@ -237,8 +237,56 @@ test('badge and card template families preserve content and explicit geometry',(
 
 
 test('active artwork zoom loops without rotation or flattening',()=>{
- const small=artworkPoseAt(260,240,72,30,0,1),large=artworkPoseAt(260,240,144,30,0,1);
- assert.ok(Math.abs(small.scale-.5)<1e-9);assert.ok(Math.abs(large.scale-1)<1e-9);
+ const small=artworkPoseAt(260,240,105,30,0,1),large=artworkPoseAt(260,240,210,30,0,1);
+ assert.ok(Math.abs(small.scale-.7)<1e-9);assert.ok(Math.abs(large.scale-1)<1e-9);
  assert.equal(large.angle,0);assert.ok(!large.transform.includes('rotate')&&!large.transform.includes('skew'));
  assert.equal(artworkPoseAt(260,240,72,30,undefined,1).scale,1);
+});
+
+test('global channel branding is subtle, aligned, scaled, and hidden during the 15s opening hook',()=>{
+ const hd=resolveChannelBranding(1920,1080);
+ assert.equal(hd.x,72);
+ assert.equal(hd.y,32);
+ assert.equal(hd.width,250);
+ assert.equal(hd.opacity,0.9);
+ assert.ok(Math.abs(hd.height-250*211/2092)<1e-9);
+
+ const uhd=resolveChannelBranding(3840,2160);
+ assert.equal(uhd.x,144);
+ assert.equal(uhd.y,64);
+ assert.equal(uhd.width,500);
+ assert.equal(uhd.opacity,0.9);
+
+ assert.equal(isChannelBrandVisible({frame:0,fps:30}),false);
+ assert.equal(isChannelBrandVisible({frame:449,fps:30}),false);
+ assert.equal(isChannelBrandVisible({frame:450,fps:30}),true);
+ assert.equal(isChannelBrandVisible({frame:600,fps:30,showBrand:false}),false);
+ assert.equal(channelBranding.openingHookSeconds,15);
+
+ const hookHtml=renderToStaticMarkup(<SceneCanvas id="hook" frame={120} soundEnabled={false} scene="CH00" heading="Opening hook"><g/></SceneCanvas>);
+ assert.ok(!hookHtml.includes('data-region="brand"'));
+
+ const mainHtml=renderToStaticMarkup(<SceneCanvas id="main" frame={450} soundEnabled={false} scene="CH02" chapterLabel="Step 1" heading="Main scene"><g/></SceneCanvas>);
+ assert.match(mainHtml,/data-region="brand"/);
+ assert.match(mainHtml,/data-channel-name="owner-artwork" x="72" y="32" width="250"/);
+ assert.match(mainHtml,/opacity="0\.9"/);
+ assert.match(mainHtml,/data-chapter-label="true" x="1848" y="53"/);
+
+ const suppressedHtml=renderToStaticMarkup(<SceneCanvas id="thumb" frame={600} showBrand={false} soundEnabled={false} scene="CH02" heading="Hero visual"><g/></SceneCanvas>);
+ assert.ok(!suppressedHtml.includes('data-region="brand"'));
+});
+
+test('target IsoPlatform perimeter flashes when a connection packet arrives and stays idle otherwise',()=>{
+ assert.equal(replayArrivalAt(50,10,120,18),undefined);
+ assert.equal(replayArrivalAt(124,10,120,18),124);
+ assert.equal(replayArrivalAt(262,10,120,18),262);
+
+ const idleHtml=renderToStaticMarkup(<svg><IsoNode id="idle-target" role="verifier" {...target} label="Target" accent="#56CFFF" state={activityAt(50,{arrivals:[124]})}/></svg>);
+ assert.ok(!idleHtml.includes('data-platform-receive="true"'));
+
+ const arriveHtml=renderToStaticMarkup(<svg><IsoNode id="arrive-target" role="verifier" {...target} label="Target" accent="#56CFFF" state={activityAt(124,{arrivals:[124]})}/></svg>);
+ assert.match(arriveHtml,/data-platform-receive="true"/);
+
+ const fadedHtml=renderToStaticMarkup(<svg><IsoNode id="faded-target" role="verifier" {...target} label="Target" accent="#56CFFF" state={activityAt(140,{arrivals:[124]})}/></svg>);
+ assert.ok(!fadedHtml.includes('data-platform-receive="true"'));
 });
