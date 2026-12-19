@@ -70,7 +70,7 @@ Preserve the permanent NEVER AUTO RENDER rule below; live Studio preview and non
 - Make the smallest complete change. Keep routine label, timing, layout and narration edits local unless a shared dependency actually needs to change.
 - Verify the changed result at the relevant Studio moment or with an existing check. Add broader checks when shared behavior changes or repository rules require them. Skip retired prototypes and unrelated videos.
 - **Owner check/review requests (ENGINE):** Whenever the owner asks to **check** or **review** a video (or a specific scene, hook, or section), AG and CX must **inspect the live composition in the Remotion Studio browser** (`http://localhost:3000/<id>`, starting `npm run dev` if not running) at the relevant frames/moments — checking actual rendered layout, readability, overlaps, motion, and caption panel behavior — rather than relying solely on code/JSON inspection. Never replace owner visual approval, and never export/render media (**NEVER AUTO RENDER**).
-- **Engine-level update requests (ENGINE):** Whenever the owner asks to update at the **engine level** (*cấp độ engine*), AG and CX must update **both** the shared engine rules/components for all videos **and** apply the change to the current active video. If the current active video cannot be determined unambiguously, ask the owner to confirm before editing episode files.
+- **Default update scope (ENGINE + active EPISODE):** Every owner request to update, change or fix anything defaults to engine-level work plus the current active video unless the owner explicitly narrows the scope. AG and CX must update **both** the shared engine rules/components for all videos **and** apply the change to the current active video. If the current active video cannot be determined unambiguously, ask the owner to confirm before editing episode files.
 - Stop when the requested result is verified. Investigate a failed check directly. Handoff only what changed, what was verified and any blocker. If a run was unusually slow, identify the slowest observed step.
 - NEVER AUTO RENDER. Use live Studio preview and non-exporting checks. Standalone voiceover generation is allowed when requested. Composition rendering requires separate explicit authorization from the owner.
 
@@ -126,7 +126,7 @@ Shared defaults include filled face lighting, bevel/contact/occlusion shadows, b
 
 Use the same `IsoNode` for hero and compact treatments. Derive connector endpoints from node port definitions; use shared edge-label placement and nested `SystemBoundary` groups when they clarify ownership. Keep inactive branches visible and arrows readable. `Style2MotionLab` is an independent engine example under `Engine-labs`, not a revision or QA variant of the webhook video.
 
-**Episode-specific blocks, icons, and artwork (ENGINE):** While `SceneCanvas`, `IsoNode`, `Connector`, `Packet`, `RaisedCard`, `SystemBoundary`, `ChapterProgress`, `SceneTransition`, `OutroThanks`, `QuickFlowIntro`, `StudioReviewCaptions`, and `EngineTypography` are shared across all videos, **each video must author its own fresh, content-specific blocks, icons, and node `artwork`** tailored to the actors and domain objects in that video's script. Never reuse another episode's `silhouette` preset or episode-specific icon/block artwork for a new video's domain actors; pass episode-owned SVG artwork into `IsoNode.artwork` (normalized `200 × 220` view).
+**Mandatory Semantic Actor Shape System (ENGINE):** Follow [VISUAL_DNA.md#semantic-actor-shape-system](docs/VISUAL_DNA.md#semantic-actor-shape-system). Same platform. Semantic color. Functional shape. Meaningful motion. Independent state. Resolve specific functional responsibilities through the central actor registry and reusable geometry. Different responsibilities require distinct shapes, not relabeled blocks. Same responsibilities reuse recognizable families across productions. Use existing `IsoNode.actorKey` from functional metadata/aliases, not arbitrary display labels or scene positions; register new known roles centrally. This supersedes fresh-per-episode actor geometry requirements. Episode content, vendor assets and topology remain episode-owned.
 
 New scenes follow the implemented [shared diagram/card defaults and placement contract](docs/VISUAL_DNA.md#placement-contract): compact secondary objects, one hero focal node, plain screen-facing node names, attached packet/state badges, shared layered isometric foundations per the 17 December owner override in VISUAL_DNA, no hanging node-label leaders, fitted group bounds and separate heading/content/footer regions. Use meaningful message identities, frame-based transitions and the full on-screen implementation prompt. Keep operation effects clear of labels and group titles. The normal new-video scene API is `src/style2/index.ts`; the canonical Visual DNA remains authoritative.
 
@@ -231,7 +231,67 @@ Active artwork zoom amplitude owner update: use a continuous70%–130% uniform-s
 Owner amplitude correction: active artwork zoom is50%–100%, with a smooth4.8second cosine cycle starting at100%, shrinking to50%, then returning to100%. This replaces70%–130%; no rotation/extrusion. Inactive artwork remains100% and stationary.
 
 
-Active icon lighting uses the shared cool cyan visualDefaults.activeArtworkGlow (#56CFFF), independently of identity/status accents. Do not use yellow/orange/lime halos for ordinary active blocks. qf3 MCP Server artwork/platform highlights also use cool cyan. Semantic warning/error colors remain reserved for actual warning/error information.
+Active icon lighting uses the shared cool cyan `visualDefaults.activeArtworkGlow` (`#56CFFF`), independently of actor identity or status accents. Do not use yellow/orange/lime activation halos for ordinary active blocks; `IsoPlatform` and platform activation highlights remain cool cyan (`#56CFFF`) across all actors, while actor objects above the platform use `semanticActorPalette` (including `#FBBF24` amber-gold for Execution / `MCP Server`). Semantic warning/error colors remain reserved for actual warning/error information.
+
+## Semantic Actor Color Standard (ENGINE)
+
+Follow the finalized standard in [VISUAL_DNA.md](docs/VISUAL_DNA.md#semantic-actor-color-system) (`Unified Platforms · Semantic Actor Colors · Independent State Effects · Controlled Cinematic Lighting`):
+
+- **Unified Platforms:** `IsoPlatform` retains the shared dark navy and blue metallic identity with cool cyan/blue edge lighting (`visualDefaults.platformAccent = #56CFFF`) for all actors.
+- **Semantic Actor Colors:** Actor objects above the platform resolve their primary accent by functional role via `resolveActorCategory` / `resolveActorAccent` ([src/style2/actors.ts](src/style2/actors.ts), [src/style2/tokens.ts](src/style2/tokens.ts)): Human / User `#E2E8F0`, Intelligence `#A78BFA`, Communication `#22D3EE`, Execution `#FBBF24`, Data & External Systems `#60A5FA`, with neutral fallback `#94A3B8` for unknown/ambiguous actors.
+- **Independent State Effects:** Runtime states (request cyan, response violet, success green, warning/pending amber, error/rejection red, muted inactive) remain independent via connectors, packets, badges, explicit labels, and localized platform activation/arrival effects.
+- **Shapes and Labels Primary:** Actor silhouettes and labels must remain recognizable independently of color; apply semantic accents selectively to object surfaces, illuminated edges, and internal details without increasing visual noise.
 
 
 Active artwork zoom owner update:70%–100%,7seconds per complete cycle (210frames at30fps), using smooth cosine motion. Start at100%, reach70% halfway, return to100%; inactive icons remain still. Supersedes the previous50%–100% /4.8second setting.
+
+
+## Information card layout — owner reference 2026-12-19
+
+Use the mandatory [information card layout](docs/VISUAL_DNA.md#information-card-layout--owner-reference-2026-12-19) for shared capability, explanation and takeaway cards. Apply the shared template to the active video; keep episode copy and placement local. The owner's reference guides presentation, not sample instructions or wording.
+
+
+## Synchronized active artwork rhythm (ENGINE)
+
+Follow [the shared rhythm contract](docs/VISUAL_DNA.md#synchronized-active-artwork-rhythm): active actors in one diagram share zoom, bob and breathing-light phase and settled amplitude. Activation cues must not restart individual oscillators. Apply through shared motion helpers and preserve attachment pose consistency, narration, routes and activation timing.
+
+
+## Real-world Visual Anchor System (ENGINE)
+
+Follow [the canonical contextual anchor standard](docs/VISUAL_DNA.md#real-world-visual-anchor-system). Engine support is mandatory; display is selective and educationally justified. Use the shared registry, local approved assets and `IsoNode` anchor layer. Never infer vendor usage/integration from actor names, logos or popularity. Primary architecture wins over logos; omit uncertain, crowded, repeated or unavailable examples. No mandatory chapter JSON changes. Apply to the active video using existing measured beats, preserving source package and production restrictions.
+
+
+Real-world reference coverage applies to every visible block in every chapter of the active video, not a few introduction timestamps. Use shared `actorReferenceContext` and registry resolution for each node and composite boundary. Show relevant approved product/protocol marks; use an explicitly generic role symbol for a human or role without a reliable commercial example, never an invented brand. Context affects owner visibility, opacity and collision safety rather than a chapter whitelist. Preserve narration, architecture and media-export restrictions. This supersedes the earlier first-use-only integration policy; canonical details remain in VISUAL_DNA.md.
+
+
+Logo row owner update: show three distinct relevant platform marks when approved assets exist, otherwise one or two. Shared row size is 36px per mark in composition-screen space with 12px gaps, compensated for diagram-camera scale. Remove all visible `e.g.`/Like/Uses/Linked qualifiers; keep relation/provenance in metadata/accessibility. Apply through shared design tokens to every current-video row and preserve source assets, colors and aspect ratios.
+
+
+Group containment includes complete child logo rows with at least 12px screen-space border clearance, using shared bounds helpers. MCP Client and MCP Server resolve separate documented platform-role examples; never substitute the same generic protocol logo for both platform rows. Canonical behavior and metadata references live in VISUAL_DNA.md.
+
+
+Information card horizontal balance: the shared icon-row template centers the complete measured icon + text group within the card. Title and body retain one left-aligned text edge, with a fixed icon/text gap. Measure the longest wrapped title/body line; do not pin short content to the left edge of a wide empty surface. Preserve card width/position and typography. QF3 takeaways inherit this shared calculation for all scenes, with no per-title offsets.
+
+
+Multi-column data companions use the shared [grouped panel contract](docs/VISUAL_DNA.md#grouped-multi-column-data-panels--owner-approved-layout). Apply the Engine template to the active video, preserve content/cues, and verify complete field surfaces remain above the footer. Do not restore per-column decorative rules or shrink typography to hide overflow.
+
+
+Sparse diagrams with two or three visible blocks use shared [sparse spacing guidance](docs/VISUAL_DNA.md#sparse-diagram-horizontal-spacing) to lengthen connector travel and fill horizontal space. Count actual visible domain actors, not a containing Host boundary. Apply the same geometry to nodes, ports, routes, packets, labels, logos and boundaries in the active video; preserve dense/vertical topology and measured timing.
+
+
+Grouped multi-column panels center their title and center the complete label/value group within each field, horizontally and vertically; the lines inside each group retain a shared left edge. Apply via the shared MechanismStrip metrics to the active video, following VISUAL_DNA.md.
+
+Latest grouped-field correction: center each label and each value line independently within MechanismStrip cells; retain vertical stack centering. This supersedes the earlier shared-left-edge rule for these cells and applies to Engine and the active video.
+
+
+YouTube closing order owner override: keep `quickflowintro` then `thanks-for-watching`, followed by the silent End Screen as the absolute final segment. Default end screen is 9 seconds and must occupy a terminal 5–20-second interval. Shared policy is `config/closing.json`; follow EPISODE_FORMAT.md. Runtime normalization must preserve input-package IDs, source audio and substantive timing, and update closing captions/publication timestamps. Nothing may follow the end screen. This supersedes the old brand-pair-at-the-absolute-end ordering; it authorizes no rendering or uploading.
+
+End-screen reserved surfaces use shared `endScreenDefaults` with no visible/dashed slot borders, following the latest VISUAL_DNA.md correction. Keep overlay placement separate in YouTube Studio.
+
+End screens use shared `EndScreen`: channel artwork plus one short configurable sentence, with clear space for YouTube overlays. Copy defaults and optional per-episode overrides live in config/closing.json. No hardcoded episode title, technical recap or painted video/playlist/subscribe placeholders; see the latest VISUAL_DNA.md correction.
+
+
+Outro duration owner update — 19 December 2026: shared OutroThanks targets about 5 seconds including a short speech tail. Use config/outro.json measured duration for the standalone composition and current episode; shorten narration rather than truncating speech. QF3 uses 154 frames (5.133 seconds), with Intro then the final 9-second EndScreen shifted earlier.
+
+
+Latest closing owner override — 19 December 2026: substantive conclusion → QuickFlowIntro (10s, shared narrated channel explanation) → OutroThanks (~5s) → final EndScreen (9s). Follow EPISODE_FORMAT.md and config/closing.json. Intro narration starts at frame 12, uses en-US-GuyNeural and measured config/intro-narration.json metadata; assembly effects duck during speech. Preserve all substantive timing and existing visuals. Publish the three closing segments as one Closing chapter. This supersedes earlier Thanks → Intro ordering; applies to shared Engine defaults and QF3 without rebuilding other episodes.

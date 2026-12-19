@@ -1,7 +1,9 @@
+import {fitDiagramView,containsBounds} from '../style2/layout';
 import {templatesFor} from './template-plan';
+import {actorReferenceContext,visualAnchorPlacementFor,visualAnchorRowLayout,resolveVisualAnchors} from '../style2/visualAnchors';
 import React from 'react';
 import {renderToStaticMarkup} from 'react-dom/server';
-import {MechanismPanel,MechanismStrip} from '../style2/MechanismPanel';
+import {mechanismStripMetrics,MechanismPanel,MechanismStrip} from '../style2/MechanismPanel';
 import {lessonAt,comparisonAt} from './teaching';
 import {artworkAttachmentAt} from '../style2/attachments';
 import {activationAmountAt} from '../style2/activity';
@@ -19,6 +21,48 @@ import {audioConfig} from '../audio/config';
 import captionConfig from '../../config/captions.json';
 import transitionConfig from '../../config/transitions.json';
 
+test('every qf3 chapter and visible actor participates in the shared reference system',()=>{
+ const types={user:'guest',model:'ai-model',client:'mcp-client',server:'mcp-server',booking:'booking-system'};
+ const omissions:string[]=[];
+ for(const timing of timeline.segments){
+  const spec=QF3_SCENES[timing.id];if(!spec||timing.id==='CH05.S05')continue;
+  const local=Math.min(200,timing.durationInFrames-24),diagram=diagramForMoment(timing,local).diagram,frame=framingFor(spec,diagram);
+  const placement=visualAnchorPlacementFor(frame.cameraBounds,{x:80,y:300,width:1760,height:470},frame.anchorObstacles.filter(b=>b!==frame.hostBoundary),1.65,frame.anchorRoutes);
+  if(frame.hostActors.length){
+   const context=actorReferenceContext(timing.from,timing.from+timing.durationInFrames,true,'ai-application');
+   const resolved=resolveVisualAnchors('host',context),anchor={x:frame.hostBoundary.x+frame.hostBoundary.width/2,y:frame.hostBoundary.y+42};
+   if(!visualAnchorRowLayout(anchor,resolved.logos.length,placement.available,placement.obstacles,30,false,placement.cameraScale).visible)omissions.push(`${timing.id}/host`);
+  }
+  for(const [id,type] of Object.entries(types)){
+   if(!frame.visibleActors.has(id as keyof typeof types))continue;
+   const context=actorReferenceContext(timing.from,timing.from+timing.durationInFrames);
+   const resolved=resolveVisualAnchors(type,context);
+   assert.ok(resolved.logos.length||resolved.roleSymbol,`${timing.id}/${id}: missing reference mapping`);
+   const layout=visualAnchorRowLayout(frame.labelPositions[id as keyof typeof frame.labelPositions],resolved.roleSymbol?1:resolved.logos.length,placement.available,placement.obstacles,30,false,placement.cameraScale,0);
+   if(!layout.visible)omissions.push(`${timing.id}/${id}`);
+   if(frame.hostActors.includes(id as 'model'|'client'))assert.ok(containsBounds(frame.hostBoundary,layout.bounds,12/placement.cameraScale),`${timing.id}/${id}: logo row must clear its group border by 12px`);
+  }
+ }
+ assert.deepEqual(omissions,[],'References must fit every existing visible actor, not just selected timestamps');
+});
+
+test('all sparse qf3 diagrams fill horizontal space with unchanged block dimensions',()=>{
+ let count=0;
+ for(const [id,spec] of Object.entries(QF3_SCENES)){
+  if(id==='CH05.S05')continue;
+  const diagram=diagramForScene(id),frame=framingFor(spec,diagram);
+  const keys=[...frame.visibleActors].filter((id):id is keyof typeof nodes=>id!=='host');
+  if(keys.length<2||keys.length>3)continue;
+  count++;
+  const items=keys.map(key=>diagram.nodes[key]);
+  const span=Math.max(...items.map(n=>n.x+n.width))-Math.min(...items.map(n=>n.x));
+  const camera=fitDiagramView(frame.cameraBounds,{x:80,y:300,width:1760,height:470},1.65);
+  assert.ok(span*camera.scale>=1760*.84,`${id}: sparse diagram must use available horizontal space`);
+  for(const key of keys){assert.equal(diagram.nodes[key].width,nodes[key].width);assert.equal(diagram.nodes[key].height,nodes[key].height);}
+ }
+ assert.ok(count>10);
+});
+
 test('qf3 has official ID, 10 chapters (with required closing sequence), 40 segments, >=600s timeline', () => {
   assert.match(qf3Spec.id, /^qf[1-9][0-9]*$/);
   assert.equal(qf3Spec.id, 'qf3');
@@ -29,7 +73,7 @@ test('qf3 has official ID, 10 chapters (with required closing sequence), 40 segm
   assert.equal(timeline.chapters.length, 10);
   assert.equal(timeline.segments.length, 40);
   assert.deepEqual(
-    timeline.chapters.slice(-2).map((c) => c.chapterId),
+    timeline.chapters.slice(-3,-1).map((c) => c.chapterId),
     [...CLOSING_CHAPTER_SEQUENCE],
   );
 
@@ -42,13 +86,16 @@ test('qf3 has official ID, 10 chapters (with required closing sequence), 40 segm
       assert.equal(segment.audioFrom, null);
       assert.equal(segment.asset, null);
     } else if (segment.kind === 'OUTRO_THANKS') {
-      assert.equal(segment.durationInFrames, 317);
+      assert.equal(segment.durationInFrames, JSON.parse(readFileSync('config/outro.json','utf8')).durationInFrames);
+      assert.ok(segment.durationInFrames >= 150 && segment.durationInFrames <= 180);
+      assert.ok(segment.audioDurationSeconds * 30 <= segment.durationInFrames);
       assert.equal(segment.audioFrom, segment.from);
       assert.equal(segment.asset, 'audio/engine/outro-thanks.mp3');
     } else if (segment.kind === 'QUICKFLOW_INTRO') {
       assert.equal(segment.durationInFrames, 300);
-      assert.equal(segment.audioFrom, null);
-      assert.equal(segment.asset, null);
+      assert.equal(segment.audioFrom, segment.from + 12);
+      assert.equal(segment.asset, 'audio/engine/intro-narration.mp3');
+      assert.ok(segment.audioFrom + Math.ceil(segment.audioDurationSeconds * 30) <= end);
     } else {
       assert.equal(segment.audioFrom, segment.from + 12);
       assert.ok(segment.audioFrom + Math.ceil(segment.audioDurationSeconds * 30) <= end);
@@ -56,14 +103,19 @@ test('qf3 has official ID, 10 chapters (with required closing sequence), 40 segm
     }
   }
   assert.equal(end, qf3Spec.durationInFrames);
-  assert.equal(segmentAt(end - 1).timing.id, 'quickflowintro');
+  assert.equal(segmentAt(end - 1).timing.kind, 'END_SCREEN');
+  assert.deepEqual(timeline.segments.slice(-3).map(s=>s.kind),['QUICKFLOW_INTRO','OUTRO_THANKS','END_SCREEN']);
+  const screen=timeline.segments.at(-1)!;
+  assert.equal(screen.from+screen.durationInFrames,end);
+  assert.ok(screen.durationInFrames>=5*30&&screen.durationInFrames<=20*30);
+  assert.ok(timeline.captions.every(c=>c.to<=screen.from));
 });
 
 test('all qf3 narration assets use fixed en-US-GuyNeural voice and match sha256', () => {
   assert.equal(timeline.voice, 'en-US-GuyNeural');
   assert.equal(timeline.voice, audioConfig.englishVoice);
   for (const segment of timeline.segments) {
-    if (segment.kind === 'END_SCREEN' || segment.kind === 'QUICKFLOW_INTRO') continue;
+    if (segment.kind === 'END_SCREEN') continue;
     const bytes = readFileSync(new URL(`../../public/${segment.asset}`, import.meta.url));
     assert.equal(createHash('sha256').update(bytes).digest('hex'), segment.sha256);
     for (const c of segment.cues) {
@@ -94,14 +146,15 @@ test('mechanical transition SFX fits inside narration gaps and covers closing ch
   }
 });
 
-test('qf3 is registered once, uses fresh MCP-specific node artwork (not qf2 silhouettes), and mounts Vietnamese StudioReviewCaptions', () => {
+test('qf3 is registered once, resolves shared functional actor shapes (not qf2 silhouettes), and mounts Vietnamese StudioReviewCaptions', () => {
   const registry = readFileSync(new URL('../index.tsx', import.meta.url), 'utf8');
   assert.equal((registry.match(/id="qf3"/g) ?? []).length, 1);
   const comp = readFileSync(new URL('./Qf3.tsx', import.meta.url), 'utf8');
   assert.ok(comp.includes('StudioReviewCaptions'));
   assert.ok(!comp.includes('timeline.captions'));
   assert.ok(!comp.includes('silhouette='), 'qf3 must use episode-specific artwork instead of qf2 silhouette presets');
-  assert.ok(comp.includes('artwork={'));
+  for(const actor of ['guest','ai-model','mcp-client','mcp-server']) assert.ok(comp.includes(`actorKey="${actor}"`));
+  assert.ok(comp.includes("actorKey={bookingVariant==='hotel'?'booking-system':bookingVariant}"));
 
   // Linear reading order and a single reversible conduit per adjacent pair.
   const actors=[nodes.user,nodes.model,nodes.client,nodes.server,nodes.booking];
@@ -176,8 +229,10 @@ test('qf3 reserves packet travel space and keeps every evidence card above progr
     return Math.abs(p.x-port.x)<.001&&Math.abs(p.y-port.y)<.001;
    }),id);
   }
-  const w=Math.floor((1776-36*(spec.cards.length-1))/Math.max(1,spec.cards.length));
-  assert.ok([26,24,22].some(size=>spec.cards.every(c=>810+raisedCardMetrics(c.title,c.lines,w,size,size+6,80,templatesFor(spec).card).height<=970)),id);
+  for(const card of spec.cards){
+   const metrics=raisedCardMetrics(card.title,[card.lines[0]],1040,27,34,76,'icon-row');
+   assert.ok(810+metrics.height<=970,`${id}: ${card.title} exceeds footer clearance`);
+  }
  }
 });
 
@@ -252,7 +307,22 @@ test('semantic panels fit all scene/cue states and preserve the single transacti
    const lesson=lessonAt(spec,segment,local);if(!lesson)continue;count++;
    const html=renderToStaticMarkup(React.createElement('svg',null,React.createElement(MechanismPanel,{x:1140,y:300,width:700,height:470,frame:local,template:templatesFor(spec).panel,icon:templatesFor(spec).icon,...lesson})));
    assert.ok(!html.includes('NaN'));assert.match(html,/data-mechanism-panel=/);
-   renderToStaticMarkup(React.createElement('svg',null,React.createElement(MechanismStrip,{x:80,y:800,width:1760,height:170,frame:local,...lesson})));
+   const strip=renderToStaticMarkup(React.createElement('svg',null,React.createElement(MechanismStrip,{x:80,y:786,width:1760,height:184,frame:local,...lesson})));
+   assert.match(strip,/data-strip-layout="grouped-fields"/);
+   assert.match(strip,/data-strip-title="true" x="880" text-anchor="middle"/);
+   assert.doesNotMatch(strip,/<path/,'grouped fields must not reintroduce decorative rules');
+   const fieldText=[...strip.matchAll(/data-strip-(?:label|value)="true" x="([^"]+)" text-anchor="middle"/g)];
+   const metrics=mechanismStripMetrics(lesson.title,lesson.fields,1760,184);
+   assert.equal(fieldText.length,metrics.cells.reduce((sum,cell)=>sum+1+cell.lines.length,0));
+   for(const match of fieldText)assert.ok(Math.abs(Number(match[1])-metrics.cells[0].width/2)<.001,'each label and value line has its own centered anchor');
+   for(const [i,cell] of metrics.cells.entries()){
+    assert.ok(containsBounds({x:0,y:0,width:1760,height:184},cell,24));
+    if(i)assert.equal(cell.x-(metrics.cells[i-1].x+metrics.cells[i-1].width),16);
+    assert.ok(cell.lines.length<=2);
+    assert.ok(Math.abs(cell.textX+cell.textWidth/2-cell.width/2)<.001,'field text group is horizontally centered');
+    assert.ok(Math.abs(cell.contentTop+cell.contentHeight/2-cell.height/2)<.001,'field text group is vertically centered');
+    assert.ok(cell.textX>=16&&cell.contentTop>=8,'centered text retains safe padding');
+   }
   }
  }
  assert.ok(count>100);
@@ -266,6 +336,9 @@ test('semantic panels fit all scene/cue states and preserve the single transacti
  const query=timeline.segments.find(s=>s.id==='CH03.S07')!;
  const lesson=lessonAt(QF3_SCENES[query.id],query,0)!;
  for(const field of lesson.fields.filter(f=>f.value==='FREE'))assert.equal(field.at,query.cues[4].startFrame);
+ const stripAt=(frame:number)=>renderToStaticMarkup(React.createElement('svg',null,React.createElement(MechanismStrip,{x:80,y:786,width:1760,height:184,frame,...lesson})));
+ assert.match(stripAt(query.cues[4].startFrame-1),/data-semantic-field="Fri Dec 18 · night 1" data-value-revealed="false" opacity="0"/);
+ assert.match(stripAt(query.cues[4].startFrame+14),/data-semantic-field="Fri Dec 18 · night 1" data-value-revealed="true" opacity="1"/);
  const request=timeline.segments.find(s=>s.id==='CH02.S02')!;
  const flow=chapterPlaybackAt(request.from+request.durationInFrames-2,request).flows.find(f=>f.route==='serverToClient');
  assert.equal(flow?.id,'1');

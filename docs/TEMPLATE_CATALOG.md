@@ -69,3 +69,24 @@ Takeaway presentation: use shared `TakeawayCard` / `RaisedCard` with a readable 
 
 
 Annotation restraint (owner correction): SystemBoundary titles default to plain, centered readable text inside the existing boundary; do not nest a miniature decorative title frame inside the enclosing frame. OutcomeBadge defaults to the quiet rounded glass surface with sufficient padding. State text should read as a complete badge, without dotted underlines, micro-tabs or corner ornaments competing with it. Other catalog variants remain opt-in for a meaningful role, not mandatory decoration of every label. qf3 uses the quiet state surface throughout.
+
+
+## Information card layout — owner reference 2026-12-19
+
+The canonical [information card layout](VISUAL_DNA.md#information-card-layout--owner-reference-2026-12-19) now defines `icon-row`: separate vertically centered icon column; cyan title and off-white body aligned in the right column; quiet navy face and subtle complete border. `raisedCardMetrics` reserves the same gutter for title/body wrapping. This replaces bright gradient card outlines and title-only icon alignment. QF3 takeaways select this shared family; status panels retain meaningful semantic accents.
+
+
+Card icon selection and full-stack centering follow the [card-specific meaning contract](VISUAL_DNA.md#card-specific-icon-meaning-and-balanced-alignment--owner-correction-2026-12-19). Choose `RaisedCard.icon` / `TakeawayCard.icon` for the individual card content, independently of panel/chapter selection. Shared symbols include model intelligence, integration, evidence, database, application, chat, clock, code, link and warning, alongside the existing tool/calendar/shield/result/question/data vocabulary. QF3 records these choices in each evidence card, not the chapter template plan. Explicit title/body roles preserve intended typography.
+
+
+Information card horizontal balance: the shared icon-row template centers the complete measured icon + text group within the card. Title and body retain one left-aligned text edge, with a fixed icon/text gap. Measure the longest wrapped title/body line; do not pin short content to the left edge of a wide empty surface. Preserve card width/position and typography. QF3 takeaways inherit this shared calculation for all scenes, with no per-title offsets.
+
+
+## Multi-column data companions
+
+`MechanismStrip` follows the [grouped panel contract](VISUAL_DNA.md#grouped-multi-column-data-panels--owner-approved-layout): one navy surface, subtle field cells, cyan title, quiet labels and readable values. Preserve content order and measured cue reveals; omit decorative column rules, icons and numbers. QF3 adopts it for every strip, including outgoing transitions. This does not change the separate icon-row takeaway or comparison-panel templates.
+
+
+Grouped MechanismStrip alignment: center the panel title and center each complete label/value text group inside its own field surface. Individual lines stay left-aligned within that group. Use shared metrics and actual card font advances; never compensate with episode-specific coordinates. The authoritative grouped-panel contract remains in VISUAL_DNA.md.
+
+Grouped field cells now center each label and value line independently at the cell midpoint; the stack remains vertically centered. This supersedes shared-left-edge alignment for MechanismStrip only, following the latest Visual DNA correction.

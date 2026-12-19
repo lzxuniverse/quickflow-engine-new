@@ -1,6 +1,6 @@
 import {TemplateIcon,type PanelTemplate,type TemplateIconKind} from './templates';
 import React from 'react';
-import {wrapPrompt} from './presentation';
+import {cardLineWidth,wrapPrompt} from './presentation';
 import {reveal} from './motion';
 export type MechanismField={name:string;value:string;at?:number;tone?:'normal'|'good'|'warning'|'error'};
 export type MechanismPanelProps={x:number;y:number;width:number;height:number;eyebrow:string;title:string;fields:readonly MechanismField[];note:string;frame:number;template?:PanelTemplate;accent?:string;icon?:TemplateIconKind;concise?:boolean};
@@ -32,16 +32,36 @@ export const MechanismPanel:React.FC<MechanismPanelProps>=({x,y,width,height,eye
 };
 
 
-/** Wide data companion below an overview: never competes for the diagram's width. */
-export const MechanismStrip:React.FC<MechanismPanelProps>=({x,y,width,height,title,fields,frame,accent='#39C9FF'})=>{
- const gap=20,column=(width-48-gap*(fields.length-1))/Math.max(1,fields.length);
- return <g data-mechanism-strip={title} transform={`translate(${x} ${y})`}>
-  <rect width={width} height={height} rx="18" fill="#0D1C30" stroke="#42617B" strokeWidth="1.5"/>
-  <text x="24" y="36" fontSize="28" fontWeight="700">{title}</text>
-  {fields.map((field,i)=>{const lines=wrapPrompt(field.value,column-16,24);if(lines.length>2)throw Error(`Mechanism strip field too long: ${field.name}`);return <g key={field.name} transform={`translate(${24+i*(column+gap)} 0)`} opacity={reveal(frame,field.at??0,14)}>
-   <text y="76" fontSize="20" fill="#ACC1D8">{field.name}</text>
-   {lines.map((line,j)=><text key={j} y={109+j*29} fontSize="24" fontWeight="600">{line}</text>)}
-   <path d={`M0 50 H${column-8}`} stroke={accent} strokeOpacity=".45"/>
-  </g>})}
+/** Shared grouped data companion. Episode content and reveal cues remain untouched. */
+export const mechanismStripMetrics=(title:string,fields:readonly MechanismField[],width:number,height:number)=>{
+ const padding=24,gap=16,cellTop=56,cellHeight=height-cellTop-padding;
+ const column=(width-padding*2-gap*(fields.length-1))/Math.max(1,fields.length);
+ if(wrapPrompt(title,width-padding*2,26).length>1)throw Error(`Mechanism strip title overflow: ${title}`);
+ const cells=fields.map((field,i)=>{
+  const lines=wrapPrompt(field.value,column-32,24);
+  if(wrapPrompt(field.name,column-32,20).length>1||lines.length>2||cellHeight<54+Math.max(0,lines.length-1)*28+24*.28+8)throw Error(`Mechanism strip field overflow: ${field.name}`);
+  const textWidth=Math.max(cardLineWidth(field.name,20),...lines.map(line=>cardLineWidth(line,24,true)));
+  const textX=(column-textWidth)/2;
+  const top=-20*.8,bottom=30+(lines.length-1)*28+24*.22;
+  const contentHeight=bottom-top,baseline=(cellHeight-contentHeight)/2-top;
+  return {...field,lines,x:padding+i*(column+gap),y:cellTop,width:column,height:cellHeight,
+   textX,textWidth,labelY:baseline,valueY:baseline+30,contentTop:baseline+top,contentHeight};
+ });
+ return {padding,gap,cells};
+};
+
+export const MechanismStrip:React.FC<MechanismPanelProps>=({x,y,width,height,title,fields,frame})=>{
+ const {cells}=mechanismStripMetrics(title,fields,width,height);
+ return <g data-mechanism-strip={title} data-strip-layout="grouped-fields" transform={`translate(${x} ${y})`}>
+  <rect data-strip-face="true" width={width} height={height} rx="20" fill="#151E34" stroke="#52617C" strokeOpacity=".4" strokeWidth="1.2"/>
+  <text data-strip-title="true" x={width/2} textAnchor="middle" y="36" fontSize="26" fontWeight="700" fill="#78DEEE">{title}</text>
+  {cells.map((cell,i)=>{
+   const amount=reveal(frame,cell.at??0,14);
+   return <g key={`${cell.name}-${i}`} data-semantic-field={cell.name} data-value-revealed={amount===1} opacity={amount} transform={`translate(${cell.x} ${cell.y})`}>
+    <rect data-strip-cell="true" width={cell.width} height={cell.height} rx="12" fill="#1C2940"/>
+    <text data-strip-label="true" x={cell.width/2} textAnchor="middle" y={cell.labelY} fontSize="20" fontWeight="400" fill="#AABDD4">{cell.name}</text>
+    {cell.lines.map((line,j)=><text key={j} data-strip-value="true" x={cell.width/2} textAnchor="middle" y={cell.valueY+j*28} fontSize="24" fontWeight="600" fill="#F2F7FF">{line}</text>)}
+   </g>;
+  })}
  </g>;
 };

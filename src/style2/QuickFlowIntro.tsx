@@ -1,14 +1,25 @@
+import closingPolicy from '../../config/closing.json';
+import introNarration from '../../config/intro-narration.json';
 import {ChannelName} from './ChannelName';
 import {ReadableHeadline} from './ReadableHeadline';
 import {EngineTypography} from './typography';
 import React,{useId} from 'react';
-import {AbsoluteFill,Audio,staticFile,useCurrentFrame} from 'remotion';
+import {AbsoluteFill,Audio,Sequence,staticFile,useCurrentFrame} from 'remotion';
 import {typography} from './tokens';
 import {ease,pointOnRoute,routeSegment,pathData,settle} from './motion';
 
 export const quickFlowIntroSpec={id:'QuickFlowIntro',width:1920,height:1080,fps:30,durationInFrames:300} as const;
 export const quickFlowIntroChapter={id:'quickflowintro',title:'QuickFlow Intro',durationInFrames:300,fps:30,audioAsset:'audio/engine/intro-ironman.wav'} as const;
-export const CLOSING_CHAPTER_SEQUENCE=['thanks-for-watching','quickflowintro'] as const;
+export const CLOSING_CHAPTER_SEQUENCE=closingPolicy.brandChapterIds;
+export const CLOSING_SEGMENT_KINDS=closingPolicy.segmentKinds;
+export const youtubeEndScreenPolicy=closingPolicy.youtube;
+export const introEffectVolumeAt=(frame:number)=>{
+  const start=introNarration.startFrame,end=start+Math.ceil(introNarration.audioDurationSeconds*30);
+  if(frame<start-6||frame>=end+9)return 1;
+  if(frame<start)return 1-(frame-(start-6))/6*0.82;
+  if(frame<=end)return 0.18;
+  return 0.18+(frame-end)/9*0.82;
+};
 
 // 0s-2s Outward-drawing HUD circuit trunks (center -> outer nodes) + outer gear-bracket arms
 const INNER_TRUNKS=[
@@ -232,6 +243,9 @@ export const QuickFlowIntro:React.FC=()=>{
   const frame=useCurrentFrame();
   return <>
     <QuickFlowIntroView frame={frame}/>
-    <Audio src={staticFile('audio/engine/intro-ironman.wav')} volume={1}/>
+    <Audio src={staticFile('audio/engine/intro-ironman.wav')} volume={introEffectVolumeAt}/>
+    <Sequence from={introNarration.startFrame}>
+      <Audio src={staticFile(introNarration.asset)} volume={1}/>
+    </Sequence>
   </>;
 };

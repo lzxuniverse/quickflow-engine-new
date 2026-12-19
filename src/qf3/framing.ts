@@ -1,21 +1,18 @@
+import {visualAnchorHeaderMetrics,visualAnchorOwnerBounds,resolveVisualAnchors,actorReferenceContext} from '../style2/visualAnchors';
 import type {ActorId,SceneVisualSpec} from './scenes.data';
-import {diagramForScene} from './model';
-import {unionBounds,nodeArtworkBounds,nodeLabelAnchor,textBounds,fitBoundary} from '../style2/layout';
+import {diagramForScene,visibleActorsForScene} from './model';
+import {fitDiagramView,unionBounds,nodeArtworkBounds,nodeLabelAnchor,textBounds,fitBoundary} from '../style2/layout';
 import {edgeLabelPoint} from '../style2/routing';
 
 export const endpoints={userToHost:['user','model'],hostToUser:['model','user'],modelToClient:['model','client'],clientToModel:['client','model'],clientToServer:['client','server'],serverToClient:['server','client'],serverToBooking:['server','booking'],bookingToServer:['booking','server']} as const;
 /** Episode framing data is shared by old/new camera poses, never inferred from DOM state. */
 export const framingFor=(spec:SceneVisualSpec,diagram:ReturnType<typeof diagramForScene>)=>{
- const {nodes,routes}=diagram,visibleActors=new Set<ActorId>(spec.activeActors);
- if(visibleActors.has('host')){visibleActors.add('model');visibleActors.add('client');}
- if(spec.showMcpLabel){visibleActors.add('client');visibleActors.add('server');}
- if(spec.showBackendLink){visibleActors.add('server');visibleActors.add('booking');}
- for(const packet of [spec.packet,spec.secondaryPacket])if(packet)for(const actor of endpoints[packet.route])visibleActors.add(actor);
+ const {nodes,routes}=diagram,visibleActors=visibleActorsForScene(spec);
  const names={user:'Guest',model:'AI Model',client:'MCP Client',server:'MCP Server',booking:spec.backendLabel??'Booking System'};
  const labelPositions=Object.fromEntries(Object.entries(nodes).map(([key,node])=>[key,nodeLabelAnchor(node)])) as Record<keyof typeof nodes,{x:number;y:number}>;
  const actorBounds=(key:keyof typeof nodes)=>unionBounds([nodeArtworkBounds(nodes[key]),textBounds(names[key],labelPositions[key],30)]);
  const hostActors=(['model','client'] as const).filter(key=>visibleActors.has(key));
- const hostBoundary=hostActors.length?fitBoundary(hostActors.map(actorBounds),40,spec.permissionGate&&spec.permissionGate!=='none'?108:60):{x:0,y:0,width:0,height:0};
+ let hostBoundary=hostActors.length?fitBoundary(hostActors.map(actorBounds),40,spec.permissionGate&&spec.permissionGate!=='none'?108:80):{x:0,y:0,width:0,height:0};
  const statusAnchor={x:nodes.booking.x+nodes.booking.width/2,y:nodes.booking.y-28};
  const mcpAnchor=edgeLabelPoint(routes.clientToServer,{text:'MCP',offset:56});
  const unknown=[routes.modelToBookingUnknown[0],routes.modelToBookingUnknown[3]];
@@ -25,5 +22,27 @@ export const framingFor=(spec:SceneVisualSpec,diagram:ReturnType<typeof diagramF
  if(spec.bookingStatus&&visibleActors.has('booking')){const width=Math.max(400,textBounds(spec.bookingStatus,{x:0,y:0},24).width+80);bounds.push({x:statusAnchor.x-width/2,y:statusAnchor.y-60,width,height:110});}
  if(spec.showMcpLabel)bounds.push({x:Math.min(nodes.client.x+nodes.client.width,nodes.server.x)-65,y:mcpAnchor.y-28,width:Math.abs(nodes.server.x-nodes.client.x-nodes.client.width)+130,height:110});
  if(spec.dashedUnknownLink)bounds.push({x:unknownCenter.x-210,y:unknownCenter.y-60,width:420,height:70});
- return {visibleActors,labelPositions,hostActors,hostBoundary,statusAnchor,mcpAnchor,unknown,unknownCenter,cameraBounds:unionBounds(bounds)};
+ // Resolve camera-dependent row dimensions before finalizing the enclosing boundary.
+ if(hostActors.length){
+  const hostIndex=bounds.indexOf(hostBoundary);
+  for(let pass=0;pass<4;pass++){
+   const scale=fitDiagramView(unionBounds(bounds),{x:80,y:300,width:1760,height:470},1.65).scale;
+   const contents=hostActors.map(key=>{
+    const role=key==='model'?'ai-model':'mcp-client';
+    const resolved=resolveVisualAnchors(role,actorReferenceContext(0,Infinity));
+    return visualAnchorOwnerBounds(actorBounds(key),labelPositions[key],resolved.roleSymbol?1:resolved.logos.length,scale);
+   });
+   const {titleBand}=visualAnchorHeaderMetrics(scale,Boolean(spec.permissionGate&&spec.permissionGate!=='none'));
+   hostBoundary=fitBoundary(contents,40,titleBand);
+   bounds[hostIndex]=hostBoundary;
+  }
+ }
+ const anchorRoutes=[
+  ...(visibleActors.has('user')&&visibleActors.has('model')?[routes.userToHost]:[]),
+  ...(visibleActors.has('model')&&visibleActors.has('client')?[routes.modelToClient]:[]),
+  ...(visibleActors.has('client')&&visibleActors.has('server')?[routes.clientToServer]:[]),
+  ...(spec.showBackendLink?[routes.serverToBooking]:[]),
+  ...(spec.dashedUnknownLink?[unknown]:[]),
+ ];
+ return {visibleActors,labelPositions,hostActors,hostBoundary,statusAnchor,mcpAnchor,unknown,unknownCenter,anchorRoutes,anchorObstacles:bounds,cameraBounds:unionBounds(bounds)};
 };

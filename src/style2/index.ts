@@ -4,14 +4,16 @@ export {IsoNode,NodeLabel,Port,Packet,Connector,RoutePulse,OutcomeBadge,SystemBo
 export type {NodeProps,NodePort,ComparisonRow} from '../diagram';
 export {RaisedCard,CompletePrompt,HOT_PROMPT_LANGUAGES,ChapterProgress,MechanicalTransition,SceneTransition} from './presentation';
 export type {PromptVariant} from './presentation';
-export {palette,typography,visualDefaults,diagramRules,sceneDesign,channelBranding,resolveChannelBranding,motionTiming} from './tokens';
+export {endScreenDefaults,palette,typography,visualDefaults,diagramRules,sceneDesign,semanticActorPalette,channelBranding,resolveChannelBranding,motionTiming} from './tokens';
+export type {ActorCategory} from './tokens';
+export {actorDefinitions,actorStateEffects,resolveSemanticActor,resolveActorCategory,resolveActorAccent} from './actors';
 export {attachedRoute,portPoint} from './routing';
 export {activityAt,receiveAt,replayArrivalAt} from './activity';
 export {reveal,pointOnRoute,routeLength,routeSegment} from './motion';
 export {fitBoundary,labeledNodeBounds,nodeLabelAnchor} from './layout';
 export {MotionGroup,ContinuityView} from './staging';
 export {OpeningEmphasis,EvidenceLayout,ResultCard,TakeawayLayout,OutroThanks} from './SceneLayouts';
-export {QuickFlowIntro,QuickFlowIntroView,quickFlowIntroSpec,quickFlowIntroChapter,CLOSING_CHAPTER_SEQUENCE} from './QuickFlowIntro';
+export {QuickFlowIntro,QuickFlowIntroView,quickFlowIntroSpec,quickFlowIntroChapter,CLOSING_CHAPTER_SEQUENCE,CLOSING_SEGMENT_KINDS,youtubeEndScreenPolicy} from './QuickFlowIntro';
 export type {SceneKind} from './scene';
 export {settle,entranceAt,viewAt} from './motion';
 export {CueAudio} from '../audio/CueAudio';
@@ -48,3 +50,15 @@ export {TakeawayCard} from './presentation';
 export {ReadableHeadline} from './ReadableHeadline';
 
 export {ChannelName} from './ChannelName';
+
+export {SemanticActorArtwork} from './ActorArtwork';
+export type {FunctionalActor,ActorShapeFamily} from './actors';
+
+export {visualAnchorRegistry,visualAnchorAssets,actorReferenceContext,resolveVisualAnchors,visualAnchorHeaderMetrics,visualAnchorOwnerBounds,visualAnchorRowLayout,visualAnchorPlacementFor} from './visualAnchors';
+export type {VisualAnchorContext,AnchorCategory,AnchorRelation} from './visualAnchors';
+export {VisualAnchorRow} from './VisualAnchorRow';
+export type {VisualAnchorPlacement} from './VisualAnchorRow';
+
+export {spreadSparseNodes,sparseDiagramDefaults} from './layout';
+
+export {EndScreen,resolveEndScreenMessage} from './EndScreen';

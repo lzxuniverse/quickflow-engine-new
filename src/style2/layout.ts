@@ -50,3 +50,18 @@ export const sceneRegions=(headingBottom=240,diagramBottom=800):{heading:Bounds;
 export const containsBounds=(outer:Bounds,inner:Bounds,padding=0)=>inner.x>=outer.x+padding&&inner.y>=outer.y+padding&&inner.x+inner.width<=outer.x+outer.width-padding&&inner.y+inner.height<=outer.y+outer.height-padding;
 export const overlaps=(a:Bounds,b:Bounds)=>a.x<b.x+b.width&&a.x+a.width>b.x&&a.y<b.y+b.height&&a.y+a.height>b.y;
 export const stopAnchor=(input:Point):Point=>offsetPoint(input,{x:-16,y:42});
+
+
+export const sparseDiagramDefaults={maxActors:3,spanInNodeWidths:8.5} as const;
+/** Expand empty horizontal space without stretching actors or changing topology/order. */
+export const spreadSparseNodes=<T extends Record<string,Bounds>>(nodes:T,visibleIds:readonly string[],options:{maxActors?:number;spanInNodeWidths?:number}={}):T=>{
+ const visible=[...new Set(visibleIds)].map(id=>nodes[id]).filter((node):node is T[string]=>Boolean(node)).sort((a,b)=>a.x-b.x);
+ if(visible.length<2||visible.length>(options.maxActors??sparseDiagramDefaults.maxActors))return nodes;
+ const first=visible[0],last=visible[visible.length-1],left=first.x+first.width/2,right=last.x+last.width/2;
+ if(right-left<Math.max(first.width,last.width))return nodes; // Preserve genuinely vertical arrangements.
+ const average=visible.reduce((sum,node)=>sum+node.width,0)/visible.length;
+ const desired=average*(options.spanInNodeWidths??sparseDiagramDefaults.spanInNodeWidths)-(first.width+last.width)/2;
+ const factor=Math.max(1,desired/(right-left)),center=(left+right)/2;
+ if(factor===1)return nodes;
+ return Object.fromEntries(Object.entries(nodes).map(([id,node])=>[id,{...node,x:center+(node.x+node.width/2-center)*factor-node.width/2}])) as T;
+};

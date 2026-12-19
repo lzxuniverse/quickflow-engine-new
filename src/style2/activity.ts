@@ -58,11 +58,12 @@ export const activityAt=(frame:number,schedule:ActivitySchedule):ActivityVisual=
   return {phase,focus:working,processing:working*(0.65+0.35*Math.sin(progress*Math.PI)**2),engagement:working,detailTravel:progress,receive};
 };
 
-/** Active artwork breathes gently; foundations, ports and labels never move. */
+/** One composition clock locks active artwork phase; activation age only eases entry. */
 export const activeArtworkAt=(frame:number,fps:number,firstAt:number|undefined,strength:number)=>{
  const age=firstAt===undefined||!Number.isFinite(frame)?0:Math.max(0,frame-firstAt);
- const amount=firstAt===undefined?0:Math.max(0,Math.min(1,strength))*reveal(age,0,24);
+ const amount=firstAt===undefined||strength<=0?0:reveal(age,0,24);
  if(amount===0)return {y:0,angle:0,scale:1,glow:0};
- const phase=age/Math.max(1,fps)*Math.PI*2/7;
+ // Never restart the oscillator when a different actor activates or a scene changes.
+ const phase=frame/Math.max(1,fps)*Math.PI*2/7;
  return {y:-12*amount*Math.sin(phase),angle:0,scale:1-.30*amount*(1-Math.cos(phase))/2,glow:amount*(.55+.45*(1-Math.cos(phase))/2)};
 };

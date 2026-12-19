@@ -10,6 +10,7 @@ import sys
 from pathlib import Path
 
 from captions import captions, srt_text
+from closing_timeline import POLICY, finalize_closing_timeline
 
 ROOT = Path(__file__).resolve().parents[1]
 if ROOT != Path(r"E:\Media\quickflow-engine-new").resolve() or Path.cwd().resolve() != ROOT:
@@ -33,7 +34,7 @@ audio.MANIFEST = ROOT / "src/qf3/narration.sources.json"
 TIMELINE_PATH = ROOT / "src/qf3/timeline.generated.json"
 DISPLAY_MAP_PATH = ROOT / "src/qf3/caption-display.json"
 OUTRO_CONFIG_PATH = ROOT / "config/outro.json"
-END_SCREEN_FRAMES = 270  # Exact 9.000s at 30 fps
+END_SCREEN_FRAMES = round(POLICY["youtube"]["defaultSeconds"] * 30)
 QUICKFLOW_INTRO_FRAMES = 300  # Exact 10.000s at 30 fps
 
 
@@ -230,7 +231,7 @@ async def main():
         for i, ch in enumerate(chapters_meta)
     ]
 
-    # Required engine closing sequence: thanks-for-watching -> quickflowintro
+    # Finalizer applies the shared closing sequence after assembling segments.
     outro = json.loads(OUTRO_CONFIG_PATH.read_text(encoding="utf-8"))
     outro_chapter_idx = len(chapters)
     chapters.append({"chapterId": "thanks-for-watching", "title": outro["title"], "kind": "OUTRO_THANKS", "from": cursor})
@@ -283,6 +284,12 @@ async def main():
         "segments": segments,
         "captions": all_captions,
     }
+    intro = json.loads((ROOT / 'config/intro-narration.json').read_text(encoding='utf-8'))
+    intro_segment = next(s for s in manifest['segments'] if s['kind'] == 'QUICKFLOW_INTRO')
+    intro_segment.update(audioFrom=intro_segment['from'] + intro['startFrame'],
+                         audioDurationSeconds=intro['audioDurationSeconds'], asset=intro['asset'], sha256=intro['sha256'])
+    manifest['captions'].extend(captions(intro['words'], intro_segment['audioFrom'], intro['narration']))
+    manifest = finalize_closing_timeline(manifest)
     TIMELINE_PATH.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     deliver_captions(manifest)
     deliver_activation_events(manifest, ordered_sources)

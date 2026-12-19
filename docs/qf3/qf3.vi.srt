@@ -1089,18 +1089,14 @@ nghe có vẻ hợp lý sang
 câu trả lời có căn cứ từ kết quả công cụ.
 
 238
-00:14:12,633 --> 00:14:13,733
-Cảm ơn bạn đã theo dõi.
+00:14:04,033 --> 00:14:08,033
+QuickFlow giúp bạn hiểu công nghệ dễ dàng
+hơn qua sơ đồ trực quan.
 
 239
-00:14:14,567 --> 00:14:18,133
-Nếu video này giúp bạn hiểu rõ luồng hoạt động,
-hãy thích, đăng ký kênh và
+00:14:13,633 --> 00:14:14,733
+Cảm ơn bạn đã theo dõi.
 
 240
-00:14:18,133 --> 00:14:19,233
-chia sẻ với đội ngũ của bạn.
-
-241
-00:14:20,067 --> 00:14:21,733
-Hẹn gặp lại bạn trong tập QuickFlow tiếp theo.
+00:14:15,567 --> 00:14:17,300
+Đăng ký kênh để xem thêm QuickFlow.

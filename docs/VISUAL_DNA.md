@@ -93,7 +93,7 @@ The supplied 18:55 reference supersedes the earlier shallow/no-platform directio
 
 `IsoPlatform` is the shared layered foundation used automatically by `IsoNode` for custom and default artwork. Its deck, sidewalls, inset rims and contact shadow fit within the existing artwork allocation; plain screen-facing labels and actual node ports remain separate. Secondary foundations remain compact; the hero gains focus orbits. Node artwork settles above the foundation; episode `IsoNode.artwork` must depict only the domain object itself without extra deck lines, stray base whiskers, or duplicate pedestal traces below the object, since `IsoPlatform` already provides the shared deck surface and accent lines. Whenever a packet/icon on a connection line arrives at a target block (`receive > 0`), `IsoPlatform` flashes its perimeter and sidewall rim lines to signal arrival at the target. Processing highlights consume the existing bounded activity value. `SceneCanvas` defaults to glow enabled, supplies a quiet static isometric floor grid, and keeps headings clear. `Connector` supplies a subtle conduit halo and `RoutePulse` illuminates only its existing traveling segment. No random motion, perpetual idle pulse or new timeline is introduced. Glow/outlines-off remain supported; filled surfaces retain their depth without bloom.
 
-Episode-owned SVG artwork must keep content-specific silhouettes. qf3 applies blue chassis materials to its existing MCP actors and enables the shared illuminated treatment. Do not replace actors with generic tiles or reuse another episode's icons. Text continues to follow the separate owner typography override. Other earlier prescriptions for at-most-4px backplates, no foundations and glow off are superseded by this section; routing, captions, audio, ownership and NEVER AUTO RENDER rules remain in force.
+Registered semantic artwork must retain function-specific silhouettes, approved semantic colors and illuminated treatment. Reuse approved shape families across productions; never replace known responsibilities with generic tiles. Text continues to follow the separate owner typography override. Other earlier prescriptions for at-most-4px backplates, no foundations and glow off are superseded by this section; routing, captions, audio, ownership and NEVER AUTO RENDER rules remain in force.
 
 ## Production ownership and routine workflow
 
@@ -197,14 +197,14 @@ QuickFlow sets its internal floor at 10:00 to stay above YouTube's current 8:00 
 - Use shared `RaisedCard` for front-facing dark glass information cards: white/light text, wrapping, restrained accent edges and a 2px/4px shallow backplate. The `active` prop emphasizes the current step through the existing episode cues; idle cards remain readable without competing equally. `CompletePrompt` inherits this treatment. No white card face is the default.
 - For new 1920x1080 scenes reserve the heading to approximately y=280 (allow more for a wrapped title), main content around y=330..960, and a separate footer y=995..1080. Legacy episodes may retain their explicit existing region overrides. `ChapterProgress` owns the fixed footer lane with the bar at y=1040. Do not place a scene-local progress line inside the diagram. Distribute the main nodes/cards over the content area; leave deliberate breathing room without pushing everything into the upper third.
 - Keep the navy background and approved brand colors. Stronger glass depth and illumination belong to the focal node; secondary nodes use compact isometric assemblies and layered foundations. Filled faces, readable type and quiet edges provide separation without permanent glow.
-- When real product examples help, `PlatformExamples` receives episode-owned names, monograms and colors and attaches them to the relevant node. Preserve the generic role label (OTA/PMS/etc.). Mark them as illustrative examples; never imply a real vendor uses the fictional signing contract, endorses the video, or supports an unverified integration. These are named example chips, not a claim to official logo artwork.
+- Real-world examples follow the [Real-world Visual Anchor System](#real-world-visual-anchor-system): contextual local official product marks immediately below actor labels. Legacy `PlatformExamples` chips remain source-compatible but are not the new authoring path; no decorative containers or invented monograms for brand logos.
 - `CompletePrompt` shows each complete implementation prompt inside **one single full-width `RaisedCard`** (never split one prompt across multiple cards), with room to pause/screenshot. When `variants` are provided for 3–5 popular programming languages (`HOT_PROMPT_LANGUAGES`), `CompletePrompt` displays a language tab bar and cycles cleanly through each language's full single-card prompt. Its source must match the complete prompts in the description. Do not replace the prompt with a goal card and a direction to leave the video. No screenshot capture or composition export is part of implementation verification.
 
 ## Approved reference implementation (14 December 2026)
 
 The earlier owner-approved “Two plausible messages enter the hotel system” reference establishes the hotel episode identity; the current Product Flow section above defines future engine polish. Never embed the reference as a backdrop. `SceneCanvas` supplies the navy canvas, official LZX — QUICKFLOW wordmark, a compact left-aligned headline with a separate top-right chapter marker. `ChapterProgress` supplies compact chapter markers. These shared defaults apply to both AG and CX through the normal production components.
 
-`IsoNode` defaults to compact treatment, plain node names and the shared isometric foundation without label leaders. Use `treatment="hero"` for the focal object, and `attention` plus frame-driven activity for focus transfer. **Each video must supply its own fresh, content-specific blocks, icons, and node artwork** through the normalized `200 × 220` `artwork` slot; never reuse another video's `silhouette` presets or episode icons for a new episode's actors. The engine owns sizing, focus, ports, transitions, and labels; artwork must not hide engine DOM via CSS. qf2 retains hotel imagery and vendor logos as episode assets; qf3 supplies its own MCP-specific actor artwork. Cards, code, comparisons and takeaways share these primitives without adopting another episode's topology or icons.
+`IsoNode` defaults to compact treatment, plain node names and the shared isometric foundation without label leaders. Use `treatment="hero"` for the focal object and frame-driven activity for focus transfer. Reuse registered functional shape families through existing `actorKey` under the mandatory [Semantic Actor Shape System](#semantic-actor-shape-system). Episode content and vendor assets remain local. The engine owns normalized artwork sizing, focus, ports, transitions and labels.
 
 In qf2, two outside sender lanes meet separate amber verifier inputs; checks and PMS stay inside the hotel boundary. Cyan identifies transport, amber identifies authentication, violet identifies the PMS, and green only follows signature success. A signature pass never means a confirmed booking. Preserve the current script, narration, cues and sidecars.
 
@@ -429,7 +429,178 @@ Active artwork zoom amplitude owner update: use a continuous70%–130% uniform-s
 Owner amplitude correction: active artwork zoom is50%–100%, with a smooth4.8second cosine cycle starting at100%, shrinking to50%, then returning to100%. This replaces70%–130%; no rotation/extrusion. Inactive artwork remains100% and stationary.
 
 
-Active icon lighting uses the shared cool cyan visualDefaults.activeArtworkGlow (#56CFFF), independently of identity/status accents. Do not use yellow/orange/lime halos for ordinary active blocks. qf3 MCP Server artwork/platform highlights also use cool cyan. Semantic warning/error colors remain reserved for actual warning/error information.
+Active icon lighting uses the shared cool cyan `visualDefaults.activeArtworkGlow` (`#56CFFF`), independently of actor identity or status accents. Do not use yellow/orange/lime activation halos for ordinary active blocks; `IsoPlatform` and platform activation highlights remain cool cyan (`#56CFFF`) across all actors, while actor objects above the platform use `semanticActorPalette` (including `#FBBF24` amber-gold for Execution / `MCP Server`). Semantic warning/error colors remain reserved for actual warning/error information.
 
 
 Active artwork zoom owner update:70%–100%,7seconds per complete cycle (210frames at30fps), using smooth cosine motion. Start at100%, reach70% halfway, return to100%; inactive icons remain still. Supersedes the previous50%–100% /4.8second setting.
+
+
+## Semantic Actor Color System
+
+Permanent engine-level design principles: **Unified Platforms · Semantic Actor Colors · Independent State Effects · Controlled Cinematic Lighting** (*Preserve the platform. Differentiate the actor. Animate the state.*).
+
+- **Unified Platforms:** `IsoPlatform` retains the shared QuickFlow dark navy and blue metallic identity with cool cyan/blue edge lighting (`visualDefaults.platformAccent = #56CFFF`) for all actor categories. Subtle localized accent lighting on a platform is acceptable only when it does not alter the platform's dominant color or interfere with runtime state effects.
+- **Semantic Actor Colors (`semanticActorPalette` in `src/style2/tokens.ts`, resolved by `resolveActorCategory` / `resolveActorAccent` in `src/style2/actors.ts`):**
+  - `human` (`#E2E8F0` Silver White): Guest, Customer, User, Admin
+  - `intelligence` (`#A78BFA` Violet): AI Model, LLM, AI Agent
+  - `communication` (`#22D3EE` Cyan): MCP Client, API Gateway, Connector
+  - `execution` (`#FBBF24` Amber Gold): MCP Server, Backend Service, Worker
+  - `data` (`#60A5FA` Blue): Database, Storage, Booking System
+  - `fallback` (`#94A3B8`): unknown or ambiguous actors
+- **Independent State Effects & Controlled Lighting:** Actor accents apply selectively to object surfaces, illuminated edges, material highlights, and internal details above the platform—preserving recognizable actor shapes, labels, dark-background contrast, and 3D depth without global tinting or extra visual noise. Runtime states (request cyan, response violet, success green, warning/pending amber, error/rejection red, muted inactive) remain independent via connectors, packets, badges, explicit labels, and localized platform activation/arrival effects.
+
+
+## Semantic Actor Shape System
+
+Mandatory permanent principle: **Same platform. Semantic color. Functional shape. Meaningful motion. Independent state.** Platform communicates QuickFlow brand, color functional category, structural shape specific responsibility, motion behavior, and independent state effects runtime status.
+
+`src/style2/actors.ts` owns `actorDefinitions` and `resolveSemanticActor`: responsibility resolves category, approved accent, semantic shape family, reusable `SemanticActorArtwork` and idle/receiving/processing/resolved/rejected effect support. `ActorArtwork.tsx` and `actorAssemblies.tsx` provide normalized 200 by 220 editable 2.5D SVG assemblies using shared isometric solids, metallic/glass depth and controlled lighting. These are SVG representations, not true 3D assets.
+
+Existing `IsoNode.actorKey` receives functional metadata or supported aliases; never infer responsibility from display names, coordinates or production IDs. Legacy prefixed identifiers remain compatible. Category/NodeRole alone cannot disambiguate geometry. No chapter JSON or input schema changes, manual shape fields, or extra production stages.
+
+Same responsibilities reuse recognizable families across episodes, with labels distinguishing instances. Different responsibilities must differ in silhouette or structure: text, badge, color, scale, rotation, markings or glow alone are insufficient. Composite actors combine recognizable objects only when needed. Register genuinely new known responsibilities centrally rather than choosing an unrelated asset. Preserve explicit labels, mobile readability, progressive disclosure and one primary teaching surface.
+
+### Functional vocabulary
+
+| Functional responsibility | Required reusable shape |
+| --- | --- |
+| Human / User / Guest | Human head and shoulder avatar |
+| AI Model / LLM | Layered intelligence processor (preserved) |
+| AI Agent | Intelligence core with orchestration branches |
+| Client | Application screen and stand |
+| MCP Client | Tool interface panels (preserved) |
+| MCP Server | Tool-serving console and runtime modules (preserved) |
+| API Gateway | Open routing gateway |
+| Load Balancer | One-to-many traffic branches |
+| Backend Service | Service execution chassis |
+| Worker | Articulated task-processing arm |
+| Database | Stacked cylindrical storage |
+| Cache | Upright memory banks |
+| Message Queue | Ordered containers on delivery rail |
+| Event Bus | Shared trunk with publisher/subscriber branches |
+| Object Storage | Organized repository containers |
+| Booking System | Room inventory with entrance and room cells |
+| Calendar | Bound scheduling grid |
+| Payment System | Keypad terminal and transaction card |
+| Authentication Service | Credential lock |
+| Authorization Service | Permission gate with barrier |
+| Webhook | Callback loop and delivery module |
+| External API | Service interface and external globe |
+| Search Engine | Layered index and search lens |
+| Email Service | Dimensional envelope and delivery tray |
+| File System / Codebase | Folder hierarchy |
+| Monitoring Service | Telemetry console and trace |
+| Notification Service | Dimensional notification bell |
+
+### Resolution, fallback and compatibility
+
+Resolve exact functional keys and supported aliases first. Known responsibilities always have registered geometry; extend registry/assets for new known responsibilities. Only genuinely unknown/ambiguous responsibilities use neutral generic geometry. `resolveSemanticActor.diagnostic` and `data-actor-diagnostic` expose unresolved mappings in existing technical checks/DOM; no separate validation pipeline. Category and coarse NodeRole remain backward-compatible color metadata, not specific shape selectors.
+
+Explicit legacy custom artwork without `actorKey` remains source-compatible to preserve approved illustrations and vendor assets; component diagnostics identify it for functional mapping. It is not the authoring path for new actors. `actorKey` selects registered geometry even when custom artwork is present. This overrides prior fresh-per-episode actor geometry rules. Context, vendor assets and layout remain episode-owned.
+
+QF3 preserves model/client/server geometry, replaces robot-like Guest artwork with a human avatar, and replaces Booking/CAL/DB/REPO cube variants with distinct room-inventory, calendar-grid, database-stack and folder-hierarchy assemblies through the shared resolver. Preserve semantic palette, unified IsoPlatform/IsoPlinth geometry/materials/cyan activation, actor footprint, routes, choreography, measured timing, narration, captions, channel branding, backgrounds, typography and end screens. Runtime state remains independent from actor identity. Shapes must communicate function without embedded text or color.
+
+Use existing lightweight deterministic tests for registry coverage, aliases, component/asset availability, diagnostics and composition loading. Owner performs final visual review in Studio. No AI visual QA loop, export or additional production stage.
+
+
+## Information card layout — owner reference 2026-12-19
+
+Use the shared `TakeawayCard` / `RaisedCard` `icon-row` template for short capability, explanation and takeaway cards: a dedicated left icon column, a cyan bold title, and off-white body text sharing one left alignment in the right column. Center the icon vertically against the whole card, not beside the title only. Use a quiet navy surface, subtle complete border and generous balanced padding; no bright gradient perimeter or decorative top rail. This supersedes the previous bright outlined takeaway treatment. Preserve sentence case and technical identifiers; the reference's uppercase wording is not mandatory. Keep one card per teaching beat and its entire surface above the progress footer. State-specific panels may retain meaningful status accents; ordinary information cards do not use success/warning colors as decoration.
+
+Shared metrics reserve the same icon/text gutter for title and body wrapping and measure the complete resulting height. QF3 uses this shared template for its existing takeaway content, centered at x=440 with width=1040 on the 1920px canvas; these placement values remain episode-specific. Keep existing narration, cues and diagram geometry. The supplied reference guides card presentation only, not sample copy or production instructions.
+
+
+## Synchronized active artwork rhythm
+
+Mandatory owner update: active block icons and 2.5D/3D artwork in the same scene/diagram move in one shared rhythm. `activeArtworkAt` uses the composition frame/FPS for the common oscillator, not each actor's activation age. Zoom, vertical bob and breathing light share that phase and the same settled amplitude, independent of differing emphasis strength. Existing 7-second 70%-100% zoom and 12px bob remain; no rotation or extrusion. Future 3D actor assets must consume this same frame-based pose clock rather than introduce local oscillators.
+
+`firstAt`/`activeSince` still selects activation and the existing 24-frame smooth entry envelope; it no longer selects oscillation phase. New actors ease into the running group rhythm, then match existing active actors. Inactive and future actors remain stationary. Positive emphasis gates activity; relative emphasis does not change the settled idle-animation amplitude. Request/arrival/processing/state events retain their causal timing and are not synchronized as decoration.
+
+Use one continuous composition clock across related scene changes to avoid resetting latched actors. `IsoNode`, `artworkPoseAt` and `artworkAttachmentAt` share this calculation; attached badges follow exactly, while platforms, routes and names remain fixed. QF3 inherits the change for every active actor and its attached booking-state badge without episode oscillators or timeline changes. This supersedes earlier activation-relative cycle wording, including starting each newly active actor at its own maximum zoom. No wall-clock/CSS animation, new production stage or media export.
+
+
+### Card-specific icon meaning and balanced alignment — owner correction 2026-12-19
+
+Card icons describe the actual subject of that individual card, not the chapter or neighboring panel. Use shared `TemplateIcon` vocabulary: intelligence for model computation, integration for connected services, evidence for record/provenance inspection, database for storage/backends, application for the host, and the matching calendar, shield, tool, code, chat, clock, link or warning symbol for their concrete meanings. Question marks are reserved for an actual question/unknown explanation, not generic decoration. Store semantic icon selection with episode card content; do not select randomly or infer it from arbitrary display text at runtime. QF3 evidence cards require an explicit typed `icon`; takeaway rendering uses that field rather than the chapter-wide panel icon. These are annotation symbols, independent of actor-object shape families.
+
+Center the entire wrapped title/body stack vertically against the icon using shared measured layout; keep equal outer padding and a shared text left edge. Icon and text must not have separate visual centers. Mark title/body roles explicitly so EngineTypography preserves the cyan bold card title and quiet body color across every wrapped line; never rely on `text:first-of-type` or override the title with global text color. Keep the existing quiet navy face, subtle complete border and footer clearance. Future changes follow AGENTS.md default ENGINE plus active EPISODE scope.
+
+
+## Real-world Visual Anchor System
+
+Permanent visual language: **Same platform. Semantic color. Functional shape. Familiar examples. Meaningful motion. Independent state.** Owner correction: coverage includes every visible block across every chapter, not three short example windows. Use shared `actorReferenceContext` with the existing scene clock for each actor and boundary; no chapter/scene whitelist. Keep reference rows present with their owner, and inherit its visibility/de-emphasis. Contextual control means hide absent owners or genuinely obstructed/unreadable rows; it must not become blanket suppression during every packet/mechanism scene. This supersedes the earlier introduction-only/first-use-only rules and blanket repetition, mechanism and packet exclusions for the compact actor-reference mode. Focused introduction/comparison modes remain supported for optional explanatory material.
+
+### Shared resolution and semantics
+
+`src/style2/visualAnchors.ts` owns functional/category candidates, `actorReferenceContext`, `resolveVisualAnchors`, row layout and placement. `VisualAnchorRow` is used by both `IsoNode` and `SystemBoundary`, never duplicated in an episode. Existing role aliases and functional keys resolve examples; display names and production IDs never choose a vendor. Application clients require explicit AI-application context; application identity must not silently substitute for a model. Source and relation metadata distinguish application, model family, protocol reference, category illustration and actual/verified usage.
+
+QF3 actor coverage: Guest uses a generic user symbol without a commercial brand; AI Model resolves the illustrative Gemini model-family mark; AI Application/Host resolves Gemini application; MCP Client uses Claude Desktop, Visual Studio Code and Cursor as documented client-capable application examples; MCP Server uses GitHub, Figma and Sentry as documented server-provider examples; Booking System uses Cloudbeds as a PMS category example, never Booking.com/Airbnb marketplace logos. Calendar resolves Google Calendar. Generic Database and Codebase use deliberately generic database/code symbols rather than an unsupported vendor or source-control deployment claim. Generic role symbols are identified as such (`data-anchor-role`), not placeholders or fabricated brand logos. Unknown roles do not invent a symbol or product.
+
+Candidate vocabulary also covers marketplaces, PMS, AI applications/models, calendars, payments, relational/document databases, cache, queues, streaming, storage, clouds, identity, email, search, monitoring, source control, container runtimes/orchestration, automation and notifications. Candidate coverage is not asset availability or verified integration. Preserve `analogy`, `category-example`, `actual-technology`, and `verified-integration`; actual/verified associations require explicit product identity and evidence. No visible qualifier text is rendered beside logo rows. Example relation/provenance remains in metadata and accessibility; generic role symbols make no brand claim. Never imply sponsorship, endorsement or actual vendor architecture.
+
+### Position, density and lifecycle
+
+Rows stay immediately below their owner's label, or a composite boundary's title, centered on its current platform/boundary pose. They follow diagram camera/owner positioning, not the zooming object surface. Prefer three distinct relevant platform marks per role; use one or two when only those are appropriate and approved. Host: ChatGPT/Claude/Gemini application. AI Model: GPT/Claude/Gemini model families. Booking System: Cloudbeds/Guesty/Mews. Calendar: Google Calendar/Proton Calendar. MCP Client and Server each resolve three distinct role-accurate platform examples; Guest and vendor-ambiguous roles retain explicit role symbols. Preserve original pixels/colors/aspect ratios, no glow, recoloring, promotional frames or animated logos. Group containment is not a collision: exclude only the enclosing group surface while retaining its child/route obstacles. Title and object remain primary.
+
+`visualAnchorRowLayout` exposes exact bounds. Shared `visualAnchorDesign` fixes marks at 36px in the composition screen with 12px gaps, compensating for diagram-camera scale. No tiny 12-18px projected marks. The entire row is centered with no qualifier gutter. `DiagramViewport.referenceRowReserve` and matching placement use an 18px upward camera offset to reserve the lower row while retaining camera scale; boundary header space is expanded for the larger row. Primary actor coordinates and routes are preserved. It may reduce the label-to-row gap from 16px to 10px to fit the existing camera edge while retaining a complete row. No primary actor/camera shrink to make logo space. Rows yield to actual actor/label/route collisions and viewport clipping. Include subtitle clearance. `visualAnchorPlacementFor` derives existing-camera space without changing geometry. Smooth fades follow scene/owner visibility; no independent decorative timeline. Related state changes do not recolor product identity.
+
+### Local asset inventory and compatibility
+
+`public/images/brands/sources.json` records identity, authoritative source/reference, aspect ratio, retrieval date, SHA-256 and usage notes. Local assets: unmodified Google Calendar PNG, Gemini family/application SVG with separate application/model metadata, compact Cloudbeds, Guesty and Mews marks, ChatGPT and Claude product/family marks, Proton Calendar SVG, official Model Context Protocol organization PNG from its GitHub organization. All are resolved via local staticFile paths; no playback requests to remote assets/favicon services, AI logo recreation or screenshot logos. Missing/unapproved marks are omitted; explicit generic role symbols remain distinct semantic UI content, not logo substitutes. Check asset bytes/hashes through existing tests.
+
+The input schema, chapter JSON, narration, timing, actors, semantic color/shape, platform design, diagram/route geometry, typography, channel and end screens remain unchanged. Legacy APIs remain source compatible. All existing and future consumers reuse the same node/boundary registry and reference-context API; no per-logo configuration is required in creative packages. QF3 applies it to Guest, Model, Host, Client, Server and backend in every diagram scene; the deliberate full-screen error-comparison shot has no diagram blocks and therefore no actor rows. Verify chapter-wide role/geometry coverage with lightweight deterministic checks and actual Studio DOM/asset loading, without visual QA loops or media export. Owner retains final visual review.
+
+
+### Boundary containment and MCP platform-role correction
+
+Group bounds must include complete child logo rows via shared `visualAnchorOwnerBounds` before `fitBoundary`, not only artwork and names. QF3 resolves camera-dependent row dimensions before final group framing; deterministic checks require at least 12px projected clearance between a child row and its enclosing border. Header examples remain boundary-owned and separate from child rows. Future agents must not patch one timestamp with a border offset.
+
+The generic MCP protocol mark is not a real-world platform example and must not be the default for both Client and Server. Separate shared registry categories resolve Claude Desktop / Visual Studio Code / Cursor for client-capable applications, and GitHub MCP Server / Figma MCP Server / Sentry MCP Server for server providers. Official role documentation and original local platform assets are recorded in sources.json. These are role examples, not a claim that the simulated hotel backend uses GitHub, Figma or Sentry. The protocol mark remains available only for explicit protocol-level explanations. Keep 36px marks, centered rows and no visible qualifiers.
+
+
+Information card horizontal balance: the shared icon-row template centers the complete measured icon + text group within the card. Title and body retain one left-aligned text edge, with a fixed icon/text gap. Measure the longest wrapped title/body line; do not pin short content to the left edge of a wide empty surface. Preserve card width/position and typography. QF3 takeaways inherit this shared calculation for all scenes, with no per-title offsets.
+
+Card horizontal measurement uses bundled `card-text-widths.json` Arial regular (500) and bold (700) advances, matching rendered body/title weights. Conservative wrapping stays separate from the centering measurement; do not use its extra width allowance to position the visible group.
+
+
+## Grouped multi-column data panels — owner-approved layout
+
+Shared `MechanismStrip` uses one quiet navy panel with lightly differentiated field surfaces, not an undifferentiated table or separate freestanding cards. Keep existing technical content and left-to-right order. Remove per-column cyan rules, ornamental icons and extra numbering. Outer padding is 24px, column gap 16px and inner cell padding 16px. Title is cyan #78DEEE, Arial 26px/700; labels are muted #AABDD4, Arial 20px/400; values are #F2F7FF, Arial 24px/600, at most two measured lines. Explicit title/label/value roles override global typography so these distinctions survive rendering. One-line field labels and overflow failures use the existing deterministic checks rather than silently reducing font size.
+
+`mechanismStripMetrics` centralizes wrapping, cell geometry and height checks. Existing MechanismPanelProps remain unchanged. Entire field surfaces, labels and values share the original 14-frame cue reveal; unrevealed slots have no visible surface or text. Keep slots fixed across reveals, with no reflow or early result data. The short icon-row TakeawayCard style and full-size comparison MechanismPanel remain separate and unchanged.
+
+QF3 uses x=80, y=786, width=1760, height=184 for both current and outgoing strip transitions. The bottom stays at 970, and the existing diagram ends at 770, leaving 16px separation. Keep primary diagram/camera geometry, source input JSON, narration, cue timing and progress footer unchanged. Existing tests cover all lesson/cue states and representative discovery, schema, model decision and room-record panels; owner retains visual approval. No composition render/export or automatic visual QA loop.
+
+
+## Sparse diagram horizontal spacing
+
+Owner update: two- and three-block explanations must not remain clustered in the center with large unused side margins. Shared `spreadSparseNodes` / `sparseDiagramDefaults` in layout.ts expand horizontal center-to-center spacing to a span of 8.5 average node widths, only when the authored span is narrower. This increases connector travel space without stretching artwork or changing node sizes, vertical coordinates, actor order, topology, or causal timing. One-block, four-plus-block, already-wide and genuinely vertical arrangements retain authored placement. The optional maxActors/spanInNodeWidths settings support other consumers without episode imports or hardcoded actor names.
+
+Use the actual visible actors selected from scene purpose, required groups and visible packet/link endpoints; count a Host boundary as an enclosure, not an additional block. Reuse the same selection for layout and framing. Resolve the expanded node poses before regenerating ports, attached routes and packet tracks. All labels, example rows, state badges, group bounds and cameras derive from these same poses. Connected directions keep the original reverse-route symmetry and shared replay phase; an existing move between related scenes interpolates the expanded geometry normally.
+
+QF3 applies the shared expansion automatically in its scene geometry builder, using `visibleActorsForScene` for both geometry and framing. Dense scenes keep their previous positions. Every route and narration cue still uses the existing route/packet helpers and measured timeline. Deterministic tests require sparse visible node spans to use at least 84% of the 1760px diagram lane while preserving node dimensions, packet-port attachment, footer separation and boundary/annotation clearance. Do not create duplicate compositions, change input JSON, pad the timeline or export media for this update.
+
+
+Grouped-panel alignment owner update: center the MechanismStrip title across the full panel. Within each field surface, center the complete label/value stack horizontally and vertically using actual Arial regular-label and bold-value advances, while retaining a common left edge between its label and value lines. Keep 20px labels, 24px values, existing wrapping/line spacing and cue reveal. A short value such as 402 must not remain pinned to the upper-left corner. This applies through shared mechanismStripMetrics to all QF3 strips and future consumers, with no per-field offsets. Preserve panel/cell bounds, scene geometry, content and timing.
+
+
+Latest grouped-field alignment correction: each label and each value line independently uses the field midpoint with `text-anchor="middle"`. Keep the complete label/value stack vertically centered, existing typography, wrapping, bounds and cue reveal. This supersedes the preceding shared-left-edge instruction specifically for MechanismStrip field cells; ordinary takeaway icon/text groups retain their existing alignment. QF3 inherits this shared Engine behavior across all grouped panels.
+
+
+## YouTube-compatible terminal end screen
+
+Place the silent end-screen background after OutroThanks and QuickFlowIntro, at the absolute end of every new production. Use the shared closing policy in config/closing.json and the canonical EPISODE_FORMAT.md order. YouTube end-screen elements may occupy the final 5–20 seconds; the existing 9-second default is valid and requires no duration padding. Keep video/playlist/subscribe placeholders as authored unless the owner separately requests a visual change. Real clickable elements are configured in YouTube Studio, never baked into the composition as functioning links.
+
+Canonical runtime finalization lives in scripts/closing_timeline.py; qf3's generator applies it before writing timeline and caption deliverables, so regeneration cannot restore the obsolete order. Reordering preserves total duration and source audio bytes, updates chapters/segment indices, audioFrom and closing-caption offsets, and leaves creative package JSON unchanged. Preserve the branded pair's internal order. Official YouTube reference: https://support.google.com/youtube/answer/6388789 . No media export, publishing or upload is authorized by this timing correction.
+
+
+End-screen border correction: use shared `endScreenDefaults` for reserved video/playlist/subscribe surfaces with no visible stroke or dashed perimeter. YouTube overlays are positioned separately in Studio; the background must not suggest pixel-exact overlay borders. Preserve existing fills, labels, layout and terminal timing unless separately requested. QF3 applies this to both rectangular slots and the subscribe circle.
+
+
+End-screen copy simplification: shared `EndScreen` displays the owner-supplied channel artwork and one short configurable sentence. Default copy in config/closing.json is “Keep exploring with QuickFlow”; optional endScreen.episodeMessages entries override it by production ID, and the component message prop overrides configuration. Do not hardcode an episode title or technical recap into the terminal background. Keep the remainder of the canvas empty for YouTube Studio elements: no painted slot surfaces, placeholder labels or borders. QF3 uses this shared component while preserving its existing terminal 9-second timeline. This supersedes earlier instructions to preserve placeholder fills/text and the old two-line episode-specific header.
+
+
+Outro duration owner update — 19 December 2026: shared OutroThanks targets about 5 seconds including a short speech tail. Use config/outro.json measured duration for the standalone composition and current episode; shorten narration rather than truncating speech. QF3 uses 154 frames (5.133 seconds), with Intro then the final 9-second EndScreen shifted earlier.
+
+
+Latest closing owner override — 19 December 2026: substantive conclusion → QuickFlowIntro (10s, shared narrated channel explanation) → OutroThanks (~5s) → final EndScreen (9s). Follow EPISODE_FORMAT.md and config/closing.json. Intro narration starts at frame 12, uses en-US-GuyNeural and measured config/intro-narration.json metadata; assembly effects duck during speech. Preserve all substantive timing and existing visuals. Publish the three closing segments as one Closing chapter. This supersedes earlier Thanks → Intro ordering; applies to shared Engine defaults and QF3 without rebuilding other episodes.

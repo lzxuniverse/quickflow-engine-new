@@ -1,0 +1,20 @@
+{
+  "brandChapterIds": [
+    "quickflowintro",
+    "thanks-for-watching"
+  ],
+  "segmentKinds": [
+    "QUICKFLOW_INTRO",
+    "OUTRO_THANKS",
+    "END_SCREEN"
+  ],
+  "youtube": {
+    "minimumSeconds": 5,
+    "maximumSeconds": 20,
+    "defaultSeconds": 9
+  },
+  "endScreen": {
+    "message": "Keep exploring with QuickFlow",
+    "episodeMessages": {}
+  }
+}
