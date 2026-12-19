@@ -10,7 +10,7 @@ import fs from 'node:fs';
 import {EngineTypography} from './typography';
 import {activeArtworkAt,activationAmountAt,directionReplayAt,latchedIdsAt,replayProgressAt} from './activity';
 import {Style2Appearance} from './appearance';
-import {IsoNode,SystemBoundary,Connector,Packet,RaisedCard,CompletePrompt,HOT_PROMPT_LANGUAGES,RoutePulse,attachedRoute,nodeLabelAnchor,labeledNodeBounds,diagramRules,visualDefaults,entranceAt,viewAt,resolveCueSounds,OpeningEmphasis,ResultCard,OutroThanks,QuickFlowIntroView,quickFlowIntroSpec,quickFlowIntroChapter,CLOSING_CHAPTER_SEQUENCE} from './index';
+import {IsoNode,SystemBoundary,Connector,Packet,RaisedCard,CompletePrompt,HOT_PROMPT_LANGUAGES,RoutePulse,attachedRoute,nodeLabelAnchor,labeledNodeBounds,diagramRules,visualDefaults,entranceAt,viewAt,resolveCueSounds,OpeningEmphasis,ResultCard,OutroThanks,QuickFlowIntroView,quickFlowIntroSpec,quickFlowIntroChapter,CLOSING_CHAPTER_SEQUENCE,SceneCanvas,channelBranding,resolveChannelBranding,isChannelBrandVisible} from './index';
 import {fitDiagramView,containsBounds,textBounds} from './layout';
 
 const source={x:100,y:200,width:140,height:100,ports:[{id:'out',x:140,y:50,direction:'out' as const}]};
@@ -241,4 +241,37 @@ test('active artwork zoom loops without rotation or flattening',()=>{
  assert.ok(Math.abs(small.scale-.7)<1e-9);assert.ok(Math.abs(large.scale-1)<1e-9);
  assert.equal(large.angle,0);assert.ok(!large.transform.includes('rotate')&&!large.transform.includes('skew'));
  assert.equal(artworkPoseAt(260,240,72,30,undefined,1).scale,1);
+});
+
+test('global channel branding is subtle, aligned, scaled, and hidden during the 15s opening hook',()=>{
+ const hd=resolveChannelBranding(1920,1080);
+ assert.equal(hd.x,72);
+ assert.equal(hd.y,32);
+ assert.equal(hd.width,250);
+ assert.equal(hd.opacity,0.9);
+ assert.ok(Math.abs(hd.height-250*211/2092)<1e-9);
+
+ const uhd=resolveChannelBranding(3840,2160);
+ assert.equal(uhd.x,144);
+ assert.equal(uhd.y,64);
+ assert.equal(uhd.width,500);
+ assert.equal(uhd.opacity,0.9);
+
+ assert.equal(isChannelBrandVisible({frame:0,fps:30}),false);
+ assert.equal(isChannelBrandVisible({frame:449,fps:30}),false);
+ assert.equal(isChannelBrandVisible({frame:450,fps:30}),true);
+ assert.equal(isChannelBrandVisible({frame:600,fps:30,showBrand:false}),false);
+ assert.equal(channelBranding.openingHookSeconds,15);
+
+ const hookHtml=renderToStaticMarkup(<SceneCanvas id="hook" frame={120} soundEnabled={false} scene="CH00" heading="Opening hook"><g/></SceneCanvas>);
+ assert.ok(!hookHtml.includes('data-region="brand"'));
+
+ const mainHtml=renderToStaticMarkup(<SceneCanvas id="main" frame={450} soundEnabled={false} scene="CH02" chapterLabel="Step 1" heading="Main scene"><g/></SceneCanvas>);
+ assert.match(mainHtml,/data-region="brand"/);
+ assert.match(mainHtml,/data-channel-name="owner-artwork" x="72" y="32" width="250"/);
+ assert.match(mainHtml,/opacity="0\.9"/);
+ assert.match(mainHtml,/data-chapter-label="true" x="1848" y="53"/);
+
+ const suppressedHtml=renderToStaticMarkup(<SceneCanvas id="thumb" frame={600} showBrand={false} soundEnabled={false} scene="CH02" heading="Hero visual"><g/></SceneCanvas>);
+ assert.ok(!suppressedHtml.includes('data-region="brand"'));
 });

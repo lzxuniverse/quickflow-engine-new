@@ -1,10 +1,10 @@
 /** Normal entry point for new QuickFlow scenes. No episode dependencies. */
-export {SceneCanvas} from './scene';
+export {SceneCanvas,isChannelBrandVisible} from './scene';
 export {IsoNode,NodeLabel,Port,Packet,Connector,RoutePulse,OutcomeBadge,SystemBoundary,ComparisonPanel,SignatureMarks} from '../diagram';
 export type {NodeProps,NodePort,ComparisonRow} from '../diagram';
 export {RaisedCard,CompletePrompt,HOT_PROMPT_LANGUAGES,ChapterProgress,MechanicalTransition,SceneTransition} from './presentation';
 export type {PromptVariant} from './presentation';
-export {palette,typography,visualDefaults,diagramRules,sceneDesign,motionTiming} from './tokens';
+export {palette,typography,visualDefaults,diagramRules,sceneDesign,channelBranding,resolveChannelBranding,motionTiming} from './tokens';
 export {attachedRoute,portPoint} from './routing';
 export {activityAt,receiveAt} from './activity';
 export {reveal,pointOnRoute,routeLength,routeSegment} from './motion';

@@ -44,4 +44,25 @@ export const sceneDesign={
  headingTracking:1.0, edge:'#4B6F99', cornerLight:'#0A1A38',
  titleFrom:'#FF3DF2',titleMid:'#A86BFF',titleTo:'#00EEFF',panelRadius:22,
 } as const;
+export const channelBranding={
+ referenceWidth:1920,
+ referenceHeight:1080,
+ x:72,
+ y:32,
+ width:250,
+ aspectRatio:211/2092,
+ opacity:0.9,
+ openingHookSeconds:15,
+} as const;
+export const resolveChannelBranding=(width:number=channelBranding.referenceWidth,height:number=channelBranding.referenceHeight)=>{
+ const scale=Math.min(width/channelBranding.referenceWidth,height/channelBranding.referenceHeight);
+ const scaledWidth=channelBranding.width*scale;
+ return {
+  x:channelBranding.x*scale,
+  y:channelBranding.y*scale,
+  width:scaledWidth,
+  height:scaledWidth*channelBranding.aspectRatio,
+  opacity:channelBranding.opacity,
+ };
+};
 export const motionTiming={enterSeconds:0.6,staggerSeconds:0.12,focusSeconds:0.4,viewSeconds:0.8} as const;
