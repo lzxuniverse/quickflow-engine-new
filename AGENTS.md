@@ -232,3 +232,6 @@ Owner amplitude correction: active artwork zoom is50%–100%, with a smooth4.8se
 
 
 Active icon lighting uses the shared cool cyan visualDefaults.activeArtworkGlow (#56CFFF), independently of identity/status accents. Do not use yellow/orange/lime halos for ordinary active blocks. qf3 MCP Server artwork/platform highlights also use cool cyan. Semantic warning/error colors remain reserved for actual warning/error information.
+
+
+Active artwork zoom owner update:70%–100%,7seconds per complete cycle (210frames at30fps), using smooth cosine motion. Start at100%, reach70% halfway, return to100%; inactive icons remain still. Supersedes the previous50%–100% /4.8second setting.
