@@ -1,5 +1,3 @@
-import {ChannelName} from '../style2/ChannelName';
-import {ReadableHeadline} from '../style2/ReadableHeadline';
 import {templatesFor} from './template-plan';
 import {BadgeFrame} from '../style2/templates';
 import {reveal} from '../style2/motion';
@@ -10,6 +8,7 @@ import React,{useMemo} from 'react';
 import {AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame} from 'remotion';
 import {
   ChapterProgress,
+  EndScreen,
   TakeawayCard,
   DiagramViewport,
   Connector,
@@ -50,13 +49,8 @@ import {
 } from './model';
 import type {ActorId, SceneVisualSpec} from './scenes.data';
 import {qf3SoundCues} from './presentation';
-import {
-  AiModelArtwork,
-  BookingSystemArtwork,
-  GuestArtwork,
-  McpClientArtwork,
-  McpServerArtwork,
-} from './McpArtwork';
+import {visualAnchorHeaderMetrics,actorReferenceContext,visualAnchorDesign,visualAnchorPlacementFor} from '../style2/visualAnchors';
+
 
 
 
@@ -82,35 +76,6 @@ const Qf3SourceAudio=React.memo(()=><>
       )}
 </>);
 
-const EndScreen: React.FC = () => (
-  <AbsoluteFill style={{background: C.bg}}>
-    <svg data-testid="qf3-end-screen" viewBox="0 0 1920 1080" width="1920" height="1080">
-      <EngineTypography />
-      <g data-region="brand">
-        <ChannelName x={64} y={20} width={360}/>
-      </g>
-      <ReadableHeadline text="MCP ZERO TO HERO • EPISODE 1" x={80} y={99} fontSize={54} fit="fixed" maxWidth={1760} maxHeight={140} maxLines={1}/>
-      <text x="960" y="230" textAnchor="middle" fill={C.muted} fontSize="28" fontWeight="500">
-        Model decides · Host coordinates · MCP connects · External systems supply the facts
-      </text>
-      {/* Two reserved 16:9 YouTube End Screen video slots */}
-      <rect x="130" y="340" width="680" height="382" rx="22" fill="#0B172B" stroke={C.cyan} strokeOpacity="0.4" strokeWidth="2" strokeDasharray="10 8" />
-      <text x="470" y="542" textAnchor="middle" fill={C.muted} fontSize="24">
-        NEXT VIDEO
-      </text>
-      <rect x="1110" y="340" width="680" height="382" rx="22" fill="#0B172B" stroke={C.violet} strokeOpacity="0.4" strokeWidth="2" strokeDasharray="10 8" />
-      <text x="1450" y="542" textAnchor="middle" fill={C.muted} fontSize="24">
-        PLAYLIST
-      </text>
-      {/* Reserved YouTube Subscribe overlay area */}
-      <circle cx="960" cy="530" r="96" fill="#0B172B" stroke={C.cyan} strokeOpacity="0.45" strokeWidth="2.5" strokeDasharray="8 6" />
-      <text x="960" y="538" textAnchor="middle" fill={C.muted} fontSize="22">
-        SUBSCRIBE
-      </text>
-    </svg>
-  </AbsoluteFill>
-);
-
 const ArchitectureStage: React.FC<{spec: SceneVisualSpec; timing: Qf3Segment; local: number}> = ({
   spec,
   timing,
@@ -131,6 +96,10 @@ const ArchitectureStage: React.FC<{spec: SceneVisualSpec; timing: Qf3Segment; lo
   const templates=templatesFor(spec),priorTemplates=templatesFor(motion.previousSpec??spec);
   const priorLesson=motion.previousSpec?lessonAt(motion.previousSpec,timing,local):null;
   const viewportWidth=1760;
+  const referenceFor=(actor:ActorId)=>actorReferenceContext(timing.from,timing.from+timing.durationInFrames,actor==='host'?hostActors.length>0:visibilityOf(actor)>0,actor==='host'?'ai-application':undefined);
+  const anchorPlacement=visualAnchorPlacementFor(cameraBounds,{x:80,y:300,width:viewportWidth,height:470},current.anchorObstacles.filter(b=>b!==current.hostBoundary),1.65,current.anchorRoutes);
+  const hostAnchorPlacement=visualAnchorPlacementFor(cameraBounds,{x:80,y:300,width:viewportWidth,height:470},current.anchorObstacles.filter(b=>b!==current.hostBoundary),1.65,current.anchorRoutes);
+  const hostHeader=visualAnchorHeaderMetrics(hostAnchorPlacement.cameraScale,Boolean(spec.permissionGate&&spec.permissionGate!=='none'));
   const playback=chapterPlaybackAt(timing.from+local,timing);
   const levelOf=(id:string)=>activationAmountAt(timing.from+local,playback.began.get(id),12);
   const attentionOf=(id:ActorId)=>levelOf(id);
@@ -207,7 +176,7 @@ const ArchitectureStage: React.FC<{spec: SceneVisualSpec; timing: Qf3Segment; lo
   return (
     <g data-layout="qf3-architecture" data-scene-id={spec.sceneId} data-topology-purpose={diagram.purpose}>
       <g opacity={spec.sceneId==='CH05.S05'?1-reveal(local,0,24):motion.previousSpec?.sceneId==='CH05.S05'?reveal(local,0,24):1}>
-      {(spec.sceneId!=='CH05.S05'||local<24)&&<DiagramViewport content={cameraBounds} previousContent={previous?.cameraBounds} viewport={{x:80,y:300,width:viewportWidth,height:470}} maxScale={1.65}>
+      {(spec.sceneId!=='CH05.S05'||local<24)&&<DiagramViewport content={cameraBounds} previousContent={previous?.cameraBounds} viewport={{x:80,y:300,width:viewportWidth,height:470}} maxScale={1.65} referenceRowReserve={visualAnchorDesign.cameraReserve}>
       {/* Host System Boundary enclosing Model + MCP Client */}
       {hostActors.length>0&&<SystemBoundary
         id="qf3-host"
@@ -216,6 +185,9 @@ const ArchitectureStage: React.FC<{spec: SceneVisualSpec; timing: Qf3Segment; lo
         width={hostBoundary.width}
         height={hostBoundary.height}
         label="AI Application / Host"
+        actorKey="host"
+        visualAnchorContext={referenceFor('host')}
+        visualAnchorPlacement={hostAnchorPlacement}
         opacity={.35+.65*levelOf('host')}
       />}
 
@@ -254,10 +226,10 @@ const ArchitectureStage: React.FC<{spec: SceneVisualSpec; timing: Qf3Segment; lo
       {/* Optional Permission Gate indicator inside Host */}
       {spec.permissionGate && spec.permissionGate !== 'none' && (
         <g data-testid="qf3-permission-gate" data-attachment-owner="qf3-host" opacity={.35+.65*levelOf('host')}>
-          <BadgeFrame x={hostBoundary.x+hostBoundary.width/2-130} y={hostBoundary.y+60} width={260} height={34} template="tag" accent={spec.permissionGate==='approved'?C.green:C.amber}/>
+          <BadgeFrame x={hostBoundary.x+hostBoundary.width/2-130} y={hostBoundary.y+hostHeader.secondaryTop} width={260} height={34} template="tag" accent={spec.permissionGate==='approved'?C.green:C.amber}/>
           <text
             x={hostBoundary.x+hostBoundary.width/2}
-            y={hostBoundary.y+83}
+            y={hostBoundary.y+hostHeader.secondaryTop+23}
             textAnchor="middle"
             fill={spec.permissionGate === 'approved' ? C.green : C.amber}
             fontSize="19"
@@ -268,7 +240,7 @@ const ArchitectureStage: React.FC<{spec: SceneVisualSpec; timing: Qf3Segment; lo
         </g>
       )}
 
-      {/* Nodes — episode-specific MCP artwork with 1:1 unstretched shapes */}
+      {/* Nodes share the engine composition-clock rhythm; activeSince gates entry only. */}
       {visibleActors.has('user')&&(
       <IsoNode
         id="qf3-user"
@@ -276,7 +248,9 @@ const ArchitectureStage: React.FC<{spec: SceneVisualSpec; timing: Qf3Segment; lo
         enterAt={timing.from-18}
         role="client"
         actorCategory="human"
-        artwork={<GuestArtwork w={nodes.user.width} h={nodes.user.height} />}
+        actorKey="guest"
+        visualAnchorContext={referenceFor('user')}
+        visualAnchorPlacement={anchorPlacement}
         {...nodes.user}
         treatment={spec.heroActor === 'user' ? 'hero' : 'compact'}
         label="Guest"
@@ -295,7 +269,9 @@ const ArchitectureStage: React.FC<{spec: SceneVisualSpec; timing: Qf3Segment; lo
         enterAt={timing.from-18}
         role="verifier"
         actorCategory="intelligence"
-        artwork={<AiModelArtwork w={nodes.model.width} h={nodes.model.height} />}
+        actorKey="ai-model"
+        visualAnchorContext={referenceFor('model')}
+        visualAnchorPlacement={anchorPlacement}
         {...nodes.model}
         treatment={spec.heroActor === 'model' ? 'hero' : 'compact'}
         label="AI Model"
@@ -314,7 +290,9 @@ const ArchitectureStage: React.FC<{spec: SceneVisualSpec; timing: Qf3Segment; lo
         enterAt={timing.from-18}
         role="client"
         actorCategory="communication"
-        artwork={<McpClientArtwork w={nodes.client.width} h={nodes.client.height} />}
+        actorKey="mcp-client"
+        visualAnchorContext={referenceFor('client')}
+        visualAnchorPlacement={anchorPlacement}
         {...nodes.client}
         treatment={spec.heroActor === 'client' ? 'hero' : 'compact'}
         label="MCP Client"
@@ -337,7 +315,9 @@ const ArchitectureStage: React.FC<{spec: SceneVisualSpec; timing: Qf3Segment; lo
         enterAt={timing.from-18}
         role="verifier"
         actorCategory="execution"
-        artwork={<McpServerArtwork w={nodes.server.width} h={nodes.server.height} />}
+        actorKey="mcp-server"
+        visualAnchorContext={referenceFor('server')}
+        visualAnchorPlacement={anchorPlacement}
         {...nodes.server}
         treatment={spec.heroActor === 'server' ? 'hero' : 'compact'}
         label="MCP Server"
@@ -360,7 +340,9 @@ const ArchitectureStage: React.FC<{spec: SceneVisualSpec; timing: Qf3Segment; lo
         enterAt={timing.from-18}
         role="server"
         actorCategory="data"
-        artwork={<BookingSystemArtwork variant={bookingVariant} w={nodes.booking.width} h={nodes.booking.height} />}
+        actorKey={bookingVariant==='hotel'?'booking-system':bookingVariant}
+        visualAnchorContext={referenceFor('booking')}
+        visualAnchorPlacement={anchorPlacement}
         {...nodes.booking}
         treatment={spec.heroActor === 'booking' ? 'hero' : 'compact'}
         label={bookingLabel}
@@ -403,14 +385,14 @@ const ArchitectureStage: React.FC<{spec: SceneVisualSpec; timing: Qf3Segment; lo
       </DiagramViewport>}
       </g>
 
-      {lesson&&spec.sceneId!=='CH05.S05'&&<g opacity={reveal(local,0,18)}><MechanismStrip x={80} y={800} width={1760} height={170} frame={local} template={templates.panel} icon={templates.icon} accent={templates.accent} {...lesson}/></g>}
-      {spec.sceneId==='CH05.S05'&&local<24&&priorLesson&&<g opacity={1-reveal(local,0,24)}><MechanismStrip x={80} y={800} width={1760} height={170} frame={Infinity} template={priorTemplates.panel} icon={priorTemplates.icon} accent={priorTemplates.accent} {...priorLesson}/></g>}
+      {lesson&&spec.sceneId!=='CH05.S05'&&<g opacity={reveal(local,0,18)}><MechanismStrip x={80} y={786} width={1760} height={184} frame={local} template={templates.panel} icon={templates.icon} accent={templates.accent} {...lesson}/></g>}
+      {spec.sceneId==='CH05.S05'&&local<24&&priorLesson&&<g opacity={1-reveal(local,0,24)}><MechanismStrip x={80} y={786} width={1760} height={184} frame={Infinity} template={priorTemplates.panel} icon={priorTemplates.icon} accent={priorTemplates.accent} {...priorLesson}/></g>}
       {spec.sceneId!=='CH05.S05'&&motion.previousSpec?.sceneId==='CH05.S05'&&local<24&&comparisonAt(timing).map((state,i)=><g key={state.title} opacity={1-reveal(local,0,24)}><MechanismPanel concise x={80+i*910} y={300} width={850} height={470} frame={Infinity} template="status" accent={i===0?'#50CFFF':'#FFAF7E'} {...state}/></g>)}
       {spec.sceneId==='CH05.S05'&&comparisonAt(timing).map((state,i)=><g key={state.title} opacity={reveal(local,0,18)}><MechanismPanel concise x={80+i*910} y={300} width={850} height={470} frame={local} template="status" accent={i===0?'#50CFFF':'#FFAF7E'} {...state}/></g>)}
       {!lesson&&currentCard&&<g data-region="qf3-takeaway" opacity={reveal(local,cueFrame(timing,currentCard.highlightOnCue??0),18)}>
-        <TakeawayCard x={360} y={810} width={1200} title={currentCard.title}
+        <TakeawayCard x={440} y={810} width={1040} title={currentCard.title}
           summary={currentCard.lines[0]} accent={currentCard.accent??C.cyan}
-          template={templates.card} icon={templates.icon}/>
+          template="icon-row" icon={currentCard.icon}/>
       </g>}
 
     </g>
@@ -430,7 +412,7 @@ export const Qf3: React.FC = () => {
     .map((c) => ({from: c.from, title: c.title}));
 
   const narratedEndFrame =
-    timeline.chapters.find((c) => c.kind === 'END_SCREEN')?.from ?? timeline.durationInFrames;
+    timeline.chapters.find((c) => c.kind === 'QUICKFLOW_INTRO' || c.kind === 'OUTRO_THANKS')?.from ?? timeline.durationInFrames;
 
   return (
     <>
@@ -443,7 +425,7 @@ export const Qf3: React.FC = () => {
           <QuickFlowIntro />
         </Sequence>
       ) : timing.kind === 'END_SCREEN' || !spec ? (
-        <EndScreen />
+        <EndScreen episodeId={timeline.id} testId="qf3-end-screen"/>
       ) : (
         <SceneCanvas
           id="qf3-diagram"

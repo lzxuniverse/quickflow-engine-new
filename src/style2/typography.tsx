@@ -17,10 +17,15 @@ const EngineTypographyView:React.FC=()=>{
     font-family:'QuickFlow Headline', Arial, sans-serif !important;
     font-weight:800 !important;letter-spacing:0.01em !important;fill:#78DEEE !important;
    }
+   ${scope} [data-mechanism-strip] [data-strip-title] {fill:#78DEEE !important;font-weight:700 !important;}
+   ${scope} [data-mechanism-strip] [data-strip-label] {fill:#AABDD4 !important;font-weight:400 !important;}
+   ${scope} [data-mechanism-strip] [data-strip-value] {fill:#F2F7FF !important;font-weight:600 !important;}
    ${scope} [data-engine-text-depth] {display:none !important;}
    ${scope} [data-region="heading"] text:not([data-readable-headline] text) {fill:#B9CBE0 !important;}
    ${scope} [data-card] text {font-weight:500 !important;}
-   ${scope} [data-card] text:first-of-type {fill:#FFFFFF !important;font-weight:700 !important;}
+   ${scope} [data-card] [data-card-title] {fill:#FFFFFF !important;font-weight:700 !important;}
+   ${scope} [data-card-template="icon-row"] [data-card-title] {fill:#22BDF2 !important;}
+   ${scope} [data-card] [data-card-body] {fill:#F2F7FF !important;font-weight:500 !important;}
   `}</style>
   <g data-engine-typography={id}/>
  </>;

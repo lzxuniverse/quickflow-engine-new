@@ -77,3 +77,6 @@ export const semanticActorPalette: Readonly<Record<ActorCategory, string> & {fal
  fallback: '#94A3B8',
 } as const;
 export const motionTiming={enterSeconds:0.6,staggerSeconds:0.12,focusSeconds:0.4,viewSeconds:0.8} as const;
+
+/** End-screen backgrounds must not imply exact YouTube overlay borders. */
+export const endScreenDefaults={slotFill:'#0B172B',slotStroke:'none'} as const;

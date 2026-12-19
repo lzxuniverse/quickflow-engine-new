@@ -137,3 +137,14 @@ ENGINE: SystemBoundary defaults to a plain centered title; OutcomeBadge defaults
 
 ### Diagram width correction — 2026-12-18
 ENGINE: added bounded horizontal MechanismStrip and rule against squeezing wide diagrams beside panels. EPISODE: qf3 detail data moved below full-width diagram; sequential actor spacing reduced from720 to520 while port-derived routes stay coherent. CH06.S01 camera scale now0.702 versus prior narrow-column approximately0.306. Browser inspected CH06.S01 and CH03.S08, with final CH06.S01 screenshot after spacing change. TypeScript and43 tests passed, including strip field fit across scene/cue states. No exports.
+
+
+## Terminal end screen — owner correction 2026-12-19
+
+Closing order: Thanks 14:03.533–14:14.100, QuickFlow Intro 14:14.100–14:24.100, End Screen 14:24.100–14:33.100. End screen is the final 270 frames (25923–26192 inclusive) at 30fps, fully inside YouTube's final 20 seconds and 9 seconds long. Total remains 26193 frames. Preserved all substantive scene timing, chapter/scene IDs, narration/SFX assets and translated text. Shifted only closing audio/caption positions; synchronized six-language SRT timestamps, English delivery, Vietnamese Studio review and publishing chapter timestamps. Generator now uses the shared closing finalizer. YouTube Studio end-screen elements remain owner-configured; no render/export/upload performed.
+
+
+Latest owner revision: OutroThanks shortened to 154 frames / 5.133s with newly generated GuyNeural speech (4.632s), no truncated narration. Thanks starts 25306; Intro starts 25460; final EndScreen starts 25760 and ends 26030 exclusive. Total 867.667s. Six subtitle languages now have 239 cues; only the final outro cues were replaced. Earlier duration records above are historical.
+
+
+Latest closing implementation: shared policy now Intro → Thanks → EndScreen. Intro frames 25306–25605; Thanks 25606–25759; terminal EndScreen 25760–26029. Total stays 26030 frames (867.667s). Intro narration is 4.968s, GuyNeural, starts 12 frames into Intro. Existing assembly sound ducks to 0.18 during speech, with 6-frame attack and 9-frame recovery. Six subtitle languages and Vietnamese review now have 240 cues; substantive scenes/captions untouched. Publishing chapters group all closings as Closing at 14:03. TypeScript and 57 tests passed; no media export or visual QA performed.

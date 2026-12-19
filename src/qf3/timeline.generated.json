@@ -4,7 +4,7 @@
   "width": 1920,
   "height": 1080,
   "fps": 30,
-  "durationInFrames": 26193,
+  "durationInFrames": 26030,
   "voice": "en-US-GuyNeural",
   "chapters": [
     {
@@ -50,22 +50,22 @@
       "from": 23266
     },
     {
-      "chapterId": "CH07",
-      "title": "End Screen",
-      "kind": "END_SCREEN",
+      "chapterId": "quickflowintro",
+      "title": "QuickFlow Intro",
+      "kind": "QUICKFLOW_INTRO",
       "from": 25306
     },
     {
       "chapterId": "thanks-for-watching",
       "title": "Thanks for Watching",
       "kind": "OUTRO_THANKS",
-      "from": 25576
+      "from": 25606
     },
     {
-      "chapterId": "quickflowintro",
-      "title": "QuickFlow Intro",
-      "kind": "QUICKFLOW_INTRO",
-      "from": 25893
+      "chapterId": "CH07",
+      "title": "End Screen",
+      "kind": "END_SCREEN",
+      "from": 25760
     }
   ],
   "segments": [
@@ -465,7 +465,7 @@
           "target": "booking",
           "startFrame": 15,
           "endFrame": 160,
-          "details": "Show authorized read-only indicator and date strip Dec 18–20, 2026; persistent simulation label."
+          "details": "Show authorized read-only indicator and date strip Dec 18Ã¢â‚¬â€œ20, 2026; persistent simulation label."
         },
         {
           "index": 1,
@@ -2226,11 +2226,37 @@
       ]
     },
     {
-      "id": "CH07.S01",
+      "id": "quickflowintro",
       "chapter": 7,
+      "chapterId": "quickflowintro",
+      "kind": "QUICKFLOW_INTRO",
+      "from": 25306,
+      "durationInFrames": 300,
+      "audioFrom": 25318,
+      "audioDurationSeconds": 4.968,
+      "asset": "audio/engine/intro-narration.mp3",
+      "sha256": "a05362dd7634a0d6d824d94add0f89bc4b42224a8e5e238a86bb798399d3f8cb",
+      "cues": []
+    },
+    {
+      "id": "thanks-for-watching",
+      "chapter": 8,
+      "chapterId": "thanks-for-watching",
+      "kind": "OUTRO_THANKS",
+      "from": 25606,
+      "durationInFrames": 154,
+      "audioFrom": 25606,
+      "audioDurationSeconds": 4.632,
+      "asset": "audio/engine/outro-thanks.mp3",
+      "sha256": "6152e8f31e29b268629b936d9535659e4d884e7b2778042d39cedf70d408e7dd",
+      "cues": []
+    },
+    {
+      "id": "CH07.S01",
+      "chapter": 9,
       "chapterId": "CH07",
       "kind": "END_SCREEN",
-      "from": 25306,
+      "from": 25760,
       "durationInFrames": 270,
       "audioFrom": null,
       "audioDurationSeconds": 0.0,
@@ -2247,32 +2273,6 @@
           "details": "Hold layout for exactly 9 seconds."
         }
       ]
-    },
-    {
-      "id": "thanks-for-watching",
-      "chapter": 8,
-      "chapterId": "thanks-for-watching",
-      "kind": "OUTRO_THANKS",
-      "from": 25576,
-      "durationInFrames": 317,
-      "audioFrom": 25576,
-      "audioDurationSeconds": 10.056,
-      "asset": "audio/engine/outro-thanks.mp3",
-      "sha256": "c8700b6c5f73eced9b30106a4e0666e27f47637d02480f0050fea40ea3feb046",
-      "cues": []
-    },
-    {
-      "id": "quickflowintro",
-      "chapter": 9,
-      "chapterId": "quickflowintro",
-      "kind": "QUICKFLOW_INTRO",
-      "from": 25893,
-      "durationInFrames": 300,
-      "audioFrom": null,
-      "audioDurationSeconds": 0.0,
-      "asset": null,
-      "sha256": null,
-      "cues": []
     }
   ],
   "captions": [
@@ -3637,24 +3637,24 @@
       "text": "an answer grounded in a tool result."
     },
     {
-      "from": 25579,
-      "to": 25612,
+      "from": 25321,
+      "to": 25421,
+      "text": "QuickFlow makes technology easier to understand through visual"
+    },
+    {
+      "from": 25421,
+      "to": 25441,
+      "text": "workflows."
+    },
+    {
+      "from": 25609,
+      "to": 25642,
       "text": "Thanks for watching."
     },
     {
-      "from": 25637,
-      "to": 25744,
-      "text": "If this helped you understand the flow, please like, subscribe, and"
-    },
-    {
-      "from": 25744,
-      "to": 25777,
-      "text": "share it with your team."
-    },
-    {
-      "from": 25802,
-      "to": 25852,
-      "text": "See you in the next QuickFlow."
+      "from": 25667,
+      "to": 25719,
+      "text": "Subscribe for more QuickFlow."
     }
   ]
 }

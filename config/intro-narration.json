@@ -1,0 +1,59 @@
+{
+  "id": "intro-narration",
+  "title": "QuickFlow Intro",
+  "startFrame": 12,
+  "asset": "audio/engine/intro-narration.mp3",
+  "voice": "en-US-GuyNeural",
+  "fps": 30,
+  "audioDurationSeconds": 4.968,
+  "durationInFrames": 300,
+  "narration": "QuickFlow makes technology easier to understand through visual workflows.",
+  "sha256": "a05362dd7634a0d6d824d94add0f89bc4b42224a8e5e238a86bb798399d3f8cb",
+  "words": [
+    {
+      "text": "QuickFlow",
+      "startSeconds": 0.1,
+      "endSeconds": 0.625
+    },
+    {
+      "text": "makes",
+      "startSeconds": 0.637,
+      "endSeconds": 0.887
+    },
+    {
+      "text": "technology",
+      "startSeconds": 0.912,
+      "endSeconds": 1.587
+    },
+    {
+      "text": "easier",
+      "startSeconds": 1.613,
+      "endSeconds": 2.013
+    },
+    {
+      "text": "to",
+      "startSeconds": 2.038,
+      "endSeconds": 2.163
+    },
+    {
+      "text": "understand",
+      "startSeconds": 2.188,
+      "endSeconds": 2.775
+    },
+    {
+      "text": "through",
+      "startSeconds": 2.788,
+      "endSeconds": 2.975
+    },
+    {
+      "text": "visual",
+      "startSeconds": 3.0,
+      "endSeconds": 3.413
+    },
+    {
+      "text": "workflows",
+      "startSeconds": 3.438,
+      "endSeconds": 4.075
+    }
+  ]
+}

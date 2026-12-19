@@ -1,0 +1,200 @@
+{
+  "google-calendar": {
+    "name": "Google Calendar",
+    "path": "images/brands/google-calendar.png",
+    "source": "https://fonts.gstatic.com/s/i/productlogos/calendar_2020q4/v6/web-64dp/logo_calendar_2020q4_color_2x_web_64dp.png",
+    "reference": "https://workspace.google.com/products/calendar/",
+    "kind": "product-mark",
+    "aspectRatio": 1,
+    "sha256": "7e6056a33c3801ef7ff011c14cc8cfa0287961b49f1dfd8519428a1e3598acad",
+    "retrieved": "2026-12-19",
+    "usage": "Unmodified product mark for contextual educational category examples; no endorsement or integration claim"
+  },
+  "gemini": {
+    "name": "Gemini application",
+    "path": "images/brands/gemini.svg",
+    "source": "https://www.gstatic.com/lamda/images/gemini_sparkle_aurora_33f86dc0c0257da337c63.svg",
+    "reference": "https://gemini.google.com/",
+    "kind": "product-mark",
+    "aspectRatio": 1,
+    "sha256": "f56df33f86dc0c0257da337c63bf7ad68c0a1b27b796ec707e147984351bccb3",
+    "retrieved": "2026-12-19",
+    "usage": "Unmodified product mark for contextual educational category examples; no endorsement or integration claim"
+  },
+  "cloudbeds": {
+    "name": "Cloudbeds",
+    "path": "images/brands/cloudbeds.svg",
+    "source": "https://www.cloudbeds.com/wp-content/themes/cloudbeds-rebrand/assets/images/favicon.svg",
+    "reference": "https://www.cloudbeds.com/",
+    "kind": "product-mark",
+    "aspectRatio": 1,
+    "sha256": "980580a1794abccaa8bca9495853f00abe4c89f89a2de3d0a154839d146c5b87",
+    "retrieved": "2026-12-19",
+    "usage": "Unmodified official compact mark, educational PMS category example only; not a simulated deployment or integration claim"
+  },
+  "mcp": {
+    "name": "Model Context Protocol",
+    "path": "images/brands/mcp.png",
+    "source": "https://avatars.githubusercontent.com/u/182288589?v=4&s=128",
+    "reference": "https://modelcontextprotocol.io/",
+    "kind": "protocol-mark",
+    "aspectRatio": 1,
+    "sha256": "3e83f06a8d936c79cdd5aee39d4b8e07c187beba18b08d8e109bc369357af896",
+    "retrieved": "2026-12-19",
+    "usage": "Official protocol symbol for explicitly authored MCP client/server roles; no vendor integration claim"
+  },
+  "gemini-models": {
+    "name": "Gemini models",
+    "path": "images/brands/gemini.svg",
+    "source": "https://www.gstatic.com/lamda/images/gemini_sparkle_aurora_33f86dc0c0257da337c63.svg",
+    "reference": "https://ai.google.dev/gemini-api/docs/models",
+    "kind": "product-mark",
+    "aspectRatio": 1,
+    "sha256": "f56df33f86dc0c0257da337c63bf7ad68c0a1b27b796ec707e147984351bccb3",
+    "retrieved": "2026-12-19",
+    "usage": "Gemini family mark as an illustrative foundation-model family, not an application or deployment claim"
+  },
+  "chatgpt": {
+    "name": "ChatGPT",
+    "path": "images/brands/chatgpt.png",
+    "source": "https://chatgpt.com/cdn/assets/startup-v2/optimized/assets/favicon-180x180.9e0103ce69.png",
+    "reference": "https://chatgpt.com/",
+    "kind": "product-mark",
+    "aspectRatio": 1,
+    "sha256": "c450a1e3c375bf5c6d1db10327b59a58f5bd6e4990ffdbf6f292e3d161c668de",
+    "retrieved": "2026-12-19",
+    "usage": "Unmodified official compact mark; educational product-category reference, not a deployment or endorsement claim"
+  },
+  "claude": {
+    "name": "Claude",
+    "path": "images/brands/claude.png",
+    "source": "https://claude.ai/images/claude_app_icon.png",
+    "reference": "https://claude.com/",
+    "kind": "product-mark",
+    "aspectRatio": 1,
+    "sha256": "c7b5642f810adfba78781592d9dec18d7eb376c7ebf403c4d882fb9d39f65408",
+    "retrieved": "2026-12-19",
+    "usage": "Unmodified official compact mark; educational product-category reference, not a deployment or endorsement claim"
+  },
+  "guesty": {
+    "name": "Guesty",
+    "path": "images/brands/guesty.png",
+    "source": "https://www.guesty.com/images/icon.png?v=2",
+    "reference": "https://www.guesty.com/",
+    "kind": "product-mark",
+    "aspectRatio": 1,
+    "sha256": "1e97daada5aa5882fc36b02a8ec4a1eafab64e299cb9d2e1dec01caac38ed693",
+    "retrieved": "2026-12-19",
+    "usage": "Unmodified official compact mark; educational product-category reference, not a deployment or endorsement claim"
+  },
+  "mews": {
+    "name": "Mews",
+    "path": "images/brands/mews.svg",
+    "source": "https://www.mews.com/favicon.svg",
+    "reference": "https://www.mews.com/en/",
+    "kind": "product-mark",
+    "aspectRatio": 1,
+    "sha256": "005f48dde9b9b7f75fcf6a0e0d6067410a0d529d6c2a77a3881e6a6e57def930",
+    "retrieved": "2026-12-19",
+    "usage": "Unmodified official compact mark; educational product-category reference, not a deployment or endorsement claim"
+  },
+  "gpt-models": {
+    "name": "GPT models",
+    "path": "images/brands/chatgpt.png",
+    "source": "https://chatgpt.com/cdn/assets/startup-v2/optimized/assets/favicon-180x180.9e0103ce69.png",
+    "reference": "https://platform.openai.com/docs/models",
+    "kind": "product-mark",
+    "aspectRatio": 1,
+    "sha256": "c450a1e3c375bf5c6d1db10327b59a58f5bd6e4990ffdbf6f292e3d161c668de",
+    "retrieved": "2026-12-19",
+    "usage": "OpenAI family mark for illustrative GPT models, not a ChatGPT application deployment claim"
+  },
+  "claude-models": {
+    "name": "Claude models",
+    "path": "images/brands/claude.png",
+    "source": "https://claude.ai/images/claude_app_icon.png",
+    "reference": "https://platform.claude.com/docs/en/about-claude/models/overview",
+    "kind": "product-mark",
+    "aspectRatio": 1,
+    "sha256": "c7b5642f810adfba78781592d9dec18d7eb376c7ebf403c4d882fb9d39f65408",
+    "retrieved": "2026-12-19",
+    "usage": "Claude model-family reference, not an application deployment claim"
+  },
+  "proton-calendar": {
+    "name": "Proton Calendar",
+    "path": "images/brands/proton-calendar.svg",
+    "source": "https://calendar.proton.me/assets/static/favicon.b4214437d532d78b0916.svg",
+    "reference": "https://calendar.proton.me/",
+    "kind": "product-mark",
+    "aspectRatio": 1,
+    "sha256": "a2289a1772324b3fc75d3e69ee1b1519d4f7e77eb885b93cd8ad41e25e8ab5c9",
+    "retrieved": "2026-12-19",
+    "usage": "Unmodified official calendar product mark as a scheduling category example"
+  },
+  "vscode": {
+    "name": "Visual Studio Code",
+    "path": "images/brands/vscode.png",
+    "source": "https://code.visualstudio.com/assets/apple-touch-icon.png",
+    "reference": "https://code.visualstudio.com/docs/agent-customization/mcp-servers",
+    "kind": "product-mark",
+    "aspectRatio": 1,
+    "sha256": "6baf5c58f993ac6a564ac851b90e154816f4245d2e36cb5e6da99393350b6161",
+    "retrieved": "2026-12-19",
+    "usage": "Official original platform mark; documented MCP role example, not the simulated hotel deployment or an endorsement"
+  },
+  "cursor": {
+    "name": "Cursor",
+    "path": "images/brands/cursor.png",
+    "source": "https://cursor.com/marketing-static/icon-192x192-light.png",
+    "reference": "https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/",
+    "kind": "product-mark",
+    "aspectRatio": 1,
+    "sha256": "267649be4d2a26dea632bb6cc1f7a400daa117e5cd3335a140ba5cb0148aaedc",
+    "retrieved": "2026-12-19",
+    "usage": "Official original platform mark; documented MCP role example, not the simulated hotel deployment or an endorsement"
+  },
+  "github-mcp": {
+    "name": "GitHub MCP Server",
+    "path": "images/brands/github-mcp.png",
+    "source": "https://avatars.githubusercontent.com/u/9919?v=4&s=128",
+    "reference": "https://github.com/github/github-mcp-server",
+    "kind": "product-mark",
+    "aspectRatio": 1,
+    "sha256": "438ac5b230f6222663b9e64b35c575cb9fe08e3b7b118d3547fb0ac6008d883b",
+    "retrieved": "2026-12-19",
+    "usage": "Official original platform mark; documented MCP role example, not the simulated hotel deployment or an endorsement"
+  },
+  "figma-mcp": {
+    "name": "Figma MCP Server",
+    "path": "images/brands/figma-mcp.png",
+    "source": "https://avatars.githubusercontent.com/u/5155369?v=4&s=128",
+    "reference": "https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/",
+    "kind": "product-mark",
+    "aspectRatio": 1,
+    "sha256": "71e3f7895ab3866136cc7432d6bf5ae027870c7acb254d62727eeffe8d39968e",
+    "retrieved": "2026-12-19",
+    "usage": "Official original platform mark; documented MCP role example, not the simulated hotel deployment or an endorsement"
+  },
+  "sentry-mcp": {
+    "name": "Sentry MCP Server",
+    "path": "images/brands/sentry-mcp.png",
+    "source": "https://avatars.githubusercontent.com/u/1396951?v=4&s=128",
+    "reference": "https://mcp.sentry.dev/",
+    "kind": "product-mark",
+    "aspectRatio": 1,
+    "sha256": "c12a5f240adc34a4070711bc749b4f2530621114fc218fa3a86bbe0d68276676",
+    "retrieved": "2026-12-19",
+    "usage": "Official original platform mark; documented MCP role example, not the simulated hotel deployment or an endorsement"
+  },
+  "claude-desktop": {
+    "name": "Claude Desktop",
+    "path": "images/brands/claude.png",
+    "source": "https://claude.ai/images/claude_app_icon.png",
+    "reference": "https://modelcontextprotocol.io/docs/develop/connect-local-servers",
+    "kind": "product-mark",
+    "aspectRatio": 1,
+    "sha256": "c7b5642f810adfba78781592d9dec18d7eb376c7ebf403c4d882fb9d39f65408",
+    "retrieved": "2026-12-19",
+    "usage": "Claude application mark identifying a documented MCP-capable application/client example"
+  }
+}

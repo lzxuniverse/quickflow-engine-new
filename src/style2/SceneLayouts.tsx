@@ -48,7 +48,7 @@ export const TakeawayLayout:React.FC<{items:readonly ResultItem[];at?:number}>=(
  return <g data-layout="takeaways">{items.map((item,i)=><ResultCard key={i} {...item} x={72+i*(width+gap)} y={370} width={width} order={i} at={at}/>)}</g>;
 };
 
-/** Standard ~10s closing outro scene: Thanks for Watching + Like/Subscribe/Share CTA. */
+/** Standard ~5s closing outro scene: Thanks for Watching + Like/Subscribe/Share CTA. */
 export const OutroThanks:React.FC<{headline?:string;cta?:string;closingLine?:string;at?:number}>=({
  headline='THANKS FOR WATCHING',
  cta='LIKE • SUBSCRIBE • SHARE',
@@ -74,7 +74,7 @@ export const OutroThanks:React.FC<{headline?:string;cta?:string;closingLine?:str
  </MotionGroup>;
 };
 
-/** Standalone previewable ~10s OutroThanks composition with voiceover. */
+/** Standalone previewable ~5s OutroThanks composition with voiceover. */
 export const OutroThanksComposition:React.FC=()=><AbsoluteFill style={{background:C.bg,fontFamily:typography.family}}>
  <svg data-testid="outro-thanks-scene" viewBox="0 0 1920 1080" width="1920" height="1080" style={{fontFamily:typography.family}}>
   <EngineTypography/>

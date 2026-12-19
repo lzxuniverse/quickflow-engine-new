@@ -1112,18 +1112,14 @@ from a plausible answer to
 an answer grounded in a tool result.
 
 238
-00:14:12,633 --> 00:14:13,733
-Thanks for watching.
+00:14:04,033 --> 00:14:08,033
+QuickFlow makes technology easier to
+understand through visual workflows.
 
 239
-00:14:14,567 --> 00:14:18,133
-If this helped you understand the flow,
-please like, subscribe, and
+00:14:13,633 --> 00:14:14,733
+Thanks for watching.
 
 240
-00:14:18,133 --> 00:14:19,233
-share it with your team.
-
-241
-00:14:20,067 --> 00:14:21,733
-See you in the next QuickFlow.
+00:14:15,567 --> 00:14:17,300
+Subscribe for more QuickFlow.

@@ -7,10 +7,12 @@ export type StageTiming={frame:number;fps:number;origin:number};
 const Stage=createContext<StageTiming>({frame:Infinity,fps:30,origin:0});
 export const StageTimingProvider=Stage.Provider;
 /** Transform nodes, ports, routes, packets and annotations together; never the footer. */
-export const DiagramViewport:React.FC<{content:Bounds;previousContent?:Bounds;viewport:Bounds;maxScale?:number;children:React.ReactNode}>=({content,previousContent,viewport,maxScale=1.6,children})=>{
+export const DiagramViewport:React.FC<{content:Bounds;previousContent?:Bounds;viewport:Bounds;maxScale?:number;referenceRowReserve?:number;children:React.ReactNode}>=({content,previousContent,viewport,maxScale=1.6,referenceRowReserve=0,children})=>{
  const fit=fitDiagramView(content,viewport,maxScale);
+ fit.y-=referenceRowReserve;
  const clock=useStageTiming();
  const previous=previousContent?fitDiagramView(previousContent,viewport,maxScale):fit;
+ if(previousContent)previous.y-=referenceRowReserve;
  const t=ease((clock.frame-clock.origin)/48);
  const p={x:previous.x+(fit.x-previous.x)*t,y:previous.y+(fit.y-previous.y)*t,scale:previous.scale+(fit.scale-previous.scale)*t},clip=`diagram-clip-${useId().replace(/[^a-zA-Z0-9_-]/g,'')}`;
  return <g data-diagram-viewport="reserved"><defs><clipPath id={clip}><rect {...viewport}/></clipPath></defs><g clipPath={`url(#${clip})`}><g data-diagram-camera="fit-group" data-camera-scale={p.scale} transform={`translate(${p.x} ${p.y}) scale(${p.scale})`}>{children}</g></g></g>;

@@ -1,3 +1,4 @@
+import {introEffectVolumeAt} from './QuickFlowIntro';
 import {BadgeFrame,TEMPLATE_CATALOG} from './templates';
 import {artworkPoseAt,artworkAttachmentAt} from './attachments';
 import {roundedRoute,routeHeadingAt,pointOnRoute} from './motion';
@@ -11,7 +12,85 @@ import {EngineTypography} from './typography';
 import {activeArtworkAt,activationAmountAt,directionReplayAt,latchedIdsAt,replayProgressAt,replayArrivalAt,activityAt} from './activity';
 import {Style2Appearance} from './appearance';
 import {IsoNode,SystemBoundary,Connector,Packet,RaisedCard,CompletePrompt,HOT_PROMPT_LANGUAGES,RoutePulse,attachedRoute,nodeLabelAnchor,labeledNodeBounds,diagramRules,visualDefaults,entranceAt,viewAt,resolveCueSounds,OpeningEmphasis,ResultCard,OutroThanks,QuickFlowIntroView,quickFlowIntroSpec,quickFlowIntroChapter,CLOSING_CHAPTER_SEQUENCE,SceneCanvas,channelBranding,resolveChannelBranding,isChannelBrandVisible,semanticActorPalette,resolveActorCategory,resolveActorAccent} from './index';
-import {fitDiagramView,containsBounds,textBounds} from './layout';
+import {spreadSparseNodes,fitDiagramView,containsBounds,textBounds} from './layout';
+import {actorDefinitions,resolveSemanticActor} from './actors';
+import {SemanticActorArtwork} from './ActorArtwork';
+import {resolveVisualAnchors,visualAnchorAssets,visualAnchorRowLayout,type VisualAnchorContext} from './visualAnchors';
+import {VisualAnchorRow} from './VisualAnchorRow';
+import {createHash} from 'node:crypto';
+
+test('real-world anchors require reliable context and offline approved assets',()=>{
+ const context:VisualAnchorContext={purpose:'practical-example',focal:true,from:0,until:120};
+ assert.equal(resolveVisualAnchors('calendar',context).logos[0]?.name,'Google Calendar');
+ assert.equal(resolveVisualAnchors('host',{...context,category:'ai-application'}).logos[0]?.name,'ChatGPT');
+ assert.equal(resolveVisualAnchors('booking-system',context).logos[0]?.name,'Cloudbeds');
+ for(const actor of ['guest','unknown','database','file-system'])assert.equal(resolveVisualAnchors(actor,context).logos.length,0,actor);
+ for(const change of [{focal:false},{dense:true},{alreadyEstablished:true},{purpose:'mechanism' as const},{purpose:'packet-flow' as const},{relation:'verified-integration' as const}]){
+  assert.equal(resolveVisualAnchors('calendar',{...context,...change}).logos.length,0);
+ }
+ assert.equal(resolveVisualAnchors('calendar').logos.length,0);
+ assert.equal(resolveVisualAnchors('client',context).logos.length,0,'generic client is not automatically an AI application');
+ assert.equal(resolveVisualAnchors('ai-agent',context).logos.length,0,'agent is not automatically a workflow SaaS');
+ assert.equal(resolveVisualAnchors('ai-model',context).logos[0]?.name,'GPT models','model must resolve model-family metadata, not application metadata');
+ assert.equal(resolveVisualAnchors('mcp-client',context).logos[0]?.name,'Claude Desktop');
+ assert.equal(resolveVisualAnchors('mcp-server',context).logos[0]?.name,'GitHub MCP Server');
+ assert.equal(resolveVisualAnchors('booking-system',{...context,category:'booking-platform'}).logos.length,0,'PMS is not a marketplace');
+ for(const asset of Object.values(visualAnchorAssets)){
+  const bytes=readFileSync(new URL(`../../public/${asset.path}`,import.meta.url));
+  assert.equal(createHash('sha256').update(bytes).digest('hex'),asset.sha256);
+  assert.ok(bytes.length>500);
+  if(asset.path.endsWith('.svg'))assert.doesNotMatch(bytes.toString(),/<script|(?:href|src)=["']https?:/);
+ }
+ const available={x:0,y:0,width:600,height:300},anchor={x:300,y:100};
+ const layout=visualAnchorRowLayout(anchor,1,available);
+ assert.ok(layout.visible);
+ assert.equal(layout.bounds.x+layout.bounds.width/2,anchor.x);
+ assert.equal(visualAnchorRowLayout(anchor,1,available,[layout.bounds]).visible,false);
+ assert.equal(visualAnchorRowLayout(anchor,1,undefined).visible,false);
+ assert.equal(visualAnchorRowLayout(anchor,1,available,[],30,false,.3).visible,false);
+ const html=renderToStaticMarkup(<svg><VisualAnchorRow actor="calendar" owner="schedule" anchor={anchor} context={context} placement={{available}} frame={60} active/></svg>);
+ assert.match(html,/data-anchor-product="Google Calendar"/);
+ assert.match(html,/preserveAspectRatio="xMidYMid meet"/);
+ assert.doesNotMatch(html,/<rect|<filter|https?:/);
+ const hidden=renderToStaticMarkup(<svg><VisualAnchorRow actor="calendar" owner="schedule" anchor={anchor} context={context} placement={{available}} frame={120} active/></svg>);
+ assert.doesNotMatch(hidden,/<image/);
+});
+
+test('functional vocabulary resolves renderable distinct shapes, aliases and independent state effects',()=>{
+ const shapes=new Set<string>();
+ for(const [actor,definition] of Object.entries(actorDefinitions)){
+  const resolved=resolveSemanticActor({actor});
+  assert.equal(resolved.diagnostic,undefined,actor);
+  assert.equal(resolved.category,definition.category);
+  assert.equal(resolved.accent,semanticActorPalette[definition.category]);
+  assert.notEqual(resolved.shape,'neutral-object');
+  assert.ok(!shapes.has(resolved.shape),`Duplicate geometry family: ${actor}`);
+  shapes.add(resolved.shape);
+  assert.deepEqual(resolved.stateEffects,['idle','receiving','processing','resolved','rejected']);
+  for(const alias of definition.aliases) assert.equal(resolveSemanticActor({actor:alias}).functionalActor,actor);
+  const html=renderToStaticMarkup(<svg><SemanticActorArtwork actor={actor}/></svg>);
+  assert.match(html,/<(?:path|polygon|rect|ellipse)/,actor);
+  assert.doesNotMatch(html,/NaN|undefined|neutral-object/);
+ }
+ assert.equal(shapes.size,27);
+ assert.equal(resolveSemanticActor({actor:'mystery-box',role:'server'}).shape,'neutral-object');
+ assert.match(resolveSemanticActor({actor:'mystery-box'}).diagnostic!,/Unresolved/);
+ assert.equal(resolveSemanticActor({category:'data'}).shape,'neutral-object');
+ assert.equal(resolveSemanticActor({actor:'MCP_Client'}).functionalActor,'mcp-client');
+});
+
+test('booking and calendar geometry differ without text, color or badges and fit shared node path',()=>{
+ const markup=(actor:string)=>renderToStaticMarkup(<svg><IsoNode id="actor" actorKey={actor} role="server" x={0} y={0} width={390} height={240} label="Actor" ports={[]} artwork={<circle r="999"/>}/></svg>);
+ const booking=markup('booking-system'),calendar=markup('calendar');
+ assert.match(booking,/data-semantic-shape="room-inventory"/);
+ assert.match(calendar,/data-semantic-shape="calendar-grid"/);
+ for(const html of [booking,calendar]){
+  assert.match(html,/data-actor-accent="#60A5FA"/);
+  assert.doesNotMatch(html,/r="999"|>402<|>CAL</);
+ }
+ assert.match(booking,/data-iso-solid="glass-box"/);
+ assert.match(calendar,/data-iso-solid="panel"/);
+});
 
 const source={x:100,y:200,width:140,height:100,ports:[{id:'out',x:140,y:50,direction:'out' as const}]};
 const target={x:500,y:200,width:140,height:100,ports:[{id:'in',x:0,y:50,direction:'in' as const}]};
@@ -89,15 +168,15 @@ test('event audio has default source assets and respects explicit speech gaps',(
  const scheduled=resolveCueSounds([cue],[{from:40,to:90}]);assert.equal(scheduled.length,1);assert.equal(scheduled[0].durationFrames,24);assert.ok(scheduled[0].volume<=.2);
 });
 
-test('shared outro scene and ~10s voiceover asset are present and valid',()=>{
+test('shared outro scene and ~5s voiceover asset are present and valid',()=>{
  const html=renderToStaticMarkup(<svg><OutroThanks/></svg>);
  assert.match(html,/data-layout="outro-thanks"/);
  assert.match(html,/THANKS FOR WATCHING/);
  assert.match(html,/LIKE • SUBSCRIBE • SHARE/);
  const outro=JSON.parse(fs.readFileSync('config/outro.json','utf8'));
  assert.equal(outro.voice,'en-US-GuyNeural');
- assert.ok(outro.audioDurationSeconds>=8&&outro.audioDurationSeconds<=12);
- assert.ok(outro.durationInFrames>=270);
+ assert.ok(outro.audioDurationSeconds>=3&&outro.audioDurationSeconds<=5.5);
+ assert.ok(outro.durationInFrames>=150&&outro.durationInFrames<=180);
  assert.ok(fs.existsSync(`public/${outro.asset}`));
 });
 
@@ -116,7 +195,7 @@ test('CompletePrompt renders a full prompt in one single card and supports 3-5 h
 test('QuickFlowIntro renders 10s (300-frame) Iron-Man-style intro with circuit traces, 3 crystals, texts and audio',()=>{
  assert.equal(quickFlowIntroSpec.durationInFrames,300);
  assert.equal(quickFlowIntroSpec.fps,30);
- assert.deepEqual(CLOSING_CHAPTER_SEQUENCE,['thanks-for-watching','quickflowintro']);
+ assert.deepEqual(CLOSING_CHAPTER_SEQUENCE,['quickflowintro','thanks-for-watching']);
  assert.equal(quickFlowIntroChapter.id,'quickflowintro');
  assert.equal(quickFlowIntroChapter.durationInFrames,300);
  const html=renderToStaticMarkup(<QuickFlowIntroView frame={200}/>);
@@ -312,3 +391,88 @@ test('semantic actor color system differentiates actor objects while preserving 
  assert.match(html,/data-actor-accent="#FBBF24"/);
  assert.ok(html.includes(`stroke="${visualDefaults.platformAccent}"`),'IsoPlatform must retain unified platform accent');
 });
+
+
+test('active blocks share zoom bob and glow phase regardless of activation cue or emphasis',()=>{
+ for(const fps of [24,30,60])for(let frame=4*fps;frame<12*fps;frame+=7){
+  const reference=activeArtworkAt(frame,fps,0,1);
+  for(const [first,strength] of [[12,.4],[48,.8],[72,1]]){
+   assert.deepEqual(activeArtworkAt(frame,fps,first,strength),reference);
+   const pose=artworkPoseAt(260,240,frame,fps,first,strength);
+   const attached=artworkAttachmentAt({x:10,y:20,width:260,height:240},frame,fps,first,strength,{x:180,y:30});
+   assert.deepEqual(attached,{x:10+pose.point({x:180,y:30}).x,y:20+pose.point({x:180,y:30}).y});
+  }
+ }
+ assert.deepEqual(activeArtworkAt(150,30,0,0),{y:0,angle:0,scale:1,glow:0});
+ assert.deepEqual(activeArtworkAt(50,30,100,1),{y:0,angle:0,scale:1,glow:0});
+});
+
+
+test('icon-row centers wrapped title and body as one stack and preserves semantic title styling',()=>{
+ for(const [icon,title,summary,width] of [
+  ['integration','Real Tool + Backend','Use an existing authorized integration',1040],
+  ['intelligence','AI Model','Logically coordinated component',1040],
+  ['evidence','The Missing Evidence','A recent booking changes the answer',1040],
+  ['evidence','A longer evidence heading that must wrap','A longer supporting explanation that also wraps in a narrow card',420],
+ ] as const){
+  const html=renderToStaticMarkup(<svg><EngineTypography/><RaisedCard x={0} y={0} width={width} title={title} lines={[summary]} template="icon-row" icon={icon} textSize={27} lineHeight={34} bodyTop={76}/></svg>);
+  assert.match(html,new RegExp(`data-template-icon="${icon}"`));
+  const contentLeft=Number(html.match(/data-card-content-x="([^"]+)"/)![1]);
+  const contentWidth=Number(html.match(/data-card-content-width="([^"]+)"/)![1]);
+  assert.ok(Math.abs(contentLeft+contentWidth/2-width/2)<.001,'whole icon/text group must share the card center');
+  assert.ok(contentLeft>=28,'centered content retains side padding');
+  const titleRows=[...html.matchAll(/<text data-card-title="true"[^>]*y="([^"]+)"/g)].map(m=>Number(m[1]));
+  const bodyRows=[...html.matchAll(/<text data-card-body="true"[^>]*y="([^"]+)"/g)].map(m=>Number(m[1]));
+  const height=Number(html.match(/data-card-face="true"[^>]*height="([^"]+)"/)![1]);
+  const stackCenter=(titleRows[0]-28*.8+bodyRows.at(-1)!+27*.22)/2;
+  assert.ok(Math.abs(stackCenter-height/2)<.001,`${title}: text and icon must share vertical center`);
+  assert.ok(titleRows[0]-28*.8>=20);
+  assert.ok(bodyRows.at(-1)!+27*.22<=height-20);
+  assert.match(html,/data-card-template="icon-row".*?data-card-title.*?fill:#22BDF2 !important/);
+  assert.doesNotMatch(html,/text:first-of-type/);
+ }
+});
+
+
+test('reference rows prefer three distinct platforms, stay legible and contain no visible qualifiers',()=>{
+ const context={purpose:'actor-reference',focal:true,from:0,until:120} as const;
+ for(const [actor,category] of [['host','ai-application'],['ai-model','ai-model'],['booking-system','property-management']] as const){
+  const result=resolveVisualAnchors(actor,{...context,category});
+  assert.equal(result.logos.length,3);
+  assert.equal(new Set(result.logos.map(l=>l.path)).size,3);
+ }
+ assert.equal(resolveVisualAnchors('calendar',context).logos.length,2);
+ assert.equal(resolveVisualAnchors('mcp-client',context).logos.length,3);
+ assert.equal(resolveVisualAnchors('mcp-server',context).logos.length,3);
+ const clients=resolveVisualAnchors('mcp-client',context).logos.map(l=>l.path);
+ assert.ok(resolveVisualAnchors('mcp-server',context).logos.every(l=>!clients.includes(l.path)));
+ for(const scale of [.5,.7,1,1.5]){
+  const layout=visualAnchorRowLayout({x:300,y:100},3,{x:0,y:0,width:600,height:400},[],30,false,scale);
+  assert.ok(layout.visible);
+  assert.ok(Math.abs(layout.size*scale-36)<.0001);
+  assert.ok(Math.abs(layout.gap*scale-12)<.0001);
+  assert.equal(layout.indicator,0);
+ }
+ const html=renderToStaticMarkup(<svg><VisualAnchorRow actor="host" owner="host" anchor={{x:300,y:100}} context={{...context,category:'ai-application'}} placement={{available:{x:0,y:0,width:600,height:400}}} frame={60} active/></svg>);
+ assert.equal((html.match(/data-anchor-product=/g)??[]).length,3);
+ assert.doesNotMatch(html,/<text|e\.g\.|>Like<|>Uses<|>Linked</);
+});
+
+
+test('sparse diagrams expand connector space without stretching nodes or moving vertical lanes',()=>{
+ const nodes={a:{x:0,y:20,width:200,height:180},b:{x:400,y:20,width:200,height:180},c:{x:800,y:100,width:200,height:180},d:{x:1200,y:100,width:200,height:180}};
+ const expanded=spreadSparseNodes(nodes,['a','b']);
+ assert.ok(expanded.b.x-expanded.a.x>nodes.b.x-nodes.a.x);
+ for(const id of ['a','b','c','d'] as const){
+  assert.equal(expanded[id].width,nodes[id].width);
+  assert.equal(expanded[id].height,nodes[id].height);
+  assert.equal(expanded[id].y,nodes[id].y);
+ }
+ assert.equal(nodes.a.x,0,'layout input is immutable');
+ assert.equal(spreadSparseNodes(nodes,['a','b','c','d']),nodes,'dense diagrams keep their authored placement');
+ assert.equal(spreadSparseNodes(nodes,['a']),nodes);
+ const vertical={a:nodes.a,b:{...nodes.b,x:0,y:400}};
+ assert.equal(spreadSparseNodes(vertical,['a','b']),vertical);
+});
+
+ test('intro assembly effects duck around measured speech',()=>{assert.equal(introEffectVolumeAt(0),1);assert.equal(introEffectVolumeAt(12),0.18);assert.equal(introEffectVolumeAt(100),0.18);assert.equal(introEffectVolumeAt(180),1);});

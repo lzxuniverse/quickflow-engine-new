@@ -1109,18 +1109,14 @@ una respuesta fundamentada en un resultado de
 herramienta.
 
 238
-00:14:12,633 --> 00:14:13,733
-Gracias por ver el video.
+00:14:04,033 --> 00:14:08,033
+QuickFlow facilita entender la tecnología
+mediante flujos visuales.
 
 239
-00:14:14,567 --> 00:14:18,133
-Si esto te ayudó a entender el flujo, dale me
-gusta, suscríbete y
+00:14:13,633 --> 00:14:14,733
+Gracias por ver el video.
 
 240
-00:14:18,133 --> 00:14:19,233
-compártelo con tu equipo.
-
-241
-00:14:20,067 --> 00:14:21,733
-Nos vemos en el próximo QuickFlow.
+00:14:15,567 --> 00:14:17,300
+Suscríbete para ver más QuickFlow.

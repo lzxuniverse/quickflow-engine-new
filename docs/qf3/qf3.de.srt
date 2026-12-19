@@ -1094,18 +1094,14 @@ eine Antwort auf Basis eines echten
 Tool-Ergebnisses.
 
 238
-00:14:12,633 --> 00:14:13,733
-Danke fürs Zuschauen.
+00:14:04,033 --> 00:14:08,033
+QuickFlow erklärt Technologie verständlich
+anhand visueller Abläufe.
 
 239
-00:14:14,567 --> 00:14:18,133
-Wenn dir das geholfen hat, den Ablauf zu
-verstehen, like, abonniere und
+00:14:13,633 --> 00:14:14,733
+Danke fürs Zuschauen.
 
 240
-00:14:18,133 --> 00:14:19,233
-teile es mit deinem Team.
-
-241
-00:14:20,067 --> 00:14:21,733
-Bis zum nächsten QuickFlow.
+00:14:15,567 --> 00:14:17,300
+Abonniere für mehr QuickFlow.

@@ -1,10 +1,12 @@
+import {VisualAnchorRow,type VisualAnchorPlacement} from './style2/VisualAnchorRow';
+import type {VisualAnchorContext} from './style2/visualAnchors';
 import {BadgeFrame,type BadgeTemplate} from './style2/templates';
 import React,{useId} from 'react';
 import {palette as C, iso, outcomeColor, typography, light, mixColor, materialAt, diagramRules, baseMaterial, visualDefaults, semanticActorPalette, type ActorCategory, type NodeMaterial, type NodeRole, type Outcome, type Point} from './style2/tokens';
-import {resolveActorCategory} from './style2/actors';
+import {resolveSemanticActor,resolveActorCategory} from './style2/actors';
 import {pathData,routeLength,routeSegment} from './style2/motion';
 import {activityAt,type ActivityVisual,type ReceiveCue} from './style2/activity';
-import {DimensionalObject} from './style2/objects';
+import {SemanticActorArtwork} from './style2/ActorArtwork';
 import {useEntrance,useStageTiming} from './style2/staging';
 import {artworkPoseAt} from './style2/attachments';
 import {useAppearance} from './style2/appearance';
@@ -47,19 +49,22 @@ export const Port:React.FC<Point & {color:string;id?:string;direction?:'in'|'out
 </g>;
 export type NodeActivity = {sendSweep?:number;sendIntensity?:number};
 export type NodeProps = Point & {
+ visualAnchorContext?:VisualAnchorContext;visualAnchorPlacement?:VisualAnchorPlacement;
  id:string;role:NodeRole;actorCategory?:ActorCategory;actorKey?:string;width:number;height:number;accent?:string;
  label:string;subtitle?:string;labelPosition?:Point;labelOffset?:Point;ports:readonly NodePort[];
  silhouette?:'reservation'|'source'|'shield'|'clock'|'hotel';objectTitle?:string;
  treatment?:'hero'|'compact';labelSide?:'above'|'below';attention?:number;
  activeSince?:number;opacity?:number;assembly?:number;activity?:NodeActivity;state?:ActivityVisual;material?:NodeMaterial;
- /** Episode artwork in a normalized 200 x 220 view; the engine owns transform and emphasis. */
+ /** Legacy/context artwork in normalized 200 x 220 view; actorKey selects registered geometry. */
  artwork?:React.ReactNode;showPorts?:boolean;enterAt?:number;order?:number;children?:React.ReactNode;
 };
 /** New nodes are compact unless the episode explicitly chooses hero depth. */
-export const IsoNode:React.FC<NodeProps> = ({id,role,actorCategory,actorKey,x,y,width:w,height:h,accent,label,subtitle,labelPosition,labelOffset,ports,silhouette,objectTitle,treatment=visualDefaults.nodeTreatment,labelSide='below',attention=0,activeSince,opacity=1,assembly=1,activity={},state=activityAt(0,{}),material:identityMaterial=baseMaterial,artwork,showPorts=true,enterAt,order=0,children}) => {
+export const IsoNode:React.FC<NodeProps> = ({visualAnchorContext,visualAnchorPlacement,id,role,actorCategory,actorKey,x,y,width:w,height:h,accent,label,subtitle,labelPosition,labelOffset,ports,silhouette,objectTitle,treatment=visualDefaults.nodeTreatment,labelSide='below',attention=0,activeSince,opacity=1,assembly=1,activity={},state=activityAt(0,{}),material:identityMaterial=baseMaterial,artwork,showPorts=true,enterAt,order=0,children}) => {
  const entrance=useEntrance(enterAt,order);
  const stage=useStageTiming(),appearance=useAppearance();
- const category=resolveActorCategory({category:actorCategory,actor:actorKey??silhouette??id,role});
+ const semantic=resolveSemanticActor({actor:actorKey??silhouette??id});
+ const useSemantic=Boolean(actorKey)||!artwork;
+ const category=useSemantic&&semantic.functionalActor?semantic.category:resolveActorCategory({category:actorCategory,actor:actorKey??silhouette??id,role});
  const actorAccent=category!=='unknown'?semanticActorPalette[category]:(accent||semanticActorPalette.fallback);
  const focus=Math.max(0,Math.min(1,Math.max(attention,state.focus,state.receive.intensity)));
  const receiveFlash=Math.max(state.receive.intensity,...ports.map(p=>p.receive?.intensity??0));
@@ -67,11 +72,11 @@ export const IsoNode:React.FC<NodeProps> = ({id,role,actorCategory,actorKey,x,y,
  const material=materialAt(identityMaterial,focus),hero=treatment==='hero';
  const anchor=labelPosition??nodeLabelAnchor({x,y,width:w,height:h,treatment,labelSide},labelOffset);
  const depth=hero?0.65:diagramRules.compactDepth;
- return <g data-testid={id} data-role={role} data-actor-category={category} data-actor-accent={actorAccent} data-treatment={treatment} data-state={state.phase} data-attention={attention} data-active={focus>=.65} opacity={opacity*entrance.opacity*(.38+.62*focus)} style={{filter:focus>0?`drop-shadow(0 0 ${7*focus}px color-mix(in srgb, ${visualDefaults.activeArtworkGlow} ${33*focus}%, transparent))`:undefined}}>
-  <g transform={`translate(${x} ${y})`}>
+ return <g data-testid={id} data-role={role} data-semantic-shape={useSemantic?semantic.shape:undefined} data-actor-diagnostic={useSemantic?semantic.diagnostic:"Legacy custom artwork: supply functional actorKey for centralized resolution"} data-actor-category={category} data-actor-accent={actorAccent} data-treatment={treatment} data-state={state.phase} data-attention={attention} data-active={focus>=.65} opacity={opacity*entrance.opacity*(.38+.62*focus)}>
+  <g transform={`translate(${x} ${y})`} style={{filter:focus>0?`drop-shadow(0 0 ${7*focus}px color-mix(in srgb, ${visualDefaults.activeArtworkGlow} ${33*focus}%, transparent))`:undefined}}>
    <IsoPlatform width={w} height={h} accent={visualDefaults.platformAccent} hero={hero} focus={focus} processing={state.processing} receive={receiveFlash}/>
    <g data-testid={`${id}-artwork`} data-processing={state.processing} data-active-artwork={focus>0} data-artwork-glow={live.glow} data-artwork-scale={live.scale} opacity={0.88+0.12*focus} style={appearance.glow&&live.glow>0?{filter:`drop-shadow(0 0 ${5+9*live.glow}px ${visualDefaults.activeArtworkGlow})`}:undefined} transform={live.transform}>
-    {artwork?<g data-node-artwork="custom" transform={`scale(${w/200} ${h/220})`}>{artwork}</g>:<DimensionalObject kind={silhouette??(role==='client'?'terminal':role==='server'?'stack':'module')} width={w} height={h} material={material} accent={actorAccent} hero={hero} title={objectTitle}/>}
+    <g data-node-artwork={useSemantic?"semantic":"custom"} transform={`scale(${w/200} ${h/220})`}>{useSemantic?<SemanticActorArtwork actor={actorKey??silhouette??id} w={w} h={h}/>:artwork}</g>
     {state.processing>0&&<path d={`M14 12 H${w-14}`} stroke={material.rim} strokeWidth="3" opacity={state.processing*.7}/>}
     {(activity.sendIntensity??0)>0&&<path d={`M18 ${18+(h-36)*(activity.sendSweep??0)} H${w-18}`} stroke={material.lit} strokeWidth="3" opacity={activity.sendIntensity}/>}
     {ports.filter(p=>p.receive&&p.receive.intensity>0).map(p=><rect key={p.id} data-testid={`${id}-${p.id}-inward`} x={p.x+10+w*.5*p.receive!.travel} y={p.y-4} width="13" height="8" rx="3" fill={material.rim} opacity={p.receive!.intensity}/>)}
@@ -80,6 +85,7 @@ export const IsoNode:React.FC<NodeProps> = ({id,role,actorCategory,actorKey,x,y,
    {showPorts&&ports.map(p=>{const outcome=p.outcome??(state.phase==='rejected'&&p.direction==='in'?'rejected':'pending');return <Port key={p.id} {...p} housing={hero&&p.direction==='in'} reaction={p.receive?.port??p.reaction} outcome={outcome} color={outcome==='pending'?material.lit:outcomeColor(outcome)}/>;})}
   </g>
   <NodeLabel {...anchor} title={label} subtitle={subtitle} accent={actorAccent} owner={id}/>
+  <VisualAnchorRow owner={id} actor={actorKey} anchor={anchor} context={visualAnchorContext} placement={visualAnchorPlacement} frame={stage.frame} active={opacity>0} subtitle={Boolean(subtitle)}/>
  </g>;
 };
 export const EdgeLabel:React.FC<{route:readonly Point[];label:EdgeLabelSpec;id?:string}> = ({route,label,id})=>{
@@ -155,12 +161,16 @@ export const OutcomeBadge:React.FC<{x?:number;y?:number;anchor?:Point;offset?:Po
     {detail&&<text x={p.x} y={top+63} textAnchor="middle" fill={C.muted} fontSize="20" fontWeight="500">{detail}</text>}
   </g>;
 };
-export const SystemBoundary:React.FC<Point & {id?:string;width:number;height:number;label:string;opacity?:number;level?:0|1;titleTemplate?:BadgeTemplate|'plain';children?:React.ReactNode}> = ({id,x,y,width,height,label,opacity=1,level=0,titleTemplate='plain',children}) => <g data-boundary={id??label} data-level={level} opacity={opacity}>
+export const SystemBoundary:React.FC<Point & {id?:string;width:number;height:number;label:string;opacity?:number;level?:0|1;titleTemplate?:BadgeTemplate|'plain';actorKey?:string;visualAnchorContext?:VisualAnchorContext;visualAnchorPlacement?:VisualAnchorPlacement;children?:React.ReactNode}> = ({id,x,y,width,height,label,opacity=1,level=0,titleTemplate='plain',actorKey,visualAnchorContext,visualAnchorPlacement,children}) => {
+ const stage=useStageTiming();
+ return <g data-boundary={id??label} data-level={level} opacity={opacity}>
  <rect data-boundary-body="true" x={x} y={y} width={width} height={height} rx={level?18:24} fill={visualDefaults.boundaryFill} fillOpacity=".14" stroke={visualDefaults.boundaryStroke} strokeOpacity=".75" strokeWidth={visualDefaults.boundaryWidth} strokeDasharray={level?'7 8':undefined}/>
  {titleTemplate!=='plain'&&<BadgeFrame x={x+width/2-Math.min(width-24,textBounds(label,{x:0,y:0},24).width+36)/2} y={y+14} width={Math.min(width-24,textBounds(label,{x:0,y:0},24).width+36)} height={40} template={titleTemplate} accent="#70CADA"/>}
  <text data-group-title={id??label} data-attachment-owner={id??label} data-attachment-space="boundary" x={x+width/2} y={y+42} textAnchor="middle" fill="#CBE0FA" fontSize="24" fontWeight="600">{label}</text>
+ <VisualAnchorRow owner={id??label} actor={actorKey} anchor={{x:x+width/2,y:y+42}} context={visualAnchorContext} placement={visualAnchorPlacement} frame={stage.frame} active={opacity>0} attachmentSpace="boundary"/>
  {children}
 </g>;
+};
 export type SignatureShape = 'diamond'|'bar'|'circle'|'triangle';
 export const SignatureMarks:React.FC<Point & {marks:readonly SignatureShape[];color:string;highlightIndex?:number}> = ({x,y,marks,color,highlightIndex}) => <g transform={`translate(${x} ${y})`}>
   {marks.map((mark,i)=><g key={i} transform={`translate(${i*40} 0)`}>

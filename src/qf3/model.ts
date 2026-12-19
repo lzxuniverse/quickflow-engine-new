@@ -1,3 +1,4 @@
+import {spreadSparseNodes} from '../style2/layout';
 import timeline from './timeline.generated.json';
 import introductions from './activation.generated.json';
 import {attachedElbowRoute, portPoint,type RoutePort} from '../style2/routing';
@@ -5,7 +6,7 @@ import type {Point} from '../style2/tokens';
 import {platformSideAnchor} from '../style2/IsoPlatform';
 import {pointOnRoute, reveal, routeLength, routeSegment,roundedRoute,routeHeadingAt,settle} from '../style2/motion';
 import {latchedIdsAt,directionReplayAt} from '../style2/activity';
-import {QF3_SCENES, type SceneVisualSpec} from './scenes.data';
+import {QF3_SCENES, type SceneVisualSpec,type ActorId} from './scenes.data';
 
 export {timeline, QF3_SCENES};
 export type Qf3Segment = (typeof timeline.segments)[number];
@@ -119,6 +120,16 @@ export const packetStateAt = (
   return {track, progress, pos, visible, moving, arrived, arrivalFrame: startFrame + durationFrames};
 };
 
+/** One visibility selection drives layout, framing and diagram consumers. */
+export const visibleActorsForScene=(spec:SceneVisualSpec)=>{
+ const visible=new Set<ActorId>(spec.activeActors);
+ if(visible.has('host')){visible.add('model');visible.add('client');}
+ if(spec.showMcpLabel){visible.add('client');visible.add('server');}
+ if(spec.showBackendLink){visible.add('server');visible.add('booking');}
+ for(const packet of [spec.packet,spec.secondaryPacket])if(packet)for(const actor of routeActors[packet.route])visible.add(actor);
+ return visible;
+};
+
 /** Explicit scene geometry; same side anchors drive blocks, routes and packets. */
 const layeredScenes=new Set(['CH01.S03','CH02.S04','CH02.S05','CH03.S03']);
 const overviewScenes=new Set(['CH00.S02','CH01.S01','CH01.S04','CH04.S05','CH06.S03']);
@@ -139,6 +150,8 @@ const buildDiagramForScene=(sceneId:string)=>{
   actors={...nodes,model:place('model',550,410),booking:place('booking',1350,410)};
   purpose='Compare model knowledge with independent live data without implying a real connection';reading='Model knowledge versus live records';sequential=false;
  }
+ const spec=QF3_SCENES[sceneId];
+ if(spec)actors=spreadSparseNodes(actors,[...visibleActorsForScene(spec)].filter(id=>id!=='host'));
  return {nodes:actors,routes:routeSet(actors),hostBoundary,purpose,reading,sequential,verticalModelClient};
 };
 

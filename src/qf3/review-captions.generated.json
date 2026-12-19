@@ -1,5 +1,5 @@
 {
-  "sourceEnglishSha256": "ac84f56dfcdea9bf67268f9ad4bb13f70cc825025601019dfda5cbd3cc87f125",
+  "sourceEnglishSha256": "61d2fcc27ba1e01ec36235c7cc9504f0f1b51fb3d9970e9399f5184b0604c84c",
   "cues": [
     {
       "fromMs": 500,
@@ -1424,28 +1424,22 @@
       "vi": "câu trả lời có căn cứ từ kết quả công cụ."
     },
     {
-      "fromMs": 852633,
-      "toMs": 853733,
+      "fromMs": 844033,
+      "toMs": 848033,
+      "en": "QuickFlow makes technology easier to understand through visual workflows.",
+      "vi": "QuickFlow giúp bạn hiểu công nghệ dễ dàng hơn qua sơ đồ trực quan."
+    },
+    {
+      "fromMs": 853633,
+      "toMs": 854733,
       "en": "Thanks for watching.",
       "vi": "Cảm ơn bạn đã theo dõi."
     },
     {
-      "fromMs": 854567,
-      "toMs": 858133,
-      "en": "If this helped you understand the flow, please like, subscribe, and",
-      "vi": "Nếu video này giúp bạn hiểu rõ luồng hoạt động, hãy thích, đăng ký kênh và"
-    },
-    {
-      "fromMs": 858133,
-      "toMs": 859233,
-      "en": "share it with your team.",
-      "vi": "chia sẻ với đội ngũ của bạn."
-    },
-    {
-      "fromMs": 860067,
-      "toMs": 861733,
-      "en": "See you in the next QuickFlow.",
-      "vi": "Hẹn gặp lại bạn trong tập QuickFlow tiếp theo."
+      "fromMs": 855567,
+      "toMs": 857300,
+      "en": "Subscribe for more QuickFlow.",
+      "vi": "Đăng ký kênh để xem thêm QuickFlow."
     }
   ]
 }

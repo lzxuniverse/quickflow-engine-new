@@ -1,4 +1,4 @@
-"""Generate the shared ~10s engine outro voiceover asset using the fixed Edge TTS voice."""
+"""Generate the shared ~5s engine outro voiceover asset using the fixed Edge TTS voice."""
 import asyncio
 import hashlib
 import json
@@ -12,11 +12,9 @@ CONFIG = json.loads((ROOT / "config/audio.json").read_text(encoding="utf-8"))
 TARGET = ROOT / "public/audio/engine/outro-thanks.mp3"
 META = ROOT / "config/outro.json"
 FPS = 30
-TARGET_FRAMES = 300  # 10 seconds at 30 fps
+TARGET_FRAMES = 150  # 5 seconds at 30 fps
 TEXT = (
-    "Thanks for watching. If this helped you understand the flow, "
-    "please like, subscribe, and share it with your team. "
-    "See you in the next QuickFlow."
+    "Thanks for watching. Subscribe for more QuickFlow."
 )
 
 
