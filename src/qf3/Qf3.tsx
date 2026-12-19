@@ -27,6 +27,7 @@ import {
   palette as C,
   receiveAt,
   replayArrivalAt,
+  resolveActorAccent,
 } from '../style2';
 import {OutroThanksComposition} from '../style2/SceneLayouts';
 import {sceneRegions} from '../style2/layout';
@@ -274,11 +275,12 @@ const ArchitectureStage: React.FC<{spec: SceneVisualSpec; timing: Qf3Segment; lo
         showPorts={false}
         enterAt={timing.from-18}
         role="client"
+        actorCategory="human"
         artwork={<GuestArtwork w={nodes.user.width} h={nodes.user.height} />}
         {...nodes.user}
         treatment={spec.heroActor === 'user' ? 'hero' : 'compact'}
         label="Guest"
-        accent={C.cyan}
+        accent={resolveActorAccent({category:'human'})}
         attention={attentionOf('user')}
         activeSince={playback.began.get('user')}
         opacity={visibilityOf('user')}
@@ -292,11 +294,12 @@ const ArchitectureStage: React.FC<{spec: SceneVisualSpec; timing: Qf3Segment; lo
         showPorts={false}
         enterAt={timing.from-18}
         role="verifier"
+        actorCategory="intelligence"
         artwork={<AiModelArtwork w={nodes.model.width} h={nodes.model.height} />}
         {...nodes.model}
         treatment={spec.heroActor === 'model' ? 'hero' : 'compact'}
         label="AI Model"
-        accent={C.violet}
+        accent={resolveActorAccent({category:'intelligence'})}
         attention={attentionOf('model')}
         activeSince={playback.began.get('model')}
         opacity={visibilityOf('model')}
@@ -310,11 +313,12 @@ const ArchitectureStage: React.FC<{spec: SceneVisualSpec; timing: Qf3Segment; lo
         showPorts={false}
         enterAt={timing.from-18}
         role="client"
+        actorCategory="communication"
         artwork={<McpClientArtwork w={nodes.client.width} h={nodes.client.height} />}
         {...nodes.client}
         treatment={spec.heroActor === 'client' ? 'hero' : 'compact'}
         label="MCP Client"
-        accent={C.cyan}
+        accent={resolveActorAccent({category:'communication'})}
         attention={attentionOf('client')}
         activeSince={playback.began.get('client')}
         opacity={visibilityOf('client')}
@@ -332,11 +336,12 @@ const ArchitectureStage: React.FC<{spec: SceneVisualSpec; timing: Qf3Segment; lo
         showPorts={false}
         enterAt={timing.from-18}
         role="verifier"
+        actorCategory="execution"
         artwork={<McpServerArtwork w={nodes.server.width} h={nodes.server.height} />}
         {...nodes.server}
         treatment={spec.heroActor === 'server' ? 'hero' : 'compact'}
         label="MCP Server"
-        accent="#56CFFF"
+        accent={resolveActorAccent({category:'execution'})}
         attention={attentionOf('server')}
         activeSince={playback.began.get('server')}
         opacity={visibilityOf('server')}
@@ -354,11 +359,12 @@ const ArchitectureStage: React.FC<{spec: SceneVisualSpec; timing: Qf3Segment; lo
         showPorts={false}
         enterAt={timing.from-18}
         role="server"
+        actorCategory="data"
         artwork={<BookingSystemArtwork variant={bookingVariant} w={nodes.booking.width} h={nodes.booking.height} />}
         {...nodes.booking}
         treatment={spec.heroActor === 'booking' ? 'hero' : 'compact'}
         label={bookingLabel}
-        accent="#468CFF"
+        accent={resolveActorAccent({category:'data'})}
         attention={attentionOf('booking')}
         activeSince={playback.began.get('booking')}
         opacity={visibilityOf('booking')}

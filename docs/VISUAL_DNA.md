@@ -429,7 +429,22 @@ Active artwork zoom amplitude owner update: use a continuous70%–130% uniform-s
 Owner amplitude correction: active artwork zoom is50%–100%, with a smooth4.8second cosine cycle starting at100%, shrinking to50%, then returning to100%. This replaces70%–130%; no rotation/extrusion. Inactive artwork remains100% and stationary.
 
 
-Active icon lighting uses the shared cool cyan visualDefaults.activeArtworkGlow (#56CFFF), independently of identity/status accents. Do not use yellow/orange/lime halos for ordinary active blocks. qf3 MCP Server artwork/platform highlights also use cool cyan. Semantic warning/error colors remain reserved for actual warning/error information.
+Active icon lighting uses the shared cool cyan `visualDefaults.activeArtworkGlow` (`#56CFFF`), independently of actor identity or status accents. Do not use yellow/orange/lime activation halos for ordinary active blocks; `IsoPlatform` and platform activation highlights remain cool cyan (`#56CFFF`) across all actors, while actor objects above the platform use `semanticActorPalette` (including `#FBBF24` amber-gold for Execution / `MCP Server`). Semantic warning/error colors remain reserved for actual warning/error information.
 
 
 Active artwork zoom owner update:70%–100%,7seconds per complete cycle (210frames at30fps), using smooth cosine motion. Start at100%, reach70% halfway, return to100%; inactive icons remain still. Supersedes the previous50%–100% /4.8second setting.
+
+
+## Semantic Actor Color System
+
+Permanent engine-level design principles: **Unified Platforms · Semantic Actor Colors · Independent State Effects · Controlled Cinematic Lighting** (*Preserve the platform. Differentiate the actor. Animate the state.*).
+
+- **Unified Platforms:** `IsoPlatform` retains the shared QuickFlow dark navy and blue metallic identity with cool cyan/blue edge lighting (`visualDefaults.platformAccent = #56CFFF`) for all actor categories. Subtle localized accent lighting on a platform is acceptable only when it does not alter the platform's dominant color or interfere with runtime state effects.
+- **Semantic Actor Colors (`semanticActorPalette` in `src/style2/tokens.ts`, resolved by `resolveActorCategory` / `resolveActorAccent` in `src/style2/actors.ts`):**
+  - `human` (`#E2E8F0` Silver White): Guest, Customer, User, Admin
+  - `intelligence` (`#A78BFA` Violet): AI Model, LLM, AI Agent
+  - `communication` (`#22D3EE` Cyan): MCP Client, API Gateway, Connector
+  - `execution` (`#FBBF24` Amber Gold): MCP Server, Backend Service, Worker
+  - `data` (`#60A5FA` Blue): Database, Storage, Booking System
+  - `fallback` (`#94A3B8`): unknown or ambiguous actors
+- **Independent State Effects & Controlled Lighting:** Actor accents apply selectively to object surfaces, illuminated edges, material highlights, and internal details above the platform—preserving recognizable actor shapes, labels, dark-background contrast, and 3D depth without global tinting or extra visual noise. Runtime states (request cyan, response violet, success green, warning/pending amber, error/rejection red, muted inactive) remain independent via connectors, packets, badges, explicit labels, and localized platform activation/arrival effects.

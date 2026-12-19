@@ -32,6 +32,7 @@ export type Point = Readonly<{x:number;y:number}>;
 /** Default hierarchy shared by normal new-video scenes; identity colors remain episode data. */
 export const visualDefaults={
  activeArtworkGlow:'#56CFFF',
+ platformAccent:'#56CFFF',
  nodeTreatment:'compact' as const, labelGap:50, labelCenterOffset:0,
  idleRoute:'#356598', routeArrow:'#8ACBFF', activeRoute:'#5CF4FF', packetLead:'#68FAFF',
  cardTop:'#162844',cardBottom:'#0E1B31',cardText:'#F2F7FF',badge:'#18314A',
@@ -65,4 +66,14 @@ export const resolveChannelBranding=(width:number=channelBranding.referenceWidth
   opacity:channelBranding.opacity,
  };
 };
+/** Semantic actor object accents (applied to objects above the platform, never to IsoPlatform itself). */
+export type ActorCategory = 'human' | 'intelligence' | 'communication' | 'execution' | 'data';
+export const semanticActorPalette: Readonly<Record<ActorCategory, string> & {fallback: string}> = {
+ human: '#E2E8F0',
+ intelligence: '#A78BFA',
+ communication: '#22D3EE',
+ execution: '#FBBF24',
+ data: '#60A5FA',
+ fallback: '#94A3B8',
+} as const;
 export const motionTiming={enterSeconds:0.6,staggerSeconds:0.12,focusSeconds:0.4,viewSeconds:0.8} as const;

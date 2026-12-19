@@ -4,7 +4,9 @@ export {IsoNode,NodeLabel,Port,Packet,Connector,RoutePulse,OutcomeBadge,SystemBo
 export type {NodeProps,NodePort,ComparisonRow} from '../diagram';
 export {RaisedCard,CompletePrompt,HOT_PROMPT_LANGUAGES,ChapterProgress,MechanicalTransition,SceneTransition} from './presentation';
 export type {PromptVariant} from './presentation';
-export {palette,typography,visualDefaults,diagramRules,sceneDesign,channelBranding,resolveChannelBranding,motionTiming} from './tokens';
+export {palette,typography,visualDefaults,diagramRules,sceneDesign,semanticActorPalette,channelBranding,resolveChannelBranding,motionTiming} from './tokens';
+export type {ActorCategory} from './tokens';
+export {resolveActorCategory,resolveActorAccent} from './actors';
 export {attachedRoute,portPoint} from './routing';
 export {activityAt,receiveAt,replayArrivalAt} from './activity';
 export {reveal,pointOnRoute,routeLength,routeSegment} from './motion';

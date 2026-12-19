@@ -231,7 +231,16 @@ Active artwork zoom amplitude owner update: use a continuous70%–130% uniform-s
 Owner amplitude correction: active artwork zoom is50%–100%, with a smooth4.8second cosine cycle starting at100%, shrinking to50%, then returning to100%. This replaces70%–130%; no rotation/extrusion. Inactive artwork remains100% and stationary.
 
 
-Active icon lighting uses the shared cool cyan visualDefaults.activeArtworkGlow (#56CFFF), independently of identity/status accents. Do not use yellow/orange/lime halos for ordinary active blocks. qf3 MCP Server artwork/platform highlights also use cool cyan. Semantic warning/error colors remain reserved for actual warning/error information.
+Active icon lighting uses the shared cool cyan `visualDefaults.activeArtworkGlow` (`#56CFFF`), independently of actor identity or status accents. Do not use yellow/orange/lime activation halos for ordinary active blocks; `IsoPlatform` and platform activation highlights remain cool cyan (`#56CFFF`) across all actors, while actor objects above the platform use `semanticActorPalette` (including `#FBBF24` amber-gold for Execution / `MCP Server`). Semantic warning/error colors remain reserved for actual warning/error information.
+
+## Semantic Actor Color Standard (ENGINE)
+
+Follow the finalized standard in [VISUAL_DNA.md](docs/VISUAL_DNA.md#semantic-actor-color-system) (`Unified Platforms · Semantic Actor Colors · Independent State Effects · Controlled Cinematic Lighting`):
+
+- **Unified Platforms:** `IsoPlatform` retains the shared dark navy and blue metallic identity with cool cyan/blue edge lighting (`visualDefaults.platformAccent = #56CFFF`) for all actors.
+- **Semantic Actor Colors:** Actor objects above the platform resolve their primary accent by functional role via `resolveActorCategory` / `resolveActorAccent` ([src/style2/actors.ts](src/style2/actors.ts), [src/style2/tokens.ts](src/style2/tokens.ts)): Human / User `#E2E8F0`, Intelligence `#A78BFA`, Communication `#22D3EE`, Execution `#FBBF24`, Data & External Systems `#60A5FA`, with neutral fallback `#94A3B8` for unknown/ambiguous actors.
+- **Independent State Effects:** Runtime states (request cyan, response violet, success green, warning/pending amber, error/rejection red, muted inactive) remain independent via connectors, packets, badges, explicit labels, and localized platform activation/arrival effects.
+- **Shapes and Labels Primary:** Actor silhouettes and labels must remain recognizable independently of color; apply semantic accents selectively to object surfaces, illuminated edges, and internal details without increasing visual noise.
 
 
 Active artwork zoom owner update:70%–100%,7seconds per complete cycle (210frames at30fps), using smooth cosine motion. Start at100%, reach70% halfway, return to100%; inactive icons remain still. Supersedes the previous50%–100% /4.8second setting.

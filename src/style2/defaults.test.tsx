@@ -10,7 +10,7 @@ import fs from 'node:fs';
 import {EngineTypography} from './typography';
 import {activeArtworkAt,activationAmountAt,directionReplayAt,latchedIdsAt,replayProgressAt,replayArrivalAt,activityAt} from './activity';
 import {Style2Appearance} from './appearance';
-import {IsoNode,SystemBoundary,Connector,Packet,RaisedCard,CompletePrompt,HOT_PROMPT_LANGUAGES,RoutePulse,attachedRoute,nodeLabelAnchor,labeledNodeBounds,diagramRules,visualDefaults,entranceAt,viewAt,resolveCueSounds,OpeningEmphasis,ResultCard,OutroThanks,QuickFlowIntroView,quickFlowIntroSpec,quickFlowIntroChapter,CLOSING_CHAPTER_SEQUENCE,SceneCanvas,channelBranding,resolveChannelBranding,isChannelBrandVisible} from './index';
+import {IsoNode,SystemBoundary,Connector,Packet,RaisedCard,CompletePrompt,HOT_PROMPT_LANGUAGES,RoutePulse,attachedRoute,nodeLabelAnchor,labeledNodeBounds,diagramRules,visualDefaults,entranceAt,viewAt,resolveCueSounds,OpeningEmphasis,ResultCard,OutroThanks,QuickFlowIntroView,quickFlowIntroSpec,quickFlowIntroChapter,CLOSING_CHAPTER_SEQUENCE,SceneCanvas,channelBranding,resolveChannelBranding,isChannelBrandVisible,semanticActorPalette,resolveActorCategory,resolveActorAccent} from './index';
 import {fitDiagramView,containsBounds,textBounds} from './layout';
 
 const source={x:100,y:200,width:140,height:100,ports:[{id:'out',x:140,y:50,direction:'out' as const}]};
@@ -289,4 +289,26 @@ test('target IsoPlatform perimeter flashes when a connection packet arrives and 
 
  const fadedHtml=renderToStaticMarkup(<svg><IsoNode id="faded-target" role="verifier" {...target} label="Target" accent="#56CFFF" state={activityAt(140,{arrivals:[124]})}/></svg>);
  assert.ok(!fadedHtml.includes('data-platform-receive="true"'));
+});
+
+test('semantic actor color system differentiates actor objects while preserving unified IsoPlatform',()=>{
+ assert.equal(semanticActorPalette.human,'#E2E8F0');
+ assert.equal(semanticActorPalette.intelligence,'#A78BFA');
+ assert.equal(semanticActorPalette.communication,'#22D3EE');
+ assert.equal(semanticActorPalette.execution,'#FBBF24');
+ assert.equal(semanticActorPalette.data,'#60A5FA');
+
+ assert.equal(resolveActorCategory({actor:'qf3-user'}),'human');
+ assert.equal(resolveActorAccent({actor:'ai-model'}),'#A78BFA');
+ assert.equal(resolveActorAccent({actor:'mcp-client'}),'#22D3EE');
+ assert.equal(resolveActorAccent({actor:'mcp-server'}),'#FBBF24');
+ assert.equal(resolveActorAccent({actor:'booking-system'}),'#60A5FA');
+ assert.equal(resolveActorCategory({actor:'mystery-box'}),'unknown');
+ assert.equal(resolveActorAccent({actor:'mystery-box'}),semanticActorPalette.fallback);
+ assert.equal(resolveActorCategory({role:'verifier'}),'intelligence');
+
+ const html=renderToStaticMarkup(<svg><IsoNode id="qf3-server" role="verifier" actorCategory="execution" {...target} label="MCP Server" accent="#FBBF24"/></svg>);
+ assert.match(html,/data-actor-category="execution"/);
+ assert.match(html,/data-actor-accent="#FBBF24"/);
+ assert.ok(html.includes(`stroke="${visualDefaults.platformAccent}"`),'IsoPlatform must retain unified platform accent');
 });
