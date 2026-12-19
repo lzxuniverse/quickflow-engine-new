@@ -67,7 +67,6 @@ const BookingSystemArtworkView:React.FC<{variant?:'hotel'|'calendar'|'database'|
   <g opacity=".9">{[[-43,-27],[-3,-27],[-43,13],[-3,13]].map(([x,y],i)=><g key={i}>
    <GlassBox x={x} y={y} z={i%2?18:4} width={27} depth={27} height={28} accent="#54B6FF" bright/>
   </g>)}</g>
-  <path d="M-120 65 L-80 85 L-50 69 M60 81 L93 65" stroke="#36AFFF" fill="none" strokeWidth="2"/>
   <g transform="translate(0 -118)"><rect x="-29" y="-12" width="58" height="22" rx="5" fill="#16355C" stroke="#7ACBFF"/><text y="4" textAnchor="middle" fontSize="14" fill="white">{variant==='hotel'?'402':variant==='calendar'?'CAL':variant==='database'?'DB':'REPO'}</text></g>
  </g>
 </Assembly>;

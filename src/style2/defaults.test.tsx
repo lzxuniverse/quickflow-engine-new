@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import fs from 'node:fs';
 import {EngineTypography} from './typography';
-import {activeArtworkAt,activationAmountAt,directionReplayAt,latchedIdsAt,replayProgressAt} from './activity';
+import {activeArtworkAt,activationAmountAt,directionReplayAt,latchedIdsAt,replayProgressAt,replayArrivalAt,activityAt} from './activity';
 import {Style2Appearance} from './appearance';
 import {IsoNode,SystemBoundary,Connector,Packet,RaisedCard,CompletePrompt,HOT_PROMPT_LANGUAGES,RoutePulse,attachedRoute,nodeLabelAnchor,labeledNodeBounds,diagramRules,visualDefaults,entranceAt,viewAt,resolveCueSounds,OpeningEmphasis,ResultCard,OutroThanks,QuickFlowIntroView,quickFlowIntroSpec,quickFlowIntroChapter,CLOSING_CHAPTER_SEQUENCE,SceneCanvas,channelBranding,resolveChannelBranding,isChannelBrandVisible} from './index';
 import {fitDiagramView,containsBounds,textBounds} from './layout';
@@ -274,4 +274,19 @@ test('global channel branding is subtle, aligned, scaled, and hidden during the 
 
  const suppressedHtml=renderToStaticMarkup(<SceneCanvas id="thumb" frame={600} showBrand={false} soundEnabled={false} scene="CH02" heading="Hero visual"><g/></SceneCanvas>);
  assert.ok(!suppressedHtml.includes('data-region="brand"'));
+});
+
+test('target IsoPlatform perimeter flashes when a connection packet arrives and stays idle otherwise',()=>{
+ assert.equal(replayArrivalAt(50,10,120,18),undefined);
+ assert.equal(replayArrivalAt(124,10,120,18),124);
+ assert.equal(replayArrivalAt(262,10,120,18),262);
+
+ const idleHtml=renderToStaticMarkup(<svg><IsoNode id="idle-target" role="verifier" {...target} label="Target" accent="#56CFFF" state={activityAt(50,{arrivals:[124]})}/></svg>);
+ assert.ok(!idleHtml.includes('data-platform-receive="true"'));
+
+ const arriveHtml=renderToStaticMarkup(<svg><IsoNode id="arrive-target" role="verifier" {...target} label="Target" accent="#56CFFF" state={activityAt(124,{arrivals:[124]})}/></svg>);
+ assert.match(arriveHtml,/data-platform-receive="true"/);
+
+ const fadedHtml=renderToStaticMarkup(<svg><IsoNode id="faded-target" role="verifier" {...target} label="Target" accent="#56CFFF" state={activityAt(140,{arrivals:[124]})}/></svg>);
+ assert.ok(!fadedHtml.includes('data-platform-receive="true"'));
 });

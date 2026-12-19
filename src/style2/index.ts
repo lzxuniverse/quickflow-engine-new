@@ -6,7 +6,7 @@ export {RaisedCard,CompletePrompt,HOT_PROMPT_LANGUAGES,ChapterProgress,Mechanica
 export type {PromptVariant} from './presentation';
 export {palette,typography,visualDefaults,diagramRules,sceneDesign,channelBranding,resolveChannelBranding,motionTiming} from './tokens';
 export {attachedRoute,portPoint} from './routing';
-export {activityAt,receiveAt} from './activity';
+export {activityAt,receiveAt,replayArrivalAt} from './activity';
 export {reveal,pointOnRoute,routeLength,routeSegment} from './motion';
 export {fitBoundary,labeledNodeBounds,nodeLabelAnchor} from './layout';
 export {MotionGroup,ContinuityView} from './staging';

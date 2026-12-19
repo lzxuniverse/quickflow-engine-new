@@ -27,6 +27,15 @@ export const receiveAt=(frame:number,at:number):ReceiveCue=>({
   port:eventPulse(frame,at,16),travel:reveal(frame,at,16),
   intensity:frame<at?0:1-reveal(frame,at+8,8),
 });
+/** Arrival frame for the current or previous direction-replay pass, for target receive flashes. */
+export const replayArrivalAt=(frame:number,start:number,travelFrames=120,gapFrames=18):number|undefined=>{
+  if(frame<start)return undefined;
+  const arrivalOffset=Math.max(0,travelFrames-6);
+  if(frame<start+arrivalOffset)return undefined;
+  const cycle=travelFrames+gapFrames;
+  const pass=Math.floor((frame-start-arrivalOffset)/cycle);
+  return start+pass*cycle+arrivalOffset;
+};
 export type ActivitySchedule={
   arrivals?:readonly number[];
   process?:{from:number;to:number};

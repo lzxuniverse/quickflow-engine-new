@@ -26,6 +26,7 @@ import {
   activationAmountAt,
   palette as C,
   receiveAt,
+  replayArrivalAt,
 } from '../style2';
 import {OutroThanksComposition} from '../style2/SceneLayouts';
 import {sceneRegions} from '../style2/layout';
@@ -145,18 +146,40 @@ const ArchitectureStage: React.FC<{spec: SceneVisualSpec; timing: Qf3Segment; lo
     (spec.packet?.route === 'serverToClient' && p1 ? receiveAt(local, p1.arrivalFrame) : undefined) ??
     (spec.secondaryPacket?.route === 'serverToClient' && p2 ? receiveAt(local, p2.arrivalFrame) : undefined);
 
+  const replayArrivalsFor = (actor: ActorId) =>
+    playback.flows
+      .filter((flow) => endpoints[flow.route][1] === actor && endpoints[flow.route].every((a) => visibleActors.has(a)))
+      .map((flow) => replayArrivalAt(timing.from + local, flow.start, 120, 18))
+      .filter((frame): frame is number => frame !== undefined)
+      .map((globalFrame) => globalFrame - timing.from);
+
+  const userState = activityAt(local, {arrivals: replayArrivalsFor('user')});
+  const modelState = activityAt(local, {arrivals: replayArrivalsFor('model')});
+  const clientState = activityAt(local, {
+    arrivals: [
+      ...(spec.packet?.route === 'serverToClient' && p1 ? [p1.arrivalFrame] : []),
+      ...(spec.secondaryPacket?.route === 'serverToClient' && p2 ? [p2.arrivalFrame] : []),
+      ...replayArrivalsFor('client'),
+    ],
+  });
+
   const serverState = activityAt(local, {
-    arrivals:
-      spec.packet?.route === 'clientToServer' && p1
+    arrivals: [
+      ...(spec.packet?.route === 'clientToServer' && p1
         ? [p1.arrivalFrame]
         : spec.packet?.route === 'bookingToServer' && p1
           ? [p1.arrivalFrame]
-          : undefined,
+          : []),
+      ...replayArrivalsFor('server'),
+    ],
     rejectedAt: spec.blockedValidation && p1 ? p1.arrivalFrame : undefined,
   });
 
   const bookingState = activityAt(local, {
-    arrivals: spec.packet?.route === 'serverToBooking' && p1 ? [p1.arrivalFrame] : undefined,
+    arrivals: [
+      ...(spec.packet?.route === 'serverToBooking' && p1 ? [p1.arrivalFrame] : []),
+      ...replayArrivalsFor('booking'),
+    ],
     rejectedAt: spec.blockedBackend && p1 ? p1.arrivalFrame : undefined,
   });
 
@@ -260,6 +283,7 @@ const ArchitectureStage: React.FC<{spec: SceneVisualSpec; timing: Qf3Segment; lo
         activeSince={playback.began.get('user')}
         opacity={visibilityOf('user')}
         labelPosition={labelPositions.user}
+        state={userState}
       />
       )}
       {visibleActors.has('model')&&(
@@ -277,6 +301,7 @@ const ArchitectureStage: React.FC<{spec: SceneVisualSpec; timing: Qf3Segment; lo
         activeSince={playback.began.get('model')}
         opacity={visibilityOf('model')}
         labelPosition={labelPositions.model}
+        state={modelState}
       />
       )}
       {visibleActors.has('client')&&(
@@ -294,6 +319,7 @@ const ArchitectureStage: React.FC<{spec: SceneVisualSpec; timing: Qf3Segment; lo
         activeSince={playback.began.get('client')}
         opacity={visibilityOf('client')}
         labelPosition={labelPositions.client}
+        state={clientState}
         ports={nodes.client.ports.map((p) => ({
           ...p,
           receive: p.id === 'in' ? clientReceive : undefined,
