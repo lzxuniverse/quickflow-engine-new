@@ -2,6 +2,8 @@
 
 **Current brand display typography authority:** [QuickFlow Canonical Typography v1.0](CANONICAL_HEADLINE.md) is the engine-wide SSoT, replacing the former generated vector/display implementations. Applicable display headlines use the package-backed shared component; approved static brand assets and readable body/subtitle/diagram/code typography remain preserved. Historical display updates below are superseded where they conflict.
 
+**Revision scope authority:** [AGENTS.md's latest owner rule](../AGENTS.md#mandatory-revision-scope--latest-owner-rule) requires ENGINE for future videos plus the CURRENT EPISODE, with owner confirmation if that video is unclear. References below to shared coverage do not authorize modifying or rebuilding older episodes.
+
 QuickFlow Product Flow is the canonical production direction, delivered through the existing Style 2 scene API. `qf2` is the sole active production composition for webhook episode 2. The 60-second pilot remains on disk, unregistered and unchanged. The earlier `QuickFlowWebhookStyleTest` source remains as a retired artifact; it is not registered or a production-check target. Keep episode content separate from shared foundations.
 
 ## Effective production defaults
