@@ -14,6 +14,7 @@ import {renderToStaticMarkup} from 'react-dom/server';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {execFileSync} from 'node:child_process';
 import fs from 'node:fs';
 import {EngineTypography} from './typography';
 import {ChannelName,channelUnderlineAt} from './ChannelName';
@@ -52,6 +53,13 @@ test('real-world anchors require reliable context and offline approved assets',(
   assert.equal(createHash('sha256').update(bytes).digest('hex'),asset.sha256);
   assert.ok(bytes.length>500);
   if(asset.path.endsWith('.svg'))assert.doesNotMatch(bytes.toString(),/<script|(?:href|src)=["']https?:/);
+ }
+ // Git's Windows checkout filters must preserve the same approved source bytes.
+ const checked=new Set<string>();
+ for(const asset of Object.values(visualAnchorAssets))if(asset.path.endsWith('.svg')&&!checked.has(asset.path)){
+  checked.add(asset.path);
+  const bytes=execFileSync('git',['-c','core.autocrlf=true','cat-file','--filters',`HEAD:public/${asset.path}`],{cwd:new URL('../../',import.meta.url)});
+  assert.equal(createHash('sha256').update(bytes).digest('hex'),asset.sha256,`Windows checkout altered ${asset.path}`);
  }
  const available={x:0,y:0,width:600,height:300},anchor={x:300,y:100};
  const layout=visualAnchorRowLayout(anchor,1,available);

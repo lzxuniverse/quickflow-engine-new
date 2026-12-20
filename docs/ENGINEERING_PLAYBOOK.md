@@ -70,6 +70,8 @@ Use the [Real-world Visual Anchor System](VISUAL_DNA.md#real-world-visual-anchor
 
 ## Reuse approved engine behavior
 
+Preserve the repository `.gitattributes` when syncing/cloning: public SVG artwork is marked `-text` so Windows checkout filters cannot change approved asset bytes/checksums. Do not bypass registry hashes or change global Git line-ending settings to mask an asset mismatch. The existing asset-integrity check also exercises the Windows checkout filter.
+
 Before a new production, verify that the chosen base contains the reviewed shared engine commit; record that commit in the existing checkpoint. A video branch alone is not a release to main. Preserve the normal review/integration workflow. An explicit owner Git-integration/synchronization request authorizes the required commit/fetch/merge/rebase/push operations; perform them autonomously while preserving published history and unrelated work. Routine production alone does not authorize main integration. Reuse the existing QuickFlowDefaults example for scene API usage and the shared exports below; do not copy QF3's hotel/MCP data, scene IDs, layout map or asset code into a new episode.
 
 | Concern | Reuse through `src/style2/index.ts` or the existing script | Episode supplies |

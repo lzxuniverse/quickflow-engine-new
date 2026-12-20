@@ -1,0 +1,2 @@
+# Preserve approved/vendor vector assets byte-for-byte, including on Windows checkouts.
+public/**/*.svg -text
