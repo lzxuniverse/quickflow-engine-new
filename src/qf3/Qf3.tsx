@@ -27,7 +27,6 @@ import {
   palette as C,
   receiveAt,
   replayArrivalAt,
-  resolveActorAccent,
 } from '../style2';
 import {OutroThanksComposition} from '../style2/SceneLayouts';
 import {sceneRegions} from '../style2/layout';
@@ -40,6 +39,7 @@ import reviewCaptions from './review-captions.generated.json';
 import roadmapConfig from './roadmap.json';
 import {
   QF3_SCENES,
+  qf3Actors,
   cueFrame,
   diagramForMoment,
   chapterPlaybackAt,
@@ -258,7 +258,6 @@ const ArchitectureStage: React.FC<{spec: SceneVisualSpec; timing: Qf3Segment; lo
         {...nodes.user}
         treatment={spec.heroActor === 'user' ? 'hero' : 'compact'}
         label="Guest"
-        accent={resolveActorAccent({category:'human'})}
         attention={attentionOf('user')}
         activeSince={playback.began.get('user')}
         opacity={visibilityOf('user')}
@@ -279,7 +278,6 @@ const ArchitectureStage: React.FC<{spec: SceneVisualSpec; timing: Qf3Segment; lo
         {...nodes.model}
         treatment={spec.heroActor === 'model' ? 'hero' : 'compact'}
         label="AI Model"
-        accent={resolveActorAccent({category:'intelligence'})}
         attention={attentionOf('model')}
         activeSince={playback.began.get('model')}
         opacity={visibilityOf('model')}
@@ -300,7 +298,6 @@ const ArchitectureStage: React.FC<{spec: SceneVisualSpec; timing: Qf3Segment; lo
         {...nodes.client}
         treatment={spec.heroActor === 'client' ? 'hero' : 'compact'}
         label="MCP Client"
-        accent={resolveActorAccent({category:'communication'})}
         attention={attentionOf('client')}
         activeSince={playback.began.get('client')}
         opacity={visibilityOf('client')}
@@ -325,7 +322,6 @@ const ArchitectureStage: React.FC<{spec: SceneVisualSpec; timing: Qf3Segment; lo
         {...nodes.server}
         treatment={spec.heroActor === 'server' ? 'hero' : 'compact'}
         label="MCP Server"
-        accent={resolveActorAccent({category:'execution'})}
         attention={attentionOf('server')}
         activeSince={playback.began.get('server')}
         opacity={visibilityOf('server')}
@@ -350,7 +346,6 @@ const ArchitectureStage: React.FC<{spec: SceneVisualSpec; timing: Qf3Segment; lo
         {...nodes.booking}
         treatment={spec.heroActor === 'booking' ? 'hero' : 'compact'}
         label={bookingLabel}
-        accent={resolveActorAccent({category:'data'})}
         attention={attentionOf('booking')}
         activeSince={playback.began.get('booking')}
         opacity={visibilityOf('booking')}
@@ -382,7 +377,7 @@ const ArchitectureStage: React.FC<{spec: SceneVisualSpec; timing: Qf3Segment; lo
        if(!replay)return null;
        return <g key={flow.route} data-direction-replay={flow.route} data-flow-start={flow.start} data-route-progress={replay.progress} opacity={replay.opacity}>
         <RoutePulse id={`replay-${flow.route}`} points={replay.track} progress={replay.progress} moving outcome={flow.outcome}/>
-        <Packet badgeTemplate={flow.outcome==='rejected'?'signal':flow.route==='clientToServer'||flow.route==='serverToClient'?'bracket':'tag'} caption={spec.sceneId==='CH03.S02'?(flow.route==='userToHost'?'CONFIRM':'ASK'):packetMeaning(timing.chapterId,flow.route)} id={flow.id} label={`${flow.label} · direction replay`} x={replay.pos.x} y={replay.pos.y} outcome={flow.outcome} showLabel={flow.id!=='FLOW'&&!(timing.chapterId==='CH02'&&flow.id==='DEF')} heading={replay.heading} showOutcomeMark={flow.outcome==='rejected'}/>
+        <Packet captionRoutes={current.anchorRoutes} badgeTemplate={flow.outcome==='rejected'?'signal':flow.route==='clientToServer'||flow.route==='serverToClient'?'bracket':'tag'} caption={spec.sceneId==='CH03.S02'?(flow.route==='userToHost'?'CONFIRM':'ASK'):packetMeaning(timing.chapterId,flow.route)} id={flow.id} label={`${flow.label} · direction replay`} x={replay.pos.x} y={replay.pos.y} outcome={flow.outcome} showLabel={flow.id!=='FLOW'&&!(timing.chapterId==='CH02'&&flow.id==='DEF')} heading={replay.heading} showOutcomeMark={flow.outcome==='rejected'}/>
        </g>;
       })}
 
@@ -391,8 +386,8 @@ const ArchitectureStage: React.FC<{spec: SceneVisualSpec; timing: Qf3Segment; lo
 
       {lesson&&spec.sceneId!=='CH05.S05'&&<g opacity={reveal(local,0,18)}><MechanismStrip x={80} y={786} width={1760} height={184} frame={local} template={templates.panel} icon={templates.icon} accent={templates.accent} {...lesson}/></g>}
       {spec.sceneId==='CH05.S05'&&local<24&&priorLesson&&<g opacity={1-reveal(local,0,24)}><MechanismStrip x={80} y={786} width={1760} height={184} frame={Infinity} template={priorTemplates.panel} icon={priorTemplates.icon} accent={priorTemplates.accent} {...priorLesson}/></g>}
-      {spec.sceneId!=='CH05.S05'&&motion.previousSpec?.sceneId==='CH05.S05'&&local<24&&comparisonAt(timing).map((state,i)=><g key={state.title} opacity={1-reveal(local,0,24)}><MechanismPanel concise x={80+i*910} y={300} width={850} height={470} frame={Infinity} template="status" accent={i===0?'#50CFFF':'#FFAF7E'} {...state}/></g>)}
-      {spec.sceneId==='CH05.S05'&&comparisonAt(timing).map((state,i)=><g key={state.title} opacity={reveal(local,0,18)}><MechanismPanel concise x={80+i*910} y={300} width={850} height={470} frame={local} template="status" accent={i===0?'#50CFFF':'#FFAF7E'} {...state}/></g>)}
+      {spec.sceneId!=='CH05.S05'&&motion.previousSpec?.sceneId==='CH05.S05'&&local<24&&comparisonAt(timing).map((state,i)=><g key={state.title} opacity={1-reveal(local,0,24)}><MechanismPanel concise x={80+i*910} y={300} width={850} height={470} frame={Infinity} template="status" icon={i===0?'result':'warning'} accent={i===0?'#50CFFF':'#FFAF7E'} {...state}/></g>)}
+      {spec.sceneId==='CH05.S05'&&comparisonAt(timing).map((state,i)=><g key={state.title} opacity={reveal(local,0,18)}><MechanismPanel concise x={80+i*910} y={300} width={850} height={470} frame={local} template="status" icon={i===0?'result':'warning'} accent={i===0?'#50CFFF':'#FFAF7E'} {...state}/></g>)}
       {!lesson&&currentCard&&<g data-region="qf3-takeaway" opacity={reveal(local,cueFrame(timing,currentCard.highlightOnCue??0),18)}>
         <TakeawayCard x={440} y={810} width={1040} title={currentCard.title}
           summary={currentCard.lines[0]} accent={currentCard.accent??C.cyan}
@@ -437,6 +432,7 @@ export const Qf3: React.FC = () => {
           kind={spec.kind}
           scene={`${timing.chapterId} · ${chapter.title}`}
           navigation={chapterNavigation}
+          actors={qf3Actors}
           heading={spec.heading}
           glow
           outlines

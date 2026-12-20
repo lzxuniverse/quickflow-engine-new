@@ -2,17 +2,12 @@ import {canonicalGlyphs,normalizeCanonicalText,requireCanonicalGlyph} from './gl
 import {canonicalHeadlineStyle as style} from './tokens';
 export type CanonicalAlign='left'|'center'|'right';
 export type CanonicalLayoutOptions={text?:string;lines?:readonly string[];fontSize?:number;maxWidth?:number;maxHeight?:number;maxLines?:1|2;align?:CanonicalAlign;fit?:'shrink'|'fixed'};
-const kerning:Readonly<Record<string,number>>={TO:-35,TA:-35,AV:-40,VA:-40,WA:-25,AT:-25,LT:-25,AY:-35,YO:-20};
+import {layoutText,TOKENS} from './typography.mjs';
 export const measureCanonicalLine=(input:string)=>{
- const text=normalizeCanonicalText(input).replace(/\s+/g,' ');let x=0,yMax=1000;
- const glyphs:{char:string;x:number}[]=[];
- const characters=[...text];
- for(let i=0;i<characters.length;i++){
-  const char=characters[i];if(char===' '){x+=style.wordSpace;continue;}
-  const glyph=requireCanonicalGlyph(char);glyphs.push({char,x});yMax=Math.max(yMax,glyph.yMax);x+=glyph.width;
-  if(characters[i+1]&&characters[i+1]!==' ')x+=style.tracking+(kerning[char+characters[i+1]]??0);
- }
- return {text,width:x,yMax,glyphs};
+ const text=normalizeCanonicalText(input).replace(/\s+/g,' ');
+ for(const char of text)requireCanonicalGlyph(char);
+ const shaped=layoutText(text),line=shaped.lines[0];
+ return {text,width:line.width*10,yMax:shaped.height*10,glyphs:line.glyphs.map(g=>({char:g.char,x:g.x*10}))};
 };
 export const layoutCanonicalHeadline=(options:CanonicalLayoutOptions)=>{
  const {fontSize=120,maxWidth=1700,maxHeight=fontSize*3.1,maxLines=2,align='center',fit='shrink'}=options;
@@ -33,7 +28,7 @@ export const layoutCanonicalHeadline=(options:CanonicalLayoutOptions)=>{
  const p=style.bounds;
  const candidates=choices.map(lines=>{
   const measured=lines.map(measureCanonicalLine),inkWidth=Math.max(...measured.map(l=>l.width));
-  const inkHeight=Math.max(...measured.map((l,i)=>i*(1000+style.lineGap)+l.yMax));
+  const inkHeight=Math.max(...measured.map((l,i)=>i*TOKENS.lineAdvance*10+l.yMax));
   const unitWidth=p.left+inkWidth+p.right,unitHeight=p.top+inkHeight+p.bottom;
   const scale=Math.min(fontSize/1000,maxWidth/unitWidth,maxHeight/unitHeight);
   const wordCounts=measured.map(line=>line.text.split(' ').length),totalWords=wordCounts.reduce((sum,n)=>sum+n,0);
@@ -48,7 +43,7 @@ export const layoutCanonicalHeadline=(options:CanonicalLayoutOptions)=>{
  const best=eligible[0],width=best.unitWidth*best.scale,height=best.unitHeight*best.scale;
  const offsetX=align==='left'?0:align==='right'?maxWidth-width:(maxWidth-width)/2;
  return {width,height,offsetX,scale:best.scale,capHeight:best.scale*1000,unitWidth:best.unitWidth,unitHeight:best.unitHeight,
-  lines:best.measured.map((line,i)=>({...line,x:p.left+(align==='left'?0:align==='right'?best.inkWidth-line.width:(best.inkWidth-line.width)/2),y:p.top+i*(1000+style.lineGap)})),
+  lines:best.measured.map((line,i)=>({...line,x:p.left+(best.inkWidth-line.width)/2,y:p.top+i*TOKENS.lineAdvance*10})),
  };
 };
 export const canonicalGlyphCoverage=(text:string)=>[...new Set(normalizeCanonicalText(text).replace(/\s/g,''))].filter(c=>!canonicalGlyphs[c]);

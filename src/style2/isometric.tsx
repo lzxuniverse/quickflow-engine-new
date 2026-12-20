@@ -10,11 +10,11 @@ export const GlassBox:React.FC<{x:number;y:number;z?:number;width:number;depth:n
  const {glow}=useAppearance();
  const a=bright?mixColor(accent,'#FFFFFF',.3):mixColor(accent,'#18243F',.7);
  const topStart=bright?mixColor(accent,'#FFFFFF',.68):mixColor(accent,'#607AA7',.65);
- const topEnd=bright?mixColor(accent,'#102040',.15):'#14264A';
+ const topEnd=bright?mixColor(accent,'#102040',.15):mixColor(accent,'#14264A',.72);
  const frontStart=bright?mixColor(accent,'#FFFFFF',.16):mixColor(accent,'#2D4978',.7);
- const frontMid=bright?mixColor(accent,'#0B162D',.45):'#172846';
- const sideEnd=bright?mixColor(accent,'#071126',.5):'#1D3458';
- const edgeHi=bright?mixColor(accent,'#FFFFFF',.58):'#7892BD';
+ const frontMid=bright?mixColor(accent,'#0B162D',.45):mixColor(accent,'#172846',.68);
+ const sideEnd=bright?mixColor(accent,'#071126',.5):mixColor(accent,'#1D3458',.78);
+ const edgeHi=bright?mixColor(accent,'#FFFFFF',.58):mixColor(accent,'#DCEBFF',.55);
  return <g data-iso-solid="glass-box">
   <defs>
    <linearGradient id={`${id}-top`} x1="0" y1="0" x2="1" y2="1"><stop stopColor={topStart}/><stop offset=".5" stopColor={a}/><stop offset="1" stopColor={topEnd}/></linearGradient>
@@ -35,7 +35,7 @@ export const IsoPanel:React.FC<{x:number;y:number;z?:number;width:number;height:
  const p=isoPoint(x,y,z);
  const rim=mixColor(accent,'#9FB4D6',.45);
  return <g data-iso-solid="panel" transform={`translate(${p.x} ${p.y}) matrix(1 .5 0 1 0 0)`}>
-  <defs><linearGradient id={id} x1="0" y1="0" x2="1" y2="1"><stop stopColor="#4A6599" stopOpacity=".92"/><stop offset=".35" stopColor="#182C50"/><stop offset="1" stopColor="#081126"/></linearGradient></defs>
+  <defs><linearGradient id={id} x1="0" y1="0" x2="1" y2="1"><stop stopColor={mixColor(accent,'#4A6599',.55)} stopOpacity=".92"/><stop offset=".35" stopColor={mixColor(accent,'#182C50',.82)}/><stop offset="1" stopColor={mixColor(accent,'#081126',.88)}/></linearGradient></defs>
   {[9,5,0].map((off,i)=><rect key={off} x={off} y={-h-off*.6} width={w} height={h} rx="7" fill={i===2?`url(#${id})`:'#16233F'} stroke={i===2?rim:'#3D547D'} strokeWidth="1.2"/>)}
   <path d={`M5 ${-h+12} V${-h+7} Q5 ${-h+4} 9 ${-h+4} H${w-8}`} stroke={mixColor(accent,'#FFFFFF',.55)} strokeOpacity=".5" fill="none"/>
   <rect x="9" y={-h+15} width="3" height="15" rx="1" fill={accent}/>

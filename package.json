@@ -6,7 +6,7 @@
     "audio:generate": "python scripts/generate-qf2.py",
     "dev": "remotion studio src/index.tsx",
     "check": "tsc --noEmit && npm test",
-    "test": "tsx --test src/qf2/qf2.test.ts src/qf3/qf3.test.ts src/style2/defaults.test.tsx src/style2/canonical/canonical.test.tsx && python -m unittest discover -s scripts -p test_roadmap.py"
+    "test": "tsx --test src/qf2/qf2.test.ts src/qf3/qf3.test.ts src/style2/defaults.test.tsx src/style2/canonical/canonical.test.tsx src/style2/canonical/package.test.mjs && python -m unittest discover -s scripts -p test_roadmap.py"
   },
   "dependencies": {
     "@remotion/cli": "4.0.549",

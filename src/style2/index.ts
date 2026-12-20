@@ -34,7 +34,7 @@ export {directionReplayAt} from './activity';
 export {roundedRoute,routeHeadingAt} from './motion';
 export {activationAmountAt} from './activity';
 
-export {artworkPoseAt,artworkAttachmentAt} from './attachments';
+export {artworkPoseAt,artworkAttachmentAt,packetCaptionAt,routeCrossesBounds} from './attachments';
 
 export {MechanismPanel} from './MechanismPanel';
 export type {MechanismField,MechanismPanelProps} from './MechanismPanel';
@@ -50,6 +50,7 @@ export {TakeawayCard} from './presentation';
 export {ReadableHeadline} from './ReadableHeadline';
 
 export {ChannelName} from './ChannelName';
+export type {ChannelNameProps} from './ChannelName';
 
 export {SemanticActorArtwork} from './ActorArtwork';
 export type {FunctionalActor,ActorShapeFamily} from './actors';
@@ -65,3 +66,12 @@ export {EndScreen,resolveEndScreenMessage} from './EndScreen';
 
 export {VideoRoadmap} from './VideoRoadmap';
 export {navigationAt,type NavigationChapter,type ChapterNavigation} from './navigation';
+
+export {CanonicalTypography,canonicalTypographyTokens,canonicalSupportedGlyphs,renderTypographySvg,typographyDataUri} from './canonical';
+export type {CanonicalTypographyProps,Treatment} from './canonical';
+
+export {canonicalDisplayFont} from './canonical';
+
+export {actorIdentityPalette} from './tokens';
+export {DiagramActorColors,assignActorColors,useDiagramActorAccent} from './actor-colors';
+export type {DiagramActor} from './actor-colors';

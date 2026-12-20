@@ -4,16 +4,16 @@ import {GlassBox,IsoPanel} from './isometric';
 import {AiModelArtwork,McpClientArtwork,McpServerArtwork} from './actorAssemblies';
 
 /** Normalized 200×220 assemblies; pose, platform and runtime effects remain IsoNode's. */
-const SemanticActorArtworkView:React.FC<{actor?:string;w?:number;h?:number}>=({actor,w=390,h=240})=>{
- const resolved=resolveSemanticActor({actor}),a=resolved.accent;
+const SemanticActorArtworkView:React.FC<{actor?:string;w?:number;h?:number;accent?:string}>=({actor,w=390,h=240,accent})=>{
+ const resolved=resolveSemanticActor({actor}),a=accent??resolved.accent;
  const box=(x:number,y:number,width=38,depth=32,height=35,z=0)=><GlassBox x={x} y={y} width={width} depth={depth} height={height} z={z} accent={a}/>;
  const panel=(children:React.ReactNode,width=136,height=118)=><IsoPanel x={-width/2} y={0} width={width} height={height} accent={a}>{children}</IsoPanel>;
  const line=(d:string,width=5)=><path d={d} fill="none" stroke={a} strokeWidth={width} strokeLinecap="round" strokeLinejoin="round"/>;
  let content:React.ReactNode;
  switch(resolved.functionalActor){
- case 'ai-model': return <AiModelArtwork w={w} h={h}/>;
- case 'mcp-client': return <McpClientArtwork w={w} h={h}/>;
- case 'mcp-server': return <McpServerArtwork w={w} h={h}/>;
+ case 'ai-model': return <AiModelArtwork w={w} h={h} accent={a}/>;
+ case 'mcp-client': return <McpClientArtwork w={w} h={h} accent={a}/>;
+ case 'mcp-server': return <McpServerArtwork w={w} h={h} accent={a}/>;
  case 'human': content=<g><ellipse cy="31" rx="60" ry="22" fill="#061126"/><path d="M-52 25 V-3 Q-47 -45 0 -45 Q47 -45 52 -3 V25 Q0 50 -52 25Z" fill="#34465F" stroke={a} strokeWidth="3"/><ellipse cx="5" cy="-81" rx="28" ry="34" fill="#172D46" stroke={a} strokeWidth="4"/><path d="M-15 -99 Q-1 -113 16 -100" fill="none" stroke={a} strokeWidth="5"/></g>;break;
  case 'ai-agent': content=<>{box(-34,-34,68,68,16)}{box(-28,-28,56,56,46,22)}<g transform="translate(0 -35)">{line('M-85 15 L0 -75 L85 15 M0 -75 V55')}{[-85,0,85].map((x,i)=><circle key={x} cx={x} cy={i===1?55:15} r="15" fill="#142541" stroke={a} strokeWidth="4"/>)}</g></>;break;
  case 'booking-system': content=<>{box(-70,-36,140,68,115)}<g transform="translate(-102 -115) matrix(1 .5 0 1 0 0)">{[0,1,2].flatMap(row=>[0,1,2].map(col=><rect key={`${row}-${col}`} x={12+col*42} y={row*28} width="28" height="19" rx="2" fill="#16375D" stroke={a} strokeWidth="2"/>))}{line('M59 111 V88 H83 V111',4)}</g></>;break;

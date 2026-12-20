@@ -1,7 +1,7 @@
 import React,{useId} from 'react';
-import {typography} from './tokens';
+import {typography,chapterNavigationDesign,statusPanelDesign} from './tokens';
 
-/** Body/annotation text only. CanonicalHeadline owns vector display typography. */
+/** Body/annotation text only. Canonical Typography v1 owns generated display paths; readable/body text stays here. */
 const EngineTypographyView:React.FC=()=>{
  const id=`qf-type-${useId().replace(/[^a-zA-Z0-9_-]/g,'')}`;
  const scope=`svg:has(> [data-engine-typography="${id}"])`;
@@ -21,7 +21,12 @@ const EngineTypographyView:React.FC=()=>{
    ${scope} [data-mechanism-strip] [data-strip-label] {fill:#AABDD4 !important;font-weight:400 !important;}
    ${scope} [data-mechanism-strip] [data-strip-value] {fill:#F2F7FF !important;font-weight:600 !important;}
    ${scope} [data-engine-text-depth] {display:none !important;}
-   ${scope} [data-region="heading"] text:not([data-readable-headline] text) {fill:#B9CBE0 !important;}
+   ${scope} [data-region="heading"] text:not([data-readable-headline] text):not([data-chapter-label]):not([data-chapter-counter]) {fill:#B9CBE0 !important;}
+   ${scope} text[data-chapter-label] {fill:${chapterNavigationDesign.titleColor} !important;}
+   ${scope} text[data-chapter-counter] {fill:${chapterNavigationDesign.counterColor} !important;}
+   ${scope} [data-status-panel] [data-status-title] {fill:var(--status-accent) !important;}
+   ${scope} [data-status-panel] [data-status-label] {fill:${statusPanelDesign.label} !important;}
+   ${scope} [data-status-panel] [data-status-value] {fill:${statusPanelDesign.value} !important;}
    ${scope} [data-card] text {font-weight:500 !important;}
    ${scope} [data-card] [data-card-title] {fill:#FFFFFF !important;font-weight:700 !important;}
    ${scope} [data-card-template="icon-row"] [data-card-title] {fill:#22BDF2 !important;}

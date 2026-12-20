@@ -47,19 +47,19 @@ export type SceneVisualSpec = {
 
 export const QF3_SCENES: Record<string, SceneVisualSpec> = {
   'CH00.S01': {
-    sceneId:'CH00.S01',heading:'THE AI SAYS YES WITHOUT CHECKING',subtitle:'Illustrative story: a fluent yes can disagree with real hotel records',kind:'opening',heroActor:'model',
+    sceneId:'CH00.S01',heading:'AN UNVERIFIED ANSWER',subtitle:'Illustrative story: a fluent yes can disagree with real hotel records',kind:'opening',heroActor:'model',
     activeActors:['user','model','booking'],dashedUnknownLink:true,showMcpLabel:false,showBackendLink:false,
     packet:{id:'Q1',label:'Room 402?',route:'userToHost',cueIndex:0},secondaryPacket:{id:'ANS',label:'Unchecked yes',route:'hostToUser',outcome:'pending',cueIndex:1},bookingStatus:'Booked five minutes ago · Example',
     cards:[{title:'The Risk',icon:'warning',lines:['The assistant says yes','But did it check the hotel?']},{title:'The Missing Evidence',icon:'evidence',lines:['A recent booking changes the answer','A fluent sentence is not a live record'],highlightOnCue:2}],
   },
   'CH00.S02': {
-    sceneId:'CH00.S02',heading:'CHECK REAL DATA WITH A TOOL',subtitle:'Model proposes · Application authorizes · Backend supplies the facts',kind:'opening',heroActor:'host',
+    sceneId:'CH00.S02',heading:'REAL DATA THROUGH TOOLS',subtitle:'Model proposes · Application authorizes · Backend supplies the facts',kind:'opening',heroActor:'host',
     activeActors:['model','host','client','server','booking'],showMcpLabel:true,showBackendLink:true,
     permissionGate:'pending',
     cards:[{title:'Model + Application',icon:'intelligence',lines:['Choose a tool for the question','Authorize the check before execution'],highlightOnCue:2},{title:'Real Tool + Backend',icon:'integration',lines:['Use an existing authorized integration','Read hotel records, not model memory'],highlightOnCue:3}],
   },
   'CH00.S03': {
-    sceneId:'CH00.S03',heading:'HOW DOES A REAL RESULT REACH AI?',subtitle:'MCP standardizes discovery, tool calls and returned results',kind:'opening',heroActor:'server',
+    sceneId:'CH00.S03',heading:'FROM TOOL RESULT TO AI',subtitle:'MCP standardizes discovery, tool calls and returned results',kind:'opening',heroActor:'server',
     activeActors:['client','server','booking'],showMcpLabel:true,showBackendLink:true,
     packet:{id:'CALL',label:'Tool call',route:'clientToServer',cueIndex:1},
     secondaryPacket:{id:'RES',label:'Tool result',route:'serverToClient',outcome:'verified',cueIndex:2},
@@ -113,7 +113,7 @@ export const QF3_SCENES: Record<string, SceneVisualSpec> = {
   },
   'CH01.S04': {
     sceneId: 'CH01.S04',
-    heading: 'CLIENT / SERVER / BOOKING SYSTEM',
+    heading: 'MCP AND BACKEND CONNECTIONS',
     subtitle: 'MCP labels only the link between MCP Client and MCP Server',
     kind: 'architecture',
     heroActor: 'server',
@@ -128,7 +128,7 @@ export const QF3_SCENES: Record<string, SceneVisualSpec> = {
   },
   'CH01.S05': {
     sceneId: 'CH01.S05',
-    heading: 'ILLUSTRATIVE WORKFLOW',
+    heading: 'THE TOOL WORKFLOW',
     subtitle: 'Simulated read-only check · Room 402 · Dec 18–20, 2026',
     kind: 'architecture',
     heroActor: 'host',
@@ -236,7 +236,7 @@ export const QF3_SCENES: Record<string, SceneVisualSpec> = {
   },
   'CH03.S01': {
     sceneId: 'CH03.S01',
-    heading: 'MODEL CHOOSES',
+    heading: 'TOOL SELECTION',
     subtitle: 'Guest question + tool definition converge at the AI Model',
     kind: 'architecture',
     heroActor: 'model',
@@ -298,7 +298,7 @@ export const QF3_SCENES: Record<string, SceneVisualSpec> = {
   },
   'CH03.S05': {
     sceneId: 'CH03.S05',
-    heading: 'REQUEST ID: 2',
+    heading: 'REQUEST CORRELATION',
     subtitle: 'JSON-RPC correlation ID links this request to its future reply',
     kind: 'evidence',
     heroActor: 'client',
@@ -377,7 +377,7 @@ export const QF3_SCENES: Record<string, SceneVisualSpec> = {
   },
   'CH04.S02': {
     sceneId: 'CH04.S02',
-    heading: 'RESULT ID: 2',
+    heading: 'RESPONSE CORRELATION',
     subtitle: 'Tool response returns on MCP, matching pending Request ID 2',
     kind: 'architecture',
     heroActor: 'client',
@@ -440,7 +440,8 @@ export const QF3_SCENES: Record<string, SceneVisualSpec> = {
     subtitle: 'Another guest can book Room 402 moments after an availability check',
     kind: 'evidence',
     heroActor: 'booking',
-    activeActors: ['booking', 'user'],
+    // Focus on the checked data dependency; no guest reservation is executed here.
+    activeActors: ['server', 'booking'],
     showMcpLabel: false,
     showBackendLink: true,
     bookingStatus: 'Can change',
@@ -567,7 +568,7 @@ export const QF3_SCENES: Record<string, SceneVisualSpec> = {
   },
   'CH06.S02': {
     sceneId: 'CH06.S02',
-    heading: 'SAME PATTERN, NEW TOOLS',
+    heading: 'ONE PATTERN ACROSS TOOLS',
     subtitle: 'Swap the MCP Server & backend — the client-server contract stays identical',
     kind: 'results',
     heroActor: 'server',
@@ -583,7 +584,7 @@ export const QF3_SCENES: Record<string, SceneVisualSpec> = {
   },
   'CH06.S03': {
     sceneId: 'CH06.S03',
-    heading: 'THE MODEL DECIDES AND MCP CONNECTS',
+    heading: 'MCP AND MODEL RESPONSIBILITIES',
     subtitle: 'Clear architectural boundaries turn language models into grounded assistants',
     kind: 'results',
     heroActor: 'host',

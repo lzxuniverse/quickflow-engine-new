@@ -1,8 +1,9 @@
+import {CanonicalHeadline} from './style2/canonical';
 import {EngineTypography} from './style2/typography';
 import React from 'react';
 import {AbsoluteFill,useCurrentFrame} from 'remotion';
 import {Style2Appearance,type PreviewOptions} from './style2/appearance';
-import {palette as C,typography,type NodeMaterial} from './style2/tokens';
+import {palette as C,typography,sceneDesign,type NodeMaterial} from './style2/tokens';
 import {labLayout as L,labRoutes as R,labStateAt} from './lab-model';
 import {Style2Defs,IsoNode,Connector,Packet,Port,RoutePulse,FocusSweep,OutcomeBadge,SystemBoundary} from './diagram';
 export {labStateAt} from './lab-model';
@@ -19,7 +20,7 @@ export const Style2MotionLab:React.FC<LabProps>=({glow=false,outlines=false,gray
       <EngineTypography/><Style2Defs/>
       <text x="80" y="65" fill={C.cyan} fontSize="27" fontWeight="800">QUICKFLOW · Style 2 branch lab</text>
       <text x="1840" y="65" textAnchor="end" fill={C.muted} fontSize="24">{s.phase}</text>
-      <text x="960" y="150" textAnchor="middle" fill={C.text} fontSize="57" fontWeight="800">One platform. Two service lanes.</text>
+      <CanonicalHeadline text="One platform. Two service lanes." x={80} y={96} fontSize={sceneDesign.headlineSize} fit="fixed" maxWidth={1760} maxHeight={140} treatment="flat"/>
       <text x="960" y="205" textAnchor="middle" fill={C.muted} fontSize="27">Compact context · one routing hero · explicit ports and ownership</text>
       <SystemBoundary id="platform" x={500} y={240} width={1320} height={700} label="QuickFlow platform" opacity={s.reveal}>
         <SystemBoundary id="workers" x={1110} y={290} width={660} height={610} label="Worker services" level={1}>

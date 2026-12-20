@@ -1,10 +1,11 @@
-/** Material proportions in normalized 1000-unit cap-height coordinates. */
-export const canonicalHeadlineStyle={
- capHeight:1000,tracking:240,wordSpace:1000,lineGap:235,
- gradient:[{offset:0,color:'#D946EF'},{offset:.5,color:'#7563FF'},{offset:1,color:'#22D3EE'}],
- material:{hotMagenta:'#FF35EA',violetHighlight:'#A78BFA',electricBlue:'#259EF7',cyanHighlight:'#00E5F5',specular:'#FFFFFF',lowerEdge:'#3021A8',extrusion:'#171044',shadow:'#000000'},
- bevel:10,lowerBevel:12,depthX:12,depthY:20,shadowX:6,shadowY:45,shadowBlur:50,shadowOpacity:.55,
- upperLight:.14,lowerShade:.1,specularOpacity:.28,
- // Three sigma bounded filter support, including offsets; applied at every size.
- bounds:{left:156,right:156,top:105,bottom:195},
-} as const;
+import {TOKENS} from './typography.mjs';
+/** Legacy 1000-unit API aliases; all material/layout values originate in the v1 renderer. */
+export const canonicalHeadlineStyle=Object.freeze({
+ capHeight:TOKENS.capHeight*10,tracking:TOKENS.tracking*10,wordSpace:TOKENS.wordSpace*10,
+ lineGap:(TOKENS.lineAdvance-TOKENS.capHeight)*10,
+ gradient:[0,.42,.78,1].map((offset,i)=>({offset,color:TOKENS.gradient[Math.min(i,2)]})),
+ bevel:TOKENS.bevelWidth*10,depthX:TOKENS.depthX*10,depthY:TOKENS.depthY*10,
+ bounds:{left:TOKENS.padding*10,right:TOKENS.padding*10,top:TOKENS.padding*10,bottom:TOKENS.padding*10},
+});
+
+export const canonicalDisplayFont=Object.freeze({family:'QuickFlow Display',source:'fonts/QuickFlowDisplay-Regular.ttf',weight:900,format:'truetype'});

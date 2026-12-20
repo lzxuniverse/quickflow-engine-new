@@ -29,7 +29,7 @@ Shared API: `BadgeFrame` and `BadgeTemplate` from `src/style2`. Geometry fits in
 
 `RaisedCard.template`: glass (supporting text), icon-row (capability/evidence), step (ordered procedure), status (outcome/warning). `RaisedCard.icon` chooses a small semantic interface icon; episode domain artwork remains episode-owned. Title wrapping accounts for icon/number space through `raisedCardMetrics(..., template)`.
 
-`MechanismPanel.template`: fields (schema/arguments with corner frame), steps (numbered stacked rows), icon-list (stacked capability/record rows), terminal (protocol excerpt), status (explicit outcome with accent rail). Fields still reveal at their narration cues. Template choice cannot expose results early or change the operation count.
+`MechanismPanel.template`: fields (schema/arguments with corner frame), steps (numbered stacked rows), icon-list (stacked capability/record rows), terminal (protocol excerpt), status (explicit outcome; concise mode uses an icon header and grouped field surfaces, full-detail mode retains its accent rail). Fields still reveal at their narration cues. Template choice cannot expose results early or change the operation count.
 
 Charts, completion rings, percentages and gauges in the card reference require actual relevant numbers and a clear unit/denominator. Do not invent statistics just to use that appearance. qf3 has no such metrics, so it uses categorical/schema/procedure/result layouts instead.
 
@@ -90,3 +90,6 @@ Information card horizontal balance: the shared icon-row template centers the co
 Grouped MechanismStrip alignment: center the panel title and center each complete label/value text group inside its own field surface. Individual lines stay left-aligned within that group. Use shared metrics and actual card font advances; never compensate with episode-specific coordinates. The authoritative grouped-panel contract remains in VISUAL_DNA.md.
 
 Grouped field cells now center each label and value line independently at the cell midpoint; the stack remains vertically centered. This supersedes shared-left-edge alignment for MechanismStrip only, following the latest Visual DNA correction.
+
+
+Concise status comparisons use the [shared comparison-card contract](VISUAL_DNA.md#concise-comparison-cards--owner-ui-update-20-december-2026), not a separate episode template. Use `concise template="status"` plus a meaningful `icon` and outcome `accent`; field data and reveal cues stay in the episode. Title wrapping, body spacing and materials are centralized in `statusPanelMetrics` / `statusPanelDesign`.
