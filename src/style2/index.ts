@@ -4,11 +4,12 @@ export {IsoNode,NodeLabel,Port,Packet,Connector,RoutePulse,OutcomeBadge,SystemBo
 export type {NodeProps,NodePort,ComparisonRow} from '../diagram';
 export {RaisedCard,CompletePrompt,HOT_PROMPT_LANGUAGES,ChapterProgress,MechanicalTransition,SceneTransition} from './presentation';
 export type {PromptVariant} from './presentation';
-export {endScreenDefaults,palette,typography,visualDefaults,diagramRules,sceneDesign,semanticActorPalette,channelBranding,resolveChannelBranding,motionTiming} from './tokens';
+export {endScreenDefaults,palette,typography,visualDefaults,diagramRules,sceneDesign,semanticActorPalette,channelBranding,resolveChannelBranding,motionTiming,chapterNavigationDesign,chapterProgressDesign,statusPanelDesign,channelUnderlineDesign} from './tokens';
 export type {ActorCategory} from './tokens';
 export {actorDefinitions,actorStateEffects,resolveSemanticActor,resolveActorCategory,resolveActorAccent} from './actors';
 export {attachedRoute,portPoint} from './routing';
-export {activityAt,receiveAt,replayArrivalAt} from './activity';
+export {activityAt,receiveAt,replayArrivalAt,chapterActivityAt} from './activity';
+export type {ChapterActivityEvent,ChapterFlow} from './activity';
 export {reveal,pointOnRoute,routeLength,routeSegment} from './motion';
 export {fitBoundary,labeledNodeBounds,nodeLabelAnchor} from './layout';
 export {MotionGroup,ContinuityView} from './staging';
@@ -36,7 +37,7 @@ export {activationAmountAt} from './activity';
 
 export {artworkPoseAt,artworkAttachmentAt,packetCaptionAt,routeCrossesBounds} from './attachments';
 
-export {MechanismPanel} from './MechanismPanel';
+export {MechanismPanel,MechanismStrip,mechanismStripMetrics,statusPanelMetrics} from './MechanismPanel';
 export type {MechanismField,MechanismPanelProps} from './MechanismPanel';
 
 export {BadgeFrame,TemplateIcon,TEMPLATE_CATALOG} from './templates';

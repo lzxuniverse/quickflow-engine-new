@@ -77,7 +77,7 @@ The font generator calls this JavaScript spacing source and writes matching hori
 
 The shared scene-title cap height is now 40px on the 1920x1080 canvas, reduced from 54px. Use sceneDesign.headlineSize for every normal SceneCanvas kind, including the opening and roadmap; no per-scene/per-chapter sizes or automatic individual shrinking. This owner correction supersedes the earlier 54px default. Keep the canonical flat treatment, shared optical spacing and existing reserved lane. Dedicated focal hero/closing treatments remain separate from routine scene headers.
 
-Top-right chapter titles and CHAPTER X OF N remain in the existing readable font and quiet color. They are compact navigation, not another hero headline; do not apply the heavy display face/gradient to them merely for uniformity. The approved channel artwork remains the brand identity, the canonical scene title states the teaching point, and the chapter label supplies orientation. Keep titles/counters legible and subordinate.
+Top-right chapter titles and CHAPTER X OF N use the existing readable font and the same solid cyan #22D3EE from chapterNavigationDesign. They are compact navigation, not another hero headline; do not apply the heavy display face/gradient to them merely for uniformity. The approved channel artwork remains the brand identity, the canonical scene title states the teaching point, and the chapter label supplies orientation. Keep titles/counters legible and subordinate.
 
 
 ## Uniform scene headlines — technical symbol coverage

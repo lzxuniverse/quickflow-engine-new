@@ -1,6 +1,6 @@
 # Badge, text and card template catalog
 
-Owner reference update: 2026-12-18. This catalog applies to engine consumers and future episodes. Reference images guide layout and visual treatment, not the words/instructions in the sample artwork. Keep readable Arial for annotations and card copy; display headlines/channel/closing text use [CanonicalHeadline](CANONICAL_HEADLINE.md). All implemented frames/icons are editable SVG; assets in the reference sheets are not inserted into the video.
+Owner reference update: 2026-12-18. This catalog applies to engine consumers and future episodes. Reference images guide layout and visual treatment, not the words/instructions in the sample artwork. Keep readable Arial for annotations and card copy; generated display/closing text follows [CanonicalHeadline](CANONICAL_HEADLINE.md); channel identity uses the exact approved PNG through ChannelName with its shared open underline. All implemented frames/icons are editable SVG; assets in the reference sheets are not inserted into the video.
 
 ## Reference sheets
 
@@ -87,7 +87,7 @@ Information card horizontal balance: the shared icon-row template centers the co
 `MechanismStrip` follows the [grouped panel contract](VISUAL_DNA.md#grouped-multi-column-data-panels--owner-approved-layout): one navy surface, subtle field cells, cyan title, quiet labels and readable values. Preserve content order and measured cue reveals; omit decorative column rules, icons and numbers. QF3 adopts it for every strip, including outgoing transitions. This does not change the separate icon-row takeaway or comparison-panel templates.
 
 
-Grouped MechanismStrip alignment: center the panel title and center each complete label/value text group inside its own field surface. Individual lines stay left-aligned within that group. Use shared metrics and actual card font advances; never compensate with episode-specific coordinates. The authoritative grouped-panel contract remains in VISUAL_DNA.md.
+Grouped MechanismStrip alignment: center the panel title and each label/value line independently inside its field surface; center the full stack vertically. Use shared metrics and actual card font advances; never compensate with episode-specific coordinates. The authoritative grouped-panel contract remains in VISUAL_DNA.md.
 
 Grouped field cells now center each label and value line independently at the cell midpoint; the stack remains vertically centered. This supersedes shared-left-edge alignment for MechanismStrip only, following the latest Visual DNA correction.
 

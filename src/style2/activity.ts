@@ -4,6 +4,22 @@ export type ActivityPhase='idle'|'receiving'|'processing'|'resolved'|'rejected';
 /** Chapter-local, seek-safe activation: an introduced detail never unlatches. */
 export const latchedIdsAt=(frame:number,events:readonly {frame:number;ids:readonly string[]}[])=>
  new Set(events.filter(event=>event.frame<=frame).flatMap(event=>event.ids));
+export type ChapterActivityEvent=Readonly<{frame:number;ids:readonly string[]}>;
+export type ChapterFlow<Route extends string=string>=Readonly<{route:Route;id:string;label:string;outcome:'pending'|'verified'|'rejected';start:number}>;
+/** Supply one chapter's measured events; scene cuts never reset activation or same-direction replay. */
+export const chapterActivityAt=<Route extends string>(frame:number,events:readonly ChapterActivityEvent[],flows:readonly ChapterFlow<Route>[],routeActors:Readonly<Record<Route,readonly [string,string]>>,directionOnlyId='FLOW')=>{
+ const active=latchedIdsAt(frame,events),began=new Map<string,number>();
+ for(const event of events)if(event.frame<=frame)for(const id of event.ids)began.set(id,Math.min(began.get(id)??Infinity,event.frame));
+ const latest=new Map<string,ChapterFlow<Route>>();
+ for(const flow of flows.filter(f=>f.start<=frame).sort((a,b)=>a.start-b.start)){
+  const key=JSON.stringify([...routeActors[flow.route]].sort()),previous=latest.get(key);
+  if(flow.id===directionOnlyId&&previous&&previous.id!==directionOnlyId)continue;
+  if(previous?.route===flow.route){
+   if(flow.id!==directionOnlyId)latest.set(key,{...flow,start:previous.start});
+  }else latest.set(key,flow.id===directionOnlyId&&previous?{...flow,id:previous.id,label:previous.label,outcome:previous.outcome}:flow);
+ }
+ return {active,began,flows:[...latest.values()]};
+};
 /** A latched detail fades into emphasis once, without a one-frame brightness flash. */
 export const activationAmountAt=(frame:number,firstAt:number|undefined,duration=12)=>
  firstAt===undefined?0:reveal(frame,firstAt,duration);

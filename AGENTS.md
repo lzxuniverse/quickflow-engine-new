@@ -1,6 +1,6 @@
 # QuickFlow prototype
 
-**Current brand display typography authority:** [QuickFlow Canonical Typography v1.0](docs/CANONICAL_HEADLINE.md) is the engine-wide SSoT. Use the supplied shared polygon master, tokens and renderer through the existing Style 2 API for applicable display headlines. This supersedes earlier generated-display font/material instructions below. Preserve approved static channel/logo/tagline artwork and readable subtitles/body/diagram/code typography. Never create episode-specific glyphs, font copies, materials or independent display implementations; unsupported labels use the centralized whole-label readable fallback.
+**Current brand display typography authority:** [QuickFlow Canonical Typography v1.0](docs/CANONICAL_HEADLINE.md) is the engine-wide SSoT. Use the supplied shared polygon master, tokens and renderer through the existing Style 2 API for applicable display headlines. This supersedes earlier generated-display font/material instructions below. Preserve approved static channel/logo/tagline artwork and readable subtitles/body/diagram/code typography. Never create episode-specific glyphs, font copies, materials or independent display implementations; normal SceneCanvas headers use strict glyph coverage; whole-label readable fallback remains available only for other explicit display roles.
 
 The authoritative repository and single shared working directory for routine production is `E:\Media\quickflow-engine-new` with remote `https://github.com/lzxuniverse/quickflow-engine-new.git`. Preserve its Git history. `main` is the source of truth for the approved engine and Visual DNA. Verify the working directory (`E:\Media\quickflow-engine-new`) and active video/task branch before writes. This shared-directory workflow replaces the former separate AG/CX worktrees and permanent agent branches. Do not use production source from other repositories.
 
@@ -22,10 +22,10 @@ Owner override: this shared-workspace rule supersedes older QuickFlow instructio
 | Directory | Branch | Purpose |
 | --- | --- | --- |
 | `E:\Media\quickflow-engine-new` | `main` | Source of truth for the approved engine and Visual DNA |
-| `E:\Media\quickflow-engine-new` | `<video-or-task>` (currently `qf2`) | Shared working checkout for active video or task work |
+| `E:\Media\quickflow-engine-new` | `<video-or-task>` | Shared working checkout for active video or task work |
 
 - QuickFlow uses one shared working directory (`E:\Media\quickflow-engine-new`) for routine production. Do not require separate AG/CX worktrees or permanent branches assigned to agents (`ag`, `cx`, `codex`).
-- A working branch belongs to a video or a task. For webhook episode 2, the branch is `qf2`.
+- A working branch belongs to a video or task. Read the current branch/task to identify the active episode; do not infer it from an older example ID.
 - AG and CX may hand off a video to each other. The incoming agent opens `E:\Media\quickflow-engine-new` and continues on the same branch after confirming the outgoing agent has stopped editing. Only one agent edits that checkout at a time; never force checkout, reset, or discard uncommitted handoff changes.
 
 ## Production ownership and handoffs
@@ -47,6 +47,12 @@ Identify the impact of changes across three scopes:
 - **AGENT:** prompts, preferences, launch settings or tool configuration needed by only one agent or IDE. Keep local-only settings out of shared changes; put versioned agent-specific settings in their designated location.
 
 For example, improving default anchor behavior in a shared diagram component is ENGINE; moving qf2's rejection label to a custom position is EPISODE; a CX-only launch setting is AGENT. File location alone does not determine scope.
+
+### Engine inheritance for the next production
+
+Use the [existing engineering reuse map](docs/ENGINEERING_PLAYBOOK.md#reuse-approved-engine-behavior) and public `src/style2/index.ts` API. Recurring fixes belong in shared code with a representative deterministic regression; the active episode must consume that same implementation. Topic copy, actor/route rosters, authored topology, narration and cue selection remain episode adapters, not reusable engine defaults. Do not clone QF3 or its topic assets to create the next video.
+
+Before starting a new production, verify that its base commit includes the reviewed shared engine changes. Changes present only on a video branch do not automatically exist on main or another checkout. Record the inherited engine commit in the existing episode checkpoint. An explicit owner request to integrate/synchronize Git branches authorizes the necessary commits, fetches, merges/rebases and pushes without repeated confirmation; an episode handoff alone does not. Prefer fast-forwards and preserve published history and other agents' work. Start future video/task branches from up-to-date main, not legacy agent branches. Do not add a stage, package schema, QA pipeline or visual review loop. Existing lightweight checks plus affected-scope verification remain sufficient.
 
 ### Combined engine and episode work on a video branch
 
@@ -126,7 +132,7 @@ Follow the latest [chapter activation and repeated-direction override](docs/VISU
 
 QuickFlow Product Flow, implemented through the existing Style 2 API, is the engine default for future QuickFlow compositions. Read [docs/VISUAL_DNA.md](docs/VISUAL_DNA.md) before production work. Reuse its tokens, frame-based motion helpers and typed SVG diagram components; keep episode content and timing in the composition. `qf2` is the active production webhook episode. Its prototype sources remain on disk, unregistered.
 
-Shared defaults include filled face lighting, bevel/contact/occlusion shadows, bounded idle/receiving/processing/resolved/rejected transitions, and path-following highlights. Identity materials, labels, topology and shot timing belong to episodes. `Style2MotionLab` is the independent preview for shared behavior, with grayscale and glow/outline-off inspection options.
+Shared defaults include filled face lighting, bevel/contact/occlusion shadows, bounded idle/receiving/processing/resolved/rejected transitions, and path-following highlights. The shared actor roster allocator owns distinct identity accents; functional roles, labels, topology and shot timing belong to episodes. `Style2MotionLab` is the independent preview for shared behavior, with grayscale and glow/outline-off inspection options.
 
 Use the same `IsoNode` for hero and compact treatments. Derive connector endpoints from node port definitions; use shared edge-label placement and nested `SystemBoundary` groups when they clarify ownership. Keep inactive branches visible and arrows readable. `Style2MotionLab` is an independent engine example under `Engine-labs`, not a revision or QA variant of the webhook video.
 
@@ -148,7 +154,7 @@ Use [docs/TEMPLATE_CATALOG.md](docs/TEMPLATE_CATALOG.md) for the owner's badge/t
 
 ## Canonical display typography (ENGINE)
 
-Use shared `CanonicalHeadline` for video display headlines, channel names, OpeningEmphasis, OutroThanks and QuickFlowIntro. The authoritative reference, API, vector glyph provenance, material and integration rules are [docs/CANONICAL_HEADLINE.md](docs/CANONICAL_HEADLINE.md). This owner requirement supersedes prior Arial/QuickFlow Block/QuickFlow Reference display-font overrides; ordinary annotations/card/body text remain readable Arial. Do not approximate canonical headlines with a replacement font, CSS-only gradient or new raster per phrase. Keep glyph geometry, whole-line brand gradients, material and measurement centralized. Unsupported glyphs must be handled explicitly. Normal scene titles use the single shared cap-height token and fixed fit mode; wrap balanced phrases instead of shrinking each title independently. Do not add scene-specific font-size overrides. Use the existing CanonicalHeadlineLab for owner inspection; do not create duplicate episode revisions or run media exports.
+Use shared `CanonicalHeadline` for applicable generated display headlines, OpeningEmphasis and OutroThanks. Production channel names use `ChannelName` with the exact approved PNG; corner consumers use its shared underline treatment, while the Intro hero remains plain. The authoritative reference, API, vector glyph provenance, material and integration rules are [docs/CANONICAL_HEADLINE.md](docs/CANONICAL_HEADLINE.md). This owner requirement supersedes prior Arial/QuickFlow Block/QuickFlow Reference display-font overrides; ordinary annotations/card/body text remain readable Arial. Do not approximate canonical headlines with a replacement font, CSS-only gradient or new raster per phrase. Keep glyph geometry, whole-line brand gradients, material and measurement centralized. Unsupported glyphs must be handled explicitly. Normal scene titles use the single shared cap-height token and fixed fit mode; wrap balanced phrases instead of shrinking each title independently. Do not add scene-specific font-size overrides. Use the existing CanonicalHeadlineLab for owner inspection; do not create duplicate episode revisions or run media exports.
 
 ## Permanent rule: NEVER AUTO RENDER
 
@@ -189,10 +195,6 @@ Takeaway presentation: use shared `TakeawayCard` / `RaisedCard` with a readable 
 Audience chapter labels: `SceneCanvas.scene` is internal metadata only and must not automatically appear in the picture. Use optional `chapterLabel` for a meaningful audience-facing section name. Do not expose CH00/CH01, scene IDs, phase codes, or editorial labels such as Opening Hook. Omit the label when it adds no orientation beyond the headline. Chapter labels name the chapter topic consistently, using short topic phrases rather than numbered workflow steps. Reserve Step 1/2/3 for an explicitly introduced procedure inside a chapter, not chapter navigation. Keep Studio chapter labels and publication chapter names consistent; preserve original input packages and record episode title overrides outside them.
 
 
-## Headline typography owner override — 2026-12-18
-Reserve the special vector gradient CanonicalHeadline style exclusively for the channel name LZX — QUICKFLOW. Audience-facing headlines, opening statements, closing thanks, CTA and intro slogan use shared ReadableHeadline: Arial/Helvetica sans-serif, solid near-white, natural word spacing, no bevel/extrusion/gradient. Standard scene headlines retain a consistent 54px size and wrap within their reserved lane; do not vary size per chapter. This supersedes earlier requirements to apply canonical vector styling to every display heading. CanonicalHeadlineLab remains a typography development reference, not the production headline default.
-
-
 Annotation restraint (owner correction): SystemBoundary titles default to plain, centered readable text inside the existing boundary; do not nest a miniature decorative title frame inside the enclosing frame. OutcomeBadge defaults to the quiet rounded glass surface with sufficient padding. State text should read as a complete badge, without dotted underlines, micro-tabs or corner ornaments competing with it. Other catalog variants remain opt-in for a meaningful role, not mandatory decoration of every label. qf3 uses the quiet state surface throughout.
 
 
@@ -205,34 +207,7 @@ Do not add a free-floating “Illustrative example” caption or equivalent gene
 Headline punctuation: use one natural phrase without decorative sentence-breaking periods or a trailing full stop. Rewrite fragmented slogans rather than merely deleting punctuation. Preserve meaningful protocol punctuation inside identifiers/values; do not strip dots globally from technical content. This applies to future authored headlines and revisions. Follow the canonical [scene headline editorial rule](docs/VISUAL_DNA.md#scene-headline-editorial-rule) for concrete, topic-led wording and meaningful punctuation.
 
 
-Channel identity owner override: production channel names use `ChannelName`, displaying the exact owner-provided `public/images/channel-name.png` (source E:/Media/QL-Profile/cards/channel-name.png). Preserve the original pixels, alpha and aspect ratio; the component's SVG viewport excludes transparent margins only. No reconstructed font, extra blur, shadow or recoloring. Shared scene chrome, episode closing screen and QuickFlowIntro use this component. This supersedes the earlier vector channel-name requirement; ordinary headlines remain ReadableHeadline.
-
-
 Tool-definition semantics: present schema as parameter names, types, constraints and requiredness, not empty form slots. Qualify pre-execution status as “Availability not checked” (or the domain equivalent), not a bare Unknown attached to the backend. Identify tool-definition delivery in plain language; internal DEF/CONTEXT abbreviations are not MCP method names. Distinguish tool-specific parameter contracts from protocol-wide requirements.
-
-
-Headline family refinement: ReadableHeadline uses locally bundled Inter Tight ExtraBold (800), near-white, gentle positive tracking0.01em and the existing consistent54px scene size. Body/annotations retain Arial. Load the original variable font before frame readiness; do not synthesize bold, stretch glyphs, add extrusion or return to gradient headlines. Source: Google Fonts ofl/intertight; SIL OFL license bundled beside the font. ChannelName remains the owner-supplied image. This supersedes the Arial-only headline default.
-
-
-Headline color refinement: shared ReadableHeadline uses solid soft cyan #78DEEE to distinguish headings from near-white body text. Retain Inter Tight ExtraBold800, stable scene sizing and natural spacing. No gradient, glow or extrusion on headlines; channel artwork remains unchanged. This supersedes the previous near-white headline color.
-
-
-Active artwork orbit: shared artworkPoseAt adds a slow8-second elliptical orbit and shallow yaw (12px lateral,5px depth,9degree shear,14% depth compression), alongside existing bob, scale and lighting. This creates visible turning of authored flat artwork without an unreadable upside-down/mirrored spin. Apply only after activation, preserve latched state, and keep platforms/ports/names fixed. Attached badges use the same pose mapping. No wall-clock/CSS animation or scene-specific transforms.
-
-
-Owner correction — full360degree rotation: active artwork completes a vertical-axis turn every12seconds, including front, edge and reversed face, rather than shallow yaw/elliptical orbit. Shared frame-based pose projects the flat artwork through a cosine horizontal scale with a small depth shear. This is a turning2D artwork surface, not newly generated3D geometry. Platforms/ports/names stay fixed; attached annotations remain upright. This supersedes the preceding bounded-yaw/orbit rule.
-
-
-360degree flat-artwork correction: preserve a visible edge surface at quarter turns. The shared pose exposes turnDepth (22% node width at edge-on) and a minimal3.5% source silhouette; IsoNode draws shared SVG-use depth slices behind episode artwork. Never let an active artwork collapse to a zero-width sheet. This is an SVG extrusion approximation, not a genuine3D model; domain-accurate side/back geometry requires episode-authored3D assets. Platform/labels remain stable.
-
-
-Owner override — cancel artwork rotation: remove360degree turn, yaw, orbit and extrusion layers. Active icons use a smooth continuous uniform zoom1.00–1.12 over4.8seconds, with existing vertical bob and breathing light. Inactive artwork stays still. Platforms, routes and names remain fixed; badges use the exact uniform-scale pose. This supersedes all earlier rotation/volume instructions.
-
-
-Active artwork zoom amplitude owner update: use a continuous70%–130% uniform-scale cycle (4.8seconds), smoothly entering from100% on activation. This replaces the previous100%–112% range. Keep no rotation or extrusion, retain bob/light, and keep attached badges on the same pose. Check enlarged artwork against heading, group title and node label clearance.
-
-
-Owner amplitude correction: active artwork zoom is50%–100%, with a smooth4.8second cosine cycle starting at100%, shrinking to50%, then returning to100%. This replaces70%–130%; no rotation/extrusion. Inactive artwork remains100% and stationary.
 
 
 Active icon lighting uses the shared cool cyan `visualDefaults.activeArtworkGlow` (`#56CFFF`), independently of actor identity or status accents. Do not use yellow/orange/lime activation halos for ordinary active blocks; `IsoPlatform` and platform activation highlights remain cool cyan (`#56CFFF`) across all actors, while actor objects above the platform use `semanticActorPalette` (including `#FBBF24` amber-gold for Execution / `MCP Server`). Semantic warning/error colors remain reserved for actual warning/error information.
@@ -282,9 +257,6 @@ Multi-column data companions use the shared [grouped panel contract](docs/VISUAL
 
 Sparse diagrams with two or three visible blocks use shared [sparse spacing guidance](docs/VISUAL_DNA.md#sparse-diagram-horizontal-spacing) to lengthen connector travel and fill horizontal space. Count actual visible domain actors, not a containing Host boundary. Apply the same geometry to nodes, ports, routes, packets, labels, logos and boundaries in the active video; preserve dense/vertical topology and measured timing.
 
-
-Grouped multi-column panels center their title and center the complete label/value group within each field, horizontally and vertically; the lines inside each group retain a shared left edge. Apply via the shared MechanismStrip metrics to the active video, following VISUAL_DNA.md.
-
 Latest grouped-field correction: center each label and each value line independently within MechanismStrip cells; retain vertical stack centering. This supersedes the earlier shared-left-edge rule for these cells and applies to Engine and the active video.
 
 
@@ -299,11 +271,6 @@ Outro duration owner update — 19 December 2026: shared OutroThanks targets abo
 
 
 Latest closing owner override — 19 December 2026: substantive conclusion → QuickFlowIntro (10s, shared narrated channel explanation) → OutroThanks (~5s) → final EndScreen (9s). Follow EPISODE_FORMAT.md and config/closing.json. Intro narration starts at frame 12, uses en-US-GuyNeural and measured config/intro-narration.json metadata; assembly effects duck during speech. Preserve all substantive timing and existing visuals. Publish the three closing segments as one Closing chapter. This supersedes earlier Thanks → Intro ordering; applies to shared Engine defaults and QF3 without rebuilding other episodes.
-
-
-## Channel identity — owner override, 20 December 2026
-
-Production channel names use shared `ChannelName` backed by `CanonicalHeadline`, with the existing canonical glyphs, whole-line gradient, bevel, extrusion and contact shadow. This supersedes the owner-supplied PNG requirement and the earlier prohibition on material effects for the channel wordmark. Preserve the text LZX - QUICKFLOW, existing placement, widths, opening visibility timing and consumer animation. Scene chrome, QuickFlowIntro and EndScreen inherit this one component; any other visible channel wordmark must reuse it. Keep the original PNG asset preserved as historical artwork. The lab's supplied raster is a style reference; the canonical vector is a reconstruction, not a pixel-exact match or verified source font. Ordinary audience headlines remain ReadableHeadline with the existing Inter Tight typography, soft cyan color and consistent sizing.
 
 
 ## Video Roadmap System — owner requirement, 20 December 2026
@@ -332,9 +299,6 @@ Chapter progress owner correction: apply [the shared visibility contract](docs/V
 
 
 Uniform scene headlines: follow [the central technical-symbol/heading contract](docs/CANONICAL_HEADLINE.md#uniform-scene-headlines--technical-symbol-coverage). SceneCanvas always uses canonical flat, shared gradient and 40px cap height with strict glyph coverage; never allow an unsupported character to silently change a scene title's font/color/size. Expand the one glyph master and regenerate the shared TTF as needed. General body/label/code fallback and compact chapter navigation stay readable. This supersedes automatic readable fallback for normal scene headers only.
-
-
-Chapter navigation color — latest owner update: top-right audience chapter titles (and the opening orientation label using the same surface) use shared chapterNavigationDesign.titleColor neon green #A3E635. CHAPTER X OF N stays subordinate in #91A7BE. Preserve the existing readable Arial style, 24px title/16px counter, alignment and placement; no glow or canonical-display substitution. EngineTypography must honor these tokens instead of overriding chapter labels with generic gray. All current/future shared SceneCanvas consumers, including qf3, inherit this rule; scene headlines, diagrams, audio, timing and subtitles are unchanged.
 
 
 Chapter navigation color clarification — latest owner correction: the complete top-right chapter navigation combo (chapter title AND CHAPTER X OF N) uses the same solid cyan #22D3EE, matching the cyan endpoint of the canonical display palette. This replaces the preceding neon-green title/muted-counter choice. Both values come from chapterNavigationDesign; preserve readable fonts, existing sizes/placement and CSS protection from generic gray overrides. Applies to Engine/qf3 and the opening orientation label on the same surface. Channel artwork and scene headlines are unchanged.

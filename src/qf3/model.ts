@@ -5,7 +5,7 @@ import {attachedElbowRoute, portPoint,type RoutePort} from '../style2/routing';
 import type {Point} from '../style2/tokens';
 import {platformSideAnchor} from '../style2/IsoPlatform';
 import {pointOnRoute, reveal, routeLength, routeSegment,roundedRoute,routeHeadingAt,settle} from '../style2/motion';
-import {latchedIdsAt,directionReplayAt} from '../style2/activity';
+import {chapterActivityAt,directionReplayAt} from '../style2/activity';
 import {QF3_SCENES, type SceneVisualSpec,type ActorId} from './scenes.data';
 
 export {timeline, QF3_SCENES};
@@ -172,7 +172,6 @@ export const diagramForScene=(sceneId:string)=>{
 };
 
 export const routeActors={userToHost:['user','model'],hostToUser:['model','user'],modelToClient:['model','client'],clientToModel:['client','model'],clientToServer:['client','server'],serverToClient:['server','client'],serverToBooking:['server','booking'],bookingToServer:['booking','server']} as const;
-const routePair=(key:RouteKey)=>[...routeActors[key]].sort().join(':');
 /** A chapter reset, independent of prior playback/seek history. */
 export const chapterPlaybackAt=(frame:number,timing:Qf3Segment)=>{
  const events:{frame:number;ids:string[]}[]=introductions.filter(event=>event.chapterId===timing.chapterId);
@@ -194,18 +193,7 @@ export const chapterPlaybackAt=(frame:number,timing:Qf3Segment)=>{
    flows.push({route:packet.route,id:packet.id,label:packet.label,outcome:packet.outcome??'pending',start});
   }
  }
- const active=latchedIdsAt(frame,events),began=new Map<string,number>();
- for(const event of events)if(event.frame<=frame)for(const id of event.ids)began.set(id,Math.min(began.get(id)??Infinity,event.frame));
- const latest=new Map<string,(typeof flows)[number]>();
- for(const flow of flows.filter(f=>f.start<=frame).sort((a,b)=>a.start-b.start)){
-  const key=routePair(flow.route),previous=latest.get(key);
-  if(flow.id==='FLOW'&&previous&&previous.id!=='FLOW')continue;
-  if(previous?.route===flow.route){
-   // A repeated cue must not rewind the packet already moving on this conduit.
-   if(flow.id!=='FLOW')latest.set(key,{...flow,start:previous.start});
-  }else latest.set(key,flow.id==='FLOW'&&previous?{...flow,id:previous.id,label:previous.label,outcome:previous.outcome}:flow);
- }
- return {active,began,flows:[...latest.values()]};
+ return chapterActivityAt(frame,events,flows,routeActors);
 };
 export const replayPacketAt=(frame:number,start:number,route:RouteKey,sceneRoutes:Record<RouteKey,readonly Point[]>,captionClearance=0)=>{
  const points=sceneRoutes[route],length=routeLength(points),inset=Math.min(.2,captionClearance/Math.max(1,length));

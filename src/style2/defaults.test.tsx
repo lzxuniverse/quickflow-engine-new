@@ -3,6 +3,8 @@ import {chapterProgressDesign,statusPanelDesign} from './tokens';
 import {assignActorColors,DiagramActorColors} from './actor-colors';
 import {actorIdentityPalette} from './tokens';
 import {VideoRoadmap,navigationAt,ChapterProgress} from './index';
+import * as Engine from './index';
+import {DefaultsExampleView} from './DefaultsExample';
 import {introEffectVolumeAt} from './QuickFlowIntro';
 import {BadgeFrame,TEMPLATE_CATALOG} from './templates';
 import {artworkPoseAt,artworkAttachmentAt,packetCaptionAt,routeCrossesBounds} from './attachments';
@@ -18,7 +20,7 @@ import {ChannelName,channelUnderlineAt} from './ChannelName';
 import {channelUnderlineDesign} from './tokens';
 import {StageTimingProvider} from './staging';
 import {EndScreen} from './EndScreen';
-import {activeArtworkAt,activationAmountAt,directionReplayAt,latchedIdsAt,replayProgressAt,replayArrivalAt,activityAt} from './activity';
+import {activeArtworkAt,activationAmountAt,directionReplayAt,latchedIdsAt,replayProgressAt,replayArrivalAt,activityAt,chapterActivityAt,type ChapterFlow} from './activity';
 import {Style2Appearance} from './appearance';
 import {IsoNode,SystemBoundary,Connector,Packet,RaisedCard,CompletePrompt,HOT_PROMPT_LANGUAGES,RoutePulse,attachedRoute,nodeLabelAnchor,labeledNodeBounds,diagramRules,visualDefaults,entranceAt,viewAt,resolveCueSounds,OpeningEmphasis,ResultCard,OutroThanks,QuickFlowIntroView,quickFlowIntroSpec,quickFlowIntroChapter,CLOSING_CHAPTER_SEQUENCE,SceneCanvas,channelBranding,resolveChannelBranding,isChannelBrandVisible,semanticActorPalette,resolveActorCategory,resolveActorAccent} from './index';
 import {spreadSparseNodes,fitDiagramView,containsBounds,textBounds} from './layout';
@@ -657,4 +659,44 @@ test('chapter navigation title and counter share central cyan without a gray chr
  assert.ok(html.includes('text[data-chapter-label] {fill:#22D3EE !important;}'));
  assert.ok(html.includes('text[data-chapter-counter] {fill:#22D3EE !important;}'));
  assert.ok(html.includes(':not([data-chapter-label]):not([data-chapter-counter])'));
+});
+
+
+test('chapter activity is reusable across productions and coalesces repeated same-direction cues',()=>{
+ const endpoints={request:['caller','service'],response:['service','caller'],work:['service','worker']} as const;
+ const events=[{frame:20,ids:['service']},{frame:0,ids:['caller']},{frame:12,ids:['caller']},{frame:80,ids:['worker']}];
+ const flow=(route:keyof typeof endpoints,id:string,start:number):ChapterFlow<keyof typeof endpoints>=>({route,id,start,label:id==='FLOW'?'Direction':id,outcome:'pending'});
+ const flows=[flow('request','R1',20),flow('request','FLOW',5),flow('request','R1',10),flow('request','FLOW',25),flow('response','FLOW',35),flow('response','RESPONSE',40),flow('request','R2',60),flow('work','TASK',70)];
+ const original=JSON.stringify({events,flows});
+ const before=Engine.chapterActivityAt(-1,events,flows,endpoints);
+ assert.equal(before.active.size,0);assert.equal(before.flows.length,0);
+ const request=chapterActivityAt(30,events,flows,endpoints);
+ assert.deepEqual([...request.active].sort(),['caller','service']);
+ assert.equal(request.began.get('caller'),0);assert.equal(request.began.get('service'),20);
+ assert.deepEqual(request.flows,[{route:'request',id:'R1',start:5,label:'R1',outcome:'pending'}]);
+ assert.equal(chapterActivityAt(36,events,flows,endpoints).flows[0].route,'request','a direction-only hint cannot replace a real message');
+ const response=chapterActivityAt(50,events,flows,endpoints);
+ assert.equal(response.flows.length,1);assert.equal(response.flows[0].route,'response');assert.equal(response.flows[0].start,40);
+ const next=chapterActivityAt(75,events,flows,endpoints);
+ assert.equal(next.flows.length,2);assert.equal(next.flows[0].start,60);assert.equal(next.flows[0].id,'R2');
+ assert.equal(chapterActivityAt(75,events,flows,endpoints).active.has('worker'),false);
+ assert.equal(chapterActivityAt(85,events,flows,endpoints).active.has('worker'),true);
+ assert.deepEqual(chapterActivityAt(30,events,flows,endpoints),request,'reverse seeking is independent of previous frames');
+ assert.equal(chapterActivityAt(85,[],[],endpoints).active.size,0,'the next chapter receives its own event list');
+ assert.equal(JSON.stringify({events,flows}),original,'source events remain immutable');
+});
+
+test('public engine entry and existing defaults example carry the corrected production defaults',()=>{
+ for(const name of ['MechanismStrip','MechanismPanel','mechanismStripMetrics','statusPanelMetrics','chapterActivityAt'] as const)assert.equal(typeof Engine[name],'function');
+ assert.equal(Engine.chapterProgressDesign,chapterProgressDesign);
+ assert.equal(Engine.chapterNavigationDesign,chapterNavigationDesign);
+ const html=renderToStaticMarkup(<DefaultsExampleView frame={60} soundEnabled={false}/>);
+ const accents=[...html.matchAll(/data-actor-accent="([^"]+)"/g)].map(match=>match[1]);
+ assert.equal(accents.length,3);assert.equal(new Set(accents).size,3,'default scenes demonstrate unique actor colors');
+ for(const shape of ['application-terminal','credential-lock','service-module'])assert.ok(html.includes(`data-semantic-shape="${shape}"`));
+ assert.ok(html.includes('data-canonical-typography="1.0.0" data-treatment="flat"'));
+ assert.ok(html.includes('data-channel-decoration="underline"'));
+ assert.doesNotMatch(html,/data-canonical-fallback|data-channel-nameplate/);
+ const route=html.match(/data-testid="example-incoming" d="([^"]+)"/)!;
+ assert.ok(route,'default connections use shared node ports');
 });
