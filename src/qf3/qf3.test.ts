@@ -14,7 +14,8 @@ import {existsSync, readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {diagramForMoment,chapterPlaybackAt,replayPacketAt,diagramForScene,packetStateAt,QF3_SCENES, nodes, qf3Spec, routes, segmentAt, timeline} from './model';
 import {qf3SoundCues} from './presentation';
-import {CLOSING_CHAPTER_SEQUENCE,raisedCardMetrics} from '../style2';
+import {CLOSING_CHAPTER_SEQUENCE,raisedCardMetrics,SceneCanvas,VideoRoadmap} from '../style2';
+import roadmapConfig from './roadmap.json';
 import {routeLength} from '../style2/motion';
 import {platformSideAnchor} from '../style2/IsoPlatform';
 import {audioConfig} from '../audio/config';
@@ -63,7 +64,7 @@ test('all sparse qf3 diagrams fill horizontal space with unchanged block dimensi
  assert.ok(count>10);
 });
 
-test('qf3 has official ID, 10 chapters (with required closing sequence), 40 segments, >=600s timeline', () => {
+test('qf3 has official ID, 10 chapters (with required closing sequence), 41 segments including roadmap, >=600s timeline', () => {
   assert.match(qf3Spec.id, /^qf[1-9][0-9]*$/);
   assert.equal(qf3Spec.id, 'qf3');
   assert.equal(qf3Spec.width, 1920);
@@ -71,7 +72,7 @@ test('qf3 has official ID, 10 chapters (with required closing sequence), 40 segm
   assert.equal(qf3Spec.fps, 30);
   assert.ok(qf3Spec.durationInFrames / qf3Spec.fps >= 600);
   assert.equal(timeline.chapters.length, 10);
-  assert.equal(timeline.segments.length, 40);
+  assert.equal(timeline.segments.length, 41);
   assert.deepEqual(
     timeline.chapters.slice(-3,-1).map((c) => c.chapterId),
     [...CLOSING_CHAPTER_SEQUENCE],
@@ -99,7 +100,7 @@ test('qf3 has official ID, 10 chapters (with required closing sequence), 40 segm
     } else {
       assert.equal(segment.audioFrom, segment.from + 12);
       assert.ok(segment.audioFrom + Math.ceil(segment.audioDurationSeconds * 30) <= end);
-      assert.ok(QF3_SCENES[segment.id], `Missing scene visual config for ${segment.id}`);
+      if(segment.kind!=='ROADMAP')assert.ok(QF3_SCENES[segment.id], `Missing scene visual config for ${segment.id}`);
     }
   }
   assert.equal(end, qf3Spec.durationInFrames);
@@ -123,6 +124,53 @@ test('all qf3 narration assets use fixed en-US-GuyNeural voice and match sha256'
       assert.ok(c.endFrame > c.startFrame && c.endFrame <= segment.durationInFrames);
     }
   }
+});
+
+test('qf3 roadmap uses exactly its six real content chapters and measured reading time',()=>{
+ const roadmap=timeline.segments.find(s=>s.kind==='ROADMAP')!;
+ assert.ok(roadmap);
+ assert.equal(timeline.segments.filter(s=>s.kind==='ROADMAP').length,1);
+ assert.equal(timeline.navigation.length,6);
+ assert.deepEqual(timeline.navigation.map(c=>c.id),['CH01','CH02','CH03','CH04','CH05','CH06']);
+ for(const entry of timeline.navigation){
+  const chapter=timeline.chapters.find(c=>c.chapterId===entry.id)!;
+  assert.equal(entry.title,chapter.title);
+  assert.equal(entry.from,chapter.from);
+  assert.ok(entry.outcome.length>0);
+ }
+ assert.equal(roadmap.from,1537,'Approved hook must remain unchanged');
+ assert.equal(roadmap.from+roadmap.durationInFrames,timeline.navigation[0].from);
+ assert.ok(roadmap.durationInFrames>=8*30&&roadmap.durationInFrames<=15*30);
+ assert.ok(roadmap.audioFrom!+Math.ceil(roadmap.audioDurationSeconds*30)+4*30<=roadmap.from+roadmap.durationInFrames);
+ assert.ok(timeline.roadmap.revealFrames.at(-1)!+4*30<=roadmap.durationInFrames);
+ assert.equal(timeline.navigation.at(-1)!.to,timeline.chapters.find(c=>c.kind==='QUICKFLOW_INTRO')!.from);
+});
+
+test('qf3 opening has an audience label, followed by roadmap and numbered content navigation',()=>{
+ const navigation={chapters:timeline.navigation,openingLabel:roadmapConfig.openingLabel};
+ const headerAt=(frame:number)=>renderToStaticMarkup(React.createElement(SceneCanvas,{
+  id:'qf3-opening-header',frame,navigation,soundEnabled:false,scene:'internal',heading:'The question',children:null,
+ }));
+ for(const frame of [0,21*30,35*30,43*30,49*30,timeline.roadmap.from-1]){
+  const html=headerAt(frame);
+  assert.match(html,/data-chapter-label="true"[^>]*>The Starting Question</);
+  assert.ok(!html.includes('data-chapter-counter'));
+ }
+ const roadmap=renderToStaticMarkup(React.createElement(VideoRoadmap,{
+  frame:timeline.roadmap.from,from:timeline.roadmap.from,durationInFrames:timeline.roadmap.durationInFrames,
+  chapters:timeline.navigation,revealFrames:timeline.roadmap.revealFrames,
+ }));
+ assert.ok(!roadmap.includes(roadmapConfig.openingLabel));
+ assert.ok(!roadmap.includes('data-chapter-counter'));
+ const firstChapter=headerAt(timeline.navigation[0].from);
+ assert.match(firstChapter,/CHAPTER 1 OF 6/);
+ assert.match(firstChapter,/data-chapter-label="true"[^>]*>The Missing Connection</);
+ assert.ok(!firstChapter.includes(roadmapConfig.openingLabel));
+ for(const frame of [-1,timeline.navigation.at(-1)!.to]){
+  const html=headerAt(frame);
+  assert.ok(!html.includes(roadmapConfig.openingLabel));
+  assert.ok(!html.includes('data-chapter-counter'));
+ }
 });
 
 test('mechanical transition SFX fits inside narration gaps and covers closing chapters', () => {
@@ -239,7 +287,7 @@ test('qf3 reserves packet travel space and keeps every evidence card above progr
 
 test('hook is a paced story over 30s and chapter activation persists across scene cuts then resets',()=>{
  assert.ok(timeline.chapters[1].from>=30*30);
- assert.ok(timeline.segments.filter(s=>s.chapterId==='CH00').every(s=>s.audioDurationSeconds>=10));
+ assert.ok(timeline.segments.filter(s=>s.chapterId==='CH00'&&s.kind!=='ROADMAP').every(s=>s.audioDurationSeconds>=10));
  assert.match(QF3_SCENES['CH00.S03'].subtitle,/discovery, tool calls and returned results/);
  for(const chapter of timeline.chapters){
   const segments=timeline.segments.filter(s=>s.chapterId===chapter.chapterId&&QF3_SCENES[s.id]);

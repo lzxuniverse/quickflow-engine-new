@@ -8,6 +8,7 @@ import React,{useMemo} from 'react';
 import {AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame} from 'remotion';
 import {
   ChapterProgress,
+  VideoRoadmap,
   EndScreen,
   TakeawayCard,
   DiagramViewport,
@@ -36,6 +37,7 @@ import {TransitionSound} from '../audio/TransitionSound';
 import {audioConfig} from '../audio/config';
 import {StudioReviewCaptions} from '../studio/ReviewCaptions';
 import reviewCaptions from './review-captions.generated.json';
+import roadmapConfig from './roadmap.json';
 import {
   QF3_SCENES,
   cueFrame,
@@ -53,6 +55,8 @@ import {visualAnchorHeaderMetrics,actorReferenceContext,visualAnchorDesign,visua
 
 
 
+
+const chapterNavigation={chapters:timeline.navigation,openingLabel:roadmapConfig.openingLabel};
 
 const transitionBoundaries = timeline.segments.slice(1).map((s, i) => ({
     frame: s.from,
@@ -407,16 +411,12 @@ export const Qf3: React.FC = () => {
     throw Error('qf3 voice differs from fixed channel voice; regenerate, never substitute.');
   }
 
-  const narratedChapters = timeline.chapters
-    .filter((c) => c.kind !== 'END_SCREEN' && c.kind !== 'OUTRO_THANKS' && c.kind !== 'QUICKFLOW_INTRO')
-    .map((c) => ({from: c.from, title: c.title}));
-
-  const narratedEndFrame =
-    timeline.chapters.find((c) => c.kind === 'QUICKFLOW_INTRO' || c.kind === 'OUTRO_THANKS')?.from ?? timeline.durationInFrames;
-
   return (
     <>
-      {timing.kind === 'OUTRO_THANKS' ? (
+      {timing.kind === 'ROADMAP' ? (
+        <VideoRoadmap frame={frame} from={timing.from} durationInFrames={timing.durationInFrames}
+          chapters={chapterNavigation.chapters} revealFrames={timeline.roadmap.revealFrames}/>
+      ) : timing.kind === 'OUTRO_THANKS' ? (
         <Sequence from={timing.from} durationInFrames={timing.durationInFrames}>
           <OutroThanksComposition />
         </Sequence>
@@ -436,7 +436,7 @@ export const Qf3: React.FC = () => {
           soundCues={qf3SoundCues}
           kind={spec.kind}
           scene={`${timing.chapterId} · ${chapter.title}`}
-          chapterLabel={timing.chapterId==='CH00'?undefined:chapter.title}
+          navigation={chapterNavigation}
           heading={spec.heading}
           glow
           outlines
@@ -445,8 +445,9 @@ export const Qf3: React.FC = () => {
           <ArchitectureStage spec={spec} timing={timing} local={local} />
           <ChapterProgress
             frame={frame}
-            duration={narratedEndFrame}
-            chapters={narratedChapters}
+            duration={chapterNavigation.chapters.at(-1)!.to}
+            chapters={chapterNavigation.chapters}
+            navigation={chapterNavigation}
           />
         </SceneCanvas>
       )}

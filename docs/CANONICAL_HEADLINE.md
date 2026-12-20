@@ -111,3 +111,8 @@ Channel identity owner override: production channel names use `ChannelName`, dis
 
 
 Headline family refinement: ReadableHeadline uses locally bundled Inter Tight ExtraBold (800), near-white, gentle positive tracking0.01em and the existing consistent54px scene size. Body/annotations retain Arial. Load the original variable font before frame readiness; do not synthesize bold, stretch glyphs, add extrusion or return to gradient headlines. Source: Google Fonts ofl/intertight; SIL OFL license bundled beside the font. ChannelName remains the owner-supplied image. This supersedes the Arial-only headline default.
+
+
+## Channel identity — owner override, 20 December 2026
+
+Production channel names use shared `ChannelName` backed by `CanonicalHeadline`, with the existing canonical glyphs, whole-line gradient, bevel, extrusion and contact shadow. This supersedes the owner-supplied PNG requirement and the earlier prohibition on material effects for the channel wordmark. Preserve the text LZX - QUICKFLOW, existing placement, widths, opening visibility timing and consumer animation. Scene chrome, QuickFlowIntro and EndScreen inherit this one component; any other visible channel wordmark must reuse it. Keep the original PNG asset preserved as historical artwork. The lab's supplied raster is a style reference; the canonical vector is a reconstruction, not a pixel-exact match or verified source font. Ordinary audience headlines remain ReadableHeadline with the existing Inter Tight typography, soft cyan color and consistent sizing.

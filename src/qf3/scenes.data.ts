@@ -422,7 +422,7 @@ export const QF3_SCENES: Record<string, SceneVisualSpec> = {
   },
   'CH04.S05': {
     sceneId: 'CH04.S05',
-    heading: 'EVIDENCE, NOT CERTAINTY',
+    heading: 'THE LIMITS OF TOOL RESULTS',
     subtitle: 'Grounded answers beat guesses, yet remain snapshots at check time',
     kind: 'evidence',
     heroActor: 'host',

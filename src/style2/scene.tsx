@@ -1,3 +1,4 @@
+import {navigationAt,type ChapterNavigation} from './navigation';
 import {ChannelName} from './ChannelName';
 import {ReadableHeadline} from './ReadableHeadline';
 import {EngineTypography} from './typography';
@@ -17,7 +18,7 @@ export const isChannelBrandVisible=({frame,fps=30,showBrand}:{frame:number;fps?:
  if(frame<channelBranding.openingHookSeconds*fps)return false;
  return true;
 };
-const SceneChrome=React.memo(({kind,chapterLabel,heading,message,headingAt,brandVisible}:{kind:SceneKind;chapterLabel?:string;heading:string;message?:string;headingAt?:number;brandVisible:boolean})=>{
+const SceneChrome=React.memo(({kind,chapterLabel,heading,message,headingAt,brandVisible,chapterStatus}:{kind:SceneKind;chapterLabel?:string;heading:string;message?:string;headingAt?:number;brandVisible:boolean;chapterStatus?:ReturnType<typeof navigationAt>})=>{
  const key=useId().replace(/:/g,''),ambient=`ambient-${key}`;
  const size=sceneDesign.headlineSize;
  const headlineOptions={text:heading,fontSize:size,fit:'fixed' as const,maxWidth:1760,maxHeight:140,maxLines:2 as const,align:'left' as const};
@@ -42,7 +43,7 @@ const SceneChrome=React.memo(({kind,chapterLabel,heading,message,headingAt,brand
    {brandVisible&&<g data-region="brand"><ChannelName x={branding.x} y={branding.y} width={branding.width} opacity={branding.opacity}/></g>}
    <MotionGroup at={headingAt!==undefined&&headingAt<=0?undefined:headingAt}>
     <g data-region="heading">
-     <>{chapterLabel&&<text data-chapter-label="true" x="1848" y={chapterLabelY} textAnchor="end" fill="#DCEBFF" fontSize="24" fontWeight="600">{chapterLabel}</text>}</>
+     <>{chapterStatus&&<text data-chapter-counter="true" x="1848" y={chapterLabelY-25} textAnchor="end" fill="#91A7BE" fontSize="16" fontWeight="500">{`CHAPTER ${chapterStatus.index} OF ${chapterStatus.total}`}</text>}{chapterLabel&&<text data-chapter-label="true" x="1848" y={chapterLabelY} textAnchor="end" fill="#DCEBFF" fontSize="24" fontWeight="600">{chapterLabel}</text>}</>
      <g data-heading-line="true"><ReadableHeadline {...headlineOptions} x={72} y={headlineY}/></g>
      {message&&<text x="72" y="252" fill={C.muted} fontSize="28" fontWeight="500">{message}</text>}
     </g>
@@ -50,11 +51,14 @@ const SceneChrome=React.memo(({kind,chapterLabel,heading,message,headingAt,brand
  </>;
 });
 
-export const SceneCanvas:React.FC<PreviewOptions & {id:string;frame:number;soundCues?:readonly SoundCue[];speechGaps?:readonly SpeechGap[];soundEnabled?:boolean;fps?:number;entranceAt?:number;headingAt?:number;kind?:SceneKind;scene:string;chapterLabel?:string;heading:string;message?:string;showBrand?:boolean;regions?:ReturnType<typeof sceneRegions>;children:React.ReactNode}> = ({id,frame,soundCues=[],speechGaps,soundEnabled=true,fps=30,entranceAt=0,headingAt,kind='architecture',scene,chapterLabel,heading,message,showBrand,regions=sceneRegions(280,960),glow=true,outlines=true,grayscale=false,diagnostics=false,children})=>{
+export const SceneCanvas:React.FC<PreviewOptions & {id:string;frame:number;soundCues?:readonly SoundCue[];speechGaps?:readonly SpeechGap[];soundEnabled?:boolean;fps?:number;entranceAt?:number;headingAt?:number;kind?:SceneKind;scene:string;chapterLabel?:string;heading:string;message?:string;showBrand?:boolean;navigation?:ChapterNavigation;regions?:ReturnType<typeof sceneRegions>;children:React.ReactNode}> = ({id,frame,soundCues=[],speechGaps,soundEnabled=true,fps=30,entranceAt=0,headingAt,kind='architecture',scene,chapterLabel,heading,message,showBrand,navigation,regions=sceneRegions(280,960),glow=true,outlines=true,grayscale=false,diagnostics=false,children})=>{
  const brandVisible=isChannelBrandVisible({frame,fps,showBrand});
+ const chapterStatus=navigation?navigationAt(navigation.chapters,frame):undefined;
+ const openingVisible=navigation&&frame>=0&&frame<(navigation.chapters[0]?.from??0);
+ const navigationLabel=chapterStatus?.chapter.title??(openingVisible?navigation?.openingLabel:undefined);
  return <StageTimingProvider value={{frame,fps,origin:entranceAt}}><Style2Appearance glow={glow} outlines={outlines}><AbsoluteFill style={{background:C.bg,fontFamily:typography.family}}>
   <svg data-testid={id} data-dna={sceneDesign.version} data-scene-kind={kind} data-frame={frame} data-scene={scene} viewBox="0 0 1920 1080" width="1920" height="1080" style={{filter:grayscale?'grayscale(1)':undefined,fontFamily:typography.family}}>
-   <SceneChrome kind={kind} chapterLabel={chapterLabel} heading={heading} message={message} headingAt={headingAt} brandVisible={brandVisible}/>
+   <SceneChrome kind={kind} chapterLabel={navigation?navigationLabel:chapterLabel} chapterStatus={chapterStatus} heading={heading} message={message} headingAt={headingAt} brandVisible={brandVisible}/>
    {children}
    <LayoutBounds visible={diagnostics} items={Object.entries(regions).map(([id,b])=>({...b,id}))}/>
   </svg>

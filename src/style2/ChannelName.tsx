@@ -1,10 +1,12 @@
 import React from 'react';
-import {staticFile} from 'remotion';
+import {CanonicalHeadline} from './canonical/CanonicalHeadline';
+import {channelBranding} from './tokens';
 
-/** Owner-supplied channel artwork; crop only the transparent canvas, never redraw the letters. */
+/** Shared canonical vector wordmark; all branding consumers inherit one material. */
 export const ChannelName:React.FC<{x:number;y:number;width?:number;opacity?:number}>=({x,y,width=360,opacity=1})=>(
- <svg data-channel-name="owner-artwork" x={x} y={y} width={width} height={width*211/2092} opacity={opacity<1?opacity:undefined}
-   viewBox="49 249 2092 211" preserveAspectRatio="xMidYMid meet" role="img" aria-label="LZX - QUICKFLOW">
-  <image href={staticFile('images/channel-name.png')} width="2172" height="724"/>
- </svg>
+ <g data-channel-name="canonical-vector" transform={`translate(${x} ${y})`}>
+  <CanonicalHeadline text="LZX - QUICKFLOW" role="channel" x={0} y={0}
+   fontSize={width} maxWidth={width} maxHeight={width*channelBranding.aspectRatio}
+   maxLines={1} align="left" opacity={opacity}/>
+ </g>
 );
