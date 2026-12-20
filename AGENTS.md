@@ -182,7 +182,7 @@ Use one primary teaching surface per moment: diagram plus a necessary data panel
 Takeaway presentation: use shared `TakeawayCard` / `RaisedCard` with a readable title, one summary, padding, quiet background and complete border. A decorative dash beside loose text is not a badge or card template. Keep one takeaway visible, select the existing variant by teaching purpose, and keep its complete surface above the progress footer.
 
 
-Audience chapter labels: `SceneCanvas.scene` is internal metadata only and must not automatically appear in the picture. Use optional `chapterLabel` for a meaningful audience-facing section name. Do not expose CH00/CH01, scene IDs, phase codes, or editorial labels such as Opening Hook. Omit the label when it adds no orientation beyond the headline.
+Audience chapter labels: `SceneCanvas.scene` is internal metadata only and must not automatically appear in the picture. Use optional `chapterLabel` for a meaningful audience-facing section name. Do not expose CH00/CH01, scene IDs, phase codes, or editorial labels such as Opening Hook. Omit the label when it adds no orientation beyond the headline. Chapter labels name the chapter topic consistently, using short topic phrases rather than numbered workflow steps. Reserve Step 1/2/3 for an explicitly introduced procedure inside a chapter, not chapter navigation. Keep Studio chapter labels and publication chapter names consistent; preserve original input packages and record episode title overrides outside them.
 
 
 ## Headline typography owner override — 2026-12-18

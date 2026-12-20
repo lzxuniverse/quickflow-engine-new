@@ -322,7 +322,7 @@ test('active artwork zoom loops without rotation or flattening',()=>{
  assert.equal(artworkPoseAt(260,240,72,30,undefined,1).scale,1);
 });
 
-test('global channel branding is subtle, aligned, scaled, and hidden during the 15s opening hook',()=>{
+test('global channel branding is subtle, aligned, scaled, and appears after 1.5s',()=>{
  const hd=resolveChannelBranding(1920,1080);
  assert.equal(hd.x,72);
  assert.equal(hd.y,32);
@@ -337,13 +337,14 @@ test('global channel branding is subtle, aligned, scaled, and hidden during the 
  assert.equal(uhd.opacity,0.9);
 
  assert.equal(isChannelBrandVisible({frame:0,fps:30}),false);
- assert.equal(isChannelBrandVisible({frame:449,fps:30}),false);
- assert.equal(isChannelBrandVisible({frame:450,fps:30}),true);
+ assert.equal(isChannelBrandVisible({frame:44,fps:30}),false);
+ assert.equal(isChannelBrandVisible({frame:45,fps:30}),true);
  assert.equal(isChannelBrandVisible({frame:600,fps:30,showBrand:false}),false);
- assert.equal(channelBranding.openingHookSeconds,15);
+ assert.equal(channelBranding.openingHookSeconds,1.5);
 
- const hookHtml=renderToStaticMarkup(<SceneCanvas id="hook" frame={120} soundEnabled={false} scene="CH00" heading="Opening hook"><g/></SceneCanvas>);
+ const hookHtml=renderToStaticMarkup(<SceneCanvas id="hook" frame={0} headingAt={0} soundEnabled={false} scene="CH00" heading="Opening hook"><g/></SceneCanvas>);
  assert.ok(!hookHtml.includes('data-region="brand"'));
+ assert.match(hookHtml,/data-motion="settle" opacity="1"/);
 
  const mainHtml=renderToStaticMarkup(<SceneCanvas id="main" frame={450} soundEnabled={false} scene="CH02" chapterLabel="Step 1" heading="Main scene"><g/></SceneCanvas>);
  assert.match(mainHtml,/data-region="brand"/);

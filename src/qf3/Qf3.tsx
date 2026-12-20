@@ -432,7 +432,7 @@ export const Qf3: React.FC = () => {
           frame={frame}
           fps={30}
           entranceAt={timing.from}
-          headingAt={chapter.from}
+          headingAt={chapter.from===0?undefined:chapter.from}
           soundCues={qf3SoundCues}
           kind={spec.kind}
           scene={`${timing.chapterId} · ${chapter.title}`}

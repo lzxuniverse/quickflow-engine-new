@@ -21,19 +21,19 @@
     },
     {
       "chapterId": "CH02",
-      "title": "Step 1: Discover the Tool",
+      "title": "Tool Discovery",
       "kind": "MAIN",
       "from": 4780
     },
     {
       "chapterId": "CH03",
-      "title": "Step 2: Decide and Call the Tool",
+      "title": "Tool Selection and Execution",
       "kind": "MAIN",
       "from": 9145
     },
     {
       "chapterId": "CH04",
-      "title": "Step 3: Return the Grounded Result",
+      "title": "Grounded Results",
       "kind": "MAIN",
       "from": 14976
     },

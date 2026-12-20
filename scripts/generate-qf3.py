@@ -33,6 +33,7 @@ audio.ASSETS = ROOT / "public/audio/qf3"
 audio.MANIFEST = ROOT / "src/qf3/narration.sources.json"
 TIMELINE_PATH = ROOT / "src/qf3/timeline.generated.json"
 DISPLAY_MAP_PATH = ROOT / "src/qf3/caption-display.json"
+CHAPTER_TITLES = json.loads((ROOT / "src/qf3/chapter-titles.json").read_text(encoding="utf-8"))
 OUTRO_CONFIG_PATH = ROOT / "config/outro.json"
 END_SCREEN_FRAMES = round(POLICY["youtube"]["defaultSeconds"] * 30)
 QUICKFLOW_INTRO_FRAMES = 300  # Exact 10.000s at 30 fps
@@ -65,7 +66,7 @@ def load_package_scenes():
         chapters.append(
             {
                 "chapterId": ch["chapterId"],
-                "title": ch["title"],
+                "title": CHAPTER_TITLES.get(ch["chapterId"], ch["title"]),
                 "kind": ch["kind"],
             }
         )

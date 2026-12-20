@@ -40,7 +40,7 @@ const SceneChrome=React.memo(({kind,chapterLabel,heading,message,headingAt,brand
     {Array.from({length:8},(_,i)=><path key={i} d={`M${-300+i*320} 270 l1400 700 M${500+i*320} 270 l-1400 700`}/>)}
    </g>
    {brandVisible&&<g data-region="brand"><ChannelName x={branding.x} y={branding.y} width={branding.width} opacity={branding.opacity}/></g>}
-   <MotionGroup at={headingAt}>
+   <MotionGroup at={headingAt!==undefined&&headingAt<=0?undefined:headingAt}>
     <g data-region="heading">
      <>{chapterLabel&&<text data-chapter-label="true" x="1848" y={chapterLabelY} textAnchor="end" fill="#DCEBFF" fontSize="24" fontWeight="600">{chapterLabel}</text>}</>
      <g data-heading-line="true"><ReadableHeadline {...headlineOptions} x={72} y={headlineY}/></g>
