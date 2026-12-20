@@ -99,7 +99,7 @@ export const motionTiming={enterSeconds:0.6,staggerSeconds:0.12,focusSeconds:0.4
 
 /** Chapter navigation states are separate from actor colors and workflow status. */
 export const chapterProgressDesign={
- completed:'#39FF88',current:'#6EFAFF',currentTrack:'#15566A',currentBorder:'#E7FEFF',
+ completed:'#00FF00',current:'#00FFFF',currentTrack:'#15566A',currentBorder:'#E7FEFF',
  upcoming:'#475569',completedHeight:8,currentHeight:12,upcomingHeight:6,centerY:1031,
 } as const;
 export const statusPanelDesign={faceTop:'#15263D',faceBottom:'#0B1728',header:'#172B43',cell:'#1B2C43',border:'#57738E',label:'#AABDD4',value:'#F2F7FF'} as const;

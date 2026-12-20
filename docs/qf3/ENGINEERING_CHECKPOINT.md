@@ -300,3 +300,10 @@ Authorized release scope is main plus active production branches qf3/qf2. Preser
 The audit has already passed TypeScript, 81 JS/TS plus 3 Python tests and a non-exporting Remotion JS bundle. Recheck the integrated tree and verify actual remote branch heads after push; report those final Git results in the handoff rather than treating this pre-integration checkpoint as proof of a completed push.
 
 Integration follow-up: the first actual Windows branch checkout exposed a real asset-integrity defect: core.autocrlf=true converted three approved vendor SVGs to CRLF while registry hashes describe the original LF bytes. Added repository `.gitattributes` with public/**/*.svg -text, restored the exact tracked blobs (no artwork or expected hash changes), and extended the existing integrity check to exercise Git's Windows checkout filter for each unique registered SVG. The shared fix protects future clones/checkouts without changing global Git configuration or weakening provenance checks.
+
+
+## Exact Lime / Cyan chapter progress colors — 20 December 2026
+
+Workspace E:/Media/quickflow-engine-new, branch qf3. ENGINE: chapterProgressDesign now uses owner-specified Lime #00FF00 for completed chapters and Cyan/Aqua #00FFFF for the current chapter fill. Preserve existing dark track, pale outline/playhead, upcoming slate #475569, state heights and elapsed-chapter fraction. Updated current Visual DNA/agent color references. EPISODE: active qf3 inherits these tokens through shared ChapterProgress, with no local override, scene/source/audio/timeline/caption changes. Older video sources/branches are not updated.
+
+Verification: TypeScript, 81 JS/TS and 3 Python tests passed via the existing npm run check. Scoped live Studio DOM at qf3 f20000 confirmed four completed Lime segments, one current Cyan partial segment and one slate upcoming segment, with computed RGB (0,255,0)/(0,255,255) and opacity 1. git diff --check passed. No new tests, rendering/export, screenshot inspection or visual QA loop; owner retains final visual review.
