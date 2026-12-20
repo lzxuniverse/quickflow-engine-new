@@ -132,17 +132,22 @@ export const ChapterProgress:React.FC<{frame:number;duration:number;chapters:rea
   const active=navigation?(state?state.index-1:-1):frame>=duration?-1:chapters.reduce((latest,c,i)=>frame>=c.from?i:latest,-1);
   const gap=20,width=Math.min(96,(1760-(sequence.length-1)*gap)/sequence.length),total=sequence.length*width+(sequence.length-1)*gap,startX=(1920-total)/2;
   if(width<=0)throw Error('Too many chapters for the progress lane');
+  const segments=sequence.map((c,i)=>{
+    const end='to' in c?Number(c.to):(sequence[i+1]?.from??duration);
+    const status=active<0?(frame>=end?'completed':'upcoming'):i<active?'completed':i===active?'current':'upcoming';
+    const fraction=status==='completed'?1:status==='current'?Math.max(0,Math.min(1,(frame-c.from)/Math.max(1,end-c.from))):0;
+    const x=startX+i*(width+gap),height=status==='current'?progressDesign.currentHeight:status==='completed'?progressDesign.completedHeight:progressDesign.upcomingHeight;
+    const y=progressDesign.centerY-height/2,head=x+width*fraction;
+    return {status,fraction,x,height,y,head};
+  });
+  // Only painted progress participates: do not put Cyan inside an unfilled chapter gap.
+  const gradientEnd=Math.max(startX+1e-6,...segments.filter(segment=>segment.fraction>0).map(segment=>segment.head));
   return <g data-region="progress-footer">
-    <defs><linearGradient id={gradientId} gradientUnits="userSpaceOnUse" x1={startX} x2={startX+total} y1={progressDesign.centerY} y2={progressDesign.centerY}>
+    <defs><linearGradient id={gradientId} gradientUnits="userSpaceOnUse" x1={startX} x2={gradientEnd} y1={progressDesign.centerY} y2={progressDesign.centerY}>
       {progressDesign.activeGradient.map((color,i)=><stop key={i} offset={`${i/(progressDesign.activeGradient.length-1)*100}%`} stopColor={color}/>)}
     </linearGradient></defs>
     <rect x="0" y="995" width="1920" height="85" fill="#0B172B" fillOpacity="0.88"/>
-    {sequence.map((c,i)=>{
-      const end='to' in c?Number(c.to):(sequence[i+1]?.from??duration);
-      const status=active<0?(frame>=end?'completed':'upcoming'):i<active?'completed':i===active?'current':'upcoming';
-      const fraction=status==='completed'?1:status==='current'?Math.max(0,Math.min(1,(frame-c.from)/Math.max(1,end-c.from))):0;
-      const x=startX+i*(width+gap),height=status==='current'?progressDesign.currentHeight:status==='completed'?progressDesign.completedHeight:progressDesign.upcomingHeight;
-      const y=progressDesign.centerY-height/2,head=x+width*fraction;
+    {segments.map(({status,fraction,x,height,y,head},i)=>{
       return <g key={i} data-chapter-state={status} data-chapter-progress={fraction}>
        <rect x={x} y={y} width={width} height={height} rx={height/2}
         fill={status==='current'?progressDesign.currentTrack:status==='completed'?activeFill:progressDesign.upcoming}

@@ -634,15 +634,18 @@ test('chapter footer clearly separates past, current and future with measured in
  for(const color of [...chapterProgressDesign.activeGradient,chapterProgressDesign.upcoming,chapterProgressDesign.currentBorder])assert.ok(fifth.includes(color));
  const gradient=fifth.match(/<linearGradient id="([^"]+)"([^>]*)>(.*?)<\/linearGradient>/)!;
  assert.equal((fifth.match(/<linearGradient /g)??[]).length,1);
- assert.match(gradient[2],/gradientUnits="userSpaceOnUse" x1="622" x2="1298" y1="1031" y2="1031"/);
+ assert.match(gradient[2],/gradientUnits="userSpaceOnUse" x1="622" x2="1134" y1="1031" y2="1031"/);
  assert.equal(gradient[3],'<stop offset="0%" stop-color="#D946EF"></stop><stop offset="50%" stop-color="#7563FF"></stop><stop offset="100%" stop-color="#22D3EE"></stop>');
  assert.equal((fifth.match(new RegExp(`fill="url\\(#${gradient[1]}\\)"`,'g'))??[]).length,5,'completed chapters and partial current fill share a single paint');
  assert.match(fifth,/<rect x="622" y="1027" width="96" height="8" rx="4"/);
  assert.match(fifth,/<rect x="1086" y="1025" width="96" height="12" rx="6"/);
  assert.match(fifth,/<rect x="1202" y="1028" width="96" height="6" rx="3" fill="#263B51"/);
- for(const frame of [-1,0,150,900,1800]){
+ for(const [frame,paintedEnd] of [[-1,622.000001],[0,622.000001],[150,670],[300,718],[450,786],[900,950],[1050,1018],[1500,1182],[1650,1250],[1800,1298]]){
   const sample=render(frame),coordinates=sample.match(/<linearGradient id="[^"]+"([^>]*)>/)![1];
-  assert.equal(coordinates,gradient[2],'gradient coordinates cannot move or rescale as completion changes');
+  assert.match(coordinates,/x1="622"/,'Magenta stays at the first segment');
+  assert.equal(Number(coordinates.match(/x2="([^"]+)"/)![1]),paintedEnd,'Cyan must sit at the rightmost painted pixel, including chapter boundaries');
+  assert.match(coordinates,/y1="1031" y2="1031"/);
+  assert.equal(sample.match(/<linearGradient[^>]*>(.*?)<\/linearGradient>/)![1],gradient[3],'all three brand stops remain present');
   assert.doesNotMatch(sample,/<filter|<animate|<text/,'no additional effects or footer labels');
  }
  const multiple=renderToStaticMarkup(<svg><ChapterProgress frame={1350} duration={1800} chapters={chapters}/><ChapterProgress frame={1350} duration={1800} chapters={chapters}/></svg>);
