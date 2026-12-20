@@ -8,9 +8,9 @@ const Assembly:React.FC<{w:number;h:number;children:React.ReactNode}>=({w,h,chil
  const s=Math.min(w/360,h/280);
  return <g transform={`scale(${200/w} ${220/h})`}><g transform={`translate(${w/2} ${h*.64}) scale(${s})`}>{children}</g></g>;
 };
-const AiModelArtworkView:React.FC<{w?:number;h?:number}>=({w=360,h=280})=>{
- const accent=resolveActorAccent({category:'intelligence',actor:'ai-model'});
- const baseAccent=mixColor(accent,'#1E1B4B',.45);
+const AiModelArtworkView:React.FC<{w?:number;h?:number;accent?:string}>=({w=360,h=280,accent:assignedAccent})=>{
+ const accent=assignedAccent??resolveActorAccent({category:'intelligence',actor:'ai-model'});
+ const baseAccent=mixColor(accent,'#0B1220',.45);
  const trace=mixColor(accent,'#FFFFFF',.6);
  return <Assembly w={w} h={h}>
   <g data-semantic-asset="ai-model">
@@ -25,9 +25,9 @@ const AiModelArtworkView:React.FC<{w?:number;h?:number}>=({w=360,h=280})=>{
   </g>
  </Assembly>;
 };
-const McpClientArtworkView:React.FC<{w?:number;h?:number}>=({w=350,h=230})=>{
- const accent=resolveActorAccent({category:'communication',actor:'mcp-client'});
- const tints=[accent,mixColor(accent,'#FFFFFF',.35),mixColor(accent,'#0891B2',.25),mixColor(accent,'#FFFFFF',.2)];
+const McpClientArtworkView:React.FC<{w?:number;h?:number;accent?:string}>=({w=350,h=230,accent:assignedAccent})=>{
+ const accent=assignedAccent??resolveActorAccent({category:'communication',actor:'mcp-client'});
+ const tints=[accent,mixColor(accent,'#FFFFFF',.35),mixColor(accent,'#0B1220',.25),mixColor(accent,'#FFFFFF',.2)];
  return <Assembly w={w} h={h}>
   <g data-semantic-asset="mcp-client">
    {[-80,-25,30,85].map((x,i)=><IsoPanel key={i} x={x} y={15} width={44} height={103+i%2*18} accent={tints[i]}>
@@ -38,9 +38,9 @@ const McpClientArtworkView:React.FC<{w?:number;h?:number}>=({w=350,h=230})=>{
   </g>
  </Assembly>;
 };
-const McpServerArtworkView:React.FC<{w?:number;h?:number}>=({w=390,h=260})=>{
- const accent=resolveActorAccent({category:'execution',actor:'mcp-server'});
- const secondary=mixColor(accent,'#92400E',.35);
+const McpServerArtworkView:React.FC<{w?:number;h?:number;accent?:string}>=({w=390,h=260,accent:assignedAccent})=>{
+ const accent=assignedAccent??resolveActorAccent({category:'execution',actor:'mcp-server'});
+ const secondary=mixColor(accent,'#0B1220',.35);
  const hi=mixColor(accent,'#FFFFFF',.45);
  return <Assembly w={w} h={h}>
   <g data-semantic-asset="mcp-server">

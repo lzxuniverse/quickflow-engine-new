@@ -123,3 +123,11 @@ v2.7 updates thumbnail visual identity guidance to match the latest canonical re
 v2.6 strengthens topic alignment, source freshness, audience comprehension, narrative focus and visual teaching using the existing research and QA files. It preserves the v2.5 trigger, duration policy, thumbnail ownership, engineering handoff and interchange schema. No new required files, fields, enum values or engineering QA loops. QF2 audit lessons are generalized, not a mandatory webhook-specific template.
 
 PREPARE ONCE. BUILD ANYWHERE.
+
+
+## Engine display typography authority
+
+Applicable generated brand display text uses the [Canonical Typography v1.0 SSoT](CANONICAL_HEADLINE.md): central original glyphs, gradient/material tokens and metallic/flat/mono treatments. Author short display copy and meaningful line breaks; unsupported characters must retain the entire label through the Engine's readable fallback. Do not request per-episode font approximations, glyph redraws or image generation for runtime text. Approved channel/logo/tagline artwork remains preserved until owner replacement approval. Subtitle/body/diagram/code typography and the existing prompt-only thumbnail workflow/exclusions remain unchanged; package wordmark/specimen assets are not newly approved production artwork.
+
+
+Scene display-title copy follows [the concise canonical headline rule](CANONICAL_HEADLINE.md#concise-canonical-scene-headlines--owner-approved-editorial-update): a short uppercase concept/mechanism phrase, generally 2–6 words, instead of an incomplete clause or long conversational question. Keep meaningful protocol/state notation and concise contrasts. Narration supplies detail; avoid copying a whole spoken sentence into the title. This is guidance for new/revised creative work, not a schema change or authorization to rewrite original accepted packages.

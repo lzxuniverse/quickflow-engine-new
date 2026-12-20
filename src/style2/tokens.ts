@@ -41,7 +41,7 @@ export const visualDefaults={
 
 /** Reference-inspired polish expressed in QuickFlow brand colors, never semantic success green. */
 export const sceneDesign={
- version:'quickflow-isometric-glass-2026-12', headlineSize:54, openingSize:54,
+ version:'quickflow-isometric-glass-2026-12', headlineSize:40, openingSize:40,
  headingTracking:1.0, edge:'#4B6F99', cornerLight:'#0A1A38',
  titleFrom:'#FF3DF2',titleMid:'#A86BFF',titleTo:'#00EEFF',panelRadius:22,
 } as const;
@@ -60,6 +60,14 @@ export const channelBranding={
  aspectRatio:channelArtwork.viewBox.height/channelArtwork.viewBox.width,
  opacity:1,
  openingHookSeconds:1.5,
+} as const;
+/** Open underline separates corner branding without enclosing the wordmark. */
+export const channelUnderlineDesign={
+ gap:3,strokeWidth:1.75,opacity:.85,
+ from:sceneDesign.titleFrom,mid:sceneDesign.titleMid,to:sceneDesign.titleTo,
+ revealDelaySeconds:.05,revealDurationSeconds:.6,
+ sweepColor:'#EDF7FF',sweepOpacity:.8,sweepWidth:48,sweepStroke:2.5,
+ sweepDelaySeconds:.55,sweepDurationSeconds:1.05,
 } as const;
 export const resolveChannelBranding=(width:number=channelBranding.referenceWidth,height:number=channelBranding.referenceHeight)=>{
  const scale=Math.min(width/channelBranding.referenceWidth,height/channelBranding.referenceHeight);
@@ -82,7 +90,20 @@ export const semanticActorPalette: Readonly<Record<ActorCategory, string> & {fal
  data: '#60A5FA',
  fallback: '#94A3B8',
 } as const;
+/** Identity accents for distinct actors, independent of platform and runtime state. */
+export const actorIdentityPalette={
+ silver:'#E2E8F0',violet:'#A78BFA',cyan:'#22D3EE',amber:'#FBBF24',blue:'#60A5FA',
+ green:'#34D399',orange:'#FB923C',neonGreen:'#A3E635',pink:'#F472B6',indigo:'#818CF8',
+} as const;
 export const motionTiming={enterSeconds:0.6,staggerSeconds:0.12,focusSeconds:0.4,viewSeconds:0.8} as const;
+
+/** Chapter navigation states are separate from actor colors and workflow status. */
+export const chapterProgressDesign={
+ completed:'#39FF88',current:'#6EFAFF',currentTrack:'#15566A',currentBorder:'#E7FEFF',
+ upcoming:'#475569',completedHeight:8,currentHeight:12,upcomingHeight:6,centerY:1031,
+} as const;
+export const statusPanelDesign={faceTop:'#15263D',faceBottom:'#0B1728',header:'#172B43',cell:'#1B2C43',border:'#57738E',label:'#AABDD4',value:'#F2F7FF'} as const;
+export const chapterNavigationDesign={titleColor:'#22D3EE',counterColor:'#22D3EE'} as const;
 
 /** End-screen backgrounds must not imply exact YouTube overlay borders. */
 export const endScreenDefaults={slotFill:'#0B172B',slotStroke:'none'} as const;

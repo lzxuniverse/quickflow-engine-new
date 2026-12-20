@@ -1,3 +1,4 @@
+import {useDiagramActorAccent} from './style2/actor-colors';
 import {VisualAnchorRow,type VisualAnchorPlacement} from './style2/VisualAnchorRow';
 import type {VisualAnchorContext} from './style2/visualAnchors';
 import {BadgeFrame,type BadgeTemplate} from './style2/templates';
@@ -8,7 +9,7 @@ import {pathData,routeLength,routeSegment} from './style2/motion';
 import {activityAt,type ActivityVisual,type ReceiveCue} from './style2/activity';
 import {SemanticActorArtwork} from './style2/ActorArtwork';
 import {useEntrance,useStageTiming} from './style2/staging';
-import {artworkPoseAt} from './style2/attachments';
+import {artworkPoseAt,packetCaptionAt} from './style2/attachments';
 import {useAppearance} from './style2/appearance';
 import {IsoPlatform} from './style2/IsoPlatform';
 import {edgeLabelPoint,type EdgeLabelSpec,type RoutePort} from './style2/routing';
@@ -56,7 +57,7 @@ export type NodeProps = Point & {
  treatment?:'hero'|'compact';labelSide?:'above'|'below';attention?:number;
  activeSince?:number;opacity?:number;assembly?:number;activity?:NodeActivity;state?:ActivityVisual;material?:NodeMaterial;
  /** Legacy/context artwork in normalized 200 x 220 view; actorKey selects registered geometry. */
- artwork?:React.ReactNode;showPorts?:boolean;enterAt?:number;order?:number;children?:React.ReactNode;
+ artwork?:React.ReactNode|((accent:string)=>React.ReactNode);showPorts?:boolean;enterAt?:number;order?:number;children?:React.ReactNode;
 };
 /** New nodes are compact unless the episode explicitly chooses hero depth. */
 export const IsoNode:React.FC<NodeProps> = ({visualAnchorContext,visualAnchorPlacement,id,role,actorCategory,actorKey,x,y,width:w,height:h,accent,label,subtitle,labelPosition,labelOffset,ports,silhouette,objectTitle,treatment=visualDefaults.nodeTreatment,labelSide='below',attention=0,activeSince,opacity=1,assembly=1,activity={},state=activityAt(0,{}),material:identityMaterial=baseMaterial,artwork,showPorts=true,enterAt,order=0,children}) => {
@@ -65,7 +66,9 @@ export const IsoNode:React.FC<NodeProps> = ({visualAnchorContext,visualAnchorPla
  const semantic=resolveSemanticActor({actor:actorKey??silhouette??id});
  const useSemantic=Boolean(actorKey)||!artwork;
  const category=useSemantic&&semantic.functionalActor?semantic.category:resolveActorCategory({category:actorCategory,actor:actorKey??silhouette??id,role});
- const actorAccent=category!=='unknown'?semanticActorPalette[category]:(accent||semanticActorPalette.fallback);
+ const rosterAccent=useDiagramActorAccent(id);
+ if(rosterAccent&&!useSemantic&&artwork&&typeof artwork!=='function')throw Error('Color-managed custom artwork must use an accent render function or a semantic actorKey');
+ const actorAccent=rosterAccent??(category!=='unknown'?semanticActorPalette[category]:(accent||semanticActorPalette.fallback));
  const focus=Math.max(0,Math.min(1,Math.max(attention,state.focus,state.receive.intensity)));
  const receiveFlash=Math.max(state.receive.intensity,...ports.map(p=>p.receive?.intensity??0));
  const live=artworkPoseAt(w,h,stage.frame,stage.fps,activeSince??(attention>0?stage.origin:undefined),focus,-h*.03+(treatment==='hero'?12:5)*(1-assembly)+entrance.y*.2);
@@ -76,7 +79,7 @@ export const IsoNode:React.FC<NodeProps> = ({visualAnchorContext,visualAnchorPla
   <g transform={`translate(${x} ${y})`} style={{filter:focus>0?`drop-shadow(0 0 ${7*focus}px color-mix(in srgb, ${visualDefaults.activeArtworkGlow} ${33*focus}%, transparent))`:undefined}}>
    <IsoPlatform width={w} height={h} accent={visualDefaults.platformAccent} hero={hero} focus={focus} processing={state.processing} receive={receiveFlash}/>
    <g data-testid={`${id}-artwork`} data-processing={state.processing} data-active-artwork={focus>0} data-artwork-glow={live.glow} data-artwork-scale={live.scale} opacity={0.88+0.12*focus} style={appearance.glow&&live.glow>0?{filter:`drop-shadow(0 0 ${5+9*live.glow}px ${visualDefaults.activeArtworkGlow})`}:undefined} transform={live.transform}>
-    <g data-node-artwork={useSemantic?"semantic":"custom"} transform={`scale(${w/200} ${h/220})`}>{useSemantic?<SemanticActorArtwork actor={actorKey??silhouette??id} w={w} h={h}/>:artwork}</g>
+    <g data-node-artwork={useSemantic?"semantic":"custom"} data-actor-artwork-accent={actorAccent} transform={`scale(${w/200} ${h/220})`}>{useSemantic?<SemanticActorArtwork actor={actorKey??silhouette??id} w={w} h={h} accent={actorAccent}/>:typeof artwork==='function'?artwork(actorAccent):artwork}</g>
     {state.processing>0&&<path d={`M14 12 H${w-14}`} stroke={material.rim} strokeWidth="3" opacity={state.processing*.7}/>}
     {(activity.sendIntensity??0)>0&&<path d={`M18 ${18+(h-36)*(activity.sendSweep??0)} H${w-18}`} stroke={material.lit} strokeWidth="3" opacity={activity.sendIntensity}/>}
     {ports.filter(p=>p.receive&&p.receive.intensity>0).map(p=><rect key={p.id} data-testid={`${id}-${p.id}-inward`} x={p.x+10+w*.5*p.receive!.travel} y={p.y-4} width="13" height="8" rx="3" fill={material.rim} opacity={p.receive!.intensity}/>)}
@@ -121,9 +124,11 @@ export const OutcomeMark:React.FC<Point & {outcome:Outcome;size?:number}> = ({x,
   <path d={outcome==='verified'?'M-5 0 L-1 4 L6 -4':'M-4 -4 L4 4 M4 -4 L-4 4'} fill="none" stroke={outcomeColor(outcome)} strokeWidth="2.5"/>
 </g>;
 export const packetSize={width:44,height:72} as const;
-export const Packet:React.FC<Point & {id:string;outcome:Outcome;origin?:string;label?:string;caption?:string;badgeTemplate?:BadgeTemplate;showOutcomeMark?:boolean;heading?:number;showLabel?:boolean}>=({id,x,y,outcome,origin,heading,caption,badgeTemplate='bracket',showLabel=true,label=`Message ${id}`,showOutcomeMark=false})=><g data-testid={`packet-${id}`} data-attachment-owner={`packet-${id}`} data-attachment-space="packet" data-message-label={label} data-origin={origin} data-x={x} data-y={y} transform={`translate(${x} ${y})`}>
+export const Packet:React.FC<Point & {id:string;outcome:Outcome;origin?:string;label?:string;caption?:string;captionRoutes?:readonly (readonly Point[])[];badgeTemplate?:BadgeTemplate;showOutcomeMark?:boolean;heading?:number;showLabel?:boolean}>=({id,x,y,outcome,origin,heading,caption,captionRoutes,badgeTemplate='bracket',showLabel=true,label=`Message ${id}`,showOutcomeMark=false})=>{
+ const captionPose=caption?packetCaptionAt({x,y},caption,heading,captionRoutes):undefined;
+ return <g data-testid={`packet-${id}`} data-attachment-owner={`packet-${id}`} data-attachment-space="packet" data-message-label={label} data-origin={origin} data-x={x} data-y={y} transform={`translate(${x} ${y})`}>
  <title>{label}</title>
- {caption&&<text data-packet-caption="true" x="0" y="-35" textAnchor="middle" fontSize="26" fontWeight="700">{caption}</text>}
+ {caption&&captionPose&&<text data-packet-caption="true" x={captionPose.x} y={captionPose.y} textAnchor="middle" fontSize="26" fontWeight="700">{caption}</text>}
 
  <g data-packet-material="glass-data" data-heading={heading} strokeLinejoin="round">
   <path d="M0 -19 L21 -8 L0 4 L-21 -8Z" fill="#A6F1FF" stroke="#D8FAFF" strokeWidth="1.4"/>
@@ -136,6 +141,7 @@ export const Packet:React.FC<Point & {id:string;outcome:Outcome;origin?:string;l
  <text x="0" y="42" dominantBaseline="central" textAnchor="middle" fill="white" fontSize="20" fontWeight="700">{id}</text></>}
  {showOutcomeMark&&<OutcomeMark x={28} y={-18} outcome={outcome}/>}
 </g>;
+};
 export const FocusSweep:React.FC<Point & {opacity:number;angle:number;radius?:number;color?:string;clip?:Bounds}> = ({x,y,opacity,angle,radius=220,color=C.neutral,clip}) => {
   const {glow}=useAppearance();const fillId=`focus-${useId().replace(/:/g,'')}`;
   return <g data-testid="comparison-emphasis" opacity={opacity} clipPath={clip?`url(#${fillId}-clip)`:undefined}>

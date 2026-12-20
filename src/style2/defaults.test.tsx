@@ -1,7 +1,11 @@
+import {chapterNavigationDesign} from './tokens';
+import {chapterProgressDesign,statusPanelDesign} from './tokens';
+import {assignActorColors,DiagramActorColors} from './actor-colors';
+import {actorIdentityPalette} from './tokens';
 import {VideoRoadmap,navigationAt,ChapterProgress} from './index';
 import {introEffectVolumeAt} from './QuickFlowIntro';
 import {BadgeFrame,TEMPLATE_CATALOG} from './templates';
-import {artworkPoseAt,artworkAttachmentAt} from './attachments';
+import {artworkPoseAt,artworkAttachmentAt,packetCaptionAt,routeCrossesBounds} from './attachments';
 import {roundedRoute,routeHeadingAt,pointOnRoute} from './motion';
 import React from 'react';
 import {renderToStaticMarkup} from 'react-dom/server';
@@ -10,6 +14,10 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import fs from 'node:fs';
 import {EngineTypography} from './typography';
+import {ChannelName,channelUnderlineAt} from './ChannelName';
+import {channelUnderlineDesign} from './tokens';
+import {StageTimingProvider} from './staging';
+import {EndScreen} from './EndScreen';
 import {activeArtworkAt,activationAmountAt,directionReplayAt,latchedIdsAt,replayProgressAt,replayArrivalAt,activityAt} from './activity';
 import {Style2Appearance} from './appearance';
 import {IsoNode,SystemBoundary,Connector,Packet,RaisedCard,CompletePrompt,HOT_PROMPT_LANGUAGES,RoutePulse,attachedRoute,nodeLabelAnchor,labeledNodeBounds,diagramRules,visualDefaults,entranceAt,viewAt,resolveCueSounds,OpeningEmphasis,ResultCard,OutroThanks,QuickFlowIntroView,quickFlowIntroSpec,quickFlowIntroChapter,CLOSING_CHAPTER_SEQUENCE,SceneCanvas,channelBranding,resolveChannelBranding,isChannelBrandVisible,semanticActorPalette,resolveActorCategory,resolveActorAccent} from './index';
@@ -376,6 +384,49 @@ test('target IsoPlatform perimeter flashes when a connection packet arrives and 
  assert.ok(!fadedHtml.includes('data-platform-receive="true"'));
 });
 
+test('channel underline draws and glides once without enclosing or changing the artwork',()=>{
+ const render=(frame:number,origin=0,variant:'plain'|'underlined'|'nameplate'='underlined',width=250)=>renderToStaticMarkup(<svg><StageTimingProvider value={{frame,fps:30,origin}}><ChannelName x={72} y={32} width={width} variant={variant}/></StageTimingProvider></svg>);
+ const drawMid=channelBranding.openingHookSeconds+channelUnderlineDesign.revealDelaySeconds+channelUnderlineDesign.revealDurationSeconds/2;
+ const sweepMid=channelBranding.openingHookSeconds+channelUnderlineDesign.sweepDelaySeconds+channelUnderlineDesign.sweepDurationSeconds/2;
+ for(const fps of [24,30,60]){
+  assert.deepEqual(channelUnderlineAt(0,fps),{draw:0,sweep:null});
+  assert.deepEqual(channelUnderlineAt(channelBranding.openingHookSeconds*fps,fps),{draw:0,sweep:null});
+  assert.ok(Math.abs(channelUnderlineAt(drawMid*fps,fps).draw-.5)<1e-12);
+  assert.ok(Math.abs(channelUnderlineAt(sweepMid*fps,fps).sweep!-.5)<1e-12);
+  assert.deepEqual(channelUnderlineAt((sweepMid+1)*fps,fps),{draw:1,sweep:null});
+ }
+ assert.deepEqual(channelUnderlineAt(Infinity),{draw:1,sweep:null},'static consumers have a completed underline');
+ const frame=sweepMid*30,during=render(frame),after=render(450),plain=render(frame,0,'plain');
+ assert.match(during,/data-channel-decoration="underline"/);
+ assert.match(during,/data-channel-underline-sweep=/);
+ assert.doesNotMatch(render(45),/data-channel-underline=/,'no dot before the line starts drawing');
+ assert.doesNotMatch(after,/data-channel-underline-sweep=/);
+ assert.doesNotMatch(render(450,450),/data-channel-underline-sweep=/,'new scene mounting cannot restart motion');
+ assert.equal(render(frame),during,'reverse seeks restore the same frame');
+ assert.equal(during,render(frame,frame),'scene origin must not control brand animation');
+ assert.equal(during,render(frame,0,'nameplate'),'legacy presentation alias renders the same open underline');
+ assert.equal(during.match(/<svg data-channel-name=.*?<\/svg>/)?.[0],plain.match(/<svg data-channel-name=.*?<\/svg>/)?.[0],'same original image, crop, position, width and opacity');
+ assert.doesNotMatch(during,/<rect|<filter|<animate|<mask|<clipPath|filter=|animation:|data-channel-nameplate/,'there is no enclosure, logo filter or CSS animation');
+ assert.doesNotMatch(plain,/data-channel-decoration|data-channel-underline/,'hero/plain mode stays compatible');
+ const line=(html:string)=>{
+  const match=html.match(/data-channel-underline="[^"]+" d="M([^ ]+) ([^ ]+) H([^"]+)"/)!;
+  return {x:Number(match[1]),y:Number(match[2]),width:Number(match[3])-Number(match[1])};
+ };
+ const normal=line(after),large=line(render(frame,0,'underlined',500)),partial=line(render(drawMid*30));
+ assert.equal(normal.x,72);assert.equal(normal.width,250);
+ assert.ok(Math.abs(normal.y-(32+250*channelBranding.aspectRatio)-channelUnderlineDesign.gap)<1e-12,'underline attaches directly below the existing artwork viewport');
+ assert.ok(normal.y+channelUnderlineDesign.strokeWidth<96-20,'underline clears the existing scene-title lane');
+ assert.ok(Math.abs(partial.width-normal.width/2)<1e-10,'line grows smoothly from the left');
+ assert.equal(large.width,normal.width*2);assert.ok(Math.abs((large.y-32)-(normal.y-32)*2)<1e-10);
+ const multiple=renderToStaticMarkup(<svg><StageTimingProvider value={{frame,fps:30,origin:0}}><ChannelName variant="underlined" x={72} y={32}/><ChannelName variant="underlined" x={700} y={32}/></StageTimingProvider></svg>);
+ const ids=[...multiple.matchAll(/<linearGradient id="([^"]+)"/g)].map(match=>match[1]);
+ assert.equal(ids.length,4);assert.equal(new Set(ids).size,4);
+ for(const id of ids)assert.ok(multiple.includes(`stroke="url(#${id})"`));
+ const end=renderToStaticMarkup(<EndScreen/>);
+ assert.match(end,/data-channel-decoration="underline"/);
+ assert.doesNotMatch(end,/data-channel-underline-sweep=|data-channel-nameplate/);
+});
+
 test('semantic actor color system differentiates actor objects while preserving unified IsoPlatform',()=>{
  assert.equal(semanticActorPalette.human,'#E2E8F0');
  assert.equal(semanticActorPalette.intelligence,'#A78BFA');
@@ -500,7 +551,7 @@ test('roadmap, header counter and minimal footer share content navigation and re
  assert.ok(!footer.includes('<text'));
  const roadmap=renderToStaticMarkup(<VideoRoadmap frame={450} from={300} durationInFrames={360} chapters={chapters} revealFrames={[12,30,48,66,84,102]}/>);
  for(const chapter of chapters)assert.ok(roadmap.includes(chapter.title));
- assert.ok(!roadmap.includes('data-chapter-counter'));
+ assert.ok(!roadmap.includes('data-chapter-counter='));
  assert.equal((roadmap.match(/data-chapter-state="upcoming"/g)??[]).length,6);
 });
 
@@ -514,4 +565,96 @@ test('roadmap adapts to one chapter and pages a longer actual chapter sequence',
  assert.ok(last.includes('Subject 6'));
  const single=renderToStaticMarkup(<VideoRoadmap frame={30} from={0} durationInFrames={240} chapters={chapters.slice(0,1)} revealFrames={[12]}/>);
  assert.equal((single.match(/data-roadmap-chapter=/g)??[]).length,1);
+});
+
+
+test('packet captions clear connector bends, reverse travel and nearby crossing segments',()=>{
+ const bend=[{x:0,y:0},{x:200,y:0},{x:200,y:90},{x:500,y:90}];
+ for(const track of [bend,[...bend].reverse()])for(let i=0;i<=100;i++){
+  const point=pointOnRoute(track,i/100),heading=routeHeadingAt(track,i/100);
+  const pose=packetCaptionAt(point,'RECORD',heading,[bend]);
+  assert.ok(!routeCrossesBounds(bend,pose.bounds,8));
+  assert.deepEqual(pose,packetCaptionAt(point,'RECORD',heading,[bend]));
+ }
+ const point={x:200,y:35},nearby=[{x:190,y:-10},{x:400,y:-10}];
+ const pose=packetCaptionAt(point,'RECORD',90,[bend,nearby]);
+ assert.ok(!routeCrossesBounds(bend,pose.bounds,8));
+ assert.ok(!routeCrossesBounds(nearby,pose.bounds,8));
+ const original=packetCaptionAt({x:20,y:0},'CALL',0,[[{x:0,y:0},{x:200,y:0}]]);
+ assert.equal(original.x,0);assert.equal(original.y,-35);
+});
+
+
+test('diagram identity colors are unique, deterministic and stable with repeated actor roles',()=>{
+ const actors=Array.from({length:10},(_,i)=>({id:`actor-${i}`,actor:'ai-model' as const}));
+ const colors=assignActorColors(actors);
+ assert.equal(new Set(colors.values()).size,actors.length);
+ assert.deepEqual([...colors],[...assignActorColors([...actors].reverse())]);
+ for(const value of [actorIdentityPalette.green,actorIdentityPalette.orange,actorIdentityPalette.neonGreen])assert.ok([...colors.values()].includes(value));
+ assert.throws(()=>assignActorColors([...actors,{id:'overflow',actor:'ai-model'}]),/exhausted/);
+ assert.throws(()=>assignActorColors([{id:'same'},{id:'same'}]),/unique/);
+});
+
+test('assigned identity colors reach actual artwork and surfaces without tinting platforms',()=>{
+ const actors=[{id:'first',actor:'mcp-server' as const},{id:'second',actor:'mcp-server' as const}];
+ const colors=assignActorColors(actors);
+ const node=(id:string)=><IsoNode id={id} actorKey="mcp-server" role="server" label={id} x={0} y={0} width={200} height={220} ports={[]}/>;
+ const html=renderToStaticMarkup(<SceneCanvas id="color-test" scene="test" heading="ACTOR COLORS" frame={300} actors={actors} soundEnabled={false}>{node('first')}{node('second')}</SceneCanvas>);
+ for(const color of colors.values()){
+  assert.ok(html.includes(`data-actor-artwork-accent="${color}"`));
+  assert.ok(html.includes(`stroke="${color}"`),'Assembly must consume the assigned accent, not reset to its category');
+ }
+ assert.ok(html.includes(`stroke="${visualDefaults.platformAccent}"`));
+ const subset=renderToStaticMarkup(<DiagramActorColors actors={actors}>{node('second')}</DiagramActorColors>);
+ assert.ok(subset.includes(`data-actor-accent="${colors.get('second')}"`));
+ assert.throws(()=>renderToStaticMarkup(<DiagramActorColors actors={actors}>{node('missing')}</DiagramActorColors>),/missing from/);
+});
+
+
+test('chapter footer clearly separates past, current and future with measured in-chapter progress',()=>{
+ const chapters=Array.from({length:6},(_,i)=>({id:`c${i}`,title:`Topic ${i}`,outcome:'Outcome',from:i*300,to:(i+1)*300}));
+ const render=(frame:number)=>renderToStaticMarkup(<ChapterProgress frame={frame} duration={1800} chapters={chapters} navigation={{chapters}}/>);
+ const fifth=render(1350);
+ assert.equal((fifth.match(/data-chapter-state="completed"/g)??[]).length,4);
+ assert.equal((fifth.match(/data-chapter-state="current"/g)??[]).length,1);
+ assert.equal((fifth.match(/data-chapter-state="upcoming"/g)??[]).length,1);
+ assert.match(fifth,/data-chapter-progress="0.5"/);
+ assert.match(fifth,/data-progress-fill="true"[^>]*width="48"/);
+ for(const color of [chapterProgressDesign.completed,chapterProgressDesign.current,chapterProgressDesign.upcoming,chapterProgressDesign.currentBorder])assert.ok(fifth.includes(color));
+ const luminance=(hex:string)=>[1,3,5].map(i=>{const value=parseInt(hex.slice(i,i+2),16)/255;return value<=.04045?value/12.92:((value+.055)/1.055)**2.4;}).reduce((sum,value,i)=>sum+value*[.2126,.7152,.0722][i],0);
+ assert.ok(luminance(chapterProgressDesign.completed)>luminance('#34D399'));
+ assert.ok(luminance(chapterProgressDesign.current)>luminance('#62F2FF'));
+ for(const color of [chapterProgressDesign.completed,chapterProgressDesign.current])assert.ok((luminance(color)+.05)/(luminance(chapterProgressDesign.upcoming)+.05)>4,'elapsed chapters stay clearly brighter than upcoming');
+ assert.ok(chapterProgressDesign.currentHeight>chapterProgressDesign.completedHeight);
+ assert.ok(chapterProgressDesign.completedHeight>chapterProgressDesign.upcomingHeight);
+ assert.ok(!fifth.includes('<text'));
+ assert.ok(render(1200).includes('data-chapter-state="current" data-chapter-progress="0"'));
+ assert.equal((render(1500).match(/data-chapter-state="completed"/g)??[]).length,5);
+ assert.equal((render(1800).match(/data-chapter-state="completed"/g)??[]).length,6);
+ assert.ok(!render(1800).includes('data-progress-head'));
+ assert.equal((render(-1).match(/data-chapter-state="upcoming"/g)??[]).length,6);
+ assert.equal((render(900).match(/data-chapter-state="completed"/g)??[]).length,3);
+ assert.equal(render(1350),fifth);
+ const legacy=renderToStaticMarkup(<ChapterProgress frame={1350} duration={1800} chapters={chapters}/>);
+ assert.equal(legacy,fifth);
+});
+
+test('status panel text hierarchy survives the shared typography rules',()=>{
+ const css=renderToStaticMarkup(<EngineTypography/>);
+ assert.ok(css.includes('[data-status-title] {fill:var(--status-accent) !important;}'));
+ assert.ok(css.includes(`[data-status-label] {fill:${statusPanelDesign.label} !important;}`));
+ assert.ok(css.includes(`[data-status-value] {fill:${statusPanelDesign.value} !important;}`));
+});
+
+
+test('chapter navigation title and counter share central cyan without a gray chrome override',()=>{
+ const chapters=[{id:'chapter',title:'Tool Discovery',outcome:'Outcome',from:0,to:300}];
+ const html=renderToStaticMarkup(<SceneCanvas id="neon-chapter" scene="test" heading="DISCOVER TOOLS" frame={100} navigation={{chapters}} soundEnabled={false}>{null}</SceneCanvas>);
+ assert.equal(chapterNavigationDesign.titleColor,'#22D3EE');
+ assert.equal(chapterNavigationDesign.counterColor,chapterNavigationDesign.titleColor);
+ assert.match(html,/data-chapter-label="true"[^>]*fill="#22D3EE"[^>]*font-size="24"/);
+ assert.match(html,/data-chapter-counter="true"[^>]*fill="#22D3EE"/);
+ assert.ok(html.includes('text[data-chapter-label] {fill:#22D3EE !important;}'));
+ assert.ok(html.includes('text[data-chapter-counter] {fill:#22D3EE !important;}'));
+ assert.ok(html.includes(':not([data-chapter-label]):not([data-chapter-counter])'));
 });

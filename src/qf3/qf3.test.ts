@@ -1,22 +1,23 @@
+import {assignActorColors} from '../style2/actor-colors';
 import {fitDiagramView,containsBounds} from '../style2/layout';
 import {templatesFor} from './template-plan';
 import {actorReferenceContext,visualAnchorPlacementFor,visualAnchorRowLayout,resolveVisualAnchors} from '../style2/visualAnchors';
 import React from 'react';
 import {renderToStaticMarkup} from 'react-dom/server';
-import {mechanismStripMetrics,MechanismPanel,MechanismStrip} from '../style2/MechanismPanel';
+import {mechanismStripMetrics,statusPanelMetrics,MechanismPanel,MechanismStrip} from '../style2/MechanismPanel';
 import {lessonAt,comparisonAt} from './teaching';
-import {artworkAttachmentAt} from '../style2/attachments';
+import {artworkAttachmentAt,packetCaptionAt,routeCrossesBounds} from '../style2/attachments';
 import {activationAmountAt} from '../style2/activity';
 import {framingFor} from './framing';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {existsSync, readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
-import {diagramForMoment,chapterPlaybackAt,replayPacketAt,diagramForScene,packetStateAt,QF3_SCENES, nodes, qf3Spec, routes, segmentAt, timeline} from './model';
+import {diagramForMoment,chapterPlaybackAt,replayPacketAt,diagramForScene,packetStateAt,QF3_SCENES, qf3Actors, nodes, qf3Spec, routes, segmentAt, timeline} from './model';
 import {qf3SoundCues} from './presentation';
 import {CLOSING_CHAPTER_SEQUENCE,raisedCardMetrics,SceneCanvas,VideoRoadmap} from '../style2';
 import roadmapConfig from './roadmap.json';
-import {routeLength} from '../style2/motion';
+import {routeLength,pointOnRoute,routeHeadingAt} from '../style2/motion';
 import {platformSideAnchor} from '../style2/IsoPlatform';
 import {audioConfig} from '../audio/config';
 import captionConfig from '../../config/captions.json';
@@ -154,14 +155,14 @@ test('qf3 opening has an audience label, followed by roadmap and numbered conten
  for(const frame of [0,21*30,35*30,43*30,49*30,timeline.roadmap.from-1]){
   const html=headerAt(frame);
   assert.match(html,/data-chapter-label="true"[^>]*>The Starting Question</);
-  assert.ok(!html.includes('data-chapter-counter'));
+  assert.ok(!html.includes('data-chapter-counter='));
  }
  const roadmap=renderToStaticMarkup(React.createElement(VideoRoadmap,{
   frame:timeline.roadmap.from,from:timeline.roadmap.from,durationInFrames:timeline.roadmap.durationInFrames,
   chapters:timeline.navigation,revealFrames:timeline.roadmap.revealFrames,
  }));
  assert.ok(!roadmap.includes(roadmapConfig.openingLabel));
- assert.ok(!roadmap.includes('data-chapter-counter'));
+ assert.ok(!roadmap.includes('data-chapter-counter='));
  const firstChapter=headerAt(timeline.navigation[0].from);
  assert.match(firstChapter,/CHAPTER 1 OF 6/);
  assert.match(firstChapter,/data-chapter-label="true"[^>]*>The Missing Connection</);
@@ -169,7 +170,7 @@ test('qf3 opening has an audience label, followed by roadmap and numbered conten
  for(const frame of [-1,timeline.navigation.at(-1)!.to]){
   const html=headerAt(frame);
   assert.ok(!html.includes(roadmapConfig.openingLabel));
-  assert.ok(!html.includes('data-chapter-counter'));
+  assert.ok(!html.includes('data-chapter-counter='));
  }
 });
 
@@ -347,6 +348,36 @@ test('all qf3 scene and cue poses keep names and artwork status attached during 
  }
 });
 
+test('qf3 comparison status cards fit grouped fields and retain every narration reveal',()=>{
+ const segment=timeline.segments.find(s=>s.id==='CH05.S05')!;
+ for(const [i,lesson] of comparisonAt(segment).entries()){
+  const metrics=statusPanelMetrics(lesson.title,lesson.fields,850,470);
+  assert.equal(metrics.cells.length,3);
+  assert.equal(metrics.cells[0].y,metrics.headerHeight+20);
+  assert.equal(metrics.cells.at(-1)!.y+metrics.cells.at(-1)!.height,470-24);
+  for(const [index,cell] of metrics.cells.entries()){
+   assert.ok(containsBounds({x:0,y:0,width:850,height:470},cell,24));
+   assert.equal(cell.at,lesson.fields[index].at);
+   assert.equal(cell.value,lesson.fields[index].value);
+   assert.ok(cell.labelY-20*.8>=12);
+   assert.ok(cell.valueY+(cell.values.length-1)*30+26*.25<=cell.height-12);
+   if(index)assert.equal(cell.y-(metrics.cells[index-1].y+metrics.cells[index-1].height),12);
+  }
+  const render=(frame:number)=>renderToStaticMarkup(React.createElement('svg',null,React.createElement(MechanismPanel,{x:80+i*910,y:300,width:850,height:470,concise:true,template:'status',icon:i===0?'result':'warning',frame,...lesson})));
+  const final=render(segment.durationInFrames);
+  assert.match(final,/data-status-panel="grouped"/);
+  assert.equal((final.match(/data-status-cell="true"/g)??[]).length,3);
+  assert.doesNotMatch(final,/>ALTERNATIVE [AB]/);
+  for(const field of lesson.fields){
+   const before=render(field.at!-1),after=render(field.at!+14);
+   assert.ok(before.includes(`data-semantic-field="${field.name}" data-value-revealed="false" opacity="0"`));
+   assert.ok(after.includes(`data-semantic-field="${field.name}" data-value-revealed="true" opacity="1"`));
+  }
+ }
+ assert.throws(()=>statusPanelMetrics('A status',[{name:'Value',value:'W'.repeat(100)}],850,470),/field overflow/);
+ assert.throws(()=>statusPanelMetrics('A status',[{name:'Value',value:'Result'}],850,130),/panel overflow/);
+});
+
 test('semantic panels fit all scene/cue states and preserve the single transaction inputs',()=>{
  let count=0;
  for(const segment of timeline.segments){
@@ -399,4 +430,36 @@ test('qf3 authors multiple template families by teaching purpose, with no random
  assert.equal(templatesFor(QF3_SCENES['CH03.S04']).panel,'terminal');
  assert.equal(templatesFor(QF3_SCENES['CH06.S01']).card,'step');
  assert.equal(templatesFor(QF3_SCENES['CH05.S03']).panel,'status');
+});
+
+
+test('qf3 result captions stay clear of the actual connectors during scene continuity and return travel',()=>{
+ const timing=timeline.segments.find(s=>s.id==='CH04.S05')!,spec=QF3_SCENES[timing.id];
+ for(const local of [0,24,48]){
+  const diagram=diagramForMoment(timing,local).diagram,framing=framingFor(spec,diagram);
+  for(const track of [diagram.routes.serverToBooking,diagram.routes.bookingToServer])for(let i=0;i<=60;i++){
+   const progress=i/60,point=pointOnRoute(track,progress);
+   const pose=packetCaptionAt(point,'RECORD',routeHeadingAt(track,progress),framing.anchorRoutes);
+   for(const route of framing.anchorRoutes)assert.ok(!routeCrossesBounds(route,pose.bounds,8));
+  }
+ }
+ const source=readFileSync(new URL('./Qf3.tsx',import.meta.url),'utf8');
+ assert.ok(source.includes('captionRoutes={current.anchorRoutes}'));
+});
+
+
+test('qf3 shares one complete stable actor-color roster across every diagram scene',()=>{
+ const colors=assignActorColors(qf3Actors);
+ assert.equal(colors.size,5);
+ assert.equal(new Set(colors.values()).size,5);
+ assert.equal(colors.get('qf3-server'),'#FB923C');
+ assert.equal(colors.get('qf3-booking'),'#34D399');
+ for(const spec of Object.values(QF3_SCENES)){
+  const ids=framingFor(spec,diagramForScene(spec.sceneId)).visibleActors;
+  const visible=[...ids].filter(id=>id!=='host').map(id=>colors.get(`qf3-${id}`));
+  assert.ok(visible.every(Boolean),spec.sceneId);
+  assert.equal(new Set(visible).size,visible.length,spec.sceneId);
+ }
+ const source=readFileSync(new URL('./Qf3.tsx',import.meta.url),'utf8');
+ assert.ok(source.includes('actors={qf3Actors}'));
 });

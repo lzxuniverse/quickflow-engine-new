@@ -9,6 +9,15 @@ import {latchedIdsAt,directionReplayAt} from '../style2/activity';
 import {QF3_SCENES, type SceneVisualSpec,type ActorId} from './scenes.data';
 
 export {timeline, QF3_SCENES};
+/** Full continuity roster: visibility changes never reassign an actor's identity color. */
+export const qf3Actors=[
+ {id:'qf3-user',actor:'human'},
+ {id:'qf3-model',actor:'ai-model'},
+ {id:'qf3-client',actor:'mcp-client'},
+ {id:'qf3-server',actor:'mcp-server'},
+ {id:'qf3-booking',actor:'booking-system'},
+] as const;
+
 export type Qf3Segment = (typeof timeline.segments)[number];
 export type Qf3Chapter = (typeof timeline.chapters)[number];
 export type Qf3Cue = Qf3Segment['cues'][number];

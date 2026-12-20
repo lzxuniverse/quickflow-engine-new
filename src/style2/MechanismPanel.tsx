@@ -1,11 +1,59 @@
 import {TemplateIcon,type PanelTemplate,type TemplateIconKind} from './templates';
-import React from 'react';
+import React,{useId} from 'react';
+import {statusPanelDesign as statusDesign} from './tokens';
 import {cardLineWidth,wrapPrompt} from './presentation';
 import {reveal} from './motion';
 export type MechanismField={name:string;value:string;at?:number;tone?:'normal'|'good'|'warning'|'error'};
 export type MechanismPanelProps={x:number;y:number;width:number;height:number;eyebrow:string;title:string;fields:readonly MechanismField[];note:string;frame:number;template?:PanelTemplate;accent?:string;icon?:TemplateIconKind;concise?:boolean};
+/** Concise status/comparison cards reserve a real header and balanced field surfaces. */
+export const statusPanelMetrics=(title:string,fields:readonly MechanismField[],width:number,height:number)=>{
+ const padding=24,gap=12,titleLines=wrapPrompt(title,width-136,28);
+ if(width<200||!titleLines.length||titleLines.length>2||titleLines.some(line=>cardLineWidth(line,28,true)>width-136))throw Error(`Status panel title overflow: ${title}`);
+ const headerHeight=48+Math.max(48,titleLines.length*34),bodyTop=headerHeight+20;
+ const rows=fields.map(field=>{
+  const available=width-padding*2-36,labels=wrapPrompt(field.name,available,20),values=wrapPrompt(field.value,available,26);
+  if(labels.length>2||values.length>2||labels.some(line=>cardLineWidth(line,20)>available)||values.some(line=>cardLineWidth(line,26,true)>available))throw Error(`Status panel field overflow: ${field.name}`);
+  return {...field,labels,values,minHeight:40+labels.length*24+values.length*30};
+ });
+ const spare=height-padding-bodyTop-Math.max(0,rows.length-1)*gap-rows.reduce((sum,row)=>sum+row.minHeight,0);
+ if(spare<0)throw Error(`Status panel overflow: ${title}`);
+ let y=bodyTop;
+ const cells=rows.map(row=>{
+  const cellHeight=row.minHeight+spare/Math.max(1,rows.length);
+  const stackHeight=row.labels.length*24+8+row.values.length*30;
+  const labelY=(cellHeight-stackHeight)/2+20,valueY=labelY+(row.labels.length-1)*24+36;
+  const cell={...row,x:padding,y,width:width-padding*2,height:cellHeight,labelY,valueY};
+  y+=cellHeight+gap;return cell;
+ });
+ return {titleLines,headerHeight,cells};
+};
+
+const ConciseStatusPanel:React.FC<MechanismPanelProps>=({x,y,width,height,title,fields,frame,accent='#39C9FF',icon='data'})=>{
+ const id=`status-face-${useId().replace(/[^a-zA-Z0-9_-]/g,'')}`;
+ const {titleLines,headerHeight,cells}=statusPanelMetrics(title,fields,width,height);
+ const titleY=(headerHeight-titleLines.length*34)/2+28;
+ return <g data-mechanism-panel={title} data-panel-template="status" data-status-panel="grouped" data-region="mechanism" transform={`translate(${x} ${y})`} style={{'--status-accent':accent} as React.CSSProperties}>
+  <defs><linearGradient id={id} x1="0" y1="0" x2="0" y2="1"><stop stopColor={statusDesign.faceTop}/><stop offset="1" stopColor={statusDesign.faceBottom}/></linearGradient></defs>
+  <rect width={width} height={height} rx="22" fill={`url(#${id})`}/>
+  <path d={`M22 0 H${width-22} Q${width} 0 ${width} 22 V${headerHeight} H0 V22 Q0 0 22 0Z`} fill={statusDesign.header}/>
+  <path d={`M24 ${headerHeight} H${width-24}`} stroke={statusDesign.border} strokeOpacity=".45"/>
+  <rect x="24" y={(headerHeight-48)/2} width="48" height="48" rx="13" fill={accent} fillOpacity=".12" stroke={accent} strokeOpacity=".5"/>
+  <TemplateIcon kind={icon} x={34} y={(headerHeight-28)/2} size={28} accent={accent}/>
+  {titleLines.map((line,i)=><text key={i} data-status-title="true" x="90" y={titleY+i*34} fontSize="28" fontWeight="700" fill={accent}>{line}</text>)}
+  {cells.map((cell,i)=>{
+   const amount=reveal(frame,cell.at??0,14);
+   return <g key={i} data-semantic-field={cell.name} data-value-revealed={amount===1} opacity={amount} transform={`translate(${cell.x} ${cell.y})`}>
+    <rect data-status-cell="true" width={cell.width} height={cell.height} rx="12" fill={statusDesign.cell} stroke={statusDesign.border} strokeOpacity=".28"/>
+    {cell.labels.map((line,j)=><text key={j} data-status-label="true" x="18" y={cell.labelY+j*24} fill={statusDesign.label} fontSize="20">{line}</text>)}
+    {cell.values.map((line,j)=><text key={j} data-status-value="true" x="18" y={cell.valueY+j*30} fill={statusDesign.value} fontSize="26" fontWeight="600">{line}</text>)}
+   </g>;
+  })}
+  <rect width={width} height={height} rx="22" fill="none" stroke={statusDesign.border} strokeWidth="1.4"/>
+ </g>;
+};
 /** Readable semantic detail beside a diagram; cue-driven, no operation/replay side effects. */
 export const MechanismPanel:React.FC<MechanismPanelProps>=({x,y,width,height,eyebrow,title,fields,note,frame,template='fields',accent='#39C9FF',icon='data',concise=false})=>{
+ if(template==='status'&&concise)return <ConciseStatusPanel {...{x,y,width,height,eyebrow,title,fields,note,frame,template,accent,icon,concise}}/>;
  const textX=template==='steps'||template==='icon-list'?76:24;
  let next=106;
  const rows=fields.map(field=>{const lines=wrapPrompt(field.value,width-textX-24,27);const row={...field,lines,y:next};next+=27+lines.length*31+13;return row;});

@@ -1,0 +1,10 @@
+QuickFlow Display Regular v1.0 — owner-supplied custom polygon face.
+Source: QuickFlow-Canonical-Typography-v1.0.zip (README.md and INTEGRATION_PROMPT.md).
+Original manually reconstructed/extrapolated contours, not an identified or recovered reference font.
+TTF is the flat face only; metallic/flat/mono treatments use the same polygon master via the centralized SVG renderer.
+No third-party font outlines or license are claimed by the supplied package. Preserve package provenance.
+Rebuild shared contours + font: python scripts/canonical-typography/build_glyphs.py (fontTools required).
+
+Engine readability correction: Version 1.001 retains the supplied contours, with horizontal metrics and GPOS kerning derived from src/style2/canonical/spacing.mjs. Original package TTF remains preserved inside QuickFlow-Canonical-Typography-v1.0.zip.
+
+Engine Version 1.002 adds underscore, comma, right arrow and not-equal in the same glyph master, preserving technical scene-title content and uniform canonical rendering. 48 glyphs total.

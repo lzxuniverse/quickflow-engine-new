@@ -1,3 +1,4 @@
+import {chapterProgressDesign as progressDesign} from './tokens';
 import {navigationAt,type ChapterNavigation} from './navigation';
 import cardTextWidths from './card-text-widths.json';
 import {TemplateIcon,type CardTemplate,type TemplateIconKind} from './templates';
@@ -127,14 +128,28 @@ export const ChapterProgress:React.FC<{frame:number;duration:number;chapters:rea
   const sequence=navigation?.chapters??chapters;
   if(!sequence.length)return null;
   const state=navigation?navigationAt(navigation.chapters,frame):undefined;
-  const active=navigation?(state?state.index-1:-1):chapters.reduce((latest,c,i)=>frame>=c.from?i:latest,0);
+  const active=navigation?(state?state.index-1:-1):frame>=duration?-1:chapters.reduce((latest,c,i)=>frame>=c.from?i:latest,-1);
   const gap=20,width=Math.min(96,(1760-(sequence.length-1)*gap)/sequence.length),total=sequence.length*width+(sequence.length-1)*gap,startX=(1920-total)/2;
   if(width<=0)throw Error('Too many chapters for the progress lane');
   return <g data-region="progress-footer">
     <rect x="0" y="995" width="1920" height="85" fill="#0B172B" fillOpacity="0.88"/>
-    {sequence.map((c,i)=>{const status=active<0?(frame>=('to' in c?Number(c.to):duration)?'completed':'upcoming'):i<active?'completed':i===active?'current':'upcoming';return <g key={i} data-chapter-state={status}>
-      <rect x={startX+i*(width+gap)} y="1028" width={width} height="6" rx="3" fill={status==='current'?C.cyan:status==='completed'?'#24849B':'#3B5D80'}/>
-    </g>;})}
+    {sequence.map((c,i)=>{
+      const end='to' in c?Number(c.to):(sequence[i+1]?.from??duration);
+      const status=active<0?(frame>=end?'completed':'upcoming'):i<active?'completed':i===active?'current':'upcoming';
+      const fraction=status==='completed'?1:status==='current'?Math.max(0,Math.min(1,(frame-c.from)/Math.max(1,end-c.from))):0;
+      const x=startX+i*(width+gap),height=status==='current'?progressDesign.currentHeight:status==='completed'?progressDesign.completedHeight:progressDesign.upcomingHeight;
+      const y=progressDesign.centerY-height/2,head=x+width*fraction;
+      return <g key={i} data-chapter-state={status} data-chapter-progress={fraction}>
+       <rect x={x} y={y} width={width} height={height} rx={height/2}
+        fill={status==='current'?progressDesign.currentTrack:status==='completed'?progressDesign.completed:progressDesign.upcoming}
+        stroke={status==='current'?progressDesign.currentBorder:'none'} strokeWidth={status==='current'?1.5:0}/>
+       {status==='current'&&<>
+        <rect data-progress-fill="true" x={x} y={y} width={width*fraction} height={height} rx={height/2} fill={progressDesign.current}/>
+        <path data-progress-head="true" d={`M${head-5} ${y-9} H${head+5} L${head} ${y-3}Z`} fill={progressDesign.currentBorder}/>
+       </>}
+      </g>;
+    })}
+
   </g>;
 };
 
