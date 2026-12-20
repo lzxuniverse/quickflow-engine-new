@@ -1,12 +1,12 @@
 import React from 'react';
-import {CanonicalHeadline} from './canonical/CanonicalHeadline';
-import {channelBranding} from './tokens';
+import {staticFile} from 'remotion';
+import {channelArtwork,channelBranding} from './tokens';
 
-/** Shared canonical vector wordmark; all branding consumers inherit one material. */
+/** Exact supplied PNG; SVG viewport frames the lettering while preserving the source bytes. */
 export const ChannelName:React.FC<{x:number;y:number;width?:number;opacity?:number}>=({x,y,width=360,opacity=1})=>(
- <g data-channel-name="canonical-vector" transform={`translate(${x} ${y})`}>
-  <CanonicalHeadline text="LZX - QUICKFLOW" role="channel" x={0} y={0}
-   fontSize={width} maxWidth={width} maxHeight={width*channelBranding.aspectRatio}
-   maxLines={1} align="left" opacity={opacity}/>
- </g>
+ <svg data-channel-name="owner-artwork" x={x} y={y} width={width} height={width*channelBranding.aspectRatio}
+  viewBox={`${channelArtwork.viewBox.x} ${channelArtwork.viewBox.y} ${channelArtwork.viewBox.width} ${channelArtwork.viewBox.height}`}
+  preserveAspectRatio="xMidYMid meet" opacity={opacity} role="img" aria-label="LZX - QUICKFLOW">
+  <image href={staticFile(channelArtwork.source)} width={channelArtwork.width} height={channelArtwork.height}/>
+ </svg>
 );
