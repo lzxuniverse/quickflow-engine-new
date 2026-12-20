@@ -45,14 +45,20 @@ export const sceneDesign={
  headingTracking:1.0, edge:'#4B6F99', cornerLight:'#0A1A38',
  titleFrom:'#FF3DF2',titleMid:'#A86BFF',titleTo:'#00EEFF',panelRadius:22,
 } as const;
+/** Original owner artwork, framed around the lettering without rewriting image pixels. */
+export const channelArtwork={
+ source:'images/LZX - Quickflow metallic techno lettering.png',
+ width:2169,height:725,
+ viewBox:{x:75,y:250,width:2020,height:240},
+} as const;
 export const channelBranding={
  referenceWidth:1920,
  referenceHeight:1080,
  x:72,
  y:32,
  width:250,
- aspectRatio:211/2092,
- opacity:0.9,
+ aspectRatio:channelArtwork.viewBox.height/channelArtwork.viewBox.width,
+ opacity:1,
  openingHookSeconds:1.5,
 } as const;
 export const resolveChannelBranding=(width:number=channelBranding.referenceWidth,height:number=channelBranding.referenceHeight)=>{

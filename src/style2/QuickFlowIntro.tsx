@@ -5,7 +5,7 @@ import {ReadableHeadline} from './ReadableHeadline';
 import {EngineTypography} from './typography';
 import React,{useId} from 'react';
 import {AbsoluteFill,Audio,Sequence,staticFile,useCurrentFrame} from 'remotion';
-import {typography} from './tokens';
+import {typography,channelBranding} from './tokens';
 import {ease,pointOnRoute,routeSegment,pathData,settle} from './motion';
 
 export const quickFlowIntroSpec={id:'QuickFlowIntro',width:1920,height:1080,fps:30,durationInFrames:300} as const;
@@ -228,7 +228,7 @@ export const QuickFlowIntroView:React.FC<{frame:number}>=({frame})=>{
       </g>
 
       <g data-intro-channel="true" opacity={titleT} transform={`translate(960 ${745+24*(1-titleT)}) scale(${1.32-0.32*titleT})`} style={{fontFamily:typography.family}}>
-        <ChannelName x={-720} y={-110} width={1440}/>
+        <ChannelName x={-720} y={35-1440*channelBranding.aspectRatio} width={1440}/>
       </g>
 
       <g data-intro-slogan="true" opacity={sloganT} transform={`translate(960 ${835+20*(1-sloganT)}) scale(${1.24-0.24*sloganT})`} style={{fontFamily:typography.family}}>

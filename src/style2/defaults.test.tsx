@@ -19,6 +19,7 @@ import {SemanticActorArtwork} from './ActorArtwork';
 import {resolveVisualAnchors,visualAnchorAssets,visualAnchorRowLayout,type VisualAnchorContext} from './visualAnchors';
 import {VisualAnchorRow} from './VisualAnchorRow';
 import {createHash} from 'node:crypto';
+import {channelArtwork} from './tokens';
 
 test('real-world anchors require reliable context and offline approved assets',()=>{
  const context:VisualAnchorContext={purpose:'practical-example',focal:true,from:0,until:120};
@@ -328,14 +329,14 @@ test('global channel branding is subtle, aligned, scaled, and appears after 1.5s
  assert.equal(hd.x,72);
  assert.equal(hd.y,32);
  assert.equal(hd.width,250);
- assert.equal(hd.opacity,0.9);
- assert.ok(Math.abs(hd.height-250*211/2092)<1e-9);
+ assert.equal(hd.opacity,1);
+ assert.ok(Math.abs(hd.height-250*240/2020)<1e-9);
 
  const uhd=resolveChannelBranding(3840,2160);
  assert.equal(uhd.x,144);
  assert.equal(uhd.y,64);
  assert.equal(uhd.width,500);
- assert.equal(uhd.opacity,0.9);
+ assert.equal(uhd.opacity,1);
 
  assert.equal(isChannelBrandVisible({frame:0,fps:30}),false);
  assert.equal(isChannelBrandVisible({frame:44,fps:30}),false);
@@ -349,12 +350,12 @@ test('global channel branding is subtle, aligned, scaled, and appears after 1.5s
 
  const mainHtml=renderToStaticMarkup(<SceneCanvas id="main" frame={450} soundEnabled={false} scene="CH02" chapterLabel="Step 1" heading="Main scene"><g/></SceneCanvas>);
  assert.match(mainHtml,/data-region="brand"/);
- assert.match(mainHtml,/data-channel-name="canonical-vector" transform="translate\(72 32\)"/);
- assert.match(mainHtml,/data-canonical-role="channel"/);
- assert.match(mainHtml,/data-canonical-layer="upper-bevel"/);
- assert.ok(!mainHtml.includes('images/channel-name.png'));
- assert.match(mainHtml,/opacity="0\.9"/);
- assert.match(mainHtml,/data-chapter-label="true" x="1848" y="53"/);
+ assert.match(mainHtml,/data-channel-name="owner-artwork" x="72" y="32" width="250"/);
+ assert.match(mainHtml,/viewBox="75 250 2020 240"/);
+ assert.ok(mainHtml.includes('LZX%20-%20Quickflow%20metallic%20techno%20lettering.png')||mainHtml.includes('LZX - Quickflow metallic techno lettering.png'));
+ assert.ok(!mainHtml.includes('data-canonical-role="channel"'));
+ assert.equal(createHash('sha256').update(readFileSync(`public/${channelArtwork.source}`)).digest('hex'),'162c95d566ef231f2c7cc8d5d0ef15102c39d1241239d47f5941b5346614e3b4');
+ assert.match(mainHtml,/data-chapter-label="true" x="1848" y="55"/);
 
  const suppressedHtml=renderToStaticMarkup(<SceneCanvas id="thumb" frame={600} showBrand={false} soundEnabled={false} scene="CH02" heading="Hero visual"><g/></SceneCanvas>);
  assert.ok(!suppressedHtml.includes('data-region="brand"'));
