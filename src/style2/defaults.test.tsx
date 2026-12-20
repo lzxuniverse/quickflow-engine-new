@@ -630,11 +630,25 @@ test('chapter footer clearly separates past, current and future with measured in
  assert.equal((fifth.match(/data-chapter-state="upcoming"/g)??[]).length,1);
  assert.match(fifth,/data-chapter-progress="0.5"/);
  assert.match(fifth,/data-progress-fill="true"[^>]*width="48"/);
- for(const color of [chapterProgressDesign.completed,chapterProgressDesign.current,chapterProgressDesign.upcoming,chapterProgressDesign.currentBorder])assert.ok(fifth.includes(color));
- const luminance=(hex:string)=>[1,3,5].map(i=>{const value=parseInt(hex.slice(i,i+2),16)/255;return value<=.04045?value/12.92:((value+.055)/1.055)**2.4;}).reduce((sum,value,i)=>sum+value*[.2126,.7152,.0722][i],0);
- assert.ok(luminance(chapterProgressDesign.completed)>luminance('#34D399'));
- assert.ok(luminance(chapterProgressDesign.current)>luminance('#62F2FF'));
- for(const color of [chapterProgressDesign.completed,chapterProgressDesign.current])assert.ok((luminance(color)+.05)/(luminance(chapterProgressDesign.upcoming)+.05)>4,'elapsed chapters stay clearly brighter than upcoming');
+ assert.equal(chapterProgressDesign.activeGradient,Engine.canonicalTypographyTokens.gradient,'reuse the authoritative brand palette');
+ for(const color of [...chapterProgressDesign.activeGradient,chapterProgressDesign.upcoming,chapterProgressDesign.currentBorder])assert.ok(fifth.includes(color));
+ const gradient=fifth.match(/<linearGradient id="([^"]+)"([^>]*)>(.*?)<\/linearGradient>/)!;
+ assert.equal((fifth.match(/<linearGradient /g)??[]).length,1);
+ assert.match(gradient[2],/gradientUnits="userSpaceOnUse" x1="622" x2="1298" y1="1031" y2="1031"/);
+ assert.equal(gradient[3],'<stop offset="0%" stop-color="#D946EF"></stop><stop offset="50%" stop-color="#7563FF"></stop><stop offset="100%" stop-color="#22D3EE"></stop>');
+ assert.equal((fifth.match(new RegExp(`fill="url\\(#${gradient[1]}\\)"`,'g'))??[]).length,5,'completed chapters and partial current fill share a single paint');
+ assert.match(fifth,/<rect x="622" y="1027" width="96" height="8" rx="4"/);
+ assert.match(fifth,/<rect x="1086" y="1025" width="96" height="12" rx="6"/);
+ assert.match(fifth,/<rect x="1202" y="1028" width="96" height="6" rx="3" fill="#263B51"/);
+ for(const frame of [-1,0,150,900,1800]){
+  const sample=render(frame),coordinates=sample.match(/<linearGradient id="[^"]+"([^>]*)>/)![1];
+  assert.equal(coordinates,gradient[2],'gradient coordinates cannot move or rescale as completion changes');
+  assert.doesNotMatch(sample,/<filter|<animate|<text/,'no additional effects or footer labels');
+ }
+ const multiple=renderToStaticMarkup(<svg><ChapterProgress frame={1350} duration={1800} chapters={chapters}/><ChapterProgress frame={1350} duration={1800} chapters={chapters}/></svg>);
+ const ids=[...multiple.matchAll(/<linearGradient id="([^"]+)"/g)].map(match=>match[1]);
+ assert.equal(new Set(ids).size,2,'multiple instances isolate their SVG resources');
+ for(const id of ids)assert.ok(multiple.includes(`fill="url(#${id})"`));
  assert.ok(chapterProgressDesign.currentHeight>chapterProgressDesign.completedHeight);
  assert.ok(chapterProgressDesign.completedHeight>chapterProgressDesign.upcomingHeight);
  assert.ok(!fifth.includes('<text'));

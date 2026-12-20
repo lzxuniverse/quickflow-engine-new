@@ -1,4 +1,5 @@
 /** Canonical QuickFlow Style 2 tokens. See docs/VISUAL_DNA.md. */
+import {TOKENS as brandTypography} from './canonical/typography.mjs';
 export const palette = {
   bg:'#030916', text:'#FFFFFF', muted:'#DCEBFF',
   pink:'#FF6BFF', violet:'#C0AEFF', cyan:'#62F2FF',
@@ -99,8 +100,10 @@ export const motionTiming={enterSeconds:0.6,staggerSeconds:0.12,focusSeconds:0.4
 
 /** Chapter navigation states are separate from actor colors and workflow status. */
 export const chapterProgressDesign={
- completed:'#00FF00',current:'#00FFFF',currentTrack:'#15566A',currentBorder:'#E7FEFF',
- upcoming:'#475569',completedHeight:8,currentHeight:12,upcomingHeight:6,centerY:1031,
+ activeGradient:brandTypography.gradient,
+ // Compatible solid-color aliases; ChapterProgress uses one shared gradient paint instead.
+ completed:brandTypography.gradient[0],current:brandTypography.gradient[2],currentTrack:'#15566A',currentBorder:'#E7FEFF',
+ upcoming:'#263B51',completedHeight:8,currentHeight:12,upcomingHeight:6,centerY:1031,
 } as const;
 export const statusPanelDesign={faceTop:'#15263D',faceBottom:'#0B1728',header:'#172B43',cell:'#1B2C43',border:'#57738E',label:'#AABDD4',value:'#F2F7FF'} as const;
 export const chapterNavigationDesign={titleColor:'#22D3EE',counterColor:'#22D3EE'} as const;

@@ -125,6 +125,7 @@ export const PlatformExamples:React.FC<{anchor:Point;owner:string;examples:reado
 
 /** Fixed footer lane; episode content never chooses its own progress-bar y. */
 export const ChapterProgress:React.FC<{frame:number;duration:number;chapters:readonly {from:number;title:string}[];navigation?:ChapterNavigation}>=({frame,duration,chapters,navigation})=>{
+  const gradientId=`chapter-progress-${useId().replace(/[^a-zA-Z0-9_-]/g,'')}`,activeFill=`url(#${gradientId})`;
   const sequence=navigation?.chapters??chapters;
   if(!sequence.length)return null;
   const state=navigation?navigationAt(navigation.chapters,frame):undefined;
@@ -132,6 +133,9 @@ export const ChapterProgress:React.FC<{frame:number;duration:number;chapters:rea
   const gap=20,width=Math.min(96,(1760-(sequence.length-1)*gap)/sequence.length),total=sequence.length*width+(sequence.length-1)*gap,startX=(1920-total)/2;
   if(width<=0)throw Error('Too many chapters for the progress lane');
   return <g data-region="progress-footer">
+    <defs><linearGradient id={gradientId} gradientUnits="userSpaceOnUse" x1={startX} x2={startX+total} y1={progressDesign.centerY} y2={progressDesign.centerY}>
+      {progressDesign.activeGradient.map((color,i)=><stop key={i} offset={`${i/(progressDesign.activeGradient.length-1)*100}%`} stopColor={color}/>)}
+    </linearGradient></defs>
     <rect x="0" y="995" width="1920" height="85" fill="#0B172B" fillOpacity="0.88"/>
     {sequence.map((c,i)=>{
       const end='to' in c?Number(c.to):(sequence[i+1]?.from??duration);
@@ -141,10 +145,10 @@ export const ChapterProgress:React.FC<{frame:number;duration:number;chapters:rea
       const y=progressDesign.centerY-height/2,head=x+width*fraction;
       return <g key={i} data-chapter-state={status} data-chapter-progress={fraction}>
        <rect x={x} y={y} width={width} height={height} rx={height/2}
-        fill={status==='current'?progressDesign.currentTrack:status==='completed'?progressDesign.completed:progressDesign.upcoming}
+        fill={status==='current'?progressDesign.currentTrack:status==='completed'?activeFill:progressDesign.upcoming}
         stroke={status==='current'?progressDesign.currentBorder:'none'} strokeWidth={status==='current'?1.5:0}/>
        {status==='current'&&<>
-        <rect data-progress-fill="true" x={x} y={y} width={width*fraction} height={height} rx={height/2} fill={progressDesign.current}/>
+        <rect data-progress-fill="true" x={x} y={y} width={width*fraction} height={height} rx={height/2} fill={activeFill}/>
         <path data-progress-head="true" d={`M${head-5} ${y-9} H${head+5} L${head} ${y-3}Z`} fill={progressDesign.currentBorder}/>
        </>}
       </g>;
