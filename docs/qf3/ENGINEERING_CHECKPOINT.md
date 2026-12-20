@@ -148,3 +148,21 @@ Latest owner revision: OutroThanks shortened to 154 frames / 5.133s with newly g
 
 
 Latest closing implementation: shared policy now Intro → Thanks → EndScreen. Intro frames 25306–25605; Thanks 25606–25759; terminal EndScreen 25760–26029. Total stays 26030 frames (867.667s). Intro narration is 4.968s, GuyNeural, starts 12 frames into Intro. Existing assembly sound ducks to 0.18 during speech, with 6-frame attack and 9-frame recovery. Six subtitle languages and Vietnamese review now have 240 cues; substantive scenes/captions untouched. Publishing chapters group all closings as Closing at 14:03. TypeScript and 57 tests passed; no media export or visual QA performed.
+
+
+## Video Roadmap System — 20 December 2026
+
+Workspace `E:\Media\quickflow-engine-new`, branch `qf3`. ENGINE: shared roadmap timeline assembly/delivery helpers, VideoRoadmap, optional SceneCanvas/ChapterProgress navigation, CHAPTER X OF N above the existing title, minimal three-state footer; legacy callers remain compatible. EPISODE: actual six CH01–CH06 titles/outcomes, production-specific GuyNeural narration and one ROADMAP segment appended to CH00, with no extra content chapter or composition.
+
+Roadmap interval: frames 1537–1904 inclusive (00:51.233–01:03.500), 368 frames / 12.267 seconds. Standalone narration: 6.864 seconds at +0%, starts 12 frames into the interval. Original hook remains 1537 frames. Every original downstream scene/audio/caption/activation shifts by 368 frames; local durations/cues, original audio hashes and closing order remain unchanged. Total: 26398 frames / 879.933 seconds. Six content chapters; ten original internal chapter records; 41 segments including roadmap. All six SRT languages and Vietnamese Studio reading aid reuse existing text and add two new cues, for 242 cues per language. Publishing package has final chapter and mid-roll timestamps, grouping the closing segments as Closing.
+
+Validation: existing TypeScript/tests include shared navigation/roadmap behavior, single and paged lists, subtitle structures/hashes and audio integrity. Python timeline tests cover idempotence, preserved content offsets, actual chapter counts and stale narration rejection. No composition render/export, browser visual QA or owner visual approval claimed. Owner reviews the roadmap and header in Remotion Studio.
+
+Completed checks: TypeScript, 60 existing/extended TypeScript tests and 3 Python timeline tests passed. Compared against the pre-roadmap Git timeline: all 40 original segments preserve IDs/assets/hashes/local timing, all downstream offsets are exactly +368 frames, and all 240 existing subtitle texts are unchanged in each of the six languages. A repeated production assembly left timeline, narration, activation, subtitles, Studio review and publishing checkpoints byte-for-byte unchanged.
+
+
+## Opening orientation label — 20 December 2026
+
+Workspace E:/Media/quickflow-engine-new, branch qf3. ENGINE: optional ChapterNavigation.openingLabel appears in the existing top-right title lane before the first content chapter, without a counter; omitted properties keep existing behavior. EPISODE: The Starting Question is supplied through qf3 roadmap configuration for the opening. Roadmap retains its own heading; Chapter 1 resumes the numbered content navigation. Future opening authoring guidance now focuses on situation/stakes/question and saves detailed mechanisms for content chapters. Current approved qf3 narration/content remain intact.
+
+Verification: TypeScript, 61 TypeScript tests and 3 Python tests passed, including frame zero, 00:21/35/43/49, hook end, roadmap, first content boundary and closing/negative-frame exclusions. Protected file hashes confirm no changes to audio, timeline, activation cues, six-language subtitles, Vietnamese review or publishing artifacts. No regeneration, composition export or visual QA performed; owner Studio review remains pending.

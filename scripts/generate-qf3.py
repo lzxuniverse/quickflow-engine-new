@@ -11,6 +11,8 @@ from pathlib import Path
 
 from captions import captions, srt_text
 from closing_timeline import POLICY, finalize_closing_timeline
+from roadmap_timeline import assemble_roadmap
+from roadmap_delivery import deliver_roadmap
 
 ROOT = Path(__file__).resolve().parents[1]
 if ROOT != Path(r"E:\Media\quickflow-engine-new").resolve() or Path.cwd().resolve() != ROOT:
@@ -33,6 +35,7 @@ audio.ASSETS = ROOT / "public/audio/qf3"
 audio.MANIFEST = ROOT / "src/qf3/narration.sources.json"
 TIMELINE_PATH = ROOT / "src/qf3/timeline.generated.json"
 DISPLAY_MAP_PATH = ROOT / "src/qf3/caption-display.json"
+CHAPTER_TITLES = json.loads((ROOT / "src/qf3/chapter-titles.json").read_text(encoding="utf-8"))
 OUTRO_CONFIG_PATH = ROOT / "config/outro.json"
 END_SCREEN_FRAMES = round(POLICY["youtube"]["defaultSeconds"] * 30)
 QUICKFLOW_INTRO_FRAMES = 300  # Exact 10.000s at 30 fps
@@ -65,7 +68,7 @@ def load_package_scenes():
         chapters.append(
             {
                 "chapterId": ch["chapterId"],
-                "title": ch["title"],
+                "title": CHAPTER_TITLES.get(ch["chapterId"], ch["title"]),
                 "kind": ch["kind"],
             }
         )
@@ -117,6 +120,7 @@ def deliver_activation_events(manifest, sources):
 
 
 async def main():
+    old_delivery = json.loads(TIMELINE_PATH.read_text(encoding='utf-8')) if TIMELINE_PATH.exists() else None
     if audio.CONFIG["englishVoice"] != "en-US-GuyNeural":
         raise RuntimeError("qf3 requires the shared en-US-GuyNeural setting; no substitute")
     if not any(v["ShortName"] == "en-US-GuyNeural" for v in await audio.edge_tts.list_voices()):
@@ -290,6 +294,19 @@ async def main():
                          audioDurationSeconds=intro['audioDurationSeconds'], asset=intro['asset'], sha256=intro['sha256'])
     manifest['captions'].extend(captions(intro['words'], intro_segment['audioFrom'], intro['narration']))
     manifest = finalize_closing_timeline(manifest)
+    roadmap_config = ROOT / 'src/qf3/roadmap.json'
+    if roadmap_config.exists():
+        config = json.loads(roadmap_config.read_text(encoding='utf-8'))
+        checkpoint = ROOT / 'src/qf3/roadmap-narration.generated.json'
+        if not checkpoint.exists():
+            raise RuntimeError('Prepare roadmap narration first: python scripts/prepare-roadmap.py --episode qf3')
+        source = json.loads(checkpoint.read_text(encoding='utf-8'))['segments'][0]
+        if source['text'] != config['ttsText']:
+            raise RuntimeError('Roadmap script changed; refresh its narration checkpoint')
+        manifest = assemble_roadmap(manifest, config, source)
+        if old_delivery is not None:
+            deliver_roadmap(ROOT, 'qf3', old_delivery, manifest, config)
+        cursor = manifest['durationInFrames']
     TIMELINE_PATH.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     deliver_captions(manifest)
     deliver_activation_events(manifest, ordered_sources)

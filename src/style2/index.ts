@@ -62,3 +62,6 @@ export type {VisualAnchorPlacement} from './VisualAnchorRow';
 export {spreadSparseNodes,sparseDiagramDefaults} from './layout';
 
 export {EndScreen,resolveEndScreenMessage} from './EndScreen';
+
+export {VideoRoadmap} from './VideoRoadmap';
+export {navigationAt,type NavigationChapter,type ChapterNavigation} from './navigation';

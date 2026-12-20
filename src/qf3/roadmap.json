@@ -1,0 +1,36 @@
+{
+  "hookChapterId": "CH00",
+  "openingLabel": "The Starting Question",
+  "narration": "Let's follow the journey from a simple question to a real-world answer, and discover how MCP makes it possible.",
+  "ttsText": "Let's follow the journey from a simple question to a real-world answer, and discover how M C P makes it possible.",
+  "outcomes": {
+    "CH01": "Why AI needs access to external systems",
+    "CH02": "How an application learns which tools are available",
+    "CH03": "How a tool is selected and called",
+    "CH04": "How returned data supports the answer",
+    "CH05": "How failures differ from business outcomes",
+    "CH06": "How the complete exchange fits together"
+  },
+  "captionTranslations": {
+    "vi": [
+      "Hãy theo hành trình từ một câu hỏi đơn giản đến câu trả lời từ thế giới thực,",
+      "và khám phá cách MCP biến điều đó thành hiện thực."
+    ],
+    "es": [
+      "Sigamos una pregunta sencilla hasta una respuesta del mundo real,",
+      "y descubramos cómo MCP lo hace posible."
+    ],
+    "fr": [
+      "Suivons une simple question vers une réponse ancrée dans le réel,",
+      "et découvrons comment MCP le permet."
+    ],
+    "de": [
+      "Folgen wir einer einfachen Frage bis zur Antwort aus der realen Welt,",
+      "und entdecken wir, wie MCP das möglich macht."
+    ],
+    "pt-BR": [
+      "Vamos de uma pergunta simples a uma resposta do mundo real,",
+      "e descobrir como o MCP torna isso possível."
+    ]
+  }
+}

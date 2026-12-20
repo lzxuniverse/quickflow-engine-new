@@ -53,7 +53,7 @@ export const channelBranding={
  width:250,
  aspectRatio:211/2092,
  opacity:0.9,
- openingHookSeconds:15,
+ openingHookSeconds:1.5,
 } as const;
 export const resolveChannelBranding=(width:number=channelBranding.referenceWidth,height:number=channelBranding.referenceHeight)=>{
  const scale=Math.min(width/channelBranding.referenceWidth,height/channelBranding.referenceHeight);

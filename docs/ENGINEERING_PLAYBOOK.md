@@ -77,3 +77,10 @@ After required deterministic checks pass, provide the actual supported owner ren
 
 ## Revision note
 v2.4 aligns v2.3 with the supplied AGENTS.md and Creative Playbook v2.9: shared workspace, lowercase input naming, current Style 2 and narration workflow, configured multilingual captions and Studio review panel, proportional verification and permanent NEVER AUTO RENDER. Removes obsolete CU-specific implementation prescriptions. Package schemaVersion and rulesVersion remain 1.0; legacy input compatibility remains. No new mandatory package files or QA gates.
+
+
+## Video Roadmap integration within P04–P06
+
+Follow the [canonical Video Roadmap System](VISUAL_DNA.md#video-roadmap-system); this adds no phase or Input Package schema requirement. During P04, derive the content sequence from actual chapter metadata, explicitly identify the hook and closing, and prepare concise outcomes plus a natural production-specific journey narration. Keep the production adapter outside the source package. Use `python scripts/prepare-roadmap.py --episode qfN` for the fixed-voice standalone checkpoint, then integrate `assemble_roadmap` after closing normalization and before delivery. Existing measured productions can use `--assemble` to preserve original content and synchronize subtitle, activation and publication checkpoints without regenerating original speech.
+
+During P05, use shared VideoRoadmap and the same generated navigation for SceneCanvas/ChapterProgress. Branch on ROADMAP before any missing-scene fallback. It remains part of the opening and receives no extra chapter stinger. During P06, verify idempotent insertion, unchanged local scene timing/assets, downstream offsets, subtitle structure across configured languages, review-caption hash and publication timestamps with existing checks. Reuse translations and translate only new narration. Preserve original Input ZIP, one composition, final End Screen and all render/export restrictions.

@@ -85,896 +85,896 @@
   },
   {
     "chapterId": "CH01",
-    "frame": 1591,
+    "frame": 1959,
     "ids": [
       "host"
     ]
   },
   {
     "chapterId": "CH01",
-    "frame": 1582,
+    "frame": 1950,
     "ids": [
       "model"
     ]
   },
   {
     "chapterId": "CH01",
-    "frame": 1841,
+    "frame": 2209,
     "ids": [
       "model"
     ]
   },
   {
     "chapterId": "CH01",
-    "frame": 2458,
+    "frame": 2826,
     "ids": [
       "host"
     ]
   },
   {
     "chapterId": "CH01",
-    "frame": 2080,
+    "frame": 2448,
     "ids": [
       "model"
     ]
   },
   {
     "chapterId": "CH01",
-    "frame": 1972,
+    "frame": 2340,
     "ids": [
       "booking"
     ]
   },
   {
     "chapterId": "CH01",
-    "frame": 1963,
+    "frame": 2331,
     "ids": [
       "user"
     ]
   },
   {
     "chapterId": "CH01",
-    "frame": 2805,
+    "frame": 3173,
     "ids": [
       "host"
     ]
   },
   {
     "chapterId": "CH01",
-    "frame": 2945,
+    "frame": 3313,
     "ids": [
       "host"
     ]
   },
   {
     "chapterId": "CH01",
-    "frame": 2969,
+    "frame": 3337,
     "ids": [
       "host"
     ]
   },
   {
     "chapterId": "CH01",
-    "frame": 3038,
+    "frame": 3406,
     "ids": [
       "model"
     ]
   },
   {
     "chapterId": "CH01",
-    "frame": 3151,
+    "frame": 3519,
     "ids": [
       "model"
     ]
   },
   {
     "chapterId": "CH01",
-    "frame": 3425,
+    "frame": 3793,
     "ids": [
       "host"
     ]
   },
   {
     "chapterId": "CH01",
-    "frame": 3497,
+    "frame": 3865,
     "ids": [
       "client"
     ]
   },
   {
     "chapterId": "CH01",
-    "frame": 3601,
+    "frame": 3969,
     "ids": [
       "server"
     ]
   },
   {
     "chapterId": "CH01",
-    "frame": 3720,
+    "frame": 4088,
     "ids": [
       "server"
     ]
   },
   {
     "chapterId": "CH01",
-    "frame": 3853,
+    "frame": 4221,
     "ids": [
       "server"
     ]
   },
   {
     "chapterId": "CH01",
-    "frame": 3741,
+    "frame": 4109,
     "ids": [
       "booking"
     ]
   },
   {
     "chapterId": "CH01",
-    "frame": 4562,
+    "frame": 4930,
     "ids": [
       "server"
     ]
   },
   {
     "chapterId": "CH01",
-    "frame": 4339,
+    "frame": 4707,
     "ids": [
       "user"
     ]
   },
   {
     "chapterId": "CH02",
-    "frame": 4809,
+    "frame": 5177,
     "ids": [
       "host"
     ]
   },
   {
     "chapterId": "CH02",
-    "frame": 5908,
+    "frame": 6276,
     "ids": [
       "host"
     ]
   },
   {
     "chapterId": "CH02",
-    "frame": 5536,
+    "frame": 5904,
     "ids": [
       "client"
     ]
   },
   {
     "chapterId": "CH02",
-    "frame": 5836,
+    "frame": 6204,
     "ids": [
       "client"
     ]
   },
   {
     "chapterId": "CH02",
-    "frame": 6055,
+    "frame": 6423,
     "ids": [
       "client"
     ]
   },
   {
     "chapterId": "CH02",
-    "frame": 5764,
+    "frame": 6132,
     "ids": [
       "server"
     ]
   },
   {
     "chapterId": "CH02",
-    "frame": 5957,
+    "frame": 6325,
     "ids": [
       "server"
     ]
   },
   {
     "chapterId": "CH02",
-    "frame": 6910,
+    "frame": 7278,
     "ids": [
       "host"
     ]
   },
   {
     "chapterId": "CH02",
-    "frame": 6982,
+    "frame": 7350,
     "ids": [
       "model"
     ]
   },
   {
     "chapterId": "CH02",
-    "frame": 6309,
+    "frame": 6677,
     "ids": [
       "server"
     ]
   },
   {
     "chapterId": "CH02",
-    "frame": 7282,
+    "frame": 7650,
     "ids": [
       "server"
     ]
   },
   {
     "chapterId": "CH02",
-    "frame": 8148,
+    "frame": 8516,
     "ids": [
       "host"
     ]
   },
   {
     "chapterId": "CH02",
-    "frame": 8173,
+    "frame": 8541,
     "ids": [
       "model"
     ]
   },
   {
     "chapterId": "CH02",
-    "frame": 8491,
+    "frame": 8859,
     "ids": [
       "model"
     ]
   },
   {
     "chapterId": "CH02",
-    "frame": 8354,
+    "frame": 8722,
     "ids": [
       "server"
     ]
   },
   {
     "chapterId": "CH02",
-    "frame": 7958,
+    "frame": 8326,
     "ids": [
       "booking"
     ]
   },
   {
     "chapterId": "CH02",
-    "frame": 8687,
+    "frame": 9055,
     "ids": [
       "host"
     ]
   },
   {
     "chapterId": "CH02",
-    "frame": 8899,
+    "frame": 9267,
     "ids": [
       "server"
     ]
   },
   {
     "chapterId": "CH03",
-    "frame": 9348,
+    "frame": 9716,
     "ids": [
       "host"
     ]
   },
   {
     "chapterId": "CH03",
-    "frame": 9609,
+    "frame": 9977,
     "ids": [
       "host"
     ]
   },
   {
     "chapterId": "CH03",
-    "frame": 9244,
+    "frame": 9612,
     "ids": [
       "model"
     ]
   },
   {
     "chapterId": "CH03",
-    "frame": 9434,
+    "frame": 9802,
     "ids": [
       "model"
     ]
   },
   {
     "chapterId": "CH03",
-    "frame": 9595,
+    "frame": 9963,
     "ids": [
       "model"
     ]
   },
   {
     "chapterId": "CH03",
-    "frame": 9310,
+    "frame": 9678,
     "ids": [
       "server"
     ]
   },
   {
     "chapterId": "CH03",
-    "frame": 9190,
+    "frame": 9558,
     "ids": [
       "user"
     ]
   },
   {
     "chapterId": "CH03",
-    "frame": 10111,
+    "frame": 10479,
     "ids": [
       "host"
     ]
   },
   {
     "chapterId": "CH03",
-    "frame": 10374,
+    "frame": 10742,
     "ids": [
       "model"
     ]
   },
   {
     "chapterId": "CH03",
-    "frame": 10185,
+    "frame": 10553,
     "ids": [
       "user"
     ]
   },
   {
     "chapterId": "CH03",
-    "frame": 10251,
+    "frame": 10619,
     "ids": [
       "user"
     ]
   },
   {
     "chapterId": "CH03",
-    "frame": 10665,
+    "frame": 11033,
     "ids": [
       "host"
     ]
   },
   {
     "chapterId": "CH03",
-    "frame": 11045,
+    "frame": 11413,
     "ids": [
       "host"
     ]
   },
   {
     "chapterId": "CH03",
-    "frame": 10914,
+    "frame": 11282,
     "ids": [
       "server"
     ]
   },
   {
     "chapterId": "CH03",
-    "frame": 11135,
+    "frame": 11503,
     "ids": [
       "server"
     ]
   },
   {
     "chapterId": "CH03",
-    "frame": 10819,
+    "frame": 11187,
     "ids": [
       "user"
     ]
   },
   {
     "chapterId": "CH03",
-    "frame": 11424,
+    "frame": 11792,
     "ids": [
       "host"
     ]
   },
   {
     "chapterId": "CH03",
-    "frame": 12046,
+    "frame": 12414,
     "ids": [
       "model"
     ]
   },
   {
     "chapterId": "CH03",
-    "frame": 11500,
+    "frame": 11868,
     "ids": [
       "client"
     ]
   },
   {
     "chapterId": "CH03",
-    "frame": 11546,
+    "frame": 11914,
     "ids": [
       "client"
     ]
   },
   {
     "chapterId": "CH03",
-    "frame": 11958,
+    "frame": 12326,
     "ids": [
       "client"
     ]
   },
   {
     "chapterId": "CH03",
-    "frame": 11614,
+    "frame": 11982,
     "ids": [
       "server"
     ]
   },
   {
     "chapterId": "CH03",
-    "frame": 12000,
+    "frame": 12368,
     "ids": [
       "server"
     ]
   },
   {
     "chapterId": "CH03",
-    "frame": 12314,
+    "frame": 12682,
     "ids": [
       "host"
     ]
   },
   {
     "chapterId": "CH03",
-    "frame": 13546,
+    "frame": 13914,
     "ids": [
       "model"
     ]
   },
   {
     "chapterId": "CH03",
-    "frame": 12920,
+    "frame": 13288,
     "ids": [
       "server"
     ]
   },
   {
     "chapterId": "CH03",
-    "frame": 13024,
+    "frame": 13392,
     "ids": [
       "server"
     ]
   },
   {
     "chapterId": "CH03",
-    "frame": 13305,
+    "frame": 13673,
     "ids": [
       "server"
     ]
   },
   {
     "chapterId": "CH03",
-    "frame": 13650,
+    "frame": 14018,
     "ids": [
       "server"
     ]
   },
   {
     "chapterId": "CH03",
-    "frame": 13721,
+    "frame": 14089,
     "ids": [
       "booking"
     ]
   },
   {
     "chapterId": "CH03",
-    "frame": 14113,
+    "frame": 14481,
     "ids": [
       "booking"
     ]
   },
   {
     "chapterId": "CH03",
-    "frame": 14802,
+    "frame": 15170,
     "ids": [
       "host"
     ]
   },
   {
     "chapterId": "CH03",
-    "frame": 14493,
+    "frame": 14861,
     "ids": [
       "model"
     ]
   },
   {
     "chapterId": "CH03",
-    "frame": 14715,
+    "frame": 15083,
     "ids": [
       "server"
     ]
   },
   {
     "chapterId": "CH04",
-    "frame": 15056,
+    "frame": 15424,
     "ids": [
       "server"
     ]
   },
   {
     "chapterId": "CH04",
-    "frame": 15273,
+    "frame": 15641,
     "ids": [
       "server"
     ]
   },
   {
     "chapterId": "CH04",
-    "frame": 15358,
+    "frame": 15726,
     "ids": [
       "server"
     ]
   },
   {
     "chapterId": "CH04",
-    "frame": 14996,
+    "frame": 15364,
     "ids": [
       "booking"
     ]
   },
   {
     "chapterId": "CH04",
-    "frame": 15856,
+    "frame": 16224,
     "ids": [
       "client"
     ]
   },
   {
     "chapterId": "CH04",
-    "frame": 16031,
+    "frame": 16399,
     "ids": [
       "client"
     ]
   },
   {
     "chapterId": "CH04",
-    "frame": 15841,
+    "frame": 16209,
     "ids": [
       "server"
     ]
   },
   {
     "chapterId": "CH04",
-    "frame": 16186,
+    "frame": 16554,
     "ids": [
       "server"
     ]
   },
   {
     "chapterId": "CH04",
-    "frame": 16456,
+    "frame": 16824,
     "ids": [
       "host"
     ]
   },
   {
     "chapterId": "CH04",
-    "frame": 16927,
+    "frame": 17295,
     "ids": [
       "host"
     ]
   },
   {
     "chapterId": "CH04",
-    "frame": 16576,
+    "frame": 16944,
     "ids": [
       "model"
     ]
   },
   {
     "chapterId": "CH04",
-    "frame": 16675,
+    "frame": 17043,
     "ids": [
       "model"
     ]
   },
   {
     "chapterId": "CH04",
-    "frame": 16736,
+    "frame": 17104,
     "ids": [
       "model"
     ]
   },
   {
     "chapterId": "CH04",
-    "frame": 16493,
+    "frame": 16861,
     "ids": [
       "server"
     ]
   },
   {
     "chapterId": "CH04",
-    "frame": 17083,
+    "frame": 17451,
     "ids": [
       "model"
     ]
   },
   {
     "chapterId": "CH04",
-    "frame": 17593,
+    "frame": 17961,
     "ids": [
       "server"
     ]
   },
   {
     "chapterId": "CH04",
-    "frame": 18299,
+    "frame": 18667,
     "ids": [
       "host"
     ]
   },
   {
     "chapterId": "CH04",
-    "frame": 18189,
+    "frame": 18557,
     "ids": [
       "model"
     ]
   },
   {
     "chapterId": "CH04",
-    "frame": 18494,
+    "frame": 18862,
     "ids": [
       "booking"
     ]
   },
   {
     "chapterId": "CH04",
-    "frame": 18920,
+    "frame": 19288,
     "ids": [
       "booking"
     ]
   },
   {
     "chapterId": "CH04",
-    "frame": 18674,
+    "frame": 19042,
     "ids": [
       "user"
     ]
   },
   {
     "chapterId": "CH05",
-    "frame": 19551,
+    "frame": 19919,
     "ids": [
       "host"
     ]
   },
   {
     "chapterId": "CH05",
-    "frame": 19420,
+    "frame": 19788,
     "ids": [
       "model"
     ]
   },
   {
     "chapterId": "CH05",
-    "frame": 19293,
+    "frame": 19661,
     "ids": [
       "user"
     ]
   },
   {
     "chapterId": "CH05",
-    "frame": 20187,
+    "frame": 20555,
     "ids": [
       "host"
     ]
   },
   {
     "chapterId": "CH05",
-    "frame": 19803,
+    "frame": 20171,
     "ids": [
       "server"
     ]
   },
   {
     "chapterId": "CH05",
-    "frame": 20023,
+    "frame": 20391,
     "ids": [
       "server"
     ]
   },
   {
     "chapterId": "CH05",
-    "frame": 20102,
+    "frame": 20470,
     "ids": [
       "server"
     ]
   },
   {
     "chapterId": "CH05",
-    "frame": 20343,
+    "frame": 20711,
     "ids": [
       "booking"
     ]
   },
   {
     "chapterId": "CH05",
-    "frame": 20554,
+    "frame": 20922,
     "ids": [
       "server"
     ]
   },
   {
     "chapterId": "CH05",
-    "frame": 20709,
+    "frame": 21077,
     "ids": [
       "server"
     ]
   },
   {
     "chapterId": "CH05",
-    "frame": 20471,
+    "frame": 20839,
     "ids": [
       "booking"
     ]
   },
   {
     "chapterId": "CH05",
-    "frame": 20784,
+    "frame": 21152,
     "ids": [
       "booking"
     ]
   },
   {
     "chapterId": "CH05",
-    "frame": 21682,
+    "frame": 22050,
     "ids": [
       "host"
     ]
   },
   {
     "chapterId": "CH05",
-    "frame": 21433,
+    "frame": 21801,
     "ids": [
       "server"
     ]
   },
   {
     "chapterId": "CH05",
-    "frame": 21258,
+    "frame": 21626,
     "ids": [
       "booking"
     ]
   },
   {
     "chapterId": "CH05",
-    "frame": 21348,
+    "frame": 21716,
     "ids": [
       "booking"
     ]
   },
   {
     "chapterId": "CH05",
-    "frame": 21718,
+    "frame": 22086,
     "ids": [
       "user"
     ]
   },
   {
     "chapterId": "CH05",
-    "frame": 22227,
+    "frame": 22595,
     "ids": [
       "server"
     ]
   },
   {
     "chapterId": "CH05",
-    "frame": 23077,
+    "frame": 23445,
     "ids": [
       "host"
     ]
   },
   {
     "chapterId": "CH05",
-    "frame": 22764,
+    "frame": 23132,
     "ids": [
       "booking"
     ]
   },
   {
     "chapterId": "CH06",
-    "frame": 23382,
+    "frame": 23750,
     "ids": [
       "host"
     ]
   },
   {
     "chapterId": "CH06",
-    "frame": 23374,
+    "frame": 23742,
     "ids": [
       "model"
     ]
   },
   {
     "chapterId": "CH06",
-    "frame": 23699,
+    "frame": 24067,
     "ids": [
       "model"
     ]
   },
   {
     "chapterId": "CH06",
-    "frame": 23520,
+    "frame": 23888,
     "ids": [
       "server"
     ]
   },
   {
     "chapterId": "CH06",
-    "frame": 23588,
+    "frame": 23956,
     "ids": [
       "server"
     ]
   },
   {
     "chapterId": "CH06",
-    "frame": 24462,
+    "frame": 24830,
     "ids": [
       "host"
     ]
   },
   {
     "chapterId": "CH06",
-    "frame": 24065,
+    "frame": 24433,
     "ids": [
       "server"
     ]
   },
   {
     "chapterId": "CH06",
-    "frame": 24160,
+    "frame": 24528,
     "ids": [
       "server"
     ]
   },
   {
     "chapterId": "CH06",
-    "frame": 24244,
+    "frame": 24612,
     "ids": [
       "server"
     ]
   },
   {
     "chapterId": "CH06",
-    "frame": 24340,
+    "frame": 24708,
     "ids": [
       "server"
     ]
   },
   {
     "chapterId": "CH06",
-    "frame": 24841,
+    "frame": 25209,
     "ids": [
       "host"
     ]
   },
   {
     "chapterId": "CH06",
-    "frame": 25138,
+    "frame": 25506,
     "ids": [
       "host"
     ]
   },
   {
     "chapterId": "CH06",
-    "frame": 24763,
+    "frame": 25131,
     "ids": [
       "model"
     ]
   },
   {
     "chapterId": "CH06",
-    "frame": 25129,
+    "frame": 25497,
     "ids": [
       "model"
     ]
   },
   {
     "chapterId": "CH06",
-    "frame": 25242,
+    "frame": 25610,
     "ids": [
       "server"
     ]

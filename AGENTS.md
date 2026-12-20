@@ -182,7 +182,7 @@ Use one primary teaching surface per moment: diagram plus a necessary data panel
 Takeaway presentation: use shared `TakeawayCard` / `RaisedCard` with a readable title, one summary, padding, quiet background and complete border. A decorative dash beside loose text is not a badge or card template. Keep one takeaway visible, select the existing variant by teaching purpose, and keep its complete surface above the progress footer.
 
 
-Audience chapter labels: `SceneCanvas.scene` is internal metadata only and must not automatically appear in the picture. Use optional `chapterLabel` for a meaningful audience-facing section name. Do not expose CH00/CH01, scene IDs, phase codes, or editorial labels such as Opening Hook. Omit the label when it adds no orientation beyond the headline.
+Audience chapter labels: `SceneCanvas.scene` is internal metadata only and must not automatically appear in the picture. Use optional `chapterLabel` for a meaningful audience-facing section name. Do not expose CH00/CH01, scene IDs, phase codes, or editorial labels such as Opening Hook. Omit the label when it adds no orientation beyond the headline. Chapter labels name the chapter topic consistently, using short topic phrases rather than numbered workflow steps. Reserve Step 1/2/3 for an explicitly introduced procedure inside a chapter, not chapter navigation. Keep Studio chapter labels and publication chapter names consistent; preserve original input packages and record episode title overrides outside them.
 
 
 ## Headline typography owner override — 2026-12-18
@@ -198,7 +198,7 @@ Diagram legibility: do not squeeze a wide multi-actor topology into a narrow sid
 Do not add a free-floating “Illustrative example” caption or equivalent generic production qualifier to the composition. Keep example provenance in narration/source metadata, or attach a brief qualifier to the relevant object only when it changes interpretation. This supersedes the earlier qf3 standalone Hook qualifier; do not remove meaningful state, input or outcome labels.
 
 
-Headline punctuation: use one natural phrase without decorative sentence-breaking periods or a trailing full stop. Rewrite fragmented slogans rather than merely deleting punctuation. Preserve meaningful protocol punctuation inside identifiers/values; do not strip dots globally from technical content. This applies to future authored headlines and revisions.
+Headline punctuation: use one natural phrase without decorative sentence-breaking periods or a trailing full stop. Rewrite fragmented slogans rather than merely deleting punctuation. Preserve meaningful protocol punctuation inside identifiers/values; do not strip dots globally from technical content. This applies to future authored headlines and revisions. Follow the canonical [scene headline editorial rule](docs/VISUAL_DNA.md#scene-headline-editorial-rule) for concrete, topic-led wording and meaningful punctuation.
 
 
 Channel identity owner override: production channel names use `ChannelName`, displaying the exact owner-provided `public/images/channel-name.png` (source E:/Media/QL-Profile/cards/channel-name.png). Preserve the original pixels, alpha and aspect ratio; the component's SVG viewport excludes transparent margins only. No reconstructed font, extra blur, shadow or recoloring. Shared scene chrome, episode closing screen and QuickFlowIntro use this component. This supersedes the earlier vector channel-name requirement; ordinary headlines remain ReadableHeadline.
@@ -295,3 +295,16 @@ Outro duration owner update — 19 December 2026: shared OutroThanks targets abo
 
 
 Latest closing owner override — 19 December 2026: substantive conclusion → QuickFlowIntro (10s, shared narrated channel explanation) → OutroThanks (~5s) → final EndScreen (9s). Follow EPISODE_FORMAT.md and config/closing.json. Intro narration starts at frame 12, uses en-US-GuyNeural and measured config/intro-narration.json metadata; assembly effects duck during speech. Preserve all substantive timing and existing visuals. Publish the three closing segments as one Closing chapter. This supersedes earlier Thanks → Intro ordering; applies to shared Engine defaults and QF3 without rebuilding other episodes.
+
+
+## Channel identity — owner override, 20 December 2026
+
+Production channel names use shared `ChannelName` backed by `CanonicalHeadline`, with the existing canonical glyphs, whole-line gradient, bevel, extrusion and contact shadow. This supersedes the owner-supplied PNG requirement and the earlier prohibition on material effects for the channel wordmark. Preserve the text LZX - QUICKFLOW, existing placement, widths, opening visibility timing and consumer animation. Scene chrome, QuickFlowIntro and EndScreen inherit this one component; any other visible channel wordmark must reuse it. Keep the original PNG asset preserved as historical artwork. The lab's supplied raster is a style reference; the canonical vector is a reconstruction, not a pixel-exact match or verified source font. Ordinary audience headlines remain ReadableHeadline with the existing Inter Tight typography, soft cyan color and consistent sizing.
+
+
+## Video Roadmap System — owner requirement, 20 December 2026
+
+Use the shared [Video Roadmap System](docs/VISUAL_DNA.md#video-roadmap-system) after the hook and before the first content chapter. It is an opening segment, not an additional content chapter or production stage. One derived navigation sequence owns actual chapter titles/order, concise learning outcomes, header counter, progress bar and publication timestamps. Keep production copy out of Engine components. Apply to qf3; preserve other episodes until explicitly integrated. Existing callers remain compatible. Owner performs final Studio visual review; use existing deterministic checks only, with no composition render/export.
+
+
+Opening orientation — owner update, 20 December 2026: give the opening an audience-facing label through optional shared navigation.openingLabel, without a chapter number. See [Visual DNA](docs/VISUAL_DNA.md#opening-orientation-label). Qf3 uses The Starting Question; keep its approved narration, scene timing and roadmap intact. Future openings focus on the situation, stakes and guiding question, with detailed mechanism explanations reserved for content chapters.

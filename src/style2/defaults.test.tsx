@@ -1,3 +1,4 @@
+import {VideoRoadmap,navigationAt,ChapterProgress} from './index';
 import {introEffectVolumeAt} from './QuickFlowIntro';
 import {BadgeFrame,TEMPLATE_CATALOG} from './templates';
 import {artworkPoseAt,artworkAttachmentAt} from './attachments';
@@ -322,7 +323,7 @@ test('active artwork zoom loops without rotation or flattening',()=>{
  assert.equal(artworkPoseAt(260,240,72,30,undefined,1).scale,1);
 });
 
-test('global channel branding is subtle, aligned, scaled, and hidden during the 15s opening hook',()=>{
+test('global channel branding is subtle, aligned, scaled, and appears after 1.5s',()=>{
  const hd=resolveChannelBranding(1920,1080);
  assert.equal(hd.x,72);
  assert.equal(hd.y,32);
@@ -337,17 +338,21 @@ test('global channel branding is subtle, aligned, scaled, and hidden during the 
  assert.equal(uhd.opacity,0.9);
 
  assert.equal(isChannelBrandVisible({frame:0,fps:30}),false);
- assert.equal(isChannelBrandVisible({frame:449,fps:30}),false);
- assert.equal(isChannelBrandVisible({frame:450,fps:30}),true);
+ assert.equal(isChannelBrandVisible({frame:44,fps:30}),false);
+ assert.equal(isChannelBrandVisible({frame:45,fps:30}),true);
  assert.equal(isChannelBrandVisible({frame:600,fps:30,showBrand:false}),false);
- assert.equal(channelBranding.openingHookSeconds,15);
+ assert.equal(channelBranding.openingHookSeconds,1.5);
 
- const hookHtml=renderToStaticMarkup(<SceneCanvas id="hook" frame={120} soundEnabled={false} scene="CH00" heading="Opening hook"><g/></SceneCanvas>);
+ const hookHtml=renderToStaticMarkup(<SceneCanvas id="hook" frame={0} headingAt={0} soundEnabled={false} scene="CH00" heading="Opening hook"><g/></SceneCanvas>);
  assert.ok(!hookHtml.includes('data-region="brand"'));
+ assert.match(hookHtml,/data-motion="settle" opacity="1"/);
 
  const mainHtml=renderToStaticMarkup(<SceneCanvas id="main" frame={450} soundEnabled={false} scene="CH02" chapterLabel="Step 1" heading="Main scene"><g/></SceneCanvas>);
  assert.match(mainHtml,/data-region="brand"/);
- assert.match(mainHtml,/data-channel-name="owner-artwork" x="72" y="32" width="250"/);
+ assert.match(mainHtml,/data-channel-name="canonical-vector" transform="translate\(72 32\)"/);
+ assert.match(mainHtml,/data-canonical-role="channel"/);
+ assert.match(mainHtml,/data-canonical-layer="upper-bevel"/);
+ assert.ok(!mainHtml.includes('images/channel-name.png'));
  assert.match(mainHtml,/opacity="0\.9"/);
  assert.match(mainHtml,/data-chapter-label="true" x="1848" y="53"/);
 
@@ -476,3 +481,36 @@ test('sparse diagrams expand connector space without stretching nodes or moving 
 });
 
  test('intro assembly effects duck around measured speech',()=>{assert.equal(introEffectVolumeAt(0),1);assert.equal(introEffectVolumeAt(12),0.18);assert.equal(introEffectVolumeAt(100),0.18);assert.equal(introEffectVolumeAt(180),1);});
+
+
+test('roadmap, header counter and minimal footer share content navigation and restore on seeks',()=>{
+ const chapters=Array.from({length:6},(_,i)=>({id:`topic-${i}`,title:`Topic ${i+1}`,outcome:'Understand the mechanism',from:600+i*300,to:900+i*300}));
+ assert.equal(navigationAt(chapters,599),undefined);
+ assert.equal(navigationAt(chapters,2400),undefined);
+ assert.equal(navigationAt(chapters,900)?.index,2);
+ assert.equal(navigationAt(chapters,600)?.index,1);
+ const html=renderToStaticMarkup(<SceneCanvas id="navigation" frame={1000} navigation={{chapters}} soundEnabled={false} scene="internal" heading="Mechanism"><ChapterProgress frame={1000} duration={2400} chapters={chapters} navigation={{chapters}}/></SceneCanvas>);
+ assert.match(html,/CHAPTER 2 OF 6/);
+ assert.match(html,/data-chapter-label="true"[^>]*>Topic 2</);
+ assert.equal((html.match(/data-chapter-state="completed"/g)??[]).length,1);
+ assert.equal((html.match(/data-chapter-state="current"/g)??[]).length,1);
+ assert.equal((html.match(/data-chapter-state="upcoming"/g)??[]).length,4);
+ const footer=html.slice(html.indexOf('data-region="progress-footer"'));
+ assert.ok(!footer.includes('<text'));
+ const roadmap=renderToStaticMarkup(<VideoRoadmap frame={450} from={300} durationInFrames={360} chapters={chapters} revealFrames={[12,30,48,66,84,102]}/>);
+ for(const chapter of chapters)assert.ok(roadmap.includes(chapter.title));
+ assert.ok(!roadmap.includes('data-chapter-counter'));
+ assert.equal((roadmap.match(/data-chapter-state="upcoming"/g)??[]).length,6);
+});
+
+test('roadmap adapts to one chapter and pages a longer actual chapter sequence',()=>{
+ const chapters=Array.from({length:7},(_,i)=>({id:`c${i}`,title:`Subject ${i}`,outcome:'A useful outcome',from:1000+i*300,to:1300+i*300}));
+ const first=renderToStaticMarkup(<VideoRoadmap frame={30} from={0} durationInFrames={420} chapters={chapters} revealFrames={[12,24,36,48,60,72,222]}/>);
+ const last=renderToStaticMarkup(<VideoRoadmap frame={300} from={0} durationInFrames={420} chapters={chapters} revealFrames={[12,24,36,48,60,72,222]}/>);
+ assert.equal((first.match(/data-roadmap-chapter=/g)??[]).length,6);
+ assert.ok(!first.includes('Subject 6'));
+ assert.equal((last.match(/data-roadmap-chapter=/g)??[]).length,1);
+ assert.ok(last.includes('Subject 6'));
+ const single=renderToStaticMarkup(<VideoRoadmap frame={30} from={0} durationInFrames={240} chapters={chapters.slice(0,1)} revealFrames={[12]}/>);
+ assert.equal((single.match(/data-roadmap-chapter=/g)??[]).length,1);
+});

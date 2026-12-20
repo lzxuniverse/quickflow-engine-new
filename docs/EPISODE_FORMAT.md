@@ -152,3 +152,13 @@ Replace the bracketed fields with complete episode-specific instructions. The fi
 ## Opening story pacing — owner update, 17 December 2026
 
 For new or explicitly revised official openings, provide at least 30 seconds of substantive, measured story: establish a concrete problem and stakes, show the missing capability or solution direction, then pose the mechanism question that the episode will answer. Do not compress the hook into a few fast generic diagram cuts or extend it with empty holds. Maintain the episode's technical meaning and distinguish illustrative story data from verified real-world results. qf3's revised hook follows confident-but-unverified answer → authorized real tool access → MCP discovery/call/result, measured at 51.233s. Older unrevised episodes are not automatically rebuilt.
+
+
+## Video roadmap and audience navigation
+
+After the Hook and before the first content chapter, include the shared [Video Roadmap System](VISUAL_DNA.md#video-roadmap-system). This is an opening orientation segment, not a seventh editorial role or an additional content chapter. Use the real chapter sequence, topic titles and a concise learning outcome for each; do not read the list aloud. Author a short natural journey introduction based on the episode topic. Plan approximately 8–15 seconds, measured narration and sufficient reading time; longer lists may need more time. Keep Hook story timing substantive and intact.
+
+Use the same chapter sequence for the roadmap, primary top-right chapter title, subordinate CHAPTER X OF N, minimal footer and publication timestamps. Hook and closing remain useful YouTube entries but are excluded from content counts. Future Chapter Outlines should provide the learning outcomes and roadmap narration as normal editorial context, without changing the Input Package schema. Existing approved episodes are retimed only when integrated within an authorized task.
+
+
+Opening orientation — 20 December 2026: supply a short audience-facing opening label through the shared [opening orientation API](VISUAL_DNA.md#opening-orientation-label), with no chapter counter. Qf3 uses The Starting Question. For future scripts, focus the opening on a concrete situation, problem, stakes and the question to be answered; tease the solution briefly and reserve detailed mechanisms for content chapters after the roadmap. Do not label this part Hook or expose production codes. This instruction preserves qf3’s current approved content and timing.
