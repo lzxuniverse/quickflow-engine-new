@@ -70,22 +70,25 @@ export const IsoNode:React.FC<NodeProps> = ({visualAnchorContext,visualAnchorPla
  if(rosterAccent&&!useSemantic&&artwork&&typeof artwork!=='function')throw Error('Color-managed custom artwork must use an accent render function or a semantic actorKey');
  const actorAccent=rosterAccent??(category!=='unknown'?semanticActorPalette[category]:(accent||semanticActorPalette.fallback));
  const focus=Math.max(0,Math.min(1,Math.max(attention,state.focus,state.receive.intensity)));
- const receiveFlash=Math.max(state.receive.intensity,...ports.map(p=>p.receive?.intensity??0));
+ const inputReceives=ports.filter(p=>p.direction==='in'&&p.receive&&p.receive.intensity>0&&(!p.receive.portId||p.receive.portId===p.id));
+ const unbound=inputReceives.filter(p=>!p.receive!.portId);
+ // Legacy ambiguous cues keep a platform flash; never guess or broadcast a localized streak.
+ const localized=inputReceives.filter(p=>p.receive!.portId||unbound.length===1);
+ const receiveFlash=Math.max(state.receive.intensity,...inputReceives.map(p=>p.receive!.intensity));
  const live=artworkPoseAt(w,h,stage.frame,stage.fps,activeSince??(attention>0?stage.origin:undefined),focus,-h*.03+(treatment==='hero'?12:5)*(1-assembly)+entrance.y*.2);
  const material=materialAt(identityMaterial,focus),hero=treatment==='hero';
  const anchor=labelPosition??nodeLabelAnchor({x,y,width:w,height:h,treatment,labelSide},labelOffset);
  const depth=hero?0.65:diagramRules.compactDepth;
  return <g data-testid={id} data-role={role} data-semantic-shape={useSemantic?semantic.shape:undefined} data-actor-diagnostic={useSemantic?semantic.diagnostic:"Legacy custom artwork: supply functional actorKey for centralized resolution"} data-actor-category={category} data-actor-accent={actorAccent} data-treatment={treatment} data-state={state.phase} data-attention={attention} data-active={focus>=.65} opacity={opacity*entrance.opacity*(.38+.62*focus)}>
   <g transform={`translate(${x} ${y})`} style={{filter:focus>0?`drop-shadow(0 0 ${7*focus}px color-mix(in srgb, ${visualDefaults.activeArtworkGlow} ${33*focus}%, transparent))`:undefined}}>
-   <IsoPlatform width={w} height={h} accent={visualDefaults.platformAccent} hero={hero} focus={focus} processing={state.processing} receive={receiveFlash}/>
+   <IsoPlatform width={w} height={h} accent={visualDefaults.platformAccent} hero={hero} focus={focus} processing={state.processing} receive={receiveFlash} incoming={localized.map(p=>({id:`${id}-${p.id}-inward`,port:p,receive:p.receive!}))}/>
    <g data-testid={`${id}-artwork`} data-processing={state.processing} data-active-artwork={focus>0} data-artwork-glow={live.glow} data-artwork-scale={live.scale} opacity={0.88+0.12*focus} style={appearance.glow&&live.glow>0?{filter:`drop-shadow(0 0 ${5+9*live.glow}px ${visualDefaults.activeArtworkGlow})`}:undefined} transform={live.transform}>
     <g data-node-artwork={useSemantic?"semantic":"custom"} data-actor-artwork-accent={actorAccent} transform={`scale(${w/200} ${h/220})`}>{useSemantic?<SemanticActorArtwork actor={actorKey??silhouette??id} w={w} h={h} accent={actorAccent}/>:typeof artwork==='function'?artwork(actorAccent):artwork}</g>
     {state.processing>0&&<path d={`M14 12 H${w-14}`} stroke={material.rim} strokeWidth="3" opacity={state.processing*.7}/>}
     {(activity.sendIntensity??0)>0&&<path d={`M18 ${18+(h-36)*(activity.sendSweep??0)} H${w-18}`} stroke={material.lit} strokeWidth="3" opacity={activity.sendIntensity}/>}
-    {ports.filter(p=>p.receive&&p.receive.intensity>0).map(p=><rect key={p.id} data-testid={`${id}-${p.id}-inward`} x={p.x+10+w*.5*p.receive!.travel} y={p.y-4} width="13" height="8" rx="3" fill={material.rim} opacity={p.receive!.intensity}/>)}
     {children}
    </g>
-   {showPorts&&ports.map(p=>{const outcome=p.outcome??(state.phase==='rejected'&&p.direction==='in'?'rejected':'pending');return <Port key={p.id} {...p} housing={hero&&p.direction==='in'} reaction={p.receive?.port??p.reaction} outcome={outcome} color={outcome==='pending'?material.lit:outcomeColor(outcome)}/>;})}
+   {showPorts&&ports.map(p=>{const outcome=p.outcome??(state.phase==='rejected'&&p.direction==='in'?'rejected':'pending'),receive=localized.find(input=>input.id===p.id)?.receive;return <Port key={p.id} {...p} housing={hero&&p.direction==='in'} reaction={receive?.port??p.reaction} outcome={outcome} color={outcome==='pending'?material.lit:outcomeColor(outcome)}/>;})}
   </g>
   <NodeLabel {...anchor} title={label} subtitle={subtitle} accent={actorAccent} owner={id}/>
   <VisualAnchorRow owner={id} actor={actorKey} anchor={anchor} context={visualAnchorContext} placement={visualAnchorPlacement} frame={stage.frame} active={opacity>0} subtitle={Boolean(subtitle)}/>

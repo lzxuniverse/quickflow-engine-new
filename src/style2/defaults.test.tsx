@@ -24,7 +24,7 @@ import {EndScreen} from './EndScreen';
 import {activeArtworkAt,activationAmountAt,directionReplayAt,latchedIdsAt,replayProgressAt,replayArrivalAt,activityAt,chapterActivityAt,type ChapterFlow} from './activity';
 import {Style2Appearance} from './appearance';
 import {IsoNode,SystemBoundary,Connector,Packet,RaisedCard,CompletePrompt,HOT_PROMPT_LANGUAGES,RoutePulse,attachedRoute,nodeLabelAnchor,labeledNodeBounds,diagramRules,visualDefaults,entranceAt,viewAt,resolveCueSounds,OpeningEmphasis,ResultCard,OutroThanks,QuickFlowIntroView,quickFlowIntroSpec,quickFlowIntroChapter,CLOSING_CHAPTER_SEQUENCE,SceneCanvas,channelBranding,resolveChannelBranding,isChannelBrandVisible,semanticActorPalette,resolveActorCategory,resolveActorAccent} from './index';
-import {spreadSparseNodes,fitDiagramView,containsBounds,textBounds} from './layout';
+import {spreadSparseNodes,sparseDiagramLayout,reserveDiagramBounds,unionBounds,fitDiagramView,containsBounds,textBounds} from './layout';
 import {actorDefinitions,resolveSemanticActor} from './actors';
 import {SemanticActorArtwork} from './ActorArtwork';
 import {resolveVisualAnchors,visualAnchorAssets,visualAnchorRowLayout,type VisualAnchorContext} from './visualAnchors';
@@ -33,8 +33,132 @@ import {createHash} from 'node:crypto';
 import {channelArtwork} from './tokens';
 import {cardLineWidth} from './presentation';
 import {createPacketReplay,packetMotionDesign} from './packetMotion';
+import {packetTravelCues} from '../audio/cue-plan';
+import {resolveSceneParticipants,compileWorkflowRecap,compileSequentialFlows,assertWorkflowCoverage,type WorkflowCoverage} from './participation';
+import {receiveAt,type PacketReceipt} from './activity';
+import {receiveForPort,type RoutePort} from './routing';
+import {platformReceivePoint} from './IsoPlatform';
+
+test('receipt ownership selects only the actual input across direction changes and seeks',()=>{
+ const endpoints={request:{to:{actor:'server',port:'left'}},data:{to:{actor:'server',port:'right'}},reply:{to:{actor:'client',port:'in'}}};
+ const receipts:PacketReceipt[]=[{frame:100,actor:'server',route:'request'},{frame:140,actor:'server',route:'data'},{frame:180,actor:'client',route:'reply'}];
+ const port=(id:string,direction:'in'|'out'='in'):RoutePort=>({id,direction,x:0,y:0});
+ const cue=(frame:number,actor:string,id:string,direction:'in'|'out'='in')=>receiveForPort(frame,actor,port(id,direction),receipts,endpoints);
+ assert.equal(cue(99,'server','left'),undefined);
+ assert.equal(cue(100,'server','left')?.portId,'left');
+ assert.equal(cue(107,'server','right'),undefined,'request does not flash the other input');
+ assert.equal(cue(107,'client','in'),undefined,'sender does not receive its own request');
+ assert.equal(cue(107,'server','left','out'),undefined);
+ assert.equal(cue(116,'server','left'),undefined,'receipt ends after the existing 16 frames');
+ assert.equal(cue(147,'server','right')?.portId,'right');
+ assert.equal(cue(147,'server','left'),undefined);
+ assert.deepEqual(cue(107,'server','left'),{...receiveAt(107,100),portId:'left'},'reverse seek restores request receipt');
+ assert.throws(()=>receiveForPort(100,'server',port('left'),[{frame:100,actor:'server',route:'reply'}],endpoints),/route target/);
+ const concurrent=[{frame:100,actor:'server',route:'request'},{frame:100,actor:'server',route:'data'}];
+ assert.equal(receiveForPort(107,'server',port('right'),concurrent,endpoints)?.portId,'right');
+ assert.equal(receiveForPort(107,'server',port('left'),concurrent,endpoints)?.portId,'left');
+});
+
+test('input pulses move toward the platform center from every side, independently of artwork pose',()=>{
+ for(const [width,height] of [[140,100],[260,240],[280,240]]){
+  const center={x:width/2,y:height-width*.49+40*(width*1.14/240)};
+  for(const side of ['left','right','top','bottom'] as const){
+   const port=platformSideAnchor(width,height,side);
+   let distance=Infinity;
+   for(const travel of [0,.25,.5,.75,1]){
+    const point=platformReceivePoint(width,height,port,travel),next=Math.hypot(point.x-center.x,point.y-center.y);
+    assert.ok(next<distance,`${side} must move inward`);distance=next;
+    assert.ok(point.x>=Math.min(port.x,center.x)&&point.x<=Math.max(port.x,center.x));
+    assert.ok(point.y>=Math.min(port.y,center.y)&&point.y<=Math.max(port.y,center.y));
+   }
+  }
+ }
+ const width=260,height=240;
+ const left={id:'left',...platformSideAnchor(width,height,'left'),direction:'in' as const},right={id:'right',...platformSideAnchor(width,height,'right'),direction:'in' as const};
+ const cue=receiveAt(107,100);
+ const render=(ports:Engine.NodePort[],frame=107)=>renderToStaticMarkup(<svg><StageTimingProvider value={{frame,fps:30,origin:0}}><IsoNode id="receive-target" x={0} y={0} width={width} height={height} role="verifier" actorKey="mcp-server" label="Server" activeSince={0} showPorts={false} ports={ports}/></StageTimingProvider></svg>);
+ const ports=[left,{...right,receive:{...cue,portId:'right'}},{...right,id:'output',direction:'out' as const,receive:cue}];
+ for(const frame of [107,197]){
+  const html=render(ports,frame);
+  assert.match(html,/data-platform-input-pulses="true" clip-path="url\(#platform-[^)]+-receive-clip\)"/);
+  assert.match(html,/data-testid="receive-target-right-inward" data-receive-port="right"/);
+  assert.ok(!html.includes('receive-target-left-inward')&&!html.includes('receive-target-output-inward'));
+  assert.ok(html.indexOf('receive-target-right-inward')<html.indexOf('receive-target-artwork'),'pulse is fixed under platform, outside transformed artwork');
+ }
+ const ambiguous=render([{...left,receive:cue},{...right,receive:cue}]);
+ assert.match(ambiguous,/data-platform-receive="true"/);
+ assert.ok(!ambiguous.includes('data-platform-input-pulses'),'legacy actor-only broadcast keeps perimeter feedback without guessed ports');
+ assert.match(render([{...left,receive:cue}]),/receive-target-left-inward/,'unambiguous legacy input stays compatible');
+ assert.ok(!render([{...left,receive:{...cue,portId:'right'}}]).includes('data-platform-input-pulses'),'wrong bound port is rejected');
+ assert.equal(Engine.receiveForPort,receiveForPort);
+ assert.equal(Engine.platformReceivePoint,platformReceivePoint);
+});
+
+test('workflow coverage rejects missing replies and distinguishes intentional stages from static explanations',()=>{
+ const routes={call:['client','server'],query:['server','data'],data:['data','server'],result:['server','client']} as const;
+ const participants=new Set(['client','server','data']);
+ const flows=(['call','query','data','result'] as const).map((route,index)=>({route,start:index*60,end:(index+1)*60,id:'illustration',label:'Protocol pattern',outcome:'pending' as const}));
+ const contract:WorkflowCoverage<keyof typeof routes>={kind:'exchange',routes:['call','query','data','result'],reason:'Explain the shared request/integration/result pattern.'};
+ const input={contract,flows,routes,participants,from:0,to:300};
+ assert.doesNotThrow(()=>assertWorkflowCoverage(input));
+ assert.throws(()=>assertWorkflowCoverage({...input,contract:undefined}),/Missing narrated/);
+ assert.throws(()=>assertWorkflowCoverage({...input,flows:flows.slice(0,2)}),/Incomplete workflow/);
+ assert.throws(()=>assertWorkflowCoverage({...input,flows:[flows[1],flows[0],flows[2],flows[3]].map((flow,index)=>({...flow,start:index*60,end:(index+1)*60}))}),/path\/order/);
+ assert.throws(()=>assertWorkflowCoverage({...input,contract:{kind:'exchange',routes:['query'],reason:'Incorrectly one-way.'},flows:[flows[1]]}),/connected return/);
+ assert.throws(()=>assertWorkflowCoverage({...input,participants:new Set(['client','server'])}),/hidden participant/);
+ assert.throws(()=>assertWorkflowCoverage({...input,to:220}),/complete inside/);
+ assert.throws(()=>assertWorkflowCoverage({...input,flows:flows.map((flow,index)=>index===1?{...flow,start:50}:flow)}),/overlap/);
+ assert.doesNotThrow(()=>assertWorkflowCoverage({...input,flows:[flows[0]],contract:{kind:'stage',routes:['call'],reason:'The response is explained in the next named scene.'}}));
+ const still:WorkflowCoverage<keyof typeof routes>={kind:'static',reason:'Explain schema fields without running a query.'};
+ assert.doesNotThrow(()=>assertWorkflowCoverage({...input,contract:still,flows:[]}));
+ assert.throws(()=>assertWorkflowCoverage({...input,contract:still}),/invent packet activity/);
+ assert.throws(()=>assertWorkflowCoverage({...input,contract:{kind:'static',reason:''},flows:[]}),/Missing narrated/);
+ assert.doesNotThrow(()=>assertWorkflowCoverage({...input,flows:[flows[0],{...flows[1],start:0,end:60}],contract:{kind:'stage',routes:['call','query'],parallel:true,reason:'Explicit concurrent independent branches in the authored content.'}}));
+});
+
+test('scene participation is explicit and workflow recaps cannot leave an actor unengaged',()=>{
+ const groups=[{owner:'application',members:['model','client']}];
+ assert.deepEqual([...resolveSceneParticipants(['model'],{groups})],['model','application'],'ownership must not pull in a second child');
+ assert.throws(()=>resolveSceneParticipants(['model'],{flows:[['model','client']]}),/not a scene participant/);
+ assert.throws(()=>resolveSceneParticipants(['model','model']),/Duplicate/);
+ assert.throws(()=>resolveSceneParticipants(['user','model'],{summary:{workflow:['user','model','backend'],beats:[{actors:['user','model']}]}}),/omits actor/);
+ assert.throws(()=>resolveSceneParticipants(['user','model','backend'],{summary:{workflow:['user','model','backend'],beats:[{actors:['model','backend']}]}}),/no participation beat: user/);
+ assert.throws(()=>resolveSceneParticipants(['user','model','unrelated'],{summary:{workflow:['user','model'],beats:[{actors:['user','model']}]}}),/unrelated actor/);
+ assert.equal(resolveSceneParticipants(['user','model','backend'],{summary:{workflow:['user','model','backend'],beats:[{actors:['user','model']},{actors:['model','backend']},{actors:['backend','user']}]}}).size,3);
+ const beats=[{key:'question',at:0,route:'out' as const,actors:['user','service'],id:'Q',label:'Question'},
+  {key:'answer',at:20,after:'question',route:'back' as const,actors:['service','user'],id:'A',label:'Answer'}];
+ const input={beats,routes:{out:['user','service'] as const,back:['service','user'] as const},start:0,end:200,fps:30,sampleAt:()=>({points:[{x:0,y:0},{x:220,y:0}],cameraScale:1})};
+ const recap=compileWorkflowRecap(input);
+ assert.equal(recap.flights[1].start,recap.flights[0].arrival+1,'next beat waits for a visible actual arrival');
+ assert.equal(recap.receipts.at(-1)!.actor,'user','the workflow returns its answer to the initiating actor');
+ assert.throws(()=>compileWorkflowRecap({...input,end:30}),/cannot complete/);
+ assert.throws(()=>compileWorkflowRecap({...input,beats:[{...beats[0],after:'missing'}]}),/Unresolved/);
+});
+
+test('a sequential exchange finishes each hop without restarting requests during its return',()=>{
+ const routes={request:['user','app'],query:['app','backend'],record:['backend','app'],answer:['app','user']} as const;
+ const flow=(route:keyof typeof routes,start:number,id:string=route,transactionId='one')=>({route,start,id,transactionId,label:id,outcome:'pending' as const,until:900});
+ const input={flows:[flow('request',0),flow('query',20),flow('record',40),flow('answer',60),flow('request',250,'FLOW'),flow('query',260,'FLOW')],routes,start:0,end:900,fps:30,sampleAt:()=>({points:[{x:0,y:0},{x:220,y:0}],cameraScale:1})};
+ const compiled=compileSequentialFlows(input);
+ assert.deepEqual(compiled.flows.map(flow=>flow.route),['request','query','record','answer']);
+ for(let i=1;i<compiled.flows.length;i++)assert.ok(compiled.flows[i].start>=compiled.flows[i-1].end!);
+ const state=(frame:number)=>chapterActivityAt(frame,[{frame:0,ids:['user','app','backend']}],compiled.flows,routes);
+ for(const flow of compiled.flows){
+  assert.equal(state(flow.start+10).movingFlows.length,1);
+  assert.equal(state(flow.start+10).movingFlows[0].route,flow.route);
+ }
+ assert.equal(state(compiled.flows.at(-1)!.end!).movingFlows.length,0);
+ assert.equal(state(899).active.size,3,'packet completion must not dim the participating actors');
+ assert.equal(compiled.receipts.at(-1)!.actor,'user');
+ assert.deepEqual(state(20),state(20),'seeks do not inherit playback history');
+ const separate=compileSequentialFlows({...input,flows:[...input.flows,flow('request',500,'new','two')]});
+ assert.equal(separate.flows.at(-1)!.start,500,'only an explicitly distinct example starts another same-direction operation');
+ const nextOperation=compileSequentialFlows({...input,flows:[...input.flows,flow('query',500,'another-call')]});
+ assert.equal(nextOperation.flows.at(-1)!.id,'another-call','an explicitly different message identity is not swallowed as repeated focus');
+ assert.throws(()=>compileSequentialFlows({...input,end:30}),/cannot complete/);
+});
 import {platformSideAnchor} from './IsoPlatform';
-import {cardTextOpacityAt,narratedItemAt,spokenCueFrame} from './textTiming';
+import {cardTextOpacityAt,singleIdeaTiming,narratedItemAt,spokenCueFrame} from './textTiming';
 import {MechanismPanel,MechanismStrip} from './MechanismPanel';
 
 test('semantic text timing follows measured words and remains deterministic when seeking',()=>{
@@ -50,17 +174,18 @@ test('semantic text timing follows measured words and remains deterministic when
  for(const frame of [120,20,99,100,20])assert.equal(narratedItemAt(items,frame)?.id,frame<100?'earlier':'later');
 });
 
-test('card text reveals complete ideas without layout shifts or dim future data',()=>{
+test('multi-idea cards and panels reveal semantic groups without layout shifts or dim future data',()=>{
  assert.deepEqual(cardTextOpacityAt(),{title:1,body:1});
  assert.deepEqual(cardTextOpacityAt({frame:40,titleAt:10,bodyAt:50}),{title:1,body:0});
- const render=(frame:number)=>renderToStaticMarkup(<svg><RaisedCard x={0} y={0} width={800} title="A complete title" lines={['One complete supporting idea']} textTiming={{frame,titleAt:10,bodyAt:50}}/></svg>);
+ const render=(frame:number)=>renderToStaticMarkup(<svg><RaisedCard x={0} y={0} width={800} title="A complete title" lines={['One complete supporting idea','Another related teaching point']} textTiming={{frame,titleAt:10,bodyAt:50}}/></svg>);
  const early=render(40),late=render(64);
  assert.match(early,/data-card-title="true"[^>]*opacity="1">A complete title/);
  assert.match(early,/data-card-body="true"[^>]*opacity="0">One complete supporting idea/);
  assert.equal(early.replace(/opacity="[^"]+"/g,''),late.replace(/opacity="[^"]+"/g,''));
  const result=renderToStaticMarkup(<svg><ResultCard x={0} y={0} width={600} title="Result" detail="Complete supporting idea" state={{label:'Verified',outcome:'verified'}} textTiming={{frame:40,titleAt:10,bodyAt:50}}/></svg>);
- assert.match(result,/<text[^>]*opacity="0">Complete supporting idea/);
- assert.match(result,/data-result-state="verified" opacity="0"/);
+ assert.match(result,/data-result-card="true" data-card-reveal="together" opacity="0"/);
+ assert.match(result,/data-result-state="verified"/);
+ assert.doesNotMatch(result,/<text[^>]*opacity=/,'a one-idea result and its state share their complete surface fade');
  for(const Component of [MechanismPanel,MechanismStrip]){
   const panel=(frame:number)=>renderToStaticMarkup(<svg><Component x={0} y={0} width={800} height={470} title="Context" eyebrow="" note="" fields={[{name:'Result',value:'Complete value',at:50}]} frame={frame}/></svg>);
   assert.match(panel(49),/data-semantic-field="Result" data-value-revealed="false" opacity="0"/);
@@ -69,6 +194,23 @@ test('card text reveals complete ideas without layout shifts or dim future data'
   const field=panel(57).match(/<g data-semantic-field="Result"[^>]*>(.*?)<\/g>/)![1];
   assert.doesNotMatch(field,/<text[^>]*opacity=/,'field labels and values share one reveal');
  }
+});
+
+test('single-idea cards fade their surface, icon, title and wrapped summary together at the later safe cue',()=>{
+ assert.deepEqual(singleIdeaTiming({frame:20,titleAt:10,bodyAt:50}),{frame:20,titleAt:50,bodyAt:50});
+ assert.equal(singleIdeaTiming({titleAt:70,bodyAt:50}).bodyAt,70,'never reveal either semantic part before its safe cue');
+ const summary='One complete supporting sentence can wrap over several lines while remaining a single semantic idea for the audience.';
+ const render=(frame:number)=>renderToStaticMarkup(<svg><Engine.TakeawayCard x={0} y={0} width={600} title="A complete title" summary={summary} icon="warning" textTiming={{frame,titleAt:10,bodyAt:50}}/></svg>);
+ const hidden=render(40),half=render(57),complete=render(64);
+ for(const [html,opacity] of [[hidden,0],[half,.5],[complete,1]] as const){
+  assert.match(html,new RegExp(`data-card-reveal="together" opacity="${opacity}"`));
+  assert.doesNotMatch(html,/<text[^>]*opacity=/,'no independent title/body fade can split a one-idea card');
+  assert.ok((html.match(/data-card-body="true"/g)??[]).length>1,'line wrapping does not create separate ideas');
+ }
+ assert.equal(hidden.replace(/opacity="[^"]+"/g,''),complete.replace(/opacity="[^"]+"/g,''),'final geometry and text stay reserved before the common reveal');
+ assert.equal(render(57),half,'reverse seeking restores the same whole-card fade');
+ const untimed=renderToStaticMarkup(<svg><Engine.TakeawayCard x={0} y={0} width={600} title="Static title" summary="Static summary"/></svg>);
+ assert.match(untimed,/data-card-reveal="staged" opacity="1"/,'untimed callers retain their existing visible surface');
 });
 
 test('real-world anchors require reliable context and offline approved assets',()=>{
@@ -225,6 +367,23 @@ test('event audio has default source assets and respects explicit speech gaps',(
  const cue={id:'arrival',kind:'arrival' as const,frame:50,asset:'audio/engine/mechanical-transition.wav',durationSeconds:.8};
  assert.deepEqual(resolveCueSounds([cue],[{from:0,to:60}]),[]);
  const scheduled=resolveCueSounds([cue],[{from:40,to:90}]);assert.equal(scheduled.length,1);assert.equal(scheduled[0].durationFrames,24);assert.ok(scheduled[0].volume<=.2);
+});
+
+test('movement audio follows every explicitly repeated pass without restarting at scene cuts',()=>{
+ const replay=createPacketReplay({start:0,end:300,fps:30,playback:'repeat',clearance:0,sampleAt:()=>({points:[{x:0,y:0},{x:330,y:0}],cameraScale:1})});
+ const passes=replay.passes();
+ assert.ok(passes.length>=3,'later visual passes must be represented');
+ const cues=packetTravelCues('request',passes,[{from:0,to:50},{from:50,to:100},{from:109,to:300}]);
+ assert.equal(cues[0].frame,0);assert.equal(cues[0].durationSeconds,3,'adjacent visible scenes keep one continuous pass');
+ for(const frame of [45,150,250])assert.equal(cues.filter(cue=>frame>=cue.frame&&frame<cue.frame+cue.durationSeconds!*30).length,1);
+ for(const frame of [95,105,205])assert.equal(cues.filter(cue=>frame>=cue.frame&&frame<cue.frame+cue.durationSeconds!*30).length,0,'invisible reposition is silent');
+ assert.ok(cues.every(cue=>cue.kind==='travel'),'replay sound never creates arrival/verified/error operation events');
+ const clipped=resolveCueSounds(packetTravelCues('clipped',[{from:0,to:120}],[{from:30,to:60},{from:75,to:90}]))[0];
+ assert.equal(clipped.playbackRate,.5,'partial visibility retains the full-pass playback rate');
+ assert.equal(clipped.trimBefore,15,'partial visibility seeks into the original source instead of restarting it');
+ assert.equal(clipped.durationFrames,30);
+ assert.throws(()=>packetTravelCues('bad',[{from:5,to:4}],[{from:0,to:10}]),/pass window/);
+ assert.throws(()=>resolveCueSounds([{id:'bad',kind:'travel',frame:10,durationSeconds:1,motionWindow:{from:20,to:50}}]),/motion sound window/);
 });
 
 test('shared outro scene and ~5s voiceover asset are present and valid',()=>{
@@ -586,9 +745,22 @@ test('sparse diagrams compact two-block gaps while preserving three-block spacin
  const wide={...nodes,b:{...nodes.b,x:3000}};
  assert.ok(spreadSparseNodes(wide,['a','b']).b.x<wide.b.x,'already-wide two-block scenes also compact');
  assert.throws(()=>spreadSparseNodes(nodes,['a','b'],{twoBlockConnectionScale:0}),/connection scale/);
+ const layout=sparseDiagramLayout(nodes,['a','b']);
+ assert.deepEqual(layout.nodes,expanded);assert.deepEqual(layout.cameraReferenceNodes,baseline);
+ const visibleBounds=(poses:typeof nodes)=>unionBounds([poses.a,poses.b]);
+ const view={x:80,y:300,width:1760,height:470},before=visibleBounds(baseline),after=visibleBounds(expanded);
+ const baselineCamera=fitDiagramView(before,view,1.65),naiveCamera=fitDiagramView(after,view,1.65);
+ assert.ok(naiveCamera.scale>baselineCamera.scale,'ordinary fit would undo part of the compaction');
+ const reserved=reserveDiagramBounds(after,before),camera=fitDiagramView(reserved,view,1.65);
+ assert.equal(camera.scale,baselineCamera.scale,'reference framing prevents compensating zoom');
+ assert.ok(Math.abs(gap(expanded)*camera.scale/(gap(baseline)*baselineCamera.scale)-2/3)<1e-10,'the ratio must hold after camera fit');
+ assert.ok(containsBounds(reserved,after));
+ assert.equal(reserveDiagramBounds(after),after,'ordinary scene bounds remain compatible');
+ assert.equal(sparseDiagramLayout(nodes,['a','b','c']).cameraReferenceNodes,undefined);
+ assert.equal(sparseDiagramLayout(vertical,['a','b']).cameraReferenceNodes,undefined);
 });
 
-test('packet replay uses projected distance, stable phase and its own arrival schedule',()=>{
+test('packet flights default to one pass with projected speed, stable phase and an actual receipt',()=>{
  const make=(length:number,scale=1,fps=30)=>createPacketReplay({start:10,end:1200,fps,clearance:0,sampleAt:()=>({points:[{x:0,y:0},{x:length,y:0}],cameraScale:scale})});
  for(const [length,scale,fps] of [[330,1,30],[990,1,30],[660,.5,30],[330,1,60]]){
   const motion=make(length,scale,fps),a=motion.at(30)!,b=motion.at(31)!;
@@ -597,7 +769,8 @@ test('packet replay uses projected distance, stable phase and its own arrival sc
   assert.equal(arrival,10+Math.ceil(length*scale/packetMotionDesign.pixelsPerSecond*fps-1e-10));
   assert.equal(motion.at(arrival-1)!.arrivalFrame,undefined);
   assert.equal(motion.at(arrival)!.arrivalFrame,arrival);
-  assert.equal(motion.at(arrival+3)!.opacity,0);
+  assert.equal(motion.at(arrival+3),null);
+  assert.deepEqual(motion.passes(),[{from:10,to:arrival}],'one passage only, including after seeking far beyond completion');
   const later=motion.at(arrival+100);
   motion.at(30);assert.deepEqual(motion.at(arrival+100),later,'reverse seeks do not change the schedule');
  }
@@ -632,6 +805,7 @@ test('roadmap, header counter and minimal footer share content navigation and re
  const footer=html.slice(html.indexOf('data-region="progress-footer"'));
  assert.ok(!footer.includes('<text'));
  const roadmap=renderToStaticMarkup(<VideoRoadmap frame={450} from={300} durationInFrames={360} chapters={chapters} revealFrames={[12,30,48,66,84,102]}/>);
+ assert.match(roadmap,/aria-label="OUR JOURNEY"/,'the shared default invites narrator and audience into one journey');
  for(const chapter of chapters)assert.ok(roadmap.includes(chapter.title));
  assert.equal((roadmap.match(/data-roadmap-divider="true"/g)??[]).length,6);
  assert.equal(roadmapCardDesign.ordinalGradient,chapterProgressDesign.activeGradient,'reuse the one brand gradient');
@@ -647,6 +821,8 @@ test('roadmap adapts to one chapter and pages a longer actual chapter sequence',
  const chapters=Array.from({length:7},(_,i)=>({id:`c${i}`,title:`Subject ${i}`,outcome:'A useful outcome',from:1000+i*300,to:1300+i*300}));
  const first=renderToStaticMarkup(<VideoRoadmap frame={30} from={0} durationInFrames={420} chapters={chapters} revealFrames={[12,24,36,48,60,72,222]}/>);
  const last=renderToStaticMarkup(<VideoRoadmap frame={300} from={0} durationInFrames={420} chapters={chapters} revealFrames={[12,24,36,48,60,72,222]}/>);
+ const beforePageCue=renderToStaticMarkup(<VideoRoadmap frame={211} from={0} durationInFrames={420} chapters={chapters} revealFrames={[12,24,36,48,60,72,222]}/>);
+ assert.match(beforePageCue,/data-page="1"/,'page ownership follows the next reveal cue rather than equal divisions of total duration');
  assert.equal((first.match(/data-roadmap-chapter=/g)??[]).length,6);
  assert.ok(!first.includes('Subject 6'));
  assert.equal((last.match(/data-roadmap-chapter=/g)??[]).length,1);
@@ -750,6 +926,7 @@ test('chapter footer clearly separates past, current and future with measured in
   assert.match(coordinates,/y1="1031" y2="1031"/);
   assert.equal(sample.match(/<linearGradient[^>]*>(.*?)<\/linearGradient>/)![1],gradient[3],'all three brand stops remain present');
   assert.doesNotMatch(sample,/<filter|<animate|<text/,'no additional effects or footer labels');
+  assert.doesNotMatch(sample,/data-progress-head|<path|<polygon/,'chapter progress has no triangular playhead');
  }
  const multiple=renderToStaticMarkup(<svg><ChapterProgress frame={1350} duration={1800} chapters={chapters}/><ChapterProgress frame={1350} duration={1800} chapters={chapters}/></svg>);
  const ids=[...multiple.matchAll(/<linearGradient id="([^"]+)"/g)].map(match=>match[1]);

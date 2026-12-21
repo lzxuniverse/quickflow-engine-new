@@ -6,8 +6,8 @@
     {
       "sceneId": "CH06.S01",
       "purpose": "Discover → Call → Result",
-      "narrationText": "Return to our opening question. How does an AI application find out whether room four oh two is available? It learns which tool can answer the question, requests that tool with the correct inputs, and receives the result. The model helps choose the action and explain the answer. The hotel system supplies the actual availability.",
-      "ttsText": "Return to our opening question. How does an A I application find out whether room four oh two is available? It learns which tool can answer the question, requests that tool with the correct inputs, and receives the result. The model helps choose the action and explain the answer. The hotel system supplies the actual availability.",
+      "narrationText": "Return to our opening question. How does an AI application find out whether room one oh one is available? It learns which tool can answer the question, requests that tool with the correct inputs, and receives the result. The model helps choose the action and explain the answer. The hotel system supplies the actual availability.",
+      "ttsText": "Return to our opening question. How does an A I application find out whether room one oh one is available? It learns which tool can answer the question, requests that tool with the correct inputs, and receives the result. The model helps choose the action and explain the answer. The hotel system supplies the actual availability.",
       "onScreenText": [
         "Discover → Call → Result"
       ],
@@ -44,11 +44,11 @@
         },
         {
           "id": "booking",
-          "description": "Booking System, metallic database and room 402 calendar; unknown, free, booked or unreachable."
+          "description": "Booking System, metallic database and room 101 calendar; unknown, free, booked or unreachable."
         }
       ],
       "layout": "Readable semantic panel beside focused actors; full-width two-state comparison for CH05.S05. Episode field/cue data: src/qf3/teaching.ts.",
-      "initialState": "Reconstruct the recurring architecture; highlight only relevant actors. Carry forward the established example without assuming runtime state. Same Room 402 and Dec 18–20 example; MCP call/result use id 2. Direction loops are illustrative, not additional executions.",
+      "initialState": "Reconstruct the recurring architecture; highlight only relevant actors. Carry forward the established example without assuming runtime state. Same Room 101 and Dec 18–20 example; MCP call/result use id 2. Direction loops are illustrative, not additional executions.",
       "motionCues": [
         {
           "triggerPhrase": "Return to our opening question",
@@ -59,12 +59,12 @@
           "details": "Replay three labeled stages, then highlight booking as data source."
         },
         {
-          "triggerPhrase": "How does an A I application find out whether room four oh two is available? It learns which tool can answer the question, requests that tool with the correct inputs, and receives the result",
+          "triggerPhrase": "How does an A I application find out whether room one oh one is available? It learns which tool can answer the question, requests that tool with the correct inputs, and receives the result",
           "occurrence": 1,
           "action": "emphasize",
           "source": "client",
           "target": "server",
-          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: How does an A I application find out whether room four oh two is available? It learns which tool can answer the question, requests that tool with the correct inputs, and receives the result. Keep unrelated actors dim; do not introduce a new result."
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: How does an A I application find out whether room one oh one is available? It learns which tool can answer the question, requests that tool with the correct inputs, and receives the result. Keep unrelated actors dim; do not introduce a new result."
         },
         {
           "triggerPhrase": "The model helps choose the action and explain the answer",
@@ -138,11 +138,11 @@
         },
         {
           "id": "booking",
-          "description": "Booking System, metallic database and room 402 calendar; unknown, free, booked or unreachable."
+          "description": "Booking System, metallic database and room 101 calendar; unknown, free, booked or unreachable."
         }
       ],
       "layout": "Readable semantic panel beside focused actors; full-width two-state comparison for CH05.S05. Episode field/cue data: src/qf3/teaching.ts.",
-      "initialState": "Reconstruct the recurring architecture; highlight only relevant actors. Carry forward the established example without assuming runtime state. Same Room 402 and Dec 18–20 example; MCP call/result use id 2. Direction loops are illustrative, not additional executions.",
+      "initialState": "Reconstruct the recurring architecture; highlight only relevant actors. Carry forward the established example without assuming runtime state. Same Room 101 and Dec 18–20 example; MCP call/result use id 2. Direction loops are illustrative, not additional executions.",
       "motionCues": [
         {
           "triggerPhrase": "This pattern is useful beyond hotels",
@@ -247,7 +247,7 @@
         },
         {
           "id": "booking",
-          "description": "Booking System, metallic database and room 402 calendar; unknown, free, booked or unreachable."
+          "description": "Booking System, metallic database and room 101 calendar; unknown, free, booked or unreachable."
         }
       ],
       "layout": "User at far left; host enclosure center-left with model above client; server center-right; booking system far right. MCP label only between client and server. Reserve top for headline and bottom for short evidence labels. Focus on model and booking.",
@@ -259,7 +259,7 @@
           "action": "reveal",
           "source": "model",
           "target": "booking",
-          "details": "Return to room 402 and highlight roles in sequence; resolve opening question."
+          "details": "Return to room 101 and highlight roles in sequence; resolve opening question."
         },
         {
           "triggerPhrase": "The model proposes an action",
@@ -312,7 +312,7 @@
         "C08"
       ],
       "acceptanceCriteria": [
-        "Return to room 402 and highlight roles in sequence; resolve opening question."
+        "Return to room 101 and highlight roles in sequence; resolve opening question."
       ],
       "textPresentation": "One headline; essential attached actor/state labels; cue-revealed mechanism data OR one short takeaway. No subtitle paraphrase, persistent context/replay paragraph, or simultaneous footer card row. Narration supplies explanation."
     }

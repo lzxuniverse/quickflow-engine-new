@@ -1,0 +1,9 @@
+{
+  "required": true,
+  "chapterId": "build-it-with-ai",
+  "chapterTitle": "Build It With AI",
+  "variantCount": 3,
+  "defaultLanguages": ["TypeScript / Node.js", "Python", "Go"],
+  "minimumVariantSeconds": 8,
+  "postNarrationHoldSeconds": 3
+}

@@ -1,8 +1,23 @@
 import type {Point} from './tokens';
+import {receiveAt,type PacketReceipt} from './activity';
 
 export type RoutePort=Point & {id:string;direction:'in'|'out'};
 export type PortOwner=Point & {ports:readonly RoutePort[]};
 export type PortEndpoint={node:PortOwner;port:string};
+/** Match the exact receiving port; actor-level activity must never broadcast to all inputs. */
+export const receiveForPort=<Route extends string>(frame:number,actor:string,port:RoutePort,receipts:readonly PacketReceipt<string,Route>[],endpoints:Readonly<Record<Route,{to:{actor:string;port:string}}>>)=>{
+ if(port.direction!=='in')return undefined;
+ let latest:number|undefined;
+ for(const receipt of receipts){
+  if(receipt.actor!==actor||receipt.frame>frame)continue;
+  const target=endpoints[receipt.route]?.to;
+  if(!target||target.actor!==receipt.actor)throw Error('Receipt does not match its route target');
+  if(target.port===port.id)latest=Math.max(latest??-Infinity,receipt.frame);
+ }
+ if(latest===undefined)return undefined;
+ const cue=receiveAt(frame,latest);
+ return cue.intensity>0?{...cue,portId:port.id}:undefined;
+};
 export const portPoint=(node:PortOwner,id:string):Point=>{
   const port=node.ports.find(p=>p.id===id);
   if(!port) throw new Error(`Unknown connection port: ${id}`);

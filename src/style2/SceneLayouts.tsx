@@ -2,7 +2,7 @@ import {CanonicalHeadline} from './canonical';
 import React,{useId} from 'react';
 import {AbsoluteFill,Audio,staticFile} from 'remotion';
 import {RaisedCard} from './presentation';
-import {cardTextOpacityAt,type CardTextTiming} from './textTiming';
+import {cardTextOpacityAt,singleIdeaTiming,type CardTextTiming} from './textTiming';
 import {MotionGroup,useStageTiming} from './staging';
 import {palette as C,sceneDesign,outcomeColor,typography,type Outcome} from './tokens';
 import {EngineTypography} from './typography';
@@ -31,19 +31,20 @@ export const EvidenceLayout:React.FC<{cards:readonly EvidenceCard[];activeIndex:
 export type ResultItem={title:string;detail:string;state?:{label:string;outcome:Outcome};textTiming?:CardTextTiming};
 /** Original technical takeaway cards, not promotional metrics or invented outcomes. */
 export const ResultCard:React.FC<ResultItem & {x:number;y:number;width:number;order?:number;at?:number}>=({title,detail,state,x,y,width,order,at,textTiming})=>{
- const textOpacity=cardTextOpacityAt(textTiming);
+ const textOpacity=cardTextOpacityAt(textTiming?singleIdeaTiming(textTiming):undefined);
  const id=`result-${useId().replace(/:/g,'')}`;
  const titles=wrapPrompt(title,width-64,48),details=wrapPrompt(detail,width-64,27);
  const detailY=Math.max(205,117+(titles.length-1)*54+64),stateY=detailY+details.length*34+22;
  const height=Math.max(330,stateY+(state?60:0));
- return <MotionGroup at={at} order={order}><g data-card-material="dark-glass" data-result-card="true">
+ const card=<g data-card-material="dark-glass" data-result-card="true" data-card-reveal="together" opacity={textTiming?textOpacity.body:undefined}>
   <defs><linearGradient id={id}><stop stopColor={sceneDesign.titleFrom}/><stop offset="1" stopColor={sceneDesign.titleTo}/></linearGradient></defs>
   <rect x={x} y={y} width={width} height={height} rx="22" fill="#0B1321" stroke={sceneDesign.edge} strokeWidth="1.5"/>
   <text x={x+32} y={y+47} fill={C.cyan} fontSize="24">{String((order??0)+1).padStart(2,'0')}</text>
-  {titles.map((line,i)=><text key={i} x={x+32} y={y+117+i*54} fill={`url(#${id})`} fontSize="48" fontWeight="800" opacity={textTiming?textOpacity.title:undefined}>{line}</text>)}
-  {details.map((line,i)=><text key={i} x={x+32} y={y+detailY+i*34} fill={C.muted} fontSize="27" opacity={textTiming?textOpacity.body:undefined}>{line}</text>)}
-  {state&&<g data-result-state={state.outcome} opacity={textTiming?textOpacity.body:undefined}><rect x={x+32} y={y+stateY} width={width-64} height="38" rx="19" fill="none" stroke={outcomeColor(state.outcome)} strokeOpacity=".65"/><text x={x+width/2} y={y+stateY+26} textAnchor="middle" fill={outcomeColor(state.outcome)} fontSize="23">{state.label}</text></g>}
- </g></MotionGroup>;
+  {titles.map((line,i)=><text key={i} x={x+32} y={y+117+i*54} fill={`url(#${id})`} fontSize="48" fontWeight="800">{line}</text>)}
+  {details.map((line,i)=><text key={i} x={x+32} y={y+detailY+i*34} fill={C.muted} fontSize="27">{line}</text>)}
+  {state&&<g data-result-state={state.outcome}><rect x={x+32} y={y+stateY} width={width-64} height="38" rx="19" fill="none" stroke={outcomeColor(state.outcome)} strokeOpacity=".65"/><text x={x+width/2} y={y+stateY+26} textAnchor="middle" fill={outcomeColor(state.outcome)} fontSize="23">{state.label}</text></g>}
+ </g>;
+ return textTiming?card:<MotionGroup at={at} order={order}>{card}</MotionGroup>;
 };
 export const TakeawayLayout:React.FC<{items:readonly ResultItem[];at?:number}>=({items,at})=>{
  const gap=56,width=(1776-gap*(Math.max(1,items.length)-1))/Math.max(1,items.length);

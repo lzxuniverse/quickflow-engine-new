@@ -1,36 +1,22 @@
-import type {SoundCue} from '../style2';
-import {QF3_SCENES, chapterPlaybackAt,cueFrame, timeline, type Qf3Segment} from './model';
-import {firstPacketArrivalAt,packetFlightEndAt} from './packet-motion';
-import type {RouteKey} from './model';
+import {packetTravelCues,type SoundCue} from '../audio/cue-plan';
+import type {PacketPassWindow} from '../style2/packetMotion';
+import {timeline,type Qf3Segment,type RouteKey} from './model';
+import {packetPassWindows,qf3MotionBoundaries,visibleReplayFlowsAt} from './packet-motion';
 
-/** Subtle Product Flow travel cues aligned to measured qf3 packet motion. */
-export const soundCuesForSegment = (timing: Qf3Segment): SoundCue[] => {
-  const spec = QF3_SCENES[timing.id];
-  if (!spec) return [];
-  const cues: SoundCue[] = [];
-  const addTravel = (tag: string, startLocal: number, route:RouteKey) => {
-    const start=timing.from+startLocal,flow=chapterPlaybackAt(start,timing).flows.find(flow=>flow.route===route);
-    // Continuing direction markers do not start another operation or travel sound.
-    if(!flow||flow.start!==start)return;
-    const arrival=firstPacketArrivalAt(start,route);
-    const finish = Math.min((arrival??packetFlightEndAt(start,route)+1)-timing.from, timing.durationInFrames - 12);
-    if (finish <= startLocal) return;
-    cues.push({
-      id: `${timing.id}-${tag}`,
-      kind: 'travel',
-      frame: timing.from + startLocal,
-      durationSeconds: (finish - startLocal) / 30,
-    });
-  };
-  if (spec.packet) {
-    addTravel('p1', cueFrame(timing, spec.packet.cueIndex ?? 0), spec.packet.route);
+/** Domain content stays here; pass/visibility intersection and playback policy belong to the engine. */
+const planMotionSounds=():readonly SoundCue[]=>{
+ const boundaries=qf3MotionBoundaries(),flows=new Map<string,{start:number;route:RouteKey;visible:PacketPassWindow[]}>();
+ for(let i=0;i<boundaries.length-1;i++){
+  const from=boundaries[i],to=boundaries[i+1];
+  for(const flow of visibleReplayFlowsAt(from)){
+   const key=`${flow.start}:${flow.route}`;
+   let entry=flows.get(key);
+   if(!entry){entry={start:flow.start,route:flow.route,visible:[]};flows.set(key,entry);}
+   entry.visible.push({from,to});
   }
-  if (spec.secondaryPacket) {
-    addTravel('p2', cueFrame(timing, spec.secondaryPacket.cueIndex), spec.secondaryPacket.route);
-  }
-  return cues;
+ }
+ return [...flows].flatMap(([key,flow])=>packetTravelCues(`qf3-motion:${key}`,packetPassWindows(flow.start,flow.route),flow.visible,timeline.fps)).sort((a,b)=>a.frame-b.frame||a.id.localeCompare(b.id));
 };
-
-export const qf3SoundCues: readonly SoundCue[] = timeline.segments.flatMap((timing) =>
-  soundCuesForSegment(timing),
-);
+export const qf3SoundCues=planMotionSounds();
+/** Compatibility view of starts within a scene; it does not truncate cross-scene motion. */
+export const soundCuesForSegment=(timing:Qf3Segment):SoundCue[]=>qf3SoundCues.filter(cue=>cue.frame>=timing.from&&cue.frame<timing.from+timing.durationInFrames);

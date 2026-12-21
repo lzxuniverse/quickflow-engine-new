@@ -5,20 +5,23 @@ export type ActivityPhase='idle'|'receiving'|'processing'|'resolved'|'rejected';
 export const latchedIdsAt=(frame:number,events:readonly {frame:number;ids:readonly string[]}[])=>
  new Set(events.filter(event=>event.frame<=frame).flatMap(event=>event.ids));
 export type ChapterActivityEvent=Readonly<{frame:number;ids:readonly string[]}>;
-export type ChapterFlow<Route extends string=string>=Readonly<{route:Route;id:string;label:string;outcome:'pending'|'verified'|'rejected';start:number}>;
-/** Supply one chapter's measured events; scene cuts never reset activation or same-direction replay. */
+/** end is exclusive. Bounded flights retain their final route state without emitting more packets. */
+export type ChapterFlow<Route extends string=string>=Readonly<{route:Route;id:string;label:string;caption?:string;outcome:'pending'|'verified'|'rejected';start:number;end?:number;transactionId?:string}>;
+/** Completed route state and actor activation persist independently of bounded moving flights. */
 export const chapterActivityAt=<Route extends string>(frame:number,events:readonly ChapterActivityEvent[],flows:readonly ChapterFlow<Route>[],routeActors:Readonly<Record<Route,readonly [string,string]>>,directionOnlyId='FLOW')=>{
  const active=latchedIdsAt(frame,events),began=new Map<string,number>();
  for(const event of events)if(event.frame<=frame)for(const id of event.ids)began.set(id,Math.min(began.get(id)??Infinity,event.frame));
  const latest=new Map<string,ChapterFlow<Route>>();
  for(const flow of flows.filter(f=>f.start<=frame).sort((a,b)=>a.start-b.start)){
   const key=JSON.stringify([...routeActors[flow.route]].sort()),previous=latest.get(key);
+  if(flow.end!==undefined){latest.set(key,flow);continue;}
   if(flow.id===directionOnlyId&&previous&&previous.id!==directionOnlyId)continue;
   if(previous?.route===flow.route){
    if(flow.id!==directionOnlyId)latest.set(key,{...flow,start:previous.start});
   }else latest.set(key,flow.id===directionOnlyId&&previous?{...flow,id:previous.id,label:previous.label,outcome:previous.outcome}:flow);
  }
- return {active,began,flows:[...latest.values()]};
+ const selected=[...latest.values()];
+ return {active,began,flows:selected,movingFlows:selected.filter(flow=>flow.end===undefined||frame<flow.end)};
 };
 /** A latched detail fades into emphasis once, without a one-frame brightness flash. */
 export const activationAmountAt=(frame:number,firstAt:number|undefined,duration=12)=>
@@ -38,7 +41,9 @@ export const directionReplayAt=(frame:number,start:number,travelFrames=120,gapFr
  const fade=phase>=travelFrames?0:Math.max(0,Math.min(1,phase/10,(travelFrames-1-phase)/10));
  return {progress,opacity:fade*fade*(3-2*fade)};
 };
-export type ReceiveCue={port:number;travel:number;intensity:number};
+export type ReceiveCue={port:number;travel:number;intensity:number;portId?:string};
+/** Receipt identity survives packet removal and resolves to the actual route endpoint. */
+export type PacketReceipt<Actor extends string=string,Route extends string=string>=Readonly<{frame:number;actor:Actor;route:Route}>;
 export const receiveAt=(frame:number,at:number):ReceiveCue=>({
   port:eventPulse(frame,at,16),travel:reveal(frame,at,16),
   intensity:frame<at?0:1-reveal(frame,at+8,8),

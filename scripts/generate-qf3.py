@@ -1,5 +1,6 @@
 """Standalone qf3 voice assets, captions and measured timeline. No composition export."""
 import asyncio
+import argparse
 import hashlib
 import importlib.util
 import json
@@ -7,12 +8,17 @@ import math
 import os
 import re
 import sys
+import shutil
 from pathlib import Path
 
 from captions import captions, srt_text
 from closing_timeline import POLICY, finalize_closing_timeline
 from roadmap_timeline import assemble_roadmap
 from roadmap_delivery import deliver_roadmap
+from roadmap_delivery import write_caption_delivery
+from scene_refresh import refresh_timeline, refresh_caption_delivery, validate_revision_text
+from example_config import BOOKING_EXAMPLE
+from implementation_timeline import POLICY as IMPLEMENTATION_POLICY, validate_implementation_package, sentence_captions
 
 ROOT = Path(__file__).resolve().parents[1]
 if ROOT != Path(r"E:\Media\quickflow-engine-new").resolve() or Path.cwd().resolve() != ROOT:
@@ -61,6 +67,8 @@ def find_phrase_occurrence(words, text: str, occurrence: int = 1):
 
 
 def load_package_scenes():
+    implementation = json.loads((ROOT / 'src/qf3/implementation-prompts.json').read_text(encoding='utf-8'))
+    validate_implementation_package(ROOT, 'qf3', implementation)
     chapters = []
     scenes = []
     for ch_index, ch_rel in enumerate(PACKAGE_MANIFEST["chapters"]):
@@ -189,6 +197,8 @@ async def main():
         source = results_by_id[sid]
         words = source["words"]
         duration = 12 + math.ceil(source["audioDurationSeconds"] * 30) + 15
+        if sc['chapterId'] == IMPLEMENTATION_POLICY['chapterId']:
+            duration = max(round(IMPLEMENTATION_POLICY['minimumVariantSeconds'] * 30), 12 + math.ceil(source['audioDurationSeconds'] * 30) + round(IMPLEMENTATION_POLICY['postNarrationHoldSeconds'] * 30))
         offset = cursor + 12
 
         measured_cues = []
@@ -227,7 +237,11 @@ async def main():
                 "cues": measured_cues,
             }
         )
-        all_captions.extend(captions(words, offset, sc["ttsText"]))
+        if sc['chapterId'] == IMPLEMENTATION_POLICY['chapterId']:
+            variant=next(v for v in json.loads((ROOT/'src/qf3/implementation-prompts.json').read_text(encoding='utf-8'))['variants'] if v['sceneId']==sid)
+            all_captions.extend(sentence_captions(source,offset,30,variant['sentences']))
+        else:
+            all_captions.extend(captions(words, offset, sc["ttsText"]))
         cursor += duration
 
     chapters = [
@@ -316,8 +330,83 @@ async def main():
     print("Standalone source audio only. Remotion exports: NO", flush=True)
 
 
+async def refresh_selected(scene_ids, text_replacements, spoken_replacements):
+    """Refresh only explicitly selected narration; preserve current editorial timing floors."""
+    _, creative = load_package_scenes()
+    scenes = {scene['sceneId']: scene for scene in creative}
+    selected = set(scene_ids)
+    if not selected or not selected <= scenes.keys() or any(scenes[sid]['chapterKind'] == 'END_SCREEN' for sid in selected):
+        raise ValueError('Unknown or non-narrated refresh scene')
+    revision = hashlib.sha256(json.dumps({sid: scenes[sid]['ttsText'] for sid in sorted(selected)}, sort_keys=True).encode()).hexdigest()[:12]
+    staging = ROOT / 'out' / 'qf3-scene-refresh' / revision
+    staging.mkdir(parents=True, exist_ok=True)
+    checkpoint = staging / 'before.json'
+    if not checkpoint.exists():
+        languages = json.loads((ROOT / 'config/captions.json').read_text())['deliveryLanguages']
+        checkpoint.write_text(json.dumps({
+            'timeline': json.loads(TIMELINE_PATH.read_text(encoding='utf-8')),
+            'sources': json.loads(audio.MANIFEST.read_text(encoding='utf-8')),
+            'captions': {language: (ROOT / 'docs/qf3' / f'qf3.{language}.srt').read_text(encoding='utf-8') for language in languages},
+        }, ensure_ascii=False, indent=2), encoding='utf-8')
+    before = json.loads(checkpoint.read_text(encoding='utf-8'))
+    old_sources = {source['id']: source for source in before['sources']['segments']}
+    for sid in selected:
+        validate_revision_text(old_sources[sid]['text'], scenes[sid]['ttsText'], spoken_replacements)
+    for sid, source in old_sources.items():
+        if sid not in selected and hashlib.sha256((ROOT / 'public' / source['asset']).read_bytes()).hexdigest() != source['sha256']:
+            raise ValueError(f'Unselected narration checkpoint changed: {sid}')
+    original_assets, original_manifest = audio.ASSETS, audio.MANIFEST
+    audio.ASSETS, audio.MANIFEST = staging, staging / 'narration.sources.json'
+    staged = json.loads(audio.MANIFEST.read_text(encoding='utf-8')) if audio.MANIFEST.exists() else {'segments': []}
+    refreshed = {}
+    try:
+        if audio.CONFIG['englishVoice'] != 'en-US-GuyNeural':
+            raise ValueError('Required channel voice changed')
+        for sid in sorted(selected):
+            source = await audio.synthesize({'id': sid, 'text': scenes[sid]['ttsText'], 'startFrame': 0, 'windowFrames': 3000})
+            source['asset'] = f'audio/qf3/{sid}.mp3'
+            refreshed[sid] = source
+            staged['segments'] = [source] + [s for s in staged['segments'] if s['id'] != sid]
+            audio.MANIFEST.write_text(json.dumps(staged, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    finally:
+        audio.ASSETS, audio.MANIFEST = original_assets, original_manifest
+    after_sources = {**old_sources, **refreshed}
+    candidate = refresh_timeline(before['timeline'], old_sources, after_sources, scenes, selected, find_phrase_occurrence)
+    display = json.loads(DISPLAY_MAP_PATH.read_text(encoding='utf-8'))
+    display[f"{BOOKING_EXAMPLE['spokenNumber']} A"] = f"{BOOKING_EXAMPLE['number']}A"
+    display[BOOKING_EXAMPLE['spokenNumber']] = BOOKING_EXAMPLE['number']
+    captions_by_language = refresh_caption_delivery(before['timeline'], candidate, old_sources, after_sources, selected, before['captions'], display, text_replacements)
+    sources = {**before['sources'], 'segments': [after_sources[s['id']] for s in before['sources']['segments']]}
+    if json.loads(TIMELINE_PATH.read_text(encoding='utf-8')) not in (before['timeline'], candidate) or json.loads(original_manifest.read_text(encoding='utf-8')) not in (before['sources'], sources):
+        raise ValueError('Revision checkpoint is stale; preserve newer timeline/source edits before refreshing')
+    def semantic_captions(text):
+        return [block.splitlines()[:2] + [' '.join(block.splitlines()[2:])] for block in text.strip().split('\n\n')]
+    for language, prepared in captions_by_language.items():
+        current = (ROOT / 'docs/qf3' / f'qf3.{language}.srt').read_text(encoding='utf-8')
+        if semantic_captions(current) not in (semantic_captions(before['captions'][language]), semantic_captions(prepared)):
+            raise ValueError(f'Revision checkpoint would overwrite newer {language} caption edits')
+    # All measurements and semantic-boundary checks complete before replacing production assets.
+    for sid in sorted(selected):
+        shutil.copy2(staging / f'{sid}.mp3', original_assets / f'{sid}.mp3')
+    audio.MANIFEST.write_text(json.dumps(sources, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    TIMELINE_PATH.write_text(json.dumps(candidate, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    DISPLAY_MAP_PATH.write_text(json.dumps(display, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    write_caption_delivery(ROOT, 'qf3', before['timeline'], candidate, captions_by_language)
+    deliver_activation_events(candidate, sources['segments'])
+    print(f"Refreshed {len(selected)} standalone scenes; {candidate['durationInFrames']} frames. No composition export.", flush=True)
+
+
 if __name__ == "__main__":
-    if "--activation-only" in sys.argv:
+    if '--refresh-scenes' in sys.argv:
+        parser = argparse.ArgumentParser()
+        parser.add_argument('--refresh-scenes', nargs='+', required=True)
+        parser.add_argument('--replace-caption-text', action='append', default=[])
+        parser.add_argument('--replace-spoken-text', action='append', default=[])
+        args = parser.parse_args()
+        replacements = dict(value.split('=', 1) for value in args.replace_caption_text)
+        spoken_replacements = dict(value.split('=', 1) for value in args.replace_spoken_text)
+        asyncio.run(refresh_selected(args.refresh_scenes, replacements, spoken_replacements))
+    elif "--activation-only" in sys.argv:
         manifest = json.loads(TIMELINE_PATH.read_text(encoding="utf-8"))
         cached_sources = json.loads(audio.MANIFEST.read_text(encoding="utf-8"))["segments"]
         deliver_activation_events(manifest, cached_sources)

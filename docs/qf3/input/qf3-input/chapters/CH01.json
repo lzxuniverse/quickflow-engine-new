@@ -43,7 +43,7 @@
         },
         {
           "id": "booking",
-          "description": "Booking System, metallic database and room 402 calendar; unknown, free, booked or unreachable."
+          "description": "Booking System, metallic database and room 101 calendar; unknown, free, booked or unreachable."
         }
       ],
       "layout": "User at far left; host enclosure center-left with model above client; server center-right; booking system far right. MCP label only between client and server. Reserve top for headline and bottom for short evidence labels. Focus on client and server.",
@@ -90,8 +90,8 @@
     {
       "sceneId": "CH01.S02",
       "purpose": "Language is not live data",
-      "narrationText": "Imagine a guest booked room four oh two five minutes ago. A language model might know what a hotel is, and it might understand exactly what you mean by a weekend. Neither ability tells it whether that new reservation exists. The information is private to the hotel system unless the application has a way to retrieve it. A fluent sentence alone is not evidence that a check happened.",
-      "ttsText": "Imagine a guest booked room four oh two five minutes ago. A language model might know what a hotel is, and it might understand exactly what you mean by a weekend. Neither ability tells it whether that new reservation exists. The information is private to the hotel system unless the application has a way to retrieve it. A fluent sentence alone is not evidence that a check happened.",
+      "narrationText": "Imagine a guest booked room one oh one five minutes ago. A language model might know what a hotel is, and it might understand exactly what you mean by a weekend. Neither ability tells it whether that new reservation exists. The information is private to the hotel system unless the application has a way to retrieve it. A fluent sentence alone is not evidence that a check happened.",
+      "ttsText": "Imagine a guest booked room one oh one five minutes ago. A language model might know what a hotel is, and it might understand exactly what you mean by a weekend. Neither ability tells it whether that new reservation exists. The information is private to the hotel system unless the application has a way to retrieve it. A fluent sentence alone is not evidence that a check happened.",
       "onScreenText": [
         "Language is not live data"
       ],
@@ -127,14 +127,14 @@
         },
         {
           "id": "booking",
-          "description": "Booking System, metallic database and room 402 calendar; unknown, free, booked or unreachable."
+          "description": "Booking System, metallic database and room 101 calendar; unknown, free, booked or unreachable."
         }
       ],
       "layout": "User at far left; host enclosure center-left with model above client; server center-right; booking system far right. MCP label only between client and server. Reserve top for headline and bottom for short evidence labels. Focus on model and booking.",
       "initialState": "Reconstruct the recurring architecture; highlight only relevant actors. Carry forward the established example without assuming runtime state.",
       "motionCues": [
         {
-          "triggerPhrase": "Imagine a guest booked room four oh two five minutes ago",
+          "triggerPhrase": "Imagine a guest booked room one oh one five minutes ago",
           "occurrence": 1,
           "action": "reveal",
           "source": "model",
@@ -227,7 +227,7 @@
         },
         {
           "id": "booking",
-          "description": "Booking System, metallic database and room 402 calendar; unknown, free, booked or unreachable."
+          "description": "Booking System, metallic database and room 101 calendar; unknown, free, booked or unreachable."
         }
       ],
       "layout": "User at far left; host enclosure center-left with model above client; server center-right; booking system far right. MCP label only between client and server. Reserve top for headline and bottom for short evidence labels. Focus on user and host.",
@@ -327,7 +327,7 @@
         },
         {
           "id": "booking",
-          "description": "Booking System, metallic database and room 402 calendar; unknown, free, booked or unreachable."
+          "description": "Booking System, metallic database and room 101 calendar; unknown, free, booked or unreachable."
         }
       ],
       "layout": "User at far left; host enclosure center-left with model above client; server center-right; booking system far right. MCP label only between client and server. Reserve top for headline and bottom for short evidence labels. Focus on client and server.",
@@ -427,7 +427,7 @@
         },
         {
           "id": "booking",
-          "description": "Booking System, metallic database and room 402 calendar; unknown, free, booked or unreachable."
+          "description": "Booking System, metallic database and room 101 calendar; unknown, free, booked or unreachable."
         }
       ],
       "layout": "User at far left; host enclosure center-left with model above client; server center-right; booking system far right. MCP label only between client and server. Reserve top for headline and bottom for short evidence labels. Focus on host and booking.",

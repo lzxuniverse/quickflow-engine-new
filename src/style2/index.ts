@@ -7,9 +7,12 @@ export type {PromptVariant} from './presentation';
 export {endScreenDefaults,palette,typography,visualDefaults,diagramRules,sceneDesign,semanticActorPalette,channelBranding,resolveChannelBranding,motionTiming,chapterNavigationDesign,chapterProgressDesign,statusPanelDesign,channelUnderlineDesign} from './tokens';
 export type {ActorCategory} from './tokens';
 export {actorDefinitions,actorStateEffects,resolveSemanticActor,resolveActorCategory,resolveActorAccent} from './actors';
-export {attachedRoute,portPoint} from './routing';
+export {attachedRoute,portPoint,receiveForPort} from './routing';
 export {activityAt,receiveAt,replayArrivalAt,chapterActivityAt} from './activity';
-export type {ChapterActivityEvent,ChapterFlow} from './activity';
+export {resolveSceneParticipants,compileWorkflowRecap,compileSequentialFlows,assertWorkflowCoverage} from './participation';
+export type {WorkflowCoverage} from './participation';
+export type {ParticipationGroup,WorkflowRecapBeat} from './participation';
+export type {ChapterActivityEvent,ChapterFlow,PacketReceipt} from './activity';
 export {reveal,pointOnRoute,routeLength,routeSegment} from './motion';
 export {fitBoundary,labeledNodeBounds,nodeLabelAnchor} from './layout';
 export {MotionGroup,ContinuityView} from './staging';
@@ -18,7 +21,7 @@ export {QuickFlowIntro,QuickFlowIntroView,quickFlowIntroSpec,quickFlowIntroChapt
 export type {SceneKind} from './scene';
 export {settle,entranceAt,viewAt} from './motion';
 export {CueAudio} from '../audio/CueAudio';
-export {resolveCueSounds} from '../audio/cue-plan';
+export {resolveCueSounds,packetTravelCues} from '../audio/cue-plan';
 export type {SoundCue,SpeechGap} from '../audio/cue-plan';
 export {EngineTypography} from './typography';
 
@@ -28,7 +31,7 @@ export {GlassBox,IsoPanel,isoPoint} from './isometric';
 export {DiagramViewport} from './staging';
 export {fitDiagramView} from './layout';
 export {raisedCardMetrics} from './presentation';
-export {platformSideAnchor} from './IsoPlatform';
+export {platformSideAnchor,platformReceivePoint} from './IsoPlatform';
 export {attachedElbowRoute} from './routing';
 export {latchedIdsAt,replayProgressAt} from './activity';
 export {directionReplayAt} from './activity';
@@ -61,15 +64,16 @@ export type {VisualAnchorContext,AnchorCategory,AnchorRelation} from './visualAn
 export {VisualAnchorRow} from './VisualAnchorRow';
 export type {VisualAnchorPlacement} from './VisualAnchorRow';
 
-export {spreadSparseNodes,sparseDiagramDefaults,diagramViewAt} from './layout';
+export {spreadSparseNodes,sparseDiagramLayout,reserveDiagramBounds,sparseDiagramDefaults,diagramViewAt} from './layout';
 export {createPacketReplay,packetReplayTrack,packetMotionDesign} from './packetMotion';
-export type {PacketRouteSample} from './packetMotion';
+export type {PacketRouteSample,PacketPassWindow} from './packetMotion';
 
 export {EndScreen,resolveEndScreenMessage} from './EndScreen';
 
 export {VideoRoadmap,roadmapCardMetrics} from './VideoRoadmap';
+export {ImplementationChapter,implementationPolicy,assertImplementationPrompts} from './ImplementationChapter';
 export {roadmapCardDesign} from './tokens';
-export {cardTextOpacityAt,narratedItemAt,spokenCueFrame,textRevealDesign} from './textTiming';
+export {cardTextOpacityAt,singleIdeaTiming,narratedItemAt,spokenCueFrame,textRevealDesign} from './textTiming';
 export type {CardTextTiming,MeasuredWord} from './textTiming';
 export {navigationAt,type NavigationChapter,type ChapterNavigation} from './navigation';
 

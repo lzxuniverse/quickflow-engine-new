@@ -1,0 +1,132 @@
+{
+  "chapterId": "build-it-with-ai",
+  "title": "Build It With AI",
+  "outcome": "Turn the workflow into a working demo with an AI coding agent",
+  "selectionRationale": "Three widely used, topic-appropriate languages with official MCP SDKs; not a claim that these are the global top three.",
+  "sources": [
+    "https://modelcontextprotocol.io/docs/sdk",
+    "https://github.blog/news-insights/octoverse/octoverse-a-new-developer-joins-github-every-second-as-ai-leads-typescript-to-1/"
+  ],
+  "variants": [
+    {
+      "sceneId": "build-it-with-ai.typescript",
+      "language": "TypeScript / Node.js",
+      "sdk": "https://github.com/modelcontextprotocol/typescript-sdk",
+      "sentences": [
+        "Let's turn this workflow into a working demo.",
+        "Choose TypeScript for the Node ecosystem.",
+        "Pause to copy this complete prompt into your AI coding agent."
+      ],
+      "translations": {
+        "vi": [
+          "Hãy biến workflow này thành một demo chạy được.",
+          "Chọn TypeScript cho hệ sinh thái Node.",
+          "Hãy tạm dừng để chép prompt đầy đủ này vào AI coding agent."
+        ],
+        "es": [
+          "Convirtamos este flujo en una demo funcional.",
+          "Elige TypeScript para el ecosistema Node.",
+          "Pausa y copia este prompt completo en tu agente de programación."
+        ],
+        "fr": [
+          "Transformons ce flux en une démo fonctionnelle.",
+          "Choisissez TypeScript pour l’écosystème Node.",
+          "Mettez en pause pour copier ce prompt dans votre agent de code."
+        ],
+        "de": [
+          "Machen wir aus dem Ablauf eine lauffähige Demo.",
+          "Wähle TypeScript für das Node-Ökosystem.",
+          "Pausiere und kopiere den ganzen Prompt in deinen Coding-Agenten."
+        ],
+        "pt-BR": [
+          "Vamos transformar esse fluxo em uma demo funcional.",
+          "Escolha TypeScript para o ecossistema Node.",
+          "Pause e copie este prompt completo para seu agente de código."
+        ]
+      },
+      "prompt": "Build a local read-only MCP hotel demo in TypeScript on Node.js. Use stdio transport and npm scripts. Inspect the repository and its conventions first. Use the current stable official MCP SDK; check its docs and pin the version. Expose check_availability with required string fields room_number, check_in and check_out (YYYY-MM-DD; check_in < check_out). Use local FREE, BOOKED and OFFLINE fixtures for Room 101, December 18-20, 2026; never access a real hotel. Add an SDK client showing tools/list, tools/call and correlated results. Missing inputs require clarification before calling. On success return room_number, dates and available; BOOKED means available:false with isError:false. Invalid dates or backend failure mean isError:true with no availability value. A check never reserves a room. Test discovery, valid/free, booked, missing fields, invalid dates and offline failure. Provide install/run commands and the client exchange. Run tests and report changes, results and limitations. SDK: https://github.com/modelcontextprotocol/typescript-sdk",
+      "title": "Build a read-only MCP demo",
+      "ttsText": "Let's turn this workflow into a working demo. Choose TypeScript for the Node ecosystem. Pause to copy this complete prompt into your AI coding agent."
+    },
+    {
+      "sceneId": "build-it-with-ai.python",
+      "language": "Python",
+      "sdk": "https://github.com/modelcontextprotocol/python-sdk",
+      "sentences": [
+        "For Python, use this version.",
+        "Ask the agent to build and test the same workflow.",
+        "The demo uses local sample data, not a real hotel."
+      ],
+      "translations": {
+        "vi": [
+          "Với Python, hãy dùng phiên bản này.",
+          "Yêu cầu agent xây dựng và kiểm thử cùng workflow.",
+          "Demo dùng dữ liệu mẫu cục bộ, không phải khách sạn thật."
+        ],
+        "es": [
+          "Para Python, usa esta versión.",
+          "Pide al agente construir y probar el mismo flujo.",
+          "La demo usa datos locales de ejemplo, no un hotel real."
+        ],
+        "fr": [
+          "Pour Python, utilisez cette version.",
+          "Demandez à l’agent de créer et tester le même flux.",
+          "La démo utilise des données locales, pas un véritable hôtel."
+        ],
+        "de": [
+          "Für Python nutze diese Variante.",
+          "Lass den Agenten denselben Ablauf bauen und testen.",
+          "Die Demo nutzt lokale Beispieldaten, kein echtes Hotel."
+        ],
+        "pt-BR": [
+          "Para Python, use esta versão.",
+          "Peça ao agente para criar e testar o mesmo fluxo.",
+          "A demo usa dados locais de exemplo, não um hotel real."
+        ]
+      },
+      "prompt": "Build a local read-only MCP hotel demo in Python. Use stdio transport and the existing Python tooling. Inspect the repository and its conventions first. Use the current stable official MCP SDK; check its docs and pin the version. Expose check_availability with required string fields room_number, check_in and check_out (YYYY-MM-DD; check_in < check_out). Use local FREE, BOOKED and OFFLINE fixtures for Room 101, December 18-20, 2026; never access a real hotel. Add an SDK client showing tools/list, tools/call and correlated results. Missing inputs require clarification before calling. On success return room_number, dates and available; BOOKED means available:false with isError:false. Invalid dates or backend failure mean isError:true with no availability value. A check never reserves a room. Test discovery, valid/free, booked, missing fields, invalid dates and offline failure. Provide install/run commands and the client exchange. Run tests and report changes, results and limitations. SDK: https://github.com/modelcontextprotocol/python-sdk",
+      "title": "Build a read-only MCP demo",
+      "ttsText": "For Python, use this version. Ask the agent to build and test the same workflow. The demo uses local sample data, not a real hotel."
+    },
+    {
+      "sceneId": "build-it-with-ai.go",
+      "language": "Go",
+      "sdk": "https://github.com/modelcontextprotocol/go-sdk",
+      "sentences": [
+        "Here is the Go version.",
+        "Each prompt includes the same contract and failure cases.",
+        "Pick one language, then let the agent implement it."
+      ],
+      "translations": {
+        "vi": [
+          "Đây là phiên bản Go.",
+          "Mỗi prompt đều có cùng contract và các trường hợp lỗi.",
+          "Chọn một ngôn ngữ rồi để agent triển khai."
+        ],
+        "es": [
+          "Esta es la versión para Go.",
+          "Cada prompt incluye el mismo contrato y casos de fallo.",
+          "Elige un lenguaje y deja que el agente lo implemente."
+        ],
+        "fr": [
+          "Voici la version Go.",
+          "Chaque prompt inclut le même contrat et les mêmes erreurs.",
+          "Choisissez un langage et laissez l’agent l’implémenter."
+        ],
+        "de": [
+          "Hier ist die Go-Variante.",
+          "Jeder Prompt enthält denselben Vertrag und dieselben Fehlerfälle.",
+          "Wähle eine Sprache und lass den Agenten sie umsetzen."
+        ],
+        "pt-BR": [
+          "Aqui está a versão em Go.",
+          "Cada prompt inclui o mesmo contrato e casos de falha.",
+          "Escolha uma linguagem e deixe o agente implementar."
+        ]
+      },
+      "prompt": "Build a local read-only MCP hotel demo in Go. Use stdio transport, a Go module and the standard Go test runner. Inspect the repository and its conventions first. Use the current stable official MCP SDK; check its docs and pin the version. Expose check_availability with required string fields room_number, check_in and check_out (YYYY-MM-DD; check_in < check_out). Use local FREE, BOOKED and OFFLINE fixtures for Room 101, December 18-20, 2026; never access a real hotel. Add an SDK client showing tools/list, tools/call and correlated results. Missing inputs require clarification before calling. On success return room_number, dates and available; BOOKED means available:false with isError:false. Invalid dates or backend failure mean isError:true with no availability value. A check never reserves a room. Test discovery, valid/free, booked, missing fields, invalid dates and offline failure. Provide install/run commands and the client exchange. Run tests and report changes, results and limitations. SDK: https://github.com/modelcontextprotocol/go-sdk",
+      "title": "Build a read-only MCP demo",
+      "ttsText": "Here is the Go version. Each prompt includes the same contract and failure cases. Pick one language, then let the agent implement it."
+    }
+  ]
+}

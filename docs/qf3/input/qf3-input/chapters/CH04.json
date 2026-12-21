@@ -6,8 +6,8 @@
     {
       "sceneId": "CH04.S01",
       "purpose": "available: true",
-      "narrationText": "The booking system returns its answer to the tool implementation. Our example reports that room four oh two is available for the requested stay. The server packages that information into an MCP tool result. It can include readable content and structured data. Here we use a structured field named available with the value true, alongside the room number and dates.",
-      "ttsText": "The booking system returns its answer to the tool implementation. Our example reports that room four oh two is available for the requested stay. The server packages that information into an M C P tool result. It can include readable content and structured data. Here we use a structured field named available with the value true, alongside the room number and dates.",
+      "narrationText": "The booking system returns its answer to the tool implementation. Our example reports that room one oh one is available for the requested stay. The server packages that information into an MCP tool result. It can include readable content and structured data. Here we use a structured field named available with the value true, alongside the room number and dates.",
+      "ttsText": "The booking system returns its answer to the tool implementation. Our example reports that room one oh one is available for the requested stay. The server packages that information into an M C P tool result. It can include readable content and structured data. Here we use a structured field named available with the value true, alongside the room number and dates.",
       "onScreenText": [
         "available: true"
       ],
@@ -44,11 +44,11 @@
         },
         {
           "id": "booking",
-          "description": "Booking System, metallic database and room 402 calendar; unknown, free, booked or unreachable."
+          "description": "Booking System, metallic database and room 101 calendar; unknown, free, booked or unreachable."
         }
       ],
       "layout": "Readable semantic panel beside focused actors; full-width two-state comparison for CH05.S05. Episode field/cue data: src/qf3/teaching.ts.",
-      "initialState": "Reconstruct the recurring architecture; highlight only relevant actors. Carry forward the established example without assuming runtime state. Same Room 402 and Dec 18–20 example; MCP call/result use id 2. Direction loops are illustrative, not additional executions.",
+      "initialState": "Reconstruct the recurring architecture; highlight only relevant actors. Carry forward the established example without assuming runtime state. Same Room 101 and Dec 18–20 example; MCP call/result use id 2. Direction loops are illustrative, not additional executions.",
       "motionCues": [
         {
           "triggerPhrase": "The booking system returns its answer to the tool implementation",
@@ -59,12 +59,12 @@
           "details": "Transform backend record into result card with room and dates; retain source provenance."
         },
         {
-          "triggerPhrase": "Our example reports that room four oh two is available for the requested stay",
+          "triggerPhrase": "Our example reports that room one oh one is available for the requested stay",
           "occurrence": 1,
           "action": "emphasize",
           "source": "booking",
           "target": "server",
-          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: Our example reports that room four oh two is available for the requested stay. Keep unrelated actors dim; do not introduce a new result."
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: Our example reports that room one oh one is available for the requested stay. Keep unrelated actors dim; do not introduce a new result."
         },
         {
           "triggerPhrase": "The server packages that information into an M C P tool result",
@@ -146,11 +146,11 @@
         },
         {
           "id": "booking",
-          "description": "Booking System, metallic database and room 402 calendar; unknown, free, booked or unreachable."
+          "description": "Booking System, metallic database and room 101 calendar; unknown, free, booked or unreachable."
         }
       ],
       "layout": "Readable semantic panel beside focused actors; full-width two-state comparison for CH05.S05. Episode field/cue data: src/qf3/teaching.ts.",
-      "initialState": "Reconstruct the recurring architecture; highlight only relevant actors. Carry forward the established example without assuming runtime state. Same Room 402 and Dec 18–20 example; MCP call/result use id 2. Direction loops are illustrative, not additional executions.",
+      "initialState": "Reconstruct the recurring architecture; highlight only relevant actors. Carry forward the established example without assuming runtime state. Same Room 101 and Dec 18–20 example; MCP call/result use id 2. Direction loops are illustrative, not additional executions.",
       "motionCues": [
         {
           "triggerPhrase": "The response travels back across the same protocol boundary, from server to client",
@@ -248,11 +248,11 @@
         },
         {
           "id": "booking",
-          "description": "Booking System, metallic database and room 402 calendar; unknown, free, booked or unreachable."
+          "description": "Booking System, metallic database and room 101 calendar; unknown, free, booked or unreachable."
         }
       ],
       "layout": "Readable semantic panel beside focused actors; full-width two-state comparison for CH05.S05. Episode field/cue data: src/qf3/teaching.ts.",
-      "initialState": "Reconstruct the recurring architecture; highlight only relevant actors. Carry forward the established example without assuming runtime state. Same Room 402 and Dec 18–20 example; MCP call/result use id 2. Direction loops are illustrative, not additional executions.",
+      "initialState": "Reconstruct the recurring architecture; highlight only relevant actors. Carry forward the established example without assuming runtime state. Same Room 101 and Dec 18–20 example; MCP call/result use id 2. Direction loops are illustrative, not additional executions.",
       "motionCues": [
         {
           "triggerPhrase": "The application receives the tool result and supplies the relevant information to the model",
@@ -304,8 +304,8 @@
     {
       "sceneId": "CH04.S04",
       "purpose": "Answer with evidence",
-      "narrationText": "The model turns the result into a sentence. Room four oh two is available for December eighteenth through December twentieth, according to the hotel system at the time of the check. Notice that the reply includes the dates. It does not claim that the room has been reserved. The tool was only asked to check availability.",
-      "ttsText": "The model turns the result into a sentence. Room four oh two is available for December eighteenth through December twentieth, according to the hotel system at the time of the check. Notice that the reply includes the dates. It does not claim that the room has been reserved. The tool was only asked to check availability.",
+      "narrationText": "The model turns the result into a sentence. Room one oh one is available for December eighteenth through December twentieth, according to the hotel system at the time of the check. Notice that the reply includes the dates. It does not claim that the room has been reserved. The tool was only asked to check availability.",
+      "ttsText": "The model turns the result into a sentence. Room one oh one is available for December eighteenth through December twentieth, according to the hotel system at the time of the check. Notice that the reply includes the dates. It does not claim that the room has been reserved. The tool was only asked to check availability.",
       "onScreenText": [
         "Answer with evidence"
       ],
@@ -342,11 +342,11 @@
         },
         {
           "id": "booking",
-          "description": "Booking System, metallic database and room 402 calendar; unknown, free, booked or unreachable."
+          "description": "Booking System, metallic database and room 101 calendar; unknown, free, booked or unreachable."
         }
       ],
       "layout": "Readable semantic panel beside focused actors; full-width two-state comparison for CH05.S05. Episode field/cue data: src/qf3/teaching.ts.",
-      "initialState": "Reconstruct the recurring architecture; highlight only relevant actors. Carry forward the established example without assuming runtime state. Same Room 402 and Dec 18–20 example; MCP call/result use id 2. Direction loops are illustrative, not additional executions.",
+      "initialState": "Reconstruct the recurring architecture; highlight only relevant actors. Carry forward the established example without assuming runtime state. Same Room 101 and Dec 18–20 example; MCP call/result use id 2. Direction loops are illustrative, not additional executions.",
       "motionCues": [
         {
           "triggerPhrase": "The model turns the result into a sentence",
@@ -357,12 +357,12 @@
           "details": "Reveal final chat reply via host; retain source and dates; show Not reserved."
         },
         {
-          "triggerPhrase": "Room four oh two is available for December eighteenth through December twentieth, according to the hotel system at the time of the check",
+          "triggerPhrase": "Room one oh one is available for December eighteenth through December twentieth, according to the hotel system at the time of the check",
           "occurrence": 1,
           "action": "emphasize",
           "source": "model",
           "target": "user",
-          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: Room four oh two is available for December eighteenth through December twentieth, according to the hotel system at the time of the check. Keep unrelated actors dim; do not introduce a new result."
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: Room one oh one is available for December eighteenth through December twentieth, according to the hotel system at the time of the check. Keep unrelated actors dim; do not introduce a new result."
         },
         {
           "triggerPhrase": "Notice that the reply includes the dates",
@@ -444,11 +444,11 @@
         },
         {
           "id": "booking",
-          "description": "Booking System, metallic database and room 402 calendar; unknown, free, booked or unreachable."
+          "description": "Booking System, metallic database and room 101 calendar; unknown, free, booked or unreachable."
         }
       ],
       "layout": "Readable semantic panel beside focused actors; full-width two-state comparison for CH05.S05. Episode field/cue data: src/qf3/teaching.ts.",
-      "initialState": "Reconstruct the recurring architecture; highlight only relevant actors. Carry forward the established example without assuming runtime state. Same Room 402 and Dec 18–20 example; MCP call/result use id 2. Direction loops are illustrative, not additional executions.",
+      "initialState": "Reconstruct the recurring architecture; highlight only relevant actors. Carry forward the established example without assuming runtime state. Same Room 101 and Dec 18–20 example; MCP call/result use id 2. Direction loops are illustrative, not additional executions.",
       "motionCues": [
         {
           "triggerPhrase": "Compare the answer we could have generated before the call with the answer we can generate now",
@@ -546,11 +546,11 @@
         },
         {
           "id": "booking",
-          "description": "Booking System, metallic database and room 402 calendar; unknown, free, booked or unreachable."
+          "description": "Booking System, metallic database and room 101 calendar; unknown, free, booked or unreachable."
         }
       ],
       "layout": "Readable semantic panel beside focused actors; full-width two-state comparison for CH05.S05. Episode field/cue data: src/qf3/teaching.ts.",
-      "initialState": "Reconstruct the recurring architecture; highlight only relevant actors. Carry forward the established example without assuming runtime state. Same Room 402 and Dec 18–20 example; MCP call/result use id 2. Direction loops are illustrative, not additional executions.",
+      "initialState": "Reconstruct the recurring architecture; highlight only relevant actors. Carry forward the established example without assuming runtime state. Same Room 101 and Dec 18–20 example; MCP call/result use id 2. Direction loops are illustrative, not additional executions.",
       "motionCues": [
         {
           "triggerPhrase": "The same room could be booked a minute later",

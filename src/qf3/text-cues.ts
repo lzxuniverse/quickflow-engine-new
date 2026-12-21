@@ -1,5 +1,5 @@
 import narration from './narration.sources.json';
-import {narratedItemAt,spokenCueFrame} from '../style2/textTiming';
+import {narratedItemAt,spokenCueFrame,singleIdeaTiming} from '../style2/textTiming';
 import {timeline,type Qf3Segment} from './model';
 import type {SceneVisualSpec} from './scenes.data';
 
@@ -24,7 +24,7 @@ export const textAt=(timing:Qf3Segment,anchor:TextAnchor)=>{
  return frame;
 };
 
-/** [title, complete summary] anchors; no copy, source audio or scene lengths are changed. */
+/** Existing measured title/summary anchors normalize to one safe whole-card cue. */
 const takeawayPlan:Readonly<Record<string,readonly (readonly [TextAnchor,TextAnchor])[]>>={
  'CH00.S01':[[0,1],[2,2]],
  'CH00.S02':[['The model can propose','propose a check'],[3,3]],
@@ -39,7 +39,6 @@ const takeawayPlan:Readonly<Record<string,readonly (readonly [TextAnchor,TextAnc
 export const takeawayCuesFor=(spec:SceneVisualSpec,timing:Qf3Segment)=>spec.cards.map((card,index)=>{
  const plan=takeawayPlan[spec.sceneId]?.[index];
  const titleAt=textAt(timing,plan?.[0]??card.highlightOnCue??0),bodyAt=textAt(timing,plan?.[1]??card.highlightOnCue??0);
- if(bodyAt<titleAt)throw Error(`Summary precedes its title: ${spec.sceneId}/${card.title}`);
- return {card,titleAt,bodyAt};
+ return {card,...singleIdeaTiming({titleAt,bodyAt})};
 });
 export const takeawayAt=(spec:SceneVisualSpec,timing:Qf3Segment,local:number)=>narratedItemAt(takeawayCuesFor(spec,timing),local);

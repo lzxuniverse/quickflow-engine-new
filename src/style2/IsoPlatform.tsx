@@ -1,25 +1,38 @@
 import React,{useId} from 'react';
 import {useAppearance} from './appearance';
-import {mixColor} from './tokens';
+import {mixColor,type Point} from './tokens';
+import type {ReceiveCue} from './activity';
+
+const platformPose=(width:number,height:number)=>({scale:width*1.14/240,origin:{x:-width*.07,y:height-width*.49}});
 
 /** Midpoints of the visible platform sidewalls, shared with actual connector ports. */
 export const platformSideAnchor=(width:number,height:number,side:'left'|'right'|'top'|'bottom')=>{
- const scale=width*1.14/240,origin={x:-width*.07,y:height-width*.49};
+ const {scale,origin}=platformPose(width,height);
  const p=side==='left'?{x:8,y:52}:side==='right'?{x:232,y:52}:side==='top'?{x:120,y:0}:{x:120,y:112};
  return {x:origin.x+p.x*scale,y:origin.y+p.y*scale};
 };
 
+/** Node-local pulse point heads from its physical input toward the fixed platform center. */
+export const platformReceivePoint=(width:number,height:number,port:Point,travel:number):Point=>{
+ const {scale,origin}=platformPose(width,height),center={x:origin.x+120*scale,y:origin.y+40*scale};
+ const t=.2+.5*Math.max(0,Math.min(1,travel));
+ return {x:port.x+(center.x-port.x)*t,y:port.y+(center.y-port.y)*t};
+};
+type PlatformInput={id:string;port:Point;receive:ReceiveCue};
+
 /** Shared reference-directed layered foundation; fits inside node artwork bounds.
  * Accent and activity belong to the caller; no episode symbols or timing here.
  */
-const IsoPlatformView:React.FC<{width:number;height:number;accent:string;hero?:boolean;focus?:number;processing?:number;receive?:number}>=({width,height,accent,hero=false,focus=0,processing=0,receive=0})=>{
+const IsoPlatformView:React.FC<{width:number;height:number;accent:string;hero?:boolean;focus?:number;processing?:number;receive?:number;incoming?:readonly PlatformInput[]}>=({width,height,accent,hero=false,focus=0,processing=0,receive=0,incoming=[]})=>{
  const id=`platform-${useId().replace(/[^a-zA-Z0-9_-]/g,'')}`;
  const {glow,outlines}=useAppearance();
  const deck='M16 28 L105 1 Q120 -4 135 1 L224 28 Q240 34 224 42 L135 77 Q120 83 105 77 L16 42 Q0 35 16 28Z';
  const rim=mixColor(accent,'#FFFFFF',.35);
  const flash=Math.max(0,Math.min(1,receive));
- return <g data-engine-platform="layered-isometric" data-platform-emphasis={hero?'hero':'compact'} transform={`translate(${-width*.07} ${height-width*.49}) scale(${width*1.14/240})`}>
+ const {scale,origin}=platformPose(width,height);
+ return <g data-engine-platform="layered-isometric" data-platform-emphasis={hero?'hero':'compact'} transform={`translate(${origin.x} ${origin.y}) scale(${scale})`}>
   <defs>
+   <clipPath id={`${id}-receive-clip`}><path d={deck}/></clipPath>
    <linearGradient id={`${id}-face`} x1="0" y1="0" x2="0" y2="1"><stop stopColor="#1C2C4D"/><stop offset="1" stopColor="#050C1C"/></linearGradient>
    <linearGradient id={`${id}-glass`} x1="0" y1="0" x2="1" y2="1"><stop stopColor="#627CB5" stopOpacity=".5"/><stop offset=".45" stopColor="#182D50" stopOpacity=".85"/><stop offset="1" stopColor="#030A17"/></linearGradient>
    <filter id={`${id}-bloom`} x="-40%" y="-70%" width="180%" height="240%"><feGaussianBlur stdDeviation="3"/></filter>
@@ -39,6 +52,12 @@ const IsoPlatformView:React.FC<{width:number;height:number;accent:string;hero?:b
   {flash>0&&<g data-platform-receive="true">
    {glow&&<path d={deck} fill="none" stroke={accent} strokeWidth="6" strokeOpacity={flash*.6} filter={`url(#${id}-bloom)`}/>}
    <path d={deck} fill="none" stroke={rim} strokeWidth="2.5" strokeOpacity={flash*.95}/>
+  </g>}
+  {incoming.length>0&&<g data-platform-input-pulses="true" clipPath={`url(#${id}-receive-clip)`}>
+   {incoming.map(input=>{
+    const point=platformReceivePoint(width,height,input.port,input.receive.travel);
+    return <rect key={input.id} data-testid={input.id} data-receive-port={input.receive.portId} x={(point.x-origin.x)/scale-6.5/scale} y={(point.y-origin.y)/scale-4/scale} width={13/scale} height={8/scale} rx={3/scale} fill={rim} opacity={input.receive.intensity}/>;
+   })}
   </g>}
   <path d="M39 42 L74 55 M170 55 L202 42" stroke={accent} strokeOpacity=".5" strokeWidth="1.2" fill="none"/>
   <path d="M86 65 L104 72" stroke={rim} strokeWidth="3" strokeLinecap="round"/>

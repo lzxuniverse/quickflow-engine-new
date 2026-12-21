@@ -6,8 +6,8 @@
     {
       "sceneId": "CH00.S01",
       "purpose": "Establish a concrete failed-answer risk before explaining the mechanism",
-      "narrationText": "You ask an AI whether room four oh two is free for your trip. It answers yes. But another guest booked that room five minutes ago. If the assistant never checked the hotel records, that confident answer could ruin your plans.",
-      "ttsText": "You ask an A I whether room four oh two is free for your trip. It answers yes. But another guest booked that room five minutes ago. If the assistant never checked the hotel records, that confident answer could ruin your plans.",
+      "narrationText": "You ask an AI whether room one oh one is free for your trip. It answers yes. But another guest booked that room five minutes ago. If the assistant never checked the hotel records, that confident answer could ruin your plans.",
+      "ttsText": "You ask an A I whether room one oh one is free for your trip. It answers yes. But another guest booked that room five minutes ago. If the assistant never checked the hotel records, that confident answer could ruin your plans.",
       "onScreenText": [
         "The AI says yes without checking",
         "Illustrative hotel example"
@@ -44,14 +44,14 @@
         },
         {
           "id": "booking",
-          "description": "Booking System, metallic database and room 402 calendar; unknown, free, booked or unreachable."
+          "description": "Booking System, metallic database and room 101 calendar; unknown, free, booked or unreachable."
         }
       ],
       "layout": "User at far left; host enclosure center-left with model above client; server center-right; booking system far right. MCP label only between client and server. Reserve top for headline and bottom for short evidence labels. Focus on user and host.",
       "initialState": "All actors, edges, labels and evidence begin inactive. Spoken and workflow cues latch activation until the chapter ends. Explicit counterexample with a booked room. Not the main simulated stay; show unchecked yes returning to Guest.",
       "motionCues": [
         {
-          "triggerPhrase": "You ask an A I whether room four oh two is free for your trip",
+          "triggerPhrase": "You ask an A I whether room one oh one is free for your trip",
           "occurrence": 1,
           "action": "reveal",
           "source": "user",
@@ -136,11 +136,11 @@
         },
         {
           "id": "booking",
-          "description": "Booking System, metallic database and room 402 calendar; unknown, free, booked or unreachable."
+          "description": "Booking System, metallic database and room 101 calendar; unknown, free, booked or unreachable."
         }
       ],
       "layout": "User at far left; host enclosure center-left with model above client; server center-right; booking system far right. MCP label only between client and server. Reserve top for headline and bottom for short evidence labels. Focus on model and booking.",
-      "initialState": "All actors, edges, labels and evidence begin inactive. Spoken and workflow cues latch activation until the chapter ends. Explicitly start a separate main simulated stay, Room 402 Dec 18–20, with available nights. The hook state is not this dataset.",
+      "initialState": "All actors, edges, labels and evidence begin inactive. Spoken and workflow cues latch activation until the chapter ends. Explicitly start a separate main simulated stay, Room 101 Dec 18–20, with available nights. The hook state is not this dataset.",
       "motionCues": [
         {
           "triggerPhrase": "The missing piece is not a smarter sentence",
@@ -228,7 +228,7 @@
         },
         {
           "id": "booking",
-          "description": "Booking System, metallic database and room 402 calendar; unknown, free, booked or unreachable."
+          "description": "Booking System, metallic database and room 101 calendar; unknown, free, booked or unreachable."
         }
       ],
       "layout": "User at far left; host enclosure center-left with model above client; server center-right; booking system far right. MCP label only between client and server. Reserve top for headline and bottom for short evidence labels. Focus on client and server.",

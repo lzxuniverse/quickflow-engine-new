@@ -6,7 +6,7 @@ import React,{useId} from 'react';
 import {palette as C,mixColor,visualDefaults,sceneDesign,type Point} from './tokens';
 import {reveal} from './motion';
 import {useEntrance} from './staging';
-import {cardTextOpacityAt,type CardTextTiming} from './textTiming';
+import {cardTextOpacityAt,singleIdeaTiming,type CardTextTiming} from './textTiming';
 import {textBounds} from './layout';
 
 /** Arial advance metrics for the actual card weights; wrapping remains conservative. */
@@ -32,7 +32,8 @@ export const raisedCardMetrics=(title:string,lines:readonly string[],width:numbe
 /** Default front-facing dark glass information card. */
 export const RaisedCard:React.FC<{x:number;y:number;width:number;title:string;lines:readonly string[];accent?:string;active?:boolean;emphasis?:number;height?:number;textSize?:number;lineHeight?:number;bodyTop?:number;enterAt?:number;order?:number;template?:CardTemplate;icon?:TemplateIconKind;textTiming?:CardTextTiming}>=({x,y,width,title,lines,template='glass',icon='data',accent=C.cyan,active=false,emphasis=active?1:0,height,textSize=27,lineHeight=47,bodyTop=100,enterAt,order=0,textTiming})=>{
  const entrance=useEntrance(enterAt,order);
- const textOpacity=cardTextOpacityAt(textTiming);
+ const together=lines.length===1&&textTiming!==undefined;
+ const textOpacity=cardTextOpacityAt(together?singleIdeaTiming(textTiming):textTiming);
  const id=`card-${useId().replace(/:/g,'')}`;
  const {titles,body,first,textLeft,iconLeft,groupWidth,titleSize,height:measuredHeight}=raisedCardMetrics(title,lines,width,textSize,lineHeight,bodyTop,template);
  const h=height??measuredHeight;
@@ -40,7 +41,7 @@ export const RaisedCard:React.FC<{x:number;y:number;width:number;title:string;li
  const textTop=43-titleSize*.8;
  const textBottom=first+(body.length-1)*lineHeight+textSize*.22;
  const textOffset=template==='icon-row'?(h-textBottom-textTop)/2:0;
- return <g data-card={title} data-card-material="dark-glass" data-card-template={template} data-card-content-x={template==='icon-row'?x+iconLeft:undefined} data-card-content-width={template==='icon-row'?groupWidth:undefined} data-card-active={active} opacity={entrance.opacity*(.42+.58*emphasis)} transform={`translate(0 ${entrance.y})`}>
+ return <g data-card={title} data-card-material="dark-glass" data-card-template={template} data-card-content-x={template==='icon-row'?x+iconLeft:undefined} data-card-content-width={template==='icon-row'?groupWidth:undefined} data-card-active={active} data-card-reveal={together?'together':'staged'} opacity={(together?textOpacity.body:entrance.opacity)*(.42+.58*emphasis)} transform={`translate(0 ${together?0:entrance.y})`}>
   <defs>
    <linearGradient id={id} x1="0" y1="0" x2="1" y2="1"><stop stopColor="#1C263F" stopOpacity=".96"/><stop offset=".55" stopColor="#151E34" stopOpacity=".96"/><stop offset="1" stopColor="#111A2D" stopOpacity=".96"/></linearGradient>
   </defs>
@@ -48,8 +49,8 @@ export const RaisedCard:React.FC<{x:number;y:number;width:number;title:string;li
   {template==='status'&&<path d={`M${x+4} ${y+18} V${y+h-18}`} stroke={accent} strokeWidth="5" strokeLinecap="round"/>}
   {template==='icon-row'&&<TemplateIcon kind={icon} x={x+iconLeft} y={y+(h-52)/2} size={52} accent="#22BDF2"/>}
   {template==='step'&&<g><rect x={x+20} y={y+19} width="42" height="42" rx="8" fill="#075A9D" stroke={accent}/><text x={x+41} y={y+48} textAnchor="middle" fontSize="25" fontWeight="700">{String(order+1).padStart(2,'0')}</text></g>}
-  {titles.map((line,i)=><text data-card-title="true" key={i} x={x+textLeft} y={y+textOffset+(template==='icon-row'?43:48)+i*34} fill={template==='icon-row'?'#22BDF2':'white'} fontSize={template==='icon-row'?titleSize:31} fontWeight="700" opacity={textTiming?textOpacity.title:undefined}>{line}</text>)}
-  {body.map((line,i)=><text data-card-body="true" key={i} x={x+textLeft} y={y+textOffset+first+i*lineHeight} fill={visualDefaults.cardText} fontSize={textSize} fontWeight="500" opacity={textTiming?textOpacity.body:undefined}>{line}</text>)}
+  {titles.map((line,i)=><text data-card-title="true" key={i} x={x+textLeft} y={y+textOffset+(template==='icon-row'?43:48)+i*34} fill={template==='icon-row'?'#22BDF2':'white'} fontSize={template==='icon-row'?titleSize:31} fontWeight="700" opacity={textTiming&&!together?textOpacity.title:undefined}>{line}</text>)}
+  {body.map((line,i)=><text data-card-body="true" key={i} x={x+textLeft} y={y+textOffset+first+i*lineHeight} fill={visualDefaults.cardText} fontSize={textSize} fontWeight="500" opacity={textTiming&&!together?textOpacity.body:undefined}>{line}</text>)}
  </g>;
 };
 
@@ -149,14 +150,13 @@ export const ChapterProgress:React.FC<{frame:number;duration:number;chapters:rea
       {progressDesign.activeGradient.map((color,i)=><stop key={i} offset={`${i/(progressDesign.activeGradient.length-1)*100}%`} stopColor={color}/>)}
     </linearGradient></defs>
     <rect x="0" y="995" width="1920" height="85" fill="#0B172B" fillOpacity="0.88"/>
-    {segments.map(({status,fraction,x,height,y,head},i)=>{
+    {segments.map(({status,fraction,x,height,y},i)=>{
       return <g key={i} data-chapter-state={status} data-chapter-progress={fraction}>
        <rect x={x} y={y} width={width} height={height} rx={height/2}
         fill={status==='current'?progressDesign.currentTrack:status==='completed'?activeFill:progressDesign.upcoming}
         stroke={status==='current'?progressDesign.currentBorder:'none'} strokeWidth={status==='current'?1.5:0}/>
        {status==='current'&&<>
         <rect data-progress-fill="true" x={x} y={y} width={width*fraction} height={height} rx={height/2} fill={activeFill}/>
-        <path data-progress-head="true" d={`M${head-5} ${y-9} H${head+5} L${head} ${y-3}Z`} fill={progressDesign.currentBorder}/>
        </>}
       </g>;
     })}
