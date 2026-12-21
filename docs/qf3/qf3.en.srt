@@ -1,24 +1,24 @@
 1
-00:00:00,500 --> 00:00:03,433
-You ask an AI whether room four oh two is
-free for your trip.
+00:00:00,500 --> 00:00:03,333
+You ask an AI whether room 101 is free for
+your trip.
 
 2
-00:00:04,267 --> 00:00:05,367
+00:00:04,167 --> 00:00:05,267
 It answers yes.
 
 3
-00:00:06,233 --> 00:00:08,833
+00:00:06,133 --> 00:00:08,733
 But another guest booked that room five
 minutes ago.
 
 4
-00:00:09,667 --> 00:00:12,867
+00:00:09,567 --> 00:00:12,767
 If the assistant never checked the hotel
 records, that confident
 
 5
-00:00:12,867 --> 00:00:14,400
+00:00:12,767 --> 00:00:14,300
 answer could ruin your plans.
 
 6
@@ -89,35 +89,35 @@ answer.
 MCP stands for Model Context Protocol.
 
 20
-00:01:15,100 --> 00:01:18,133
-Imagine a guest booked room four oh two
-five minutes ago.
+00:01:15,100 --> 00:01:17,967
+Imagine a guest booked room 101 five
+minutes ago.
 
 21
-00:01:19,000 --> 00:01:22,400
+00:01:18,833 --> 00:01:22,233
 A language model might know what a hotel
 is, and it might understand
 
 22
-00:01:22,400 --> 00:01:24,233
+00:01:22,233 --> 00:01:24,067
 exactly what you mean by a weekend.
 
 23
-00:01:25,100 --> 00:01:28,433
+00:01:24,933 --> 00:01:28,267
 Neither ability tells it whether that new
 reservation exists.
 
 24
-00:01:29,300 --> 00:01:32,200
+00:01:29,133 --> 00:01:32,033
 The information is private to the hotel
 system unless the
 
 25
-00:01:32,200 --> 00:01:34,033
+00:01:32,033 --> 00:01:33,867
 application has a way to retrieve it.
 
 26
-00:01:34,900 --> 00:01:38,033
+00:01:34,733 --> 00:01:37,867
 A fluent sentence alone is not evidence
 that a check happened.
 
@@ -339,13 +339,13 @@ The dates use year, month, and day in that
 order.
 
 73
-00:04:25,200 --> 00:04:28,533
+00:04:25,200 --> 00:04:28,600
 The room number is text because a hotel
 could also use a label such
 
 74
-00:04:28,533 --> 00:04:29,533
-as four oh two A.
+00:04:28,600 --> 00:04:29,533
+as 101A.
 
 75
 00:04:31,433 --> 00:04:32,933
@@ -613,76 +613,76 @@ its own integration.
 
 131
 00:07:50,633 --> 00:07:53,533
-It asks about room four oh two for the two
-nights beginning on
+It asks about room 101 for the two nights
+beginning on
 
 132
-00:07:53,533 --> 00:07:54,667
+00:07:53,533 --> 00:07:54,700
 Friday and Saturday.
 
 133
-00:07:55,533 --> 00:07:58,067
+00:07:55,567 --> 00:07:58,100
 Sunday is the checkout date, not a third
 night.
 
 134
-00:07:58,933 --> 00:08:02,400
+00:07:58,933 --> 00:08:02,433
 In our simulated hotel, the booking system
 checks its records
 
 135
-00:08:02,400 --> 00:08:03,333
+00:08:02,433 --> 00:08:03,367
 for both nights.
 
 136
-00:08:04,200 --> 00:08:06,267
+00:08:04,200 --> 00:08:06,300
 Both are free at the moment of this check.
 
 137
-00:08:08,167 --> 00:08:10,800
+00:08:08,200 --> 00:08:10,833
 This is the first moment in our workflow
 when the actual
 
 138
-00:08:10,800 --> 00:08:12,333
+00:08:10,833 --> 00:08:12,367
 availability becomes known.
 
 139
-00:08:13,200 --> 00:08:16,800
+00:08:13,233 --> 00:08:16,833
 The model did not invent it, and the
 protocol did not calculate it.
 
 140
-00:08:17,633 --> 00:08:19,733
+00:08:17,667 --> 00:08:19,767
 The hotel system performed the check.
 
 141
-00:08:20,567 --> 00:08:24,467
+00:08:20,600 --> 00:08:24,500
 The server has obtained a result that can
 now travel back to the application.
 
 142
-00:08:25,300 --> 00:08:28,100
+00:08:25,333 --> 00:08:28,133
 A later reservation could still change
 that result.
 
 143
-00:08:29,967 --> 00:08:33,367
+00:08:30,000 --> 00:08:33,400
 The booking system returns its answer to
 the tool implementation.
 
 144
-00:08:34,233 --> 00:08:38,333
-Our example reports that room four oh two
-is available for the requested stay.
+00:08:34,267 --> 00:08:38,300
+Our example reports that room 101 is
+available for the requested stay.
 
 145
-00:08:39,200 --> 00:08:43,033
+00:08:39,167 --> 00:08:43,033
 The server packages that information into
 an MCP tool result.
 
 146
-00:08:43,900 --> 00:08:46,767
+00:08:43,900 --> 00:08:46,733
 It can include readable content and
 structured data.
 
@@ -692,322 +692,322 @@ Here we use a structured field named
 available with the value true,
 
 148
-00:08:51,133 --> 00:08:52,967
+00:08:51,100 --> 00:08:52,967
 alongside the room number and dates.
 
 149
-00:08:54,833 --> 00:08:58,267
+00:08:54,867 --> 00:08:58,300
 The response travels back across the same
 protocol boundary, from
 
 150
-00:08:58,267 --> 00:08:59,333
+00:08:58,300 --> 00:08:59,367
 server to client.
 
 151
-00:09:00,167 --> 00:09:03,600
+00:09:00,200 --> 00:09:03,633
 It carries the identifier of the original
 call, number two.
 
 152
-00:09:04,467 --> 00:09:07,200
+00:09:04,500 --> 00:09:07,233
 The client can associate it with the
 pending request.
 
 153
-00:09:08,067 --> 00:09:12,067
+00:09:08,100 --> 00:09:12,100
 The result also indicates that the tool
 did not report an execution error.
 
 154
-00:09:12,933 --> 00:09:16,733
+00:09:12,967 --> 00:09:16,767
 That is a different fact from the
 availability value inside the result.
 
 155
-00:09:18,633 --> 00:09:21,933
+00:09:18,667 --> 00:09:21,967
 The application receives the tool result
 and supplies the relevant
 
 156
-00:09:21,933 --> 00:09:23,200
+00:09:21,967 --> 00:09:23,233
 information to the model.
 
 157
-00:09:24,067 --> 00:09:27,133
+00:09:24,100 --> 00:09:27,167
 The exact way it does that depends on the
 model interface.
 
 158
-00:09:27,967 --> 00:09:31,133
+00:09:28,000 --> 00:09:31,167
 The model now has something it did not
 have at the start: a result
 
 159
-00:09:31,133 --> 00:09:33,500
+00:09:31,167 --> 00:09:33,533
 from the hotel system for the requested
 dates.
 
 160
-00:09:34,333 --> 00:09:37,600
+00:09:34,367 --> 00:09:37,633
 The application should check the returned
 data before relying on it.
 
 161
-00:09:39,533 --> 00:09:41,900
+00:09:39,567 --> 00:09:41,933
 The model turns the result into a
 sentence.
 
 162
-00:09:42,733 --> 00:09:45,567
-Room four oh two is available for December
+00:09:42,767 --> 00:09:45,567
+Room 101 is available for December
 eighteenth through
 
 163
-00:09:45,567 --> 00:09:49,267
+00:09:45,567 --> 00:09:49,233
 December twentieth, according to the hotel
 system at the time of the check.
 
 164
-00:09:50,133 --> 00:09:52,267
+00:09:50,067 --> 00:09:52,233
 Notice that the reply includes the dates.
 
 165
-00:09:53,100 --> 00:09:55,633
+00:09:53,067 --> 00:09:55,600
 It does not claim that the room has been
 reserved.
 
 166
-00:09:56,500 --> 00:09:59,033
+00:09:56,467 --> 00:09:59,000
 The tool was only asked to check
 availability.
 
 167
-00:10:00,933 --> 00:10:03,867
+00:10:00,967 --> 00:10:03,900
 Compare the answer we could have generated
 before the call with the
 
 168
-00:10:03,867 --> 00:10:05,400
+00:10:03,900 --> 00:10:05,433
 answer we can generate now.
 
 169
-00:10:06,233 --> 00:10:07,833
+00:10:06,267 --> 00:10:07,867
 Both might sound confident.
 
 170
-00:10:08,700 --> 00:10:11,833
+00:10:08,733 --> 00:10:11,867
 Only the second has the illustrated data
 path behind it.
 
 171
-00:10:12,667 --> 00:10:15,767
+00:10:12,700 --> 00:10:15,800
 Even that path does not guarantee that
 every backend record is
 
 172
-00:10:15,767 --> 00:10:18,433
+00:10:15,800 --> 00:10:18,467
 correct or that the model will summarize
 it perfectly.
 
 173
-00:10:19,267 --> 00:10:22,600
+00:10:19,300 --> 00:10:22,633
 The value is that the application has a
 concrete result to use and
 
 174
-00:10:22,600 --> 00:10:23,800
+00:10:22,633 --> 00:10:23,833
 can preserve its source.
 
 175
-00:10:25,667 --> 00:10:27,867
+00:10:25,700 --> 00:10:27,900
 The same room could be booked a minute
 later.
 
 176
-00:10:28,733 --> 00:10:31,533
+00:10:28,767 --> 00:10:31,567
 A check is a snapshot, not a lock on
 inventory.
 
 177
-00:10:32,400 --> 00:10:35,500
+00:10:32,433 --> 00:10:35,533
 If the guest wants to reserve the room,
 that is a separate action
 
 178
-00:10:35,500 --> 00:10:37,233
+00:10:35,533 --> 00:10:37,267
 with its own rules and permissions.
 
 179
-00:10:38,067 --> 00:10:41,367
+00:10:38,100 --> 00:10:41,400
 For this episode our workflow ends with
 the answer, not a booking.
 
 180
-00:10:43,233 --> 00:10:46,300
+00:10:43,267 --> 00:10:46,333
 Let us replay the same question with three
 different problems.
 
 181
-00:10:47,133 --> 00:10:51,367
+00:10:47,167 --> 00:10:51,400
 These are alternative outcomes, not events
 that happened during our successful call.
 
 182
-00:10:52,200 --> 00:10:55,400
+00:10:52,233 --> 00:10:55,433
 First, suppose the guest says sometime
 this weekend but never
 
 183
-00:10:55,400 --> 00:10:56,600
+00:10:55,433 --> 00:10:56,633
 confirms which nights.
 
 184
-00:10:57,433 --> 00:11:00,900
+00:10:57,467 --> 00:11:00,933
 The model should not silently choose dates
 when the meaning is uncertain.
 
 185
-00:11:01,767 --> 00:11:04,800
+00:11:01,800 --> 00:11:04,833
 The application can ask a short follow up
 question instead of
 
 186
-00:11:04,800 --> 00:11:06,467
+00:11:04,833 --> 00:11:06,500
 sending an incomplete request.
 
 187
-00:11:08,367 --> 00:11:11,467
+00:11:08,400 --> 00:11:11,500
 Suppose instead that a request reaches the
 server with a checkout
 
 188
-00:11:11,467 --> 00:11:13,100
+00:11:11,500 --> 00:11:13,133
 date earlier than the check in date.
 
 189
-00:11:13,967 --> 00:11:16,667
+00:11:14,000 --> 00:11:16,700
 The fields are present, but the stay is
 impossible.
 
 190
-00:11:17,500 --> 00:11:19,300
+00:11:17,533 --> 00:11:19,333
 The server rejects the input.
 
 191
-00:11:20,167 --> 00:11:23,167
+00:11:20,200 --> 00:11:23,200
 A tool execution error can describe what
 went wrong so the
 
 192
-00:11:23,167 --> 00:11:25,333
+00:11:23,200 --> 00:11:25,367
 application can ask for corrected dates.
 
 193
-00:11:26,167 --> 00:11:28,800
+00:11:26,200 --> 00:11:28,833
 It is not a statement about whether the
 room is booked.
 
 194
-00:11:30,700 --> 00:11:34,367
+00:11:30,733 --> 00:11:34,400
 Now imagine the dates are valid but the
 booking system cannot be reached.
 
 195
-00:11:35,200 --> 00:11:38,400
+00:11:35,233 --> 00:11:38,433
 The server tries to query it and receives
 no usable answer.
 
 196
-00:11:39,267 --> 00:11:42,767
+00:11:39,300 --> 00:11:42,800
 Our example reports a tool execution error
 with an explanation
 
 197
-00:11:42,767 --> 00:11:44,733
+00:11:42,800 --> 00:11:44,767
 that the booking system is unavailable.
 
 198
-00:11:45,600 --> 00:11:49,500
+00:11:45,633 --> 00:11:49,533
 A timeout or a protocol failure could also
 prevent a usable result.
 
 199
-00:11:50,333 --> 00:11:52,833
+00:11:50,367 --> 00:11:52,867
 None of these outcomes tells us the room
 status.
 
 200
-00:11:54,733 --> 00:11:57,833
+00:11:54,767 --> 00:11:57,867
 There is another possibility that is not a
 failure at all.
 
 201
-00:11:58,700 --> 00:12:01,833
+00:11:58,733 --> 00:12:01,867
 The booking system responds normally and
 says the room is already
 
 202
-00:12:01,833 --> 00:12:03,667
+00:12:01,867 --> 00:12:03,700
 booked for one of the requested nights.
 
 203
-00:12:04,533 --> 00:12:08,033
+00:12:04,567 --> 00:12:08,067
 The tool returns available false, with no
 execution error.
 
 204
-00:12:08,900 --> 00:12:11,933
+00:12:08,933 --> 00:12:11,967
 That is a successful check with a negative
 business answer.
 
 205
-00:12:12,767 --> 00:12:16,467
+00:12:12,800 --> 00:12:16,500
 The application can tell the guest the
 room is not available for that stay.
 
 206
-00:12:18,367 --> 00:12:20,267
+00:12:18,400 --> 00:12:20,300
 Put the two outcomes side by side.
 
 207
-00:12:21,133 --> 00:12:24,133
+00:12:21,167 --> 00:12:24,167
 On the left, the check completed and the
 answer is no.
 
 208
-00:12:24,967 --> 00:12:27,900
+00:12:25,000 --> 00:12:27,933
 On the right, the check failed and the
 answer is unknown.
 
 209
-00:12:28,733 --> 00:12:31,600
+00:12:28,767 --> 00:12:31,633
 The error flag describes the execution of
 the tool.
 
 210
-00:12:32,433 --> 00:12:35,133
+00:12:32,467 --> 00:12:35,167
 The availability field describes the hotel
 room.
 
 211
-00:12:35,967 --> 00:12:37,633
+00:12:36,000 --> 00:12:37,667
 They answer different questions.
 
 212
-00:12:38,500 --> 00:12:42,500
+00:12:38,533 --> 00:12:42,533
 Never turn an unknown room status into a
 negative availability result.
 
 213
-00:12:44,400 --> 00:12:47,733
+00:12:44,433 --> 00:12:47,800
 A useful reply in the failure case is
 simple: I could not verify
 
 214
-00:12:47,733 --> 00:12:50,733
-room four oh two because the booking
-system did not respond.
+00:12:47,800 --> 00:12:50,733
+room 101 because the booking system did
+not respond.
 
 215
 00:12:51,600 --> 00:12:52,933
@@ -1023,22 +1023,22 @@ confirmed result, but it is
 more accurate than a guess.
 
 218
-00:12:59,300 --> 00:13:02,500
+00:12:59,333 --> 00:13:02,500
 The application may offer a retry when
 appropriate, without
 
 219
-00:13:02,500 --> 00:13:04,400
+00:13:02,500 --> 00:13:04,433
 pretending the failed attempt succeeded.
 
 220
-00:13:06,300 --> 00:13:08,033
+00:13:06,333 --> 00:13:08,067
 Return to our opening question.
 
 221
-00:13:08,900 --> 00:13:12,700
+00:13:08,933 --> 00:13:12,700
 How does an AI application find out
-whether room four oh two is available?
+whether room 101 is available?
 
 222
 00:13:13,533 --> 00:13:16,800
@@ -1046,90 +1046,90 @@ It learns which tool can answer the
 question, requests that tool
 
 223
-00:13:16,800 --> 00:13:19,233
+00:13:16,800 --> 00:13:19,267
 with the correct inputs, and receives the
 result.
 
 224
-00:13:20,067 --> 00:13:22,900
+00:13:20,100 --> 00:13:22,933
 The model helps choose the action and
 explain the answer.
 
 225
-00:13:23,767 --> 00:13:26,767
+00:13:23,800 --> 00:13:26,767
 The hotel system supplies the actual
 availability.
 
 226
-00:13:28,633 --> 00:13:30,900
+00:13:28,667 --> 00:13:30,933
 This pattern is useful beyond hotels.
 
 227
-00:13:31,767 --> 00:13:34,033
+00:13:31,800 --> 00:13:34,067
 A calendar tool could check an
 appointment.
 
 228
-00:13:34,867 --> 00:13:37,100
+00:13:34,900 --> 00:13:37,133
 A database tool could retrieve a record.
 
 229
-00:13:37,933 --> 00:13:39,800
+00:13:37,967 --> 00:13:39,833
 A code tool could inspect a file.
 
 230
-00:13:40,667 --> 00:13:44,500
+00:13:40,700 --> 00:13:44,533
 Each needs its own server capability,
 integration and permissions.
 
 231
-00:13:45,333 --> 00:13:48,633
+00:13:45,367 --> 00:13:48,667
 But the application can use the same MCP
 communication
 
 232
-00:13:48,633 --> 00:13:51,433
+00:13:48,667 --> 00:13:51,467
 pattern instead of inventing a new
 protocol for each one.
 
 233
-00:13:53,333 --> 00:13:54,700
+00:13:53,367 --> 00:13:54,733
 Remember the boundary.
 
 234
-00:13:55,533 --> 00:13:57,267
+00:13:55,567 --> 00:13:57,300
 The model proposes an action.
 
 235
-00:13:58,133 --> 00:13:59,967
+00:13:58,167 --> 00:14:00,000
 The application coordinates it.
 
 236
-00:14:00,833 --> 00:14:03,233
+00:14:00,867 --> 00:14:03,267
 MCP standardizes the exchange.
 
 237
-00:14:04,067 --> 00:14:06,400
+00:14:04,100 --> 00:14:06,433
 The external system supplies the facts.
 
 238
-00:14:07,233 --> 00:14:10,600
+00:14:07,267 --> 00:14:10,633
 That is how an AI application can move
 from a plausible answer to
 
 239
-00:14:10,600 --> 00:14:12,433
+00:14:10,633 --> 00:14:12,467
 an answer grounded in a tool result.
 
 240
-00:14:14,300 --> 00:14:18,300
+00:14:14,333 --> 00:14:18,333
 QuickFlow makes technology easier to
 understand through visual workflows.
 
 241
-00:14:23,900 --> 00:14:25,000
+00:14:23,933 --> 00:14:25,033
 Thanks for watching.
 
 242
-00:14:25,833 --> 00:14:27,567
+00:14:25,867 --> 00:14:27,600
 Subscribe for more QuickFlow.

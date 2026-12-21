@@ -2,7 +2,7 @@
   "segments": [
     {
       "id": "CH00.S01",
-      "text": "You ask an A I whether room four oh two is free for your trip. It answers yes. But another guest booked that room five minutes ago. If the assistant never checked the hotel records, that confident answer could ruin your plans.",
+      "text": "You ask an A I whether room one oh one is free for your trip. It answers yes. But another guest booked that room five minutes ago. If the assistant never checked the hotel records, that confident answer could ruin your plans.",
       "startFrame": 0,
       "windowFrames": 3000,
       "asset": "audio/qf3/CH00.S01.mp3",
@@ -17,218 +17,218 @@
         "pitch": "+0Hz",
         "captions": false
       },
-      "audioDurationSeconds": 14.856,
-      "sha256": "61630f652f67d3684b5bc8520b8f83016e4e0552e03f44e8dc886ef0e06c9ef0",
+      "audioDurationSeconds": 14.76,
+      "sha256": "94e57c6a069a2d7f7e3458207ce6a25378e6229a8bd67e8c4ed0fe2c4d30b494",
       "words": [
         {
           "text": "You",
           "startSeconds": 0.1,
-          "endSeconds": 0.3125
+          "endSeconds": 0.275
         },
         {
           "text": "ask",
-          "startSeconds": 0.3375,
-          "endSeconds": 0.525
+          "startSeconds": 0.3,
+          "endSeconds": 0.4875
         },
         {
           "text": "an",
-          "startSeconds": 0.5375,
-          "endSeconds": 0.625
+          "startSeconds": 0.5,
+          "endSeconds": 0.5875
         },
         {
           "text": "A",
-          "startSeconds": 0.65,
-          "endSeconds": 0.7375
+          "startSeconds": 0.6125,
+          "endSeconds": 0.7250000000000001
         },
         {
           "text": "I",
-          "startSeconds": 0.7625,
-          "endSeconds": 0.825
+          "startSeconds": 0.75,
+          "endSeconds": 0.8125
         },
         {
           "text": "whether",
-          "startSeconds": 0.85,
-          "endSeconds": 1.1625
+          "startSeconds": 0.8375,
+          "endSeconds": 1.1375
         },
         {
           "text": "room",
-          "startSeconds": 1.1875,
-          "endSeconds": 1.3625
+          "startSeconds": 1.1625,
+          "endSeconds": 1.3375000000000001
         },
         {
-          "text": "four",
-          "startSeconds": 1.3875,
-          "endSeconds": 1.65
+          "text": "one",
+          "startSeconds": 1.3625,
+          "endSeconds": 1.5375
         },
         {
           "text": "oh",
-          "startSeconds": 1.6625,
-          "endSeconds": 1.725
+          "startSeconds": 1.5625,
+          "endSeconds": 1.6375
         },
         {
-          "text": "two",
-          "startSeconds": 1.75,
-          "endSeconds": 1.975
+          "text": "one",
+          "startSeconds": 1.6625,
+          "endSeconds": 1.8625
         },
         {
           "text": "is",
-          "startSeconds": 1.9875,
-          "endSeconds": 2.1
+          "startSeconds": 1.875,
+          "endSeconds": 1.9875
         },
         {
           "text": "free",
-          "startSeconds": 2.125,
-          "endSeconds": 2.3375
+          "startSeconds": 2.0,
+          "endSeconds": 2.225
         },
         {
           "text": "for",
-          "startSeconds": 2.35,
-          "endSeconds": 2.4875000000000003
+          "startSeconds": 2.2375,
+          "endSeconds": 2.3874999999999997
         },
         {
           "text": "your",
-          "startSeconds": 2.5125,
-          "endSeconds": 2.6375
+          "startSeconds": 2.4125,
+          "endSeconds": 2.5375
         },
         {
           "text": "trip",
-          "startSeconds": 2.6625,
-          "endSeconds": 3.0125
+          "startSeconds": 2.5625,
+          "endSeconds": 2.9125
         },
         {
           "text": "It",
-          "startSeconds": 3.8875,
-          "endSeconds": 4.075
+          "startSeconds": 3.7875,
+          "endSeconds": 3.975
         },
         {
           "text": "answers",
-          "startSeconds": 4.1,
-          "endSeconds": 4.4875
+          "startSeconds": 4.0,
+          "endSeconds": 4.3875
         },
         {
           "text": "yes",
-          "startSeconds": 4.5125,
-          "endSeconds": 4.9625
+          "startSeconds": 4.4125,
+          "endSeconds": 4.8625
         },
         {
           "text": "But",
-          "startSeconds": 5.8375,
-          "endSeconds": 6.0125
+          "startSeconds": 5.7375,
+          "endSeconds": 5.9125
         },
         {
           "text": "another",
-          "startSeconds": 6.0375,
-          "endSeconds": 6.387499999999999
+          "startSeconds": 5.9375,
+          "endSeconds": 6.2875
         },
         {
           "text": "guest",
-          "startSeconds": 6.4125,
-          "endSeconds": 6.6875
+          "startSeconds": 6.3125,
+          "endSeconds": 6.5875
         },
         {
           "text": "booked",
-          "startSeconds": 6.7,
-          "endSeconds": 6.9750000000000005
+          "startSeconds": 6.6,
+          "endSeconds": 6.875
         },
         {
           "text": "that",
-          "startSeconds": 7.0,
-          "endSeconds": 7.175
+          "startSeconds": 6.9,
+          "endSeconds": 7.075
         },
         {
           "text": "room",
-          "startSeconds": 7.2,
-          "endSeconds": 7.4
+          "startSeconds": 7.1,
+          "endSeconds": 7.3
         },
         {
           "text": "five",
-          "startSeconds": 7.4125,
-          "endSeconds": 7.7124999999999995
+          "startSeconds": 7.3125,
+          "endSeconds": 7.6125
         },
         {
           "text": "minutes",
-          "startSeconds": 7.725,
-          "endSeconds": 8.0625
+          "startSeconds": 7.625,
+          "endSeconds": 7.9625
         },
         {
           "text": "ago",
-          "startSeconds": 8.075,
-          "endSeconds": 8.4125
+          "startSeconds": 7.975,
+          "endSeconds": 8.3125
         },
         {
           "text": "If",
-          "startSeconds": 9.2875,
-          "endSeconds": 9.475
+          "startSeconds": 9.1875,
+          "endSeconds": 9.375
         },
         {
           "text": "the",
-          "startSeconds": 9.5,
-          "endSeconds": 9.6
+          "startSeconds": 9.4,
+          "endSeconds": 9.5
         },
         {
           "text": "assistant",
-          "startSeconds": 9.6125,
-          "endSeconds": 10.125
+          "startSeconds": 9.5125,
+          "endSeconds": 10.024999999999999
         },
         {
           "text": "never",
-          "startSeconds": 10.1375,
-          "endSeconds": 10.3875
+          "startSeconds": 10.0375,
+          "endSeconds": 10.2875
         },
         {
           "text": "checked",
-          "startSeconds": 10.4,
-          "endSeconds": 10.65
+          "startSeconds": 10.3,
+          "endSeconds": 10.55
         },
         {
           "text": "the",
-          "startSeconds": 10.675,
-          "endSeconds": 10.762500000000001
+          "startSeconds": 10.575,
+          "endSeconds": 10.6625
         },
         {
           "text": "hotel",
-          "startSeconds": 10.7875,
-          "endSeconds": 11.1625
+          "startSeconds": 10.6875,
+          "endSeconds": 11.0625
         },
         {
           "text": "records",
-          "startSeconds": 11.175,
-          "endSeconds": 11.5875
+          "startSeconds": 11.075,
+          "endSeconds": 11.487499999999999
         },
         {
           "text": "that",
-          "startSeconds": 11.7875,
-          "endSeconds": 11.95
+          "startSeconds": 11.6875,
+          "endSeconds": 11.85
         },
         {
           "text": "confident",
-          "startSeconds": 11.975,
-          "endSeconds": 12.4625
+          "startSeconds": 11.875,
+          "endSeconds": 12.3625
         },
         {
           "text": "answer",
-          "startSeconds": 12.4875,
-          "endSeconds": 12.8
+          "startSeconds": 12.3875,
+          "endSeconds": 12.7
         },
         {
           "text": "could",
-          "startSeconds": 12.825,
-          "endSeconds": 13.0125
+          "startSeconds": 12.725,
+          "endSeconds": 12.9125
         },
         {
           "text": "ruin",
-          "startSeconds": 13.025,
-          "endSeconds": 13.262500000000001
+          "startSeconds": 12.925,
+          "endSeconds": 13.162500000000001
         },
         {
           "text": "your",
-          "startSeconds": 13.2875,
-          "endSeconds": 13.424999999999999
+          "startSeconds": 13.1875,
+          "endSeconds": 13.325
         },
         {
           "text": "plans",
-          "startSeconds": 13.4375,
-          "endSeconds": 13.975
+          "startSeconds": 13.3375,
+          "endSeconds": 13.875
         }
       ]
     },
@@ -915,7 +915,7 @@
     },
     {
       "id": "CH01.S02",
-      "text": "Imagine a guest booked room four oh two five minutes ago. A language model might know what a hotel is, and it might understand exactly what you mean by a weekend. Neither ability tells it whether that new reservation exists. The information is private to the hotel system unless the application has a way to retrieve it. A fluent sentence alone is not evidence that a check happened.",
+      "text": "Imagine a guest booked room one oh one five minutes ago. A language model might know what a hotel is, and it might understand exactly what you mean by a weekend. Neither ability tells it whether that new reservation exists. The information is private to the hotel system unless the application has a way to retrieve it. A fluent sentence alone is not evidence that a check happened.",
       "startFrame": 0,
       "windowFrames": 3000,
       "asset": "audio/qf3/CH01.S02.mp3",
@@ -930,348 +930,348 @@
         "pitch": "+0Hz",
         "captions": false
       },
-      "audioDurationSeconds": 23.928,
-      "sha256": "b2e9091314436beec54c33f046c252bd0c342981442d5f37629717e1f4207286",
+      "audioDurationSeconds": 23.76,
+      "sha256": "87743e095c6d1eb7bad28bfc4e18cb433ca7f42afac78d2969790ccf4cb0cab2",
       "words": [
         {
           "text": "Imagine",
           "startSeconds": 0.1,
-          "endSeconds": 0.6
+          "endSeconds": 0.575
         },
         {
           "text": "a",
-          "startSeconds": 0.625,
-          "endSeconds": 0.6875
+          "startSeconds": 0.6,
+          "endSeconds": 0.6625
         },
         {
           "text": "guest",
-          "startSeconds": 0.7,
-          "endSeconds": 0.9874999999999999
+          "startSeconds": 0.675,
+          "endSeconds": 0.9625
         },
         {
           "text": "booked",
-          "startSeconds": 1.0125,
-          "endSeconds": 1.25
+          "startSeconds": 0.975,
+          "endSeconds": 1.2125
         },
         {
           "text": "room",
-          "startSeconds": 1.275,
-          "endSeconds": 1.4874999999999998
+          "startSeconds": 1.225,
+          "endSeconds": 1.425
         },
         {
-          "text": "four",
-          "startSeconds": 1.5125,
-          "endSeconds": 1.8125
+          "text": "one",
+          "startSeconds": 1.45,
+          "endSeconds": 1.625
         },
         {
           "text": "oh",
-          "startSeconds": 1.825,
-          "endSeconds": 1.8875
+          "startSeconds": 1.65,
+          "endSeconds": 1.75
         },
         {
-          "text": "two",
-          "startSeconds": 1.9125,
-          "endSeconds": 2.15
+          "text": "one",
+          "startSeconds": 1.7625,
+          "endSeconds": 1.9749999999999999
         },
         {
           "text": "five",
-          "startSeconds": 2.175,
-          "endSeconds": 2.4375
+          "startSeconds": 2.0,
+          "endSeconds": 2.275
         },
         {
           "text": "minutes",
-          "startSeconds": 2.45,
-          "endSeconds": 2.7750000000000004
+          "startSeconds": 2.2875,
+          "endSeconds": 2.6125000000000003
         },
         {
           "text": "ago",
-          "startSeconds": 2.7875,
-          "endSeconds": 3.1125000000000003
+          "startSeconds": 2.625,
+          "endSeconds": 2.95
         },
         {
           "text": "A",
-          "startSeconds": 4.0,
-          "endSeconds": 4.125
+          "startSeconds": 3.8375,
+          "endSeconds": 3.9625
         },
         {
           "text": "language",
-          "startSeconds": 4.15,
-          "endSeconds": 4.575
+          "startSeconds": 3.9875,
+          "endSeconds": 4.4125
         },
         {
           "text": "model",
-          "startSeconds": 4.6,
-          "endSeconds": 4.9125
+          "startSeconds": 4.4375,
+          "endSeconds": 4.75
         },
         {
           "text": "might",
-          "startSeconds": 4.9375,
-          "endSeconds": 5.15
+          "startSeconds": 4.775,
+          "endSeconds": 4.987500000000001
         },
         {
           "text": "know",
-          "startSeconds": 5.175,
-          "endSeconds": 5.35
+          "startSeconds": 5.0125,
+          "endSeconds": 5.1875
         },
         {
           "text": "what",
-          "startSeconds": 5.3625,
-          "endSeconds": 5.5125
+          "startSeconds": 5.2,
+          "endSeconds": 5.3500000000000005
         },
         {
           "text": "a",
-          "startSeconds": 5.5375,
-          "endSeconds": 5.5874999999999995
+          "startSeconds": 5.375,
+          "endSeconds": 5.425
         },
         {
           "text": "hotel",
-          "startSeconds": 5.6125,
-          "endSeconds": 6.0
+          "startSeconds": 5.45,
+          "endSeconds": 5.8375
         },
         {
           "text": "is",
-          "startSeconds": 6.0125,
-          "endSeconds": 6.2250000000000005
+          "startSeconds": 5.85,
+          "endSeconds": 6.0625
         },
         {
           "text": "and",
-          "startSeconds": 6.4125,
-          "endSeconds": 6.5249999999999995
+          "startSeconds": 6.25,
+          "endSeconds": 6.3625
         },
         {
           "text": "it",
-          "startSeconds": 6.55,
-          "endSeconds": 6.625
+          "startSeconds": 6.3875,
+          "endSeconds": 6.4625
         },
         {
           "text": "might",
-          "startSeconds": 6.65,
-          "endSeconds": 6.862500000000001
+          "startSeconds": 6.4875,
+          "endSeconds": 6.7
         },
         {
           "text": "understand",
-          "startSeconds": 6.875,
-          "endSeconds": 7.375
+          "startSeconds": 6.7125,
+          "endSeconds": 7.2125
         },
         {
           "text": "exactly",
-          "startSeconds": 7.4,
-          "endSeconds": 7.875
+          "startSeconds": 7.2375,
+          "endSeconds": 7.7124999999999995
         },
         {
           "text": "what",
-          "startSeconds": 7.9,
-          "endSeconds": 8.05
+          "startSeconds": 7.7375,
+          "endSeconds": 7.8875
         },
         {
           "text": "you",
-          "startSeconds": 8.0625,
-          "endSeconds": 8.1625
+          "startSeconds": 7.9,
+          "endSeconds": 8.0
         },
         {
           "text": "mean",
-          "startSeconds": 8.175,
-          "endSeconds": 8.3625
+          "startSeconds": 8.0125,
+          "endSeconds": 8.2
         },
         {
           "text": "by",
-          "startSeconds": 8.3875,
-          "endSeconds": 8.5375
+          "startSeconds": 8.225,
+          "endSeconds": 8.375
         },
         {
           "text": "a",
-          "startSeconds": 8.5625,
-          "endSeconds": 8.6375
+          "startSeconds": 8.4,
+          "endSeconds": 8.475
         },
         {
           "text": "weekend",
-          "startSeconds": 8.6625,
-          "endSeconds": 9.2125
+          "startSeconds": 8.5,
+          "endSeconds": 9.05
         },
         {
           "text": "Neither",
-          "startSeconds": 10.1,
-          "endSeconds": 10.5
+          "startSeconds": 9.9375,
+          "endSeconds": 10.3375
         },
         {
           "text": "ability",
-          "startSeconds": 10.525,
-          "endSeconds": 10.9625
+          "startSeconds": 10.3625,
+          "endSeconds": 10.8
         },
         {
           "text": "tells",
-          "startSeconds": 10.9875,
-          "endSeconds": 11.275
+          "startSeconds": 10.825,
+          "endSeconds": 11.112499999999999
         },
         {
           "text": "it",
-          "startSeconds": 11.3,
-          "endSeconds": 11.4
+          "startSeconds": 11.1375,
+          "endSeconds": 11.237499999999999
         },
         {
           "text": "whether",
-          "startSeconds": 11.425,
-          "endSeconds": 11.725000000000001
+          "startSeconds": 11.2625,
+          "endSeconds": 11.5625
         },
         {
           "text": "that",
-          "startSeconds": 11.75,
-          "endSeconds": 11.925
+          "startSeconds": 11.5875,
+          "endSeconds": 11.762500000000001
         },
         {
           "text": "new",
-          "startSeconds": 11.95,
-          "endSeconds": 12.125
+          "startSeconds": 11.7875,
+          "endSeconds": 11.9625
         },
         {
           "text": "reservation",
-          "startSeconds": 12.1375,
-          "endSeconds": 12.774999999999999
+          "startSeconds": 11.975,
+          "endSeconds": 12.612499999999999
         },
         {
           "text": "exists",
-          "startSeconds": 12.8,
-          "endSeconds": 13.425
+          "startSeconds": 12.6375,
+          "endSeconds": 13.2625
         },
         {
           "text": "The",
-          "startSeconds": 14.3125,
-          "endSeconds": 14.4375
+          "startSeconds": 14.15,
+          "endSeconds": 14.275
         },
         {
           "text": "information",
-          "startSeconds": 14.4625,
-          "endSeconds": 15.0875
+          "startSeconds": 14.3,
+          "endSeconds": 14.925
         },
         {
           "text": "is",
-          "startSeconds": 15.1125,
-          "endSeconds": 15.225000000000001
+          "startSeconds": 14.95,
+          "endSeconds": 15.0625
         },
         {
           "text": "private",
-          "startSeconds": 15.2375,
-          "endSeconds": 15.6125
+          "startSeconds": 15.075,
+          "endSeconds": 15.45
         },
         {
           "text": "to",
-          "startSeconds": 15.6375,
-          "endSeconds": 15.737499999999999
+          "startSeconds": 15.475,
+          "endSeconds": 15.575
         },
         {
           "text": "the",
-          "startSeconds": 15.7625,
-          "endSeconds": 15.862499999999999
+          "startSeconds": 15.6,
+          "endSeconds": 15.7
         },
         {
           "text": "hotel",
-          "startSeconds": 15.8875,
-          "endSeconds": 16.287499999999998
+          "startSeconds": 15.725,
+          "endSeconds": 16.125
         },
         {
           "text": "system",
-          "startSeconds": 16.3125,
-          "endSeconds": 16.7125
+          "startSeconds": 16.15,
+          "endSeconds": 16.549999999999997
         },
         {
           "text": "unless",
-          "startSeconds": 16.7375,
-          "endSeconds": 17.0375
+          "startSeconds": 16.575,
+          "endSeconds": 16.875
         },
         {
           "text": "the",
-          "startSeconds": 17.0625,
-          "endSeconds": 17.175
+          "startSeconds": 16.9,
+          "endSeconds": 17.0125
         },
         {
           "text": "application",
-          "startSeconds": 17.2,
-          "endSeconds": 17.8625
+          "startSeconds": 17.0375,
+          "endSeconds": 17.700000000000003
         },
         {
           "text": "has",
-          "startSeconds": 17.8875,
-          "endSeconds": 18.075
+          "startSeconds": 17.725,
+          "endSeconds": 17.9125
         },
         {
           "text": "a",
-          "startSeconds": 18.1,
-          "endSeconds": 18.1625
+          "startSeconds": 17.9375,
+          "endSeconds": 18.0
         },
         {
           "text": "way",
-          "startSeconds": 18.1875,
-          "endSeconds": 18.325
+          "startSeconds": 18.025,
+          "endSeconds": 18.162499999999998
         },
         {
           "text": "to",
-          "startSeconds": 18.3375,
-          "endSeconds": 18.4375
+          "startSeconds": 18.175,
+          "endSeconds": 18.275000000000002
         },
         {
           "text": "retrieve",
-          "startSeconds": 18.45,
-          "endSeconds": 18.8375
+          "startSeconds": 18.2875,
+          "endSeconds": 18.675
         },
         {
           "text": "it",
-          "startSeconds": 18.85,
-          "endSeconds": 19.012500000000003
+          "startSeconds": 18.6875,
+          "endSeconds": 18.85
         },
         {
           "text": "A",
-          "startSeconds": 19.9,
-          "endSeconds": 20.037499999999998
+          "startSeconds": 19.7375,
+          "endSeconds": 19.875
         },
         {
           "text": "fluent",
-          "startSeconds": 20.05,
-          "endSeconds": 20.3625
+          "startSeconds": 19.8875,
+          "endSeconds": 20.2
         },
         {
           "text": "sentence",
-          "startSeconds": 20.3875,
-          "endSeconds": 20.787499999999998
+          "startSeconds": 20.225,
+          "endSeconds": 20.625
         },
         {
           "text": "alone",
-          "startSeconds": 20.8125,
-          "endSeconds": 21.1625
+          "startSeconds": 20.65,
+          "endSeconds": 21.0
         },
         {
           "text": "is",
-          "startSeconds": 21.175,
-          "endSeconds": 21.3
+          "startSeconds": 21.0125,
+          "endSeconds": 21.1375
         },
         {
           "text": "not",
-          "startSeconds": 21.325,
-          "endSeconds": 21.55
+          "startSeconds": 21.1625,
+          "endSeconds": 21.387500000000003
         },
         {
           "text": "evidence",
-          "startSeconds": 21.575,
-          "endSeconds": 21.9875
+          "startSeconds": 21.4125,
+          "endSeconds": 21.825000000000003
         },
         {
           "text": "that",
-          "startSeconds": 22.0125,
-          "endSeconds": 22.15
+          "startSeconds": 21.85,
+          "endSeconds": 21.9875
         },
         {
           "text": "a",
-          "startSeconds": 22.175,
-          "endSeconds": 22.225
+          "startSeconds": 22.0125,
+          "endSeconds": 22.0625
         },
         {
           "text": "check",
-          "startSeconds": 22.2375,
-          "endSeconds": 22.5125
+          "startSeconds": 22.075,
+          "endSeconds": 22.349999999999998
         },
         {
           "text": "happened",
-          "startSeconds": 22.5375,
-          "endSeconds": 23.025000000000002
+          "startSeconds": 22.375,
+          "endSeconds": 22.8625
         }
       ]
     },
@@ -3219,7 +3219,7 @@
     },
     {
       "id": "CH02.S04",
-      "text": "The definition also contains an input schema. A schema is a description of the shape of the information a tool expects. Our example requires three fields: room number, check in, and check out. Each is text. The dates use year, month, and day in that order. The room number is text because a hotel could also use a label such as four oh two A.",
+      "text": "The definition also contains an input schema. A schema is a description of the shape of the information a tool expects. Our example requires three fields: room number, check in, and check out. Each is text. The dates use year, month, and day in that order. The room number is text because a hotel could also use a label such as one oh one A.",
       "startFrame": 0,
       "windowFrames": 3000,
       "asset": "audio/qf3/CH02.S04.mp3",
@@ -3235,7 +3235,7 @@
         "captions": false
       },
       "audioDurationSeconds": 23.976,
-      "sha256": "bfd43977ec0c24a56e8fcd5e93377dbd6586f549bf0a37413351efb4d3fd867f",
+      "sha256": "584e520da756c18ec264fc2a2da41bedf765bc31b1961ec786154777a5bbb224",
       "words": [
         {
           "text": "The",
@@ -3470,96 +3470,96 @@
         {
           "text": "The",
           "startSeconds": 18.775,
-          "endSeconds": 18.9
+          "endSeconds": 18.912499999999998
         },
         {
           "text": "room",
-          "startSeconds": 18.925,
-          "endSeconds": 19.125
+          "startSeconds": 18.9375,
+          "endSeconds": 19.1375
         },
         {
           "text": "number",
-          "startSeconds": 19.15,
-          "endSeconds": 19.4375
+          "startSeconds": 19.1625,
+          "endSeconds": 19.462500000000002
         },
         {
           "text": "is",
-          "startSeconds": 19.4625,
-          "endSeconds": 19.575
+          "startSeconds": 19.4875,
+          "endSeconds": 19.6
         },
         {
           "text": "text",
-          "startSeconds": 19.6,
-          "endSeconds": 19.9125
+          "startSeconds": 19.625,
+          "endSeconds": 19.95
         },
         {
           "text": "because",
-          "startSeconds": 19.9375,
-          "endSeconds": 20.2125
+          "startSeconds": 19.975,
+          "endSeconds": 20.25
         },
         {
           "text": "a",
-          "startSeconds": 20.2375,
-          "endSeconds": 20.3
+          "startSeconds": 20.275,
+          "endSeconds": 20.3375
         },
         {
           "text": "hotel",
-          "startSeconds": 20.325,
-          "endSeconds": 20.75
+          "startSeconds": 20.3625,
+          "endSeconds": 20.837500000000002
         },
         {
           "text": "could",
-          "startSeconds": 20.775,
-          "endSeconds": 20.924999999999997
+          "startSeconds": 20.8625,
+          "endSeconds": 21.0125
         },
         {
           "text": "also",
-          "startSeconds": 20.95,
-          "endSeconds": 21.2
+          "startSeconds": 21.0375,
+          "endSeconds": 21.275000000000002
         },
         {
           "text": "use",
-          "startSeconds": 21.225,
-          "endSeconds": 21.4375
+          "startSeconds": 21.3,
+          "endSeconds": 21.5125
         },
         {
           "text": "a",
-          "startSeconds": 21.4625,
-          "endSeconds": 21.525
+          "startSeconds": 21.5375,
+          "endSeconds": 21.6
         },
         {
           "text": "label",
-          "startSeconds": 21.55,
-          "endSeconds": 21.8625
+          "startSeconds": 21.625,
+          "endSeconds": 21.9375
         },
         {
           "text": "such",
-          "startSeconds": 21.8875,
-          "endSeconds": 22.0875
+          "startSeconds": 21.9625,
+          "endSeconds": 22.162499999999998
         },
         {
           "text": "as",
-          "startSeconds": 22.1,
-          "endSeconds": 22.200000000000003
+          "startSeconds": 22.175,
+          "endSeconds": 22.2875
         },
         {
-          "text": "four",
-          "startSeconds": 22.225,
-          "endSeconds": 22.475
+          "text": "one",
+          "startSeconds": 22.3125,
+          "endSeconds": 22.5125
         },
         {
           "text": "oh",
-          "startSeconds": 22.4875,
-          "endSeconds": 22.55
+          "startSeconds": 22.5375,
+          "endSeconds": 22.6125
         },
         {
-          "text": "two",
-          "startSeconds": 22.5625,
-          "endSeconds": 22.8
+          "text": "one",
+          "startSeconds": 22.6375,
+          "endSeconds": 22.8125
         },
         {
           "text": "A",
-          "startSeconds": 22.825,
+          "startSeconds": 22.8375,
           "endSeconds": 23.0875
         }
       ]
@@ -6227,7 +6227,7 @@
     },
     {
       "id": "CH03.S07",
-      "text": "The tool implementation now queries the hotel booking system using its own integration. It asks about room four oh two for the two nights beginning on Friday and Saturday. Sunday is the checkout date, not a third night. In our simulated hotel, the booking system checks its records for both nights. Both are free at the moment of this check.",
+      "text": "The tool implementation now queries the hotel booking system using its own integration. It asks about room one oh one for the two nights beginning on Friday and Saturday. Sunday is the checkout date, not a third night. In our simulated hotel, the booking system checks its records for both nights. Both are free at the moment of this check.",
       "startFrame": 0,
       "windowFrames": 3000,
       "asset": "audio/qf3/CH03.S07.mp3",
@@ -6242,8 +6242,8 @@
         "pitch": "+0Hz",
         "captions": false
       },
-      "audioDurationSeconds": 22.152,
-      "sha256": "2f03fe51aa7b5a46fd4f6ad094401b8d75b329892d6d540c92e94e54fa752e5c",
+      "audioDurationSeconds": 22.176,
+      "sha256": "d98561dc27b94e16e259a7e77d8770ed3899ac5efc49c05bb3f9906c370d2299",
       "words": [
         {
           "text": "The",
@@ -6313,237 +6313,237 @@
         {
           "text": "It",
           "startSeconds": 5.6375,
-          "endSeconds": 5.775
+          "endSeconds": 5.7875000000000005
         },
         {
           "text": "asks",
-          "startSeconds": 5.8,
-          "endSeconds": 6.0375
+          "startSeconds": 5.8125,
+          "endSeconds": 6.05
         },
         {
           "text": "about",
-          "startSeconds": 6.05,
-          "endSeconds": 6.3125
+          "startSeconds": 6.075,
+          "endSeconds": 6.3375
         },
         {
           "text": "room",
-          "startSeconds": 6.325,
-          "endSeconds": 6.5125
+          "startSeconds": 6.35,
+          "endSeconds": 6.5375
         },
         {
-          "text": "four",
-          "startSeconds": 6.5375,
-          "endSeconds": 6.8
+          "text": "one",
+          "startSeconds": 6.5625,
+          "endSeconds": 6.7375
         },
         {
           "text": "oh",
-          "startSeconds": 6.8125,
-          "endSeconds": 6.875
+          "startSeconds": 6.7625,
+          "endSeconds": 6.8500000000000005
         },
         {
-          "text": "two",
-          "startSeconds": 6.9,
-          "endSeconds": 7.2
+          "text": "one",
+          "startSeconds": 6.875,
+          "endSeconds": 7.1125
         },
         {
           "text": "for",
-          "startSeconds": 7.2125,
-          "endSeconds": 7.3500000000000005
+          "startSeconds": 7.1375,
+          "endSeconds": 7.275
         },
         {
           "text": "the",
-          "startSeconds": 7.3625,
-          "endSeconds": 7.4624999999999995
+          "startSeconds": 7.2875,
+          "endSeconds": 7.3999999999999995
         },
         {
           "text": "two",
-          "startSeconds": 7.475,
-          "endSeconds": 7.6499999999999995
+          "startSeconds": 7.425,
+          "endSeconds": 7.6125
         },
         {
           "text": "nights",
-          "startSeconds": 7.675,
-          "endSeconds": 7.9375
+          "startSeconds": 7.6375,
+          "endSeconds": 7.925
         },
         {
           "text": "beginning",
-          "startSeconds": 7.9625,
-          "endSeconds": 8.387500000000001
+          "startSeconds": 7.95,
+          "endSeconds": 8.375
         },
         {
           "text": "on",
-          "startSeconds": 8.4125,
-          "endSeconds": 8.525
+          "startSeconds": 8.4,
+          "endSeconds": 8.512500000000001
         },
         {
           "text": "Friday",
-          "startSeconds": 8.55,
-          "endSeconds": 8.925
+          "startSeconds": 8.5375,
+          "endSeconds": 8.9375
         },
         {
           "text": "and",
-          "startSeconds": 8.95,
-          "endSeconds": 9.0625
+          "startSeconds": 8.9625,
+          "endSeconds": 9.0875
         },
         {
           "text": "Saturday",
-          "startSeconds": 9.0875,
-          "endSeconds": 9.6625
+          "startSeconds": 9.1125,
+          "endSeconds": 9.6875
         },
         {
           "text": "Sunday",
-          "startSeconds": 10.55,
-          "endSeconds": 11.025
+          "startSeconds": 10.575,
+          "endSeconds": 11.049999999999999
         },
         {
           "text": "is",
-          "startSeconds": 11.05,
-          "endSeconds": 11.175
+          "startSeconds": 11.075,
+          "endSeconds": 11.2
         },
         {
           "text": "the",
-          "startSeconds": 11.2,
-          "endSeconds": 11.2875
+          "startSeconds": 11.225,
+          "endSeconds": 11.3125
         },
         {
           "text": "checkout",
-          "startSeconds": 11.3,
-          "endSeconds": 11.700000000000001
+          "startSeconds": 11.325,
+          "endSeconds": 11.725
         },
         {
           "text": "date",
-          "startSeconds": 11.725,
-          "endSeconds": 11.975
+          "startSeconds": 11.75,
+          "endSeconds": 12.0
         },
         {
           "text": "not",
-          "startSeconds": 12.15,
-          "endSeconds": 12.35
+          "startSeconds": 12.175,
+          "endSeconds": 12.375
         },
         {
           "text": "a",
-          "startSeconds": 12.3625,
-          "endSeconds": 12.412500000000001
+          "startSeconds": 12.3875,
+          "endSeconds": 12.4375
         },
         {
           "text": "third",
-          "startSeconds": 12.4375,
-          "endSeconds": 12.7
+          "startSeconds": 12.4625,
+          "endSeconds": 12.725
         },
         {
           "text": "night",
-          "startSeconds": 12.725,
-          "endSeconds": 13.049999999999999
+          "startSeconds": 12.75,
+          "endSeconds": 13.075
         },
         {
           "text": "In",
-          "startSeconds": 13.9375,
-          "endSeconds": 14.0875
+          "startSeconds": 13.9625,
+          "endSeconds": 14.1125
         },
         {
           "text": "our",
-          "startSeconds": 14.1125,
-          "endSeconds": 14.225000000000001
+          "startSeconds": 14.1375,
+          "endSeconds": 14.25
         },
         {
           "text": "simulated",
-          "startSeconds": 14.2375,
-          "endSeconds": 14.825000000000001
+          "startSeconds": 14.2625,
+          "endSeconds": 14.85
         },
         {
           "text": "hotel",
-          "startSeconds": 14.85,
-          "endSeconds": 15.35
+          "startSeconds": 14.875,
+          "endSeconds": 15.375
         },
         {
           "text": "the",
-          "startSeconds": 15.5625,
-          "endSeconds": 15.675
+          "startSeconds": 15.5875,
+          "endSeconds": 15.700000000000001
         },
         {
           "text": "booking",
-          "startSeconds": 15.7,
-          "endSeconds": 16.0625
+          "startSeconds": 15.725,
+          "endSeconds": 16.0875
         },
         {
           "text": "system",
-          "startSeconds": 16.0875,
-          "endSeconds": 16.4625
+          "startSeconds": 16.1125,
+          "endSeconds": 16.4875
         },
         {
           "text": "checks",
-          "startSeconds": 16.4875,
-          "endSeconds": 16.775000000000002
+          "startSeconds": 16.5125,
+          "endSeconds": 16.8
         },
         {
           "text": "its",
-          "startSeconds": 16.8,
-          "endSeconds": 16.975
+          "startSeconds": 16.825,
+          "endSeconds": 17.0
         },
         {
           "text": "records",
-          "startSeconds": 16.9875,
-          "endSeconds": 17.3875
+          "startSeconds": 17.0125,
+          "endSeconds": 17.412499999999998
         },
         {
           "text": "for",
-          "startSeconds": 17.4125,
-          "endSeconds": 17.575000000000003
+          "startSeconds": 17.4375,
+          "endSeconds": 17.6
         },
         {
           "text": "both",
-          "startSeconds": 17.6,
-          "endSeconds": 17.837500000000002
+          "startSeconds": 17.625,
+          "endSeconds": 17.8625
         },
         {
           "text": "nights",
-          "startSeconds": 17.8625,
-          "endSeconds": 18.3125
+          "startSeconds": 17.8875,
+          "endSeconds": 18.3375
         },
         {
           "text": "Both",
-          "startSeconds": 19.2,
-          "endSeconds": 19.474999999999998
+          "startSeconds": 19.225,
+          "endSeconds": 19.5
         },
         {
           "text": "are",
-          "startSeconds": 19.5,
-          "endSeconds": 19.6
+          "startSeconds": 19.525,
+          "endSeconds": 19.625
         },
         {
           "text": "free",
-          "startSeconds": 19.625,
-          "endSeconds": 19.95
+          "startSeconds": 19.65,
+          "endSeconds": 19.974999999999998
         },
         {
           "text": "at",
-          "startSeconds": 19.975,
-          "endSeconds": 20.05
+          "startSeconds": 20.0,
+          "endSeconds": 20.075
         },
         {
           "text": "the",
-          "startSeconds": 20.075,
-          "endSeconds": 20.175
+          "startSeconds": 20.1,
+          "endSeconds": 20.200000000000003
         },
         {
           "text": "moment",
-          "startSeconds": 20.1875,
-          "endSeconds": 20.525
+          "startSeconds": 20.2125,
+          "endSeconds": 20.549999999999997
         },
         {
           "text": "of",
-          "startSeconds": 20.55,
-          "endSeconds": 20.6375
+          "startSeconds": 20.575,
+          "endSeconds": 20.662499999999998
         },
         {
           "text": "this",
-          "startSeconds": 20.6625,
-          "endSeconds": 20.837500000000002
+          "startSeconds": 20.6875,
+          "endSeconds": 20.8625
         },
         {
           "text": "check",
-          "startSeconds": 20.8625,
-          "endSeconds": 21.2625
+          "startSeconds": 20.8875,
+          "endSeconds": 21.287499999999998
         }
       ]
     },
@@ -6846,7 +6846,7 @@
     },
     {
       "id": "CH04.S01",
-      "text": "The booking system returns its answer to the tool implementation. Our example reports that room four oh two is available for the requested stay. The server packages that information into an M C P tool result. It can include readable content and structured data. Here we use a structured field named available with the value true, alongside the room number and dates.",
+      "text": "The booking system returns its answer to the tool implementation. Our example reports that room one oh one is available for the requested stay. The server packages that information into an M C P tool result. It can include readable content and structured data. Here we use a structured field named available with the value true, alongside the room number and dates.",
       "startFrame": 0,
       "windowFrames": 3000,
       "asset": "audio/qf3/CH04.S01.mp3",
@@ -6861,8 +6861,8 @@
         "pitch": "+0Hz",
         "captions": false
       },
-      "audioDurationSeconds": 23.952,
-      "sha256": "5669bdfbb22cd2344e9ebf77177b47ee9fe6a96063589b384cd2743ed3b84fe8",
+      "audioDurationSeconds": 23.904,
+      "sha256": "3601e6a4b118089653e20fc34992bdfa07aead49c2611313edcc08dcf659ebab",
       "words": [
         {
           "text": "The",
@@ -6937,242 +6937,242 @@
         {
           "text": "room",
           "startSeconds": 5.7625,
-          "endSeconds": 5.9375
+          "endSeconds": 5.9625
         },
         {
-          "text": "four",
-          "startSeconds": 5.95,
-          "endSeconds": 6.2250000000000005
+          "text": "one",
+          "startSeconds": 5.9875,
+          "endSeconds": 6.1625
         },
         {
           "text": "oh",
-          "startSeconds": 6.2375,
-          "endSeconds": 6.3125
+          "startSeconds": 6.1875,
+          "endSeconds": 6.275
         },
         {
-          "text": "two",
-          "startSeconds": 6.3375,
-          "endSeconds": 6.6000000000000005
+          "text": "one",
+          "startSeconds": 6.3,
+          "endSeconds": 6.5249999999999995
         },
         {
           "text": "is",
-          "startSeconds": 6.6125,
-          "endSeconds": 6.7375
+          "startSeconds": 6.5375,
+          "endSeconds": 6.6625
         },
         {
           "text": "available",
-          "startSeconds": 6.7625,
-          "endSeconds": 7.2375
+          "startSeconds": 6.6875,
+          "endSeconds": 7.175
         },
         {
           "text": "for",
-          "startSeconds": 7.2625,
-          "endSeconds": 7.3875
+          "startSeconds": 7.2,
+          "endSeconds": 7.325
         },
         {
           "text": "the",
-          "startSeconds": 7.4,
-          "endSeconds": 7.4750000000000005
+          "startSeconds": 7.3375,
+          "endSeconds": 7.425000000000001
         },
         {
           "text": "requested",
-          "startSeconds": 7.4875,
-          "endSeconds": 8.025
+          "startSeconds": 7.4375,
+          "endSeconds": 7.975
         },
         {
           "text": "stay",
-          "startSeconds": 8.05,
-          "endSeconds": 8.450000000000001
+          "startSeconds": 8.0,
+          "endSeconds": 8.4
         },
         {
           "text": "The",
-          "startSeconds": 9.3375,
-          "endSeconds": 9.475
+          "startSeconds": 9.2875,
+          "endSeconds": 9.424999999999999
         },
         {
           "text": "server",
-          "startSeconds": 9.5,
-          "endSeconds": 9.875
+          "startSeconds": 9.45,
+          "endSeconds": 9.825
         },
         {
           "text": "packages",
-          "startSeconds": 9.8875,
-          "endSeconds": 10.4125
+          "startSeconds": 9.8375,
+          "endSeconds": 10.3625
         },
         {
           "text": "that",
-          "startSeconds": 10.4375,
-          "endSeconds": 10.575
+          "startSeconds": 10.3875,
+          "endSeconds": 10.524999999999999
         },
         {
           "text": "information",
-          "startSeconds": 10.5875,
-          "endSeconds": 11.225
+          "startSeconds": 10.5375,
+          "endSeconds": 11.174999999999999
         },
         {
           "text": "into",
-          "startSeconds": 11.25,
-          "endSeconds": 11.45
+          "startSeconds": 11.2,
+          "endSeconds": 11.399999999999999
         },
         {
           "text": "an",
-          "startSeconds": 11.475,
-          "endSeconds": 11.5875
+          "startSeconds": 11.425,
+          "endSeconds": 11.537500000000001
         },
         {
           "text": "M",
-          "startSeconds": 11.6125,
-          "endSeconds": 11.787500000000001
+          "startSeconds": 11.5625,
+          "endSeconds": 11.7375
         },
         {
           "text": "C",
-          "startSeconds": 11.8125,
-          "endSeconds": 12.075
+          "startSeconds": 11.7625,
+          "endSeconds": 12.024999999999999
         },
         {
           "text": "P",
-          "startSeconds": 12.1,
-          "endSeconds": 12.3125
+          "startSeconds": 12.05,
+          "endSeconds": 12.262500000000001
         },
         {
           "text": "tool",
-          "startSeconds": 12.3375,
-          "endSeconds": 12.637500000000001
+          "startSeconds": 12.2875,
+          "endSeconds": 12.5875
         },
         {
           "text": "result",
-          "startSeconds": 12.65,
-          "endSeconds": 13.1625
+          "startSeconds": 12.6,
+          "endSeconds": 13.112499999999999
         },
         {
           "text": "It",
-          "startSeconds": 14.05,
-          "endSeconds": 14.2375
+          "startSeconds": 14.0,
+          "endSeconds": 14.1875
         },
         {
           "text": "can",
-          "startSeconds": 14.2625,
-          "endSeconds": 14.399999999999999
+          "startSeconds": 14.2125,
+          "endSeconds": 14.35
         },
         {
           "text": "include",
-          "startSeconds": 14.4125,
-          "endSeconds": 14.775
+          "startSeconds": 14.3625,
+          "endSeconds": 14.725000000000001
         },
         {
           "text": "readable",
-          "startSeconds": 14.8,
-          "endSeconds": 15.25
+          "startSeconds": 14.75,
+          "endSeconds": 15.2
         },
         {
           "text": "content",
-          "startSeconds": 15.275,
-          "endSeconds": 15.775
+          "startSeconds": 15.225,
+          "endSeconds": 15.725
         },
         {
           "text": "and",
-          "startSeconds": 15.8,
-          "endSeconds": 15.912500000000001
+          "startSeconds": 15.75,
+          "endSeconds": 15.8625
         },
         {
           "text": "structured",
-          "startSeconds": 15.9375,
-          "endSeconds": 16.4375
+          "startSeconds": 15.8875,
+          "endSeconds": 16.3875
         },
         {
           "text": "data",
-          "startSeconds": 16.4625,
-          "endSeconds": 16.875
+          "startSeconds": 16.4125,
+          "endSeconds": 16.825000000000003
         },
         {
           "text": "Here",
-          "startSeconds": 17.75,
-          "endSeconds": 17.9875
+          "startSeconds": 17.7,
+          "endSeconds": 17.9375
         },
         {
           "text": "we",
-          "startSeconds": 18.0125,
-          "endSeconds": 18.1125
+          "startSeconds": 17.9625,
+          "endSeconds": 18.0625
         },
         {
           "text": "use",
-          "startSeconds": 18.1375,
-          "endSeconds": 18.325
+          "startSeconds": 18.0875,
+          "endSeconds": 18.275
         },
         {
           "text": "a",
-          "startSeconds": 18.35,
-          "endSeconds": 18.4125
+          "startSeconds": 18.3,
+          "endSeconds": 18.3625
         },
         {
           "text": "structured",
-          "startSeconds": 18.4375,
-          "endSeconds": 18.925
+          "startSeconds": 18.3875,
+          "endSeconds": 18.875
         },
         {
           "text": "field",
-          "startSeconds": 18.95,
-          "endSeconds": 19.275
+          "startSeconds": 18.9,
+          "endSeconds": 19.224999999999998
         },
         {
           "text": "named",
-          "startSeconds": 19.2875,
-          "endSeconds": 19.512500000000003
+          "startSeconds": 19.2375,
+          "endSeconds": 19.462500000000002
         },
         {
           "text": "available",
-          "startSeconds": 19.5375,
-          "endSeconds": 20.025000000000002
+          "startSeconds": 19.4875,
+          "endSeconds": 19.975
         },
         {
           "text": "with",
-          "startSeconds": 20.05,
-          "endSeconds": 20.1875
+          "startSeconds": 20.0,
+          "endSeconds": 20.1375
         },
         {
           "text": "the",
-          "startSeconds": 20.2125,
-          "endSeconds": 20.299999999999997
+          "startSeconds": 20.1625,
+          "endSeconds": 20.25
         },
         {
           "text": "value",
-          "startSeconds": 20.325,
-          "endSeconds": 20.675
+          "startSeconds": 20.275,
+          "endSeconds": 20.625
         },
         {
           "text": "true",
-          "startSeconds": 20.7,
-          "endSeconds": 20.9875
+          "startSeconds": 20.65,
+          "endSeconds": 20.9375
         },
         {
           "text": "alongside",
-          "startSeconds": 21.275,
-          "endSeconds": 21.787499999999998
+          "startSeconds": 21.225,
+          "endSeconds": 21.7375
         },
         {
           "text": "the",
-          "startSeconds": 21.8125,
-          "endSeconds": 21.9125
+          "startSeconds": 21.7625,
+          "endSeconds": 21.8625
         },
         {
           "text": "room",
-          "startSeconds": 21.9375,
-          "endSeconds": 22.15
+          "startSeconds": 21.8875,
+          "endSeconds": 22.099999999999998
         },
         {
           "text": "number",
-          "startSeconds": 22.175,
-          "endSeconds": 22.5125
+          "startSeconds": 22.125,
+          "endSeconds": 22.4625
         },
         {
           "text": "and",
-          "startSeconds": 22.525,
-          "endSeconds": 22.612499999999997
+          "startSeconds": 22.475,
+          "endSeconds": 22.5625
         },
         {
           "text": "dates",
-          "startSeconds": 22.6375,
-          "endSeconds": 23.0875
+          "startSeconds": 22.5875,
+          "endSeconds": 23.037499999999998
         }
       ]
     },
@@ -7797,7 +7797,7 @@
     },
     {
       "id": "CH04.S04",
-      "text": "The model turns the result into a sentence. Room four oh two is available for December eighteenth through December twentieth, according to the hotel system at the time of the check. Notice that the reply includes the dates. It does not claim that the room has been reserved. The tool was only asked to check availability.",
+      "text": "The model turns the result into a sentence. Room one oh one is available for December eighteenth through December twentieth, according to the hotel system at the time of the check. Notice that the reply includes the dates. It does not claim that the room has been reserved. The tool was only asked to check availability.",
       "startFrame": 0,
       "windowFrames": 3000,
       "asset": "audio/qf3/CH04.S04.mp3",
@@ -7812,8 +7812,8 @@
         "pitch": "+0Hz",
         "captions": false
       },
-      "audioDurationSeconds": 20.496,
-      "sha256": "69b2896330a163956d1de6b7a39405afd3177e1999a7405e09628212f141c56a",
+      "audioDurationSeconds": 20.424,
+      "sha256": "1d0dc429f9b72a3dce4a0dd307316f039047da7eda221561db7fda0f14ac1fc8",
       "words": [
         {
           "text": "The",
@@ -7858,242 +7858,242 @@
         {
           "text": "Room",
           "startSeconds": 3.325,
-          "endSeconds": 3.6
+          "endSeconds": 3.5875000000000004
         },
         {
-          "text": "four",
-          "startSeconds": 3.625,
-          "endSeconds": 3.8625
+          "text": "one",
+          "startSeconds": 3.6125,
+          "endSeconds": 3.7874999999999996
         },
         {
           "text": "oh",
-          "startSeconds": 3.875,
-          "endSeconds": 3.9375
+          "startSeconds": 3.8125,
+          "endSeconds": 3.9
         },
         {
-          "text": "two",
-          "startSeconds": 3.9625,
-          "endSeconds": 4.2125
+          "text": "one",
+          "startSeconds": 3.925,
+          "endSeconds": 4.1499999999999995
         },
         {
           "text": "is",
-          "startSeconds": 4.225,
-          "endSeconds": 4.3374999999999995
+          "startSeconds": 4.1625,
+          "endSeconds": 4.2875
         },
         {
           "text": "available",
-          "startSeconds": 4.3625,
-          "endSeconds": 4.825
+          "startSeconds": 4.3125,
+          "endSeconds": 4.775
         },
         {
           "text": "for",
-          "startSeconds": 4.85,
-          "endSeconds": 4.975
+          "startSeconds": 4.8,
+          "endSeconds": 4.9375
         },
         {
           "text": "December",
-          "startSeconds": 5.0,
-          "endSeconds": 5.4875
+          "startSeconds": 4.9625,
+          "endSeconds": 5.4375
         },
         {
           "text": "eighteenth",
-          "startSeconds": 5.5125,
-          "endSeconds": 5.95
+          "startSeconds": 5.4625,
+          "endSeconds": 5.9
         },
         {
           "text": "through",
-          "startSeconds": 5.975,
-          "endSeconds": 6.137499999999999
+          "startSeconds": 5.925,
+          "endSeconds": 6.0874999999999995
         },
         {
           "text": "December",
-          "startSeconds": 6.1625,
-          "endSeconds": 6.6125
+          "startSeconds": 6.1125,
+          "endSeconds": 6.575
         },
         {
           "text": "twentieth",
-          "startSeconds": 6.625,
-          "endSeconds": 7.1
+          "startSeconds": 6.5875,
+          "endSeconds": 7.0625
         },
         {
           "text": "according",
-          "startSeconds": 7.325,
-          "endSeconds": 7.675
+          "startSeconds": 7.2875,
+          "endSeconds": 7.6499999999999995
         },
         {
           "text": "to",
-          "startSeconds": 7.6875,
-          "endSeconds": 7.7625
+          "startSeconds": 7.6625,
+          "endSeconds": 7.75
         },
         {
           "text": "the",
-          "startSeconds": 7.775,
-          "endSeconds": 7.875
+          "startSeconds": 7.7625,
+          "endSeconds": 7.8625
         },
         {
           "text": "hotel",
-          "startSeconds": 7.9,
-          "endSeconds": 8.3
+          "startSeconds": 7.8875,
+          "endSeconds": 8.2625
         },
         {
           "text": "system",
-          "startSeconds": 8.325,
-          "endSeconds": 8.712499999999999
+          "startSeconds": 8.2875,
+          "endSeconds": 8.674999999999999
         },
         {
           "text": "at",
-          "startSeconds": 8.7375,
-          "endSeconds": 8.8125
+          "startSeconds": 8.6875,
+          "endSeconds": 8.7625
         },
         {
           "text": "the",
-          "startSeconds": 8.8375,
-          "endSeconds": 8.9375
+          "startSeconds": 8.7875,
+          "endSeconds": 8.8875
         },
         {
           "text": "time",
-          "startSeconds": 8.9625,
-          "endSeconds": 9.1875
+          "startSeconds": 8.9125,
+          "endSeconds": 9.1375
         },
         {
           "text": "of",
-          "startSeconds": 9.2,
-          "endSeconds": 9.274999999999999
+          "startSeconds": 9.15,
+          "endSeconds": 9.225
         },
         {
           "text": "the",
-          "startSeconds": 9.3,
-          "endSeconds": 9.375
+          "startSeconds": 9.25,
+          "endSeconds": 9.325
         },
         {
           "text": "check",
-          "startSeconds": 9.3875,
-          "endSeconds": 9.8125
+          "startSeconds": 9.3375,
+          "endSeconds": 9.7375
         },
         {
           "text": "Notice",
-          "startSeconds": 10.7,
-          "endSeconds": 11.125
+          "startSeconds": 10.625,
+          "endSeconds": 11.05
         },
         {
           "text": "that",
-          "startSeconds": 11.15,
-          "endSeconds": 11.2875
+          "startSeconds": 11.075,
+          "endSeconds": 11.212499999999999
         },
         {
           "text": "the",
-          "startSeconds": 11.3125,
-          "endSeconds": 11.4
+          "startSeconds": 11.2375,
+          "endSeconds": 11.325000000000001
         },
         {
           "text": "reply",
-          "startSeconds": 11.4125,
-          "endSeconds": 11.799999999999999
+          "startSeconds": 11.3375,
+          "endSeconds": 11.725
         },
         {
           "text": "includes",
-          "startSeconds": 11.825,
-          "endSeconds": 12.25
+          "startSeconds": 11.75,
+          "endSeconds": 12.175
         },
         {
           "text": "the",
-          "startSeconds": 12.275,
-          "endSeconds": 12.375
+          "startSeconds": 12.2,
+          "endSeconds": 12.299999999999999
         },
         {
           "text": "dates",
-          "startSeconds": 12.4,
-          "endSeconds": 12.825000000000001
+          "startSeconds": 12.325,
+          "endSeconds": 12.75
         },
         {
           "text": "It",
-          "startSeconds": 13.6875,
-          "endSeconds": 13.8375
+          "startSeconds": 13.6125,
+          "endSeconds": 13.762500000000001
         },
         {
           "text": "does",
-          "startSeconds": 13.85,
-          "endSeconds": 14.0375
+          "startSeconds": 13.775,
+          "endSeconds": 13.9625
         },
         {
           "text": "not",
-          "startSeconds": 14.0625,
-          "endSeconds": 14.275
+          "startSeconds": 13.9875,
+          "endSeconds": 14.200000000000001
         },
         {
           "text": "claim",
-          "startSeconds": 14.3,
-          "endSeconds": 14.625
+          "startSeconds": 14.225,
+          "endSeconds": 14.549999999999999
         },
         {
           "text": "that",
-          "startSeconds": 14.6375,
-          "endSeconds": 14.7625
+          "startSeconds": 14.5625,
+          "endSeconds": 14.6875
         },
         {
           "text": "the",
-          "startSeconds": 14.7875,
-          "endSeconds": 14.9
+          "startSeconds": 14.7125,
+          "endSeconds": 14.825000000000001
         },
         {
           "text": "room",
-          "startSeconds": 14.925,
-          "endSeconds": 15.162500000000001
+          "startSeconds": 14.85,
+          "endSeconds": 15.0875
         },
         {
           "text": "has",
-          "startSeconds": 15.1875,
-          "endSeconds": 15.375
+          "startSeconds": 15.1125,
+          "endSeconds": 15.3
         },
         {
           "text": "been",
-          "startSeconds": 15.4,
-          "endSeconds": 15.5875
+          "startSeconds": 15.325,
+          "endSeconds": 15.5125
         },
         {
           "text": "reserved",
-          "startSeconds": 15.6,
-          "endSeconds": 16.2
+          "startSeconds": 15.525,
+          "endSeconds": 16.125
         },
         {
           "text": "The",
-          "startSeconds": 17.0875,
-          "endSeconds": 17.25
+          "startSeconds": 17.0125,
+          "endSeconds": 17.175
         },
         {
           "text": "tool",
-          "startSeconds": 17.275,
-          "endSeconds": 17.575
+          "startSeconds": 17.2,
+          "endSeconds": 17.5
         },
         {
           "text": "was",
-          "startSeconds": 17.5875,
-          "endSeconds": 17.799999999999997
+          "startSeconds": 17.5125,
+          "endSeconds": 17.724999999999998
         },
         {
           "text": "only",
-          "startSeconds": 17.8125,
-          "endSeconds": 18.0625
+          "startSeconds": 17.7375,
+          "endSeconds": 17.9875
         },
         {
           "text": "asked",
-          "startSeconds": 18.0875,
-          "endSeconds": 18.375
+          "startSeconds": 18.0125,
+          "endSeconds": 18.3
         },
         {
           "text": "to",
-          "startSeconds": 18.4,
-          "endSeconds": 18.487499999999997
+          "startSeconds": 18.325,
+          "endSeconds": 18.412499999999998
         },
         {
           "text": "check",
-          "startSeconds": 18.5,
-          "endSeconds": 18.75
+          "startSeconds": 18.425,
+          "endSeconds": 18.675
         },
         {
           "text": "availability",
-          "startSeconds": 18.7625,
-          "endSeconds": 19.599999999999998
+          "startSeconds": 18.6875,
+          "endSeconds": 19.525
         }
       ]
     },
@@ -10368,7 +10368,7 @@
     },
     {
       "id": "CH05.S06",
-      "text": "A useful reply in the failure case is simple: I could not verify room four oh two because the booking system did not respond. Please try again later. That answer is less satisfying than a confirmed result, but it is more accurate than a guess. The application may offer a retry when appropriate, without pretending the failed attempt succeeded.",
+      "text": "A useful reply in the failure case is simple: I could not verify room one oh one because the booking system did not respond. Please try again later. That answer is less satisfying than a confirmed result, but it is more accurate than a guess. The application may offer a retry when appropriate, without pretending the failed attempt succeeded.",
       "startFrame": 0,
       "windowFrames": 3000,
       "asset": "audio/qf3/CH05.S06.mp3",
@@ -10383,8 +10383,8 @@
         "pitch": "+0Hz",
         "captions": false
       },
-      "audioDurationSeconds": 20.976,
-      "sha256": "d81870bc90e00ad8388b3b6db2df3744478d4b90d4f663f97a1ab4395c41b670",
+      "audioDurationSeconds": 20.952,
+      "sha256": "99b63613caf560437f61272e77f087aceb28e4ba9cd74f897130933dc8b79343",
       "words": [
         {
           "text": "A",
@@ -10394,298 +10394,298 @@
         {
           "text": "useful",
           "startSeconds": 0.225,
-          "endSeconds": 0.5875
+          "endSeconds": 0.575
         },
         {
           "text": "reply",
-          "startSeconds": 0.6,
-          "endSeconds": 0.9375
+          "startSeconds": 0.5875,
+          "endSeconds": 0.95
         },
         {
           "text": "in",
-          "startSeconds": 0.9625,
-          "endSeconds": 1.025
+          "startSeconds": 0.975,
+          "endSeconds": 1.0375
         },
         {
           "text": "the",
-          "startSeconds": 1.0375,
-          "endSeconds": 1.125
+          "startSeconds": 1.05,
+          "endSeconds": 1.1375
         },
         {
           "text": "failure",
-          "startSeconds": 1.15,
-          "endSeconds": 1.525
+          "startSeconds": 1.1625,
+          "endSeconds": 1.5375
         },
         {
           "text": "case",
-          "startSeconds": 1.55,
-          "endSeconds": 1.7875
+          "startSeconds": 1.5625,
+          "endSeconds": 1.8125
         },
         {
           "text": "is",
-          "startSeconds": 1.8,
-          "endSeconds": 1.9125
+          "startSeconds": 1.825,
+          "endSeconds": 1.9375
         },
         {
           "text": "simple",
-          "startSeconds": 1.9375,
-          "endSeconds": 2.275
+          "startSeconds": 1.9625,
+          "endSeconds": 2.3
         },
         {
           "text": "I",
-          "startSeconds": 2.5,
-          "endSeconds": 2.5625
+          "startSeconds": 2.525,
+          "endSeconds": 2.5875
         },
         {
           "text": "could",
-          "startSeconds": 2.5875,
-          "endSeconds": 2.75
+          "startSeconds": 2.6125,
+          "endSeconds": 2.775
         },
         {
           "text": "not",
-          "startSeconds": 2.775,
-          "endSeconds": 2.9625
+          "startSeconds": 2.8,
+          "endSeconds": 2.9875
         },
         {
           "text": "verify",
-          "startSeconds": 2.9875,
-          "endSeconds": 3.4375
+          "startSeconds": 3.0,
+          "endSeconds": 3.45
         },
         {
           "text": "room",
-          "startSeconds": 3.4625,
-          "endSeconds": 3.6625
+          "startSeconds": 3.475,
+          "endSeconds": 3.6875
         },
         {
-          "text": "four",
-          "startSeconds": 3.6875,
-          "endSeconds": 3.925
+          "text": "one",
+          "startSeconds": 3.7,
+          "endSeconds": 3.8625000000000003
         },
         {
           "text": "oh",
-          "startSeconds": 3.9375,
-          "endSeconds": 4.0
+          "startSeconds": 3.8875,
+          "endSeconds": 3.975
         },
         {
-          "text": "two",
-          "startSeconds": 4.025,
-          "endSeconds": 4.2875000000000005
+          "text": "one",
+          "startSeconds": 4.0,
+          "endSeconds": 4.2375
         },
         {
           "text": "because",
-          "startSeconds": 4.3,
-          "endSeconds": 4.6125
+          "startSeconds": 4.25,
+          "endSeconds": 4.5625
         },
         {
           "text": "the",
-          "startSeconds": 4.6375,
-          "endSeconds": 4.7375
+          "startSeconds": 4.5875,
+          "endSeconds": 4.7
         },
         {
           "text": "booking",
-          "startSeconds": 4.7625,
-          "endSeconds": 5.1000000000000005
+          "startSeconds": 4.725,
+          "endSeconds": 5.074999999999999
         },
         {
           "text": "system",
-          "startSeconds": 5.125,
-          "endSeconds": 5.4875
+          "startSeconds": 5.1,
+          "endSeconds": 5.4624999999999995
         },
         {
           "text": "did",
-          "startSeconds": 5.5125,
-          "endSeconds": 5.65
+          "startSeconds": 5.4875,
+          "endSeconds": 5.625
         },
         {
           "text": "not",
-          "startSeconds": 5.675,
-          "endSeconds": 5.85
+          "startSeconds": 5.65,
+          "endSeconds": 5.825
         },
         {
           "text": "respond",
-          "startSeconds": 5.8625,
-          "endSeconds": 6.425
+          "startSeconds": 5.8375,
+          "endSeconds": 6.4
         },
         {
           "text": "Please",
-          "startSeconds": 7.3125,
-          "endSeconds": 7.575
+          "startSeconds": 7.2875,
+          "endSeconds": 7.55
         },
         {
           "text": "try",
-          "startSeconds": 7.6,
-          "endSeconds": 7.824999999999999
+          "startSeconds": 7.575,
+          "endSeconds": 7.8
         },
         {
           "text": "again",
-          "startSeconds": 7.85,
-          "endSeconds": 8.15
+          "startSeconds": 7.825,
+          "endSeconds": 8.125
         },
         {
           "text": "later",
-          "startSeconds": 8.1625,
-          "endSeconds": 8.612499999999999
+          "startSeconds": 8.1375,
+          "endSeconds": 8.587499999999999
         },
         {
           "text": "That",
-          "startSeconds": 9.475,
-          "endSeconds": 9.6875
+          "startSeconds": 9.45,
+          "endSeconds": 9.6625
         },
         {
           "text": "answer",
-          "startSeconds": 9.7125,
-          "endSeconds": 10.0
+          "startSeconds": 9.6875,
+          "endSeconds": 9.975
         },
         {
           "text": "is",
-          "startSeconds": 10.025,
-          "endSeconds": 10.137500000000001
+          "startSeconds": 10.0,
+          "endSeconds": 10.1125
         },
         {
           "text": "less",
-          "startSeconds": 10.1625,
-          "endSeconds": 10.35
+          "startSeconds": 10.1375,
+          "endSeconds": 10.325
         },
         {
           "text": "satisfying",
-          "startSeconds": 10.375,
-          "endSeconds": 11.0125
+          "startSeconds": 10.35,
+          "endSeconds": 10.987499999999999
         },
         {
           "text": "than",
-          "startSeconds": 11.0375,
-          "endSeconds": 11.174999999999999
+          "startSeconds": 11.0125,
+          "endSeconds": 11.149999999999999
         },
         {
           "text": "a",
-          "startSeconds": 11.2,
-          "endSeconds": 11.2625
+          "startSeconds": 11.175,
+          "endSeconds": 11.2375
         },
         {
           "text": "confirmed",
-          "startSeconds": 11.2875,
-          "endSeconds": 11.725
+          "startSeconds": 11.2625,
+          "endSeconds": 11.7
         },
         {
           "text": "result",
-          "startSeconds": 11.75,
-          "endSeconds": 12.1875
+          "startSeconds": 11.725,
+          "endSeconds": 12.1625
         },
         {
           "text": "but",
-          "startSeconds": 12.4125,
-          "endSeconds": 12.549999999999999
+          "startSeconds": 12.3875,
+          "endSeconds": 12.524999999999999
         },
         {
           "text": "it",
-          "startSeconds": 12.5625,
-          "endSeconds": 12.65
+          "startSeconds": 12.5375,
+          "endSeconds": 12.625
         },
         {
           "text": "is",
-          "startSeconds": 12.6625,
-          "endSeconds": 12.7875
+          "startSeconds": 12.6375,
+          "endSeconds": 12.7625
         },
         {
           "text": "more",
-          "startSeconds": 12.8,
-          "endSeconds": 13.037500000000001
+          "startSeconds": 12.775,
+          "endSeconds": 13.012500000000001
         },
         {
           "text": "accurate",
-          "startSeconds": 13.05,
-          "endSeconds": 13.450000000000001
+          "startSeconds": 13.025,
+          "endSeconds": 13.425
         },
         {
           "text": "than",
-          "startSeconds": 13.475,
-          "endSeconds": 13.6
+          "startSeconds": 13.45,
+          "endSeconds": 13.575
         },
         {
           "text": "a",
-          "startSeconds": 13.625,
-          "endSeconds": 13.675
+          "startSeconds": 13.6,
+          "endSeconds": 13.65
         },
         {
           "text": "guess",
-          "startSeconds": 13.6875,
-          "endSeconds": 14.1375
+          "startSeconds": 13.6625,
+          "endSeconds": 14.112499999999999
         },
         {
           "text": "The",
-          "startSeconds": 15.025,
-          "endSeconds": 15.175
+          "startSeconds": 15.0,
+          "endSeconds": 15.15
         },
         {
           "text": "application",
-          "startSeconds": 15.2,
-          "endSeconds": 15.862499999999999
+          "startSeconds": 15.175,
+          "endSeconds": 15.8375
         },
         {
           "text": "may",
-          "startSeconds": 15.8875,
-          "endSeconds": 16.025
+          "startSeconds": 15.8625,
+          "endSeconds": 16.0
         },
         {
           "text": "offer",
-          "startSeconds": 16.05,
-          "endSeconds": 16.35
+          "startSeconds": 16.025,
+          "endSeconds": 16.325
         },
         {
           "text": "a",
-          "startSeconds": 16.375,
-          "endSeconds": 16.425
+          "startSeconds": 16.35,
+          "endSeconds": 16.400000000000002
         },
         {
           "text": "retry",
-          "startSeconds": 16.45,
-          "endSeconds": 16.9
+          "startSeconds": 16.425,
+          "endSeconds": 16.875
         },
         {
           "text": "when",
-          "startSeconds": 16.9125,
-          "endSeconds": 17.05
+          "startSeconds": 16.8875,
+          "endSeconds": 17.025
         },
         {
           "text": "appropriate",
-          "startSeconds": 17.075,
-          "endSeconds": 17.65
+          "startSeconds": 17.05,
+          "endSeconds": 17.625
         },
         {
           "text": "without",
-          "startSeconds": 17.8625,
-          "endSeconds": 18.1875
+          "startSeconds": 17.8375,
+          "endSeconds": 18.162499999999998
         },
         {
           "text": "pretending",
-          "startSeconds": 18.2,
-          "endSeconds": 18.7125
+          "startSeconds": 18.175,
+          "endSeconds": 18.6875
         },
         {
           "text": "the",
-          "startSeconds": 18.7375,
-          "endSeconds": 18.837500000000002
+          "startSeconds": 18.7125,
+          "endSeconds": 18.8125
         },
         {
           "text": "failed",
-          "startSeconds": 18.85,
-          "endSeconds": 19.150000000000002
+          "startSeconds": 18.825,
+          "endSeconds": 19.125
         },
         {
           "text": "attempt",
-          "startSeconds": 19.175,
-          "endSeconds": 19.4875
+          "startSeconds": 19.15,
+          "endSeconds": 19.4625
         },
         {
           "text": "succeeded",
-          "startSeconds": 19.5125,
-          "endSeconds": 20.099999999999998
+          "startSeconds": 19.4875,
+          "endSeconds": 20.075
         }
       ]
     },
     {
       "id": "CH06.S01",
-      "text": "Return to our opening question. How does an A I application find out whether room four oh two is available? It learns which tool can answer the question, requests that tool with the correct inputs, and receives the result. The model helps choose the action and explain the answer. The hotel system supplies the actual availability.",
+      "text": "Return to our opening question. How does an A I application find out whether room one oh one is available? It learns which tool can answer the question, requests that tool with the correct inputs, and receives the result. The model helps choose the action and explain the answer. The hotel system supplies the actual availability.",
       "startFrame": 0,
       "windowFrames": 3000,
       "asset": "audio/qf3/CH06.S01.mp3",
@@ -10701,7 +10701,7 @@
         "captions": false
       },
       "audioDurationSeconds": 21.432,
-      "sha256": "d7b408fa449b2dd5eed9f644ab68f3e446fecba2deda9c712657e6b86df16fc2",
+      "sha256": "5ab612076b8f5b74a30fb64ec32c40363b957c6782cf04d842f8b633a6ed4f4e",
       "words": [
         {
           "text": "Return",
@@ -10751,237 +10751,237 @@
         {
           "text": "I",
           "startSeconds": 3.35,
-          "endSeconds": 3.45
+          "endSeconds": 3.4625
         },
         {
           "text": "application",
-          "startSeconds": 3.4625,
-          "endSeconds": 4.1375
+          "startSeconds": 3.475,
+          "endSeconds": 4.1625
         },
         {
           "text": "find",
-          "startSeconds": 4.1625,
-          "endSeconds": 4.449999999999999
+          "startSeconds": 4.1875,
+          "endSeconds": 4.475
         },
         {
           "text": "out",
-          "startSeconds": 4.475,
-          "endSeconds": 4.6125
+          "startSeconds": 4.5,
+          "endSeconds": 4.65
         },
         {
           "text": "whether",
-          "startSeconds": 4.6375,
-          "endSeconds": 4.9375
+          "startSeconds": 4.675,
+          "endSeconds": 4.9624999999999995
         },
         {
           "text": "room",
-          "startSeconds": 4.9625,
-          "endSeconds": 5.15
+          "startSeconds": 4.9875,
+          "endSeconds": 5.175
         },
         {
-          "text": "four",
-          "startSeconds": 5.175,
-          "endSeconds": 5.4125
+          "text": "one",
+          "startSeconds": 5.2,
+          "endSeconds": 5.375
         },
         {
           "text": "oh",
-          "startSeconds": 5.425,
-          "endSeconds": 5.4875
+          "startSeconds": 5.4,
+          "endSeconds": 5.4750000000000005
         },
         {
-          "text": "two",
-          "startSeconds": 5.5125,
-          "endSeconds": 5.7625
+          "text": "one",
+          "startSeconds": 5.5,
+          "endSeconds": 5.725
         },
         {
           "text": "is",
-          "startSeconds": 5.775,
-          "endSeconds": 5.8875
+          "startSeconds": 5.7375,
+          "endSeconds": 5.8625
         },
         {
           "text": "available",
-          "startSeconds": 5.9125,
-          "endSeconds": 6.475
+          "startSeconds": 5.8875,
+          "endSeconds": 6.4625
         },
         {
           "text": "It",
-          "startSeconds": 7.3375,
-          "endSeconds": 7.525
+          "startSeconds": 7.325,
+          "endSeconds": 7.5125
         },
         {
           "text": "learns",
-          "startSeconds": 7.5375,
-          "endSeconds": 7.824999999999999
+          "startSeconds": 7.525,
+          "endSeconds": 7.8125
         },
         {
           "text": "which",
-          "startSeconds": 7.8375,
-          "endSeconds": 8.05
+          "startSeconds": 7.825,
+          "endSeconds": 8.0375
         },
         {
           "text": "tool",
-          "startSeconds": 8.075,
-          "endSeconds": 8.337499999999999
+          "startSeconds": 8.0625,
+          "endSeconds": 8.325
         },
         {
           "text": "can",
-          "startSeconds": 8.3625,
-          "endSeconds": 8.512500000000001
+          "startSeconds": 8.35,
+          "endSeconds": 8.5
         },
         {
           "text": "answer",
-          "startSeconds": 8.5375,
-          "endSeconds": 8.799999999999999
+          "startSeconds": 8.525,
+          "endSeconds": 8.7875
         },
         {
           "text": "the",
-          "startSeconds": 8.825,
-          "endSeconds": 8.924999999999999
+          "startSeconds": 8.8125,
+          "endSeconds": 8.9125
         },
         {
           "text": "question",
-          "startSeconds": 8.9375,
-          "endSeconds": 9.3875
+          "startSeconds": 8.925,
+          "endSeconds": 9.375
         },
         {
           "text": "requests",
-          "startSeconds": 9.6375,
-          "endSeconds": 10.1
+          "startSeconds": 9.625,
+          "endSeconds": 10.0875
         },
         {
           "text": "that",
-          "startSeconds": 10.125,
-          "endSeconds": 10.3
+          "startSeconds": 10.1125,
+          "endSeconds": 10.287500000000001
         },
         {
           "text": "tool",
-          "startSeconds": 10.325,
-          "endSeconds": 10.587499999999999
+          "startSeconds": 10.3125,
+          "endSeconds": 10.575
         },
         {
           "text": "with",
-          "startSeconds": 10.6,
-          "endSeconds": 10.725
+          "startSeconds": 10.5875,
+          "endSeconds": 10.7125
         },
         {
           "text": "the",
-          "startSeconds": 10.75,
-          "endSeconds": 10.85
+          "startSeconds": 10.7375,
+          "endSeconds": 10.8375
         },
         {
           "text": "correct",
-          "startSeconds": 10.875,
-          "endSeconds": 11.225
+          "startSeconds": 10.8625,
+          "endSeconds": 11.2125
         },
         {
           "text": "inputs",
-          "startSeconds": 11.25,
-          "endSeconds": 11.65
+          "startSeconds": 11.2375,
+          "endSeconds": 11.637500000000001
         },
         {
           "text": "and",
-          "startSeconds": 11.8,
-          "endSeconds": 11.950000000000001
+          "startSeconds": 11.7875,
+          "endSeconds": 11.9375
         },
         {
           "text": "receives",
-          "startSeconds": 11.975,
-          "endSeconds": 12.4
+          "startSeconds": 11.9625,
+          "endSeconds": 12.387500000000001
         },
         {
           "text": "the",
-          "startSeconds": 12.4125,
-          "endSeconds": 12.5125
+          "startSeconds": 12.4,
+          "endSeconds": 12.5
         },
         {
           "text": "result",
-          "startSeconds": 12.525,
-          "endSeconds": 13.025
+          "startSeconds": 12.5125,
+          "endSeconds": 13.0125
         },
         {
           "text": "The",
-          "startSeconds": 13.8875,
-          "endSeconds": 14.024999999999999
+          "startSeconds": 13.875,
+          "endSeconds": 14.0125
         },
         {
           "text": "model",
-          "startSeconds": 14.0375,
-          "endSeconds": 14.4
+          "startSeconds": 14.025,
+          "endSeconds": 14.387500000000001
         },
         {
           "text": "helps",
-          "startSeconds": 14.4125,
-          "endSeconds": 14.674999999999999
+          "startSeconds": 14.4,
+          "endSeconds": 14.6625
         },
         {
           "text": "choose",
-          "startSeconds": 14.7,
-          "endSeconds": 14.987499999999999
+          "startSeconds": 14.6875,
+          "endSeconds": 14.975
         },
         {
           "text": "the",
-          "startSeconds": 15.0125,
-          "endSeconds": 15.125
+          "startSeconds": 15.0,
+          "endSeconds": 15.1125
         },
         {
           "text": "action",
-          "startSeconds": 15.1375,
-          "endSeconds": 15.524999999999999
+          "startSeconds": 15.125,
+          "endSeconds": 15.5125
         },
         {
           "text": "and",
-          "startSeconds": 15.55,
-          "endSeconds": 15.65
+          "startSeconds": 15.5375,
+          "endSeconds": 15.6375
         },
         {
           "text": "explain",
-          "startSeconds": 15.6625,
-          "endSeconds": 16.05
+          "startSeconds": 15.65,
+          "endSeconds": 16.0375
         },
         {
           "text": "the",
-          "startSeconds": 16.075,
-          "endSeconds": 16.175
+          "startSeconds": 16.0625,
+          "endSeconds": 16.1625
         },
         {
           "text": "answer",
-          "startSeconds": 16.2,
-          "endSeconds": 16.7
+          "startSeconds": 16.1875,
+          "endSeconds": 16.6875
         },
         {
           "text": "The",
-          "startSeconds": 17.5875,
-          "endSeconds": 17.7125
+          "startSeconds": 17.575,
+          "endSeconds": 17.7
         },
         {
           "text": "hotel",
-          "startSeconds": 17.7375,
-          "endSeconds": 18.150000000000002
+          "startSeconds": 17.725,
+          "endSeconds": 18.137500000000003
         },
         {
           "text": "system",
-          "startSeconds": 18.175,
-          "endSeconds": 18.6125
+          "startSeconds": 18.1625,
+          "endSeconds": 18.6
         },
         {
           "text": "supplies",
-          "startSeconds": 18.6375,
-          "endSeconds": 19.1125
+          "startSeconds": 18.625,
+          "endSeconds": 19.1
         },
         {
           "text": "the",
-          "startSeconds": 19.1375,
-          "endSeconds": 19.25
+          "startSeconds": 19.125,
+          "endSeconds": 19.2375
         },
         {
           "text": "actual",
-          "startSeconds": 19.275,
-          "endSeconds": 19.7
+          "startSeconds": 19.2625,
+          "endSeconds": 19.6875
         },
         {
           "text": "availability",
-          "startSeconds": 19.725,
-          "endSeconds": 20.5375
+          "startSeconds": 19.7125,
+          "endSeconds": 20.525
         }
       ]
     },

@@ -1,6 +1,6 @@
 # YouTube publishing draft
 Title: How MCP Lets AI Use Real Tools
-Description: How does an AI application know whether hotel room 402 is available? Follow one simulated tool call through the Model Context Protocol, from discovery to invocation and the returned result. Learn where the model makes a decision, where the application coordinates the request, and where the actual data comes from. Episode 1 of MCP Zero to Hero.
+Description: How does an AI application know whether hotel room 101 is available? Follow one simulated tool call through the Model Context Protocol, from discovery to invocation and the returned result. Learn where the model makes a decision, where the application coordinates the request, and where the actual data comes from. Episode 1 of MCP Zero to Hero.
 Official references: https://modelcontextprotocol.io/specification/latest
 Keywords: MCP, Model Context Protocol, AI tools, tool calling, AI agents, MCP client, MCP server, hotel booking, AI architecture
 Chapters (timestamps pending measured audio):

@@ -17,6 +17,34 @@ import {diagramForMoment,chapterPlaybackAt,chapterFlowPlan,sceneActivityFor,reca
 import {recapActivityFor} from './recap-timing';
 import {routeActors,routeEndpoints,workflowActors,workflowPlans,sceneMotionContracts} from './recap-plan';
 import {assertWorkflowCoverage} from '../style2/participation';
+import {bookingExample} from '../examples';
+import examples from '../../config/examples.json';
+
+test('qf3 consumes the shared Room 101 example in display, payloads and measured narration',()=>{
+ assert.equal(bookingExample.roomNumber,'101');
+ assert.equal(typeof bookingExample.roomNumber,'string');
+ assert.equal(bookingExample.roomNumber,examples.hotelRoom.number);
+ assert.equal(bookingExample.displayLabel,`Room ${examples.hotelRoom.number}`);
+ assert.equal(bookingExample.spokenLabel,`Room ${examples.hotelRoom.spokenNumber}`);
+ assert.ok(Object.isFrozen(bookingExample));
+ assert.ok(!/\b402A?\b/.test(JSON.stringify(QF3_SCENES)));
+ const sources=JSON.parse(readFileSync('src/qf3/narration.sources.json','utf8')).segments as {id:string;text:string}[];
+ const revised=sources.filter(source=>source.text.includes(examples.hotelRoom.spokenNumber));
+ assert.deepEqual(revised.map(source=>source.id),['CH00.S01','CH01.S02','CH02.S04','CH03.S07','CH04.S01','CH04.S04','CH05.S06','CH06.S01']);
+ for(const source of sources){
+  assert.ok(!/four oh two|\b402A?\b/i.test(source.text));
+  const chapter=JSON.parse(readFileSync(`docs/qf3/input/qf3-input/chapters/${source.id.split('.')[0]}.json`,'utf8'));
+  assert.equal(chapter.scenes.find((scene:{sceneId:string})=>scene.sceneId===source.id).ttsText,source.text);
+ }
+ assert.ok(revised.find(source=>source.id==='CH02.S04')!.text.includes(`${examples.hotelRoom.spokenNumber} A`));
+ const clarify=timeline.segments.find(segment=>segment.id==='CH03.S02')!;
+ assert.equal(lessonAt(QF3_SCENES[clarify.id],clarify,clarify.durationInFrames-1)?.fields.find(field=>field.name==='room_number')?.value,bookingExample.roomNumber);
+ for(const language of ['en','vi','es','fr','de','pt-BR']){
+  const srt=readFileSync(`docs/qf3/qf3.${language}.srt`,'utf8');
+  assert.ok(!/four oh two|\b402A?\b/i.test(srt));
+  assert.ok(/\b101\b/.test(srt));
+ }
+});
 import {receiveForPort,portPoint} from '../style2/routing';
 
 test('all qf3 packet arrivals target one physical input, including full recap and reverse backend results',()=>{
@@ -212,8 +240,10 @@ test('qf3 gives every complete takeaway one synchronized cue and a readable narr
  assert.equal(cards,19);
  const hook=timeline.segments.find(segment=>segment.id==='CH00.S01')!,hookSpec=QF3_SCENES[hook.id];
  assert.equal(takeawayAt(hookSpec,hook,100),undefined,'do not mount a title-only card while the initial question is narrated');
- assert.equal(takeawayAt(hookSpec,hook,129)?.card.title,'The Risk');
- assert.deepEqual(takeawayCuesFor(hookSpec,hook).map(cue=>[cue.titleAt,cue.bodyAt]),[[129,129],[187,187]]);
+ const riskAt=textAt(hook,'It answers yes'),evidenceAt=textAt(hook,'But another guest');
+ assert.equal(takeawayAt(hookSpec,hook,riskAt-1),undefined);
+ assert.equal(takeawayAt(hookSpec,hook,riskAt)?.card.title,'The Risk');
+ assert.deepEqual(takeawayCuesFor(hookSpec,hook).map(cue=>[cue.titleAt,cue.bodyAt]),[[riskAt,riskAt],[evidenceAt,evidenceAt]]);
  const first=timeline.segments.find(segment=>segment.id==='CH01.S01')!,spec=QF3_SCENES[first.id];
  const cues=takeawayCuesFor(spec,first);
  assert.equal(takeawayAt(spec,first,cues[0].titleAt)?.card,spec.cards[0]);

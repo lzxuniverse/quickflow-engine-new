@@ -1,6 +1,8 @@
 # LZX – QUICKFLOW | CREATIVE PLAYBOOK v2.9 — Audience-First Editorial & Implementation-Ready Production
 
 ## Authority, mission and trigger
+
+Fictional hotel/booking stories use [canonical example data](EXAMPLE_DATA.md), sourced from the engine configuration: Room 101, spoken one-oh-one, with string `room_number`. Keep chapter JSON, trigger phrases, script mirrors and sample data consistent. Other domains keep their own meaningful examples; never rewrite real external room identifiers or migrate older videos to enforce an illustrative default.
 GE/CG execute P01–P03 only, autonomously, in one request. English deliverables; Vietnamese chat allowed. CEO explicit requirements prevail. No reliance on prior chats, routine approvals, local TTS, Remotion code, measured timing or rendering. CG is primary; GE is backup. AG/CX independently own P04–P06 under [AGENTS.md](../AGENTS.md) and [ENGINEERING_PLAYBOOK.md](ENGINEERING_PLAYBOOK.md). Requests to build from a supplied Input ZIP route through AGENTS.md's automatic Hybrid production rule, rather than restarting creative production here.
 
 Brand: LZX – QUICKFLOW | HOW TECHNOLOGY REALLY WORKS | Real Workflow | Global Mass Tech. Mission: Making complex technology easy to understand. Research Deep. Explain Simple. Visualize Clearly. Enable Action When Relevant. Don't just animate technology. Animate understanding.

@@ -1,3 +1,4 @@
+import {bookingExample} from '../examples';
 import {templatesFor} from './template-plan';
 import {BadgeFrame} from '../style2/templates';
 import {reveal} from '../style2/motion';
@@ -186,7 +187,7 @@ const ArchitectureStage: React.FC<{spec: SceneVisualSpec; timing: Qf3Segment; lo
         <g data-testid="qf3-hook-prompt-pill" data-attachment-owner="qf3-user" opacity={visibilityOf('user')*(.35+.65*levelOf('user'))}>
           <BadgeFrame x={nodes.user.x+nodes.user.width/2-124} y={nodes.user.y-48} width={248} height={40} template="tag" accent={C.cyan}/>
           <text x={nodes.user.x+nodes.user.width/2} y={nodes.user.y-22} textAnchor="middle" fill={C.cyan} fontSize="19" fontWeight="700">
-            "ROOM 402 FREE?"
+            {`"${bookingExample.displayLabel.toUpperCase()} FREE?"`}
           </text>
         </g>
       )}

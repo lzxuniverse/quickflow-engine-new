@@ -44,11 +44,11 @@
         },
         {
           "id": "booking",
-          "description": "Booking System, metallic database and room 402 calendar; unknown, free, booked or unreachable."
+          "description": "Booking System, metallic database and room 101 calendar; unknown, free, booked or unreachable."
         }
       ],
       "layout": "Readable semantic panel beside focused actors; full-width two-state comparison for CH05.S05. Episode field/cue data: src/qf3/teaching.ts.",
-      "initialState": "Reconstruct the recurring architecture; highlight only relevant actors. Alternative branch; reset prior outcome. Same Room 402 and Dec 18–20 example; MCP call/result use id 2. Direction loops are illustrative, not additional executions.",
+      "initialState": "Reconstruct the recurring architecture; highlight only relevant actors. Alternative branch; reset prior outcome. Same Room 101 and Dec 18–20 example; MCP call/result use id 2. Direction loops are illustrative, not additional executions.",
       "motionCues": [
         {
           "triggerPhrase": "Let us replay the same question with three different problems",
@@ -145,11 +145,11 @@
         },
         {
           "id": "booking",
-          "description": "Booking System, metallic database and room 402 calendar; unknown, free, booked or unreachable."
+          "description": "Booking System, metallic database and room 101 calendar; unknown, free, booked or unreachable."
         }
       ],
       "layout": "Readable semantic panel beside focused actors; full-width two-state comparison for CH05.S05. Episode field/cue data: src/qf3/teaching.ts.",
-      "initialState": "Reconstruct the recurring architecture; highlight only relevant actors. Alternative branch; reset prior outcome. Same Room 402 and Dec 18–20 example; MCP call/result use id 2. Direction loops are illustrative, not additional executions.",
+      "initialState": "Reconstruct the recurring architecture; highlight only relevant actors. Alternative branch; reset prior outcome. Same Room 101 and Dec 18–20 example; MCP call/result use id 2. Direction loops are illustrative, not additional executions.",
       "motionCues": [
         {
           "triggerPhrase": "Suppose instead that a request reaches the server with a checkout date earlier than the check in date",
@@ -246,11 +246,11 @@
         },
         {
           "id": "booking",
-          "description": "Booking System, metallic database and room 402 calendar; unknown, free, booked or unreachable."
+          "description": "Booking System, metallic database and room 101 calendar; unknown, free, booked or unreachable."
         }
       ],
       "layout": "Readable semantic panel beside focused actors; full-width two-state comparison for CH05.S05. Episode field/cue data: src/qf3/teaching.ts.",
-      "initialState": "Reconstruct the recurring architecture; highlight only relevant actors. Alternative branch; reset prior outcome. Same Room 402 and Dec 18–20 example; MCP call/result use id 2. Direction loops are illustrative, not additional executions.",
+      "initialState": "Reconstruct the recurring architecture; highlight only relevant actors. Alternative branch; reset prior outcome. Same Room 101 and Dec 18–20 example; MCP call/result use id 2. Direction loops are illustrative, not additional executions.",
       "motionCues": [
         {
           "triggerPhrase": "Now imagine the dates are valid but the booking system cannot be reached",
@@ -347,11 +347,11 @@
         },
         {
           "id": "booking",
-          "description": "Booking System, metallic database and room 402 calendar; unknown, free, booked or unreachable."
+          "description": "Booking System, metallic database and room 101 calendar; unknown, free, booked or unreachable."
         }
       ],
       "layout": "Readable semantic panel beside focused actors; full-width two-state comparison for CH05.S05. Episode field/cue data: src/qf3/teaching.ts.",
-      "initialState": "Reconstruct the recurring architecture; highlight only relevant actors. Alternative branch; reset prior outcome. Same Room 402 and Dec 18–20 example; MCP call/result use id 2. Direction loops are illustrative, not additional executions.",
+      "initialState": "Reconstruct the recurring architecture; highlight only relevant actors. Alternative branch; reset prior outcome. Same Room 101 and Dec 18–20 example; MCP call/result use id 2. Direction loops are illustrative, not additional executions.",
       "motionCues": [
         {
           "triggerPhrase": "There is another possibility that is not a failure at all",
@@ -448,11 +448,11 @@
         },
         {
           "id": "booking",
-          "description": "Booking System, metallic database and room 402 calendar; unknown, free, booked or unreachable."
+          "description": "Booking System, metallic database and room 101 calendar; unknown, free, booked or unreachable."
         }
       ],
       "layout": "Readable semantic panel beside focused actors; full-width two-state comparison for CH05.S05. Episode field/cue data: src/qf3/teaching.ts.",
-      "initialState": "Reconstruct the recurring architecture; highlight only relevant actors. Alternative branch; reset prior outcome. Same Room 402 and Dec 18–20 example; MCP call/result use id 2. Direction loops are illustrative, not additional executions.",
+      "initialState": "Reconstruct the recurring architecture; highlight only relevant actors. Alternative branch; reset prior outcome. Same Room 101 and Dec 18–20 example; MCP call/result use id 2. Direction loops are illustrative, not additional executions.",
       "motionCues": [
         {
           "triggerPhrase": "Put the two outcomes side by side",
@@ -527,8 +527,8 @@
     {
       "sceneId": "CH05.S06",
       "purpose": "Could not verify",
-      "narrationText": "A useful reply in the failure case is simple: I could not verify room four oh two because the booking system did not respond. Please try again later. That answer is less satisfying than a confirmed result, but it is more accurate than a guess. The application may offer a retry when appropriate, without pretending the failed attempt succeeded.",
-      "ttsText": "A useful reply in the failure case is simple: I could not verify room four oh two because the booking system did not respond. Please try again later. That answer is less satisfying than a confirmed result, but it is more accurate than a guess. The application may offer a retry when appropriate, without pretending the failed attempt succeeded.",
+      "narrationText": "A useful reply in the failure case is simple: I could not verify room one oh one because the booking system did not respond. Please try again later. That answer is less satisfying than a confirmed result, but it is more accurate than a guess. The application may offer a retry when appropriate, without pretending the failed attempt succeeded.",
+      "ttsText": "A useful reply in the failure case is simple: I could not verify room one oh one because the booking system did not respond. Please try again later. That answer is less satisfying than a confirmed result, but it is more accurate than a guess. The application may offer a retry when appropriate, without pretending the failed attempt succeeded.",
       "onScreenText": [
         "Could not verify"
       ],
@@ -565,14 +565,14 @@
         },
         {
           "id": "booking",
-          "description": "Booking System, metallic database and room 402 calendar; unknown, free, booked or unreachable."
+          "description": "Booking System, metallic database and room 101 calendar; unknown, free, booked or unreachable."
         }
       ],
       "layout": "Readable semantic panel beside focused actors; full-width two-state comparison for CH05.S05. Episode field/cue data: src/qf3/teaching.ts.",
-      "initialState": "Reconstruct the recurring architecture; highlight only relevant actors. Alternative branch; reset prior outcome. Same Room 402 and Dec 18–20 example; MCP call/result use id 2. Direction loops are illustrative, not additional executions.",
+      "initialState": "Reconstruct the recurring architecture; highlight only relevant actors. Alternative branch; reset prior outcome. Same Room 101 and Dec 18–20 example; MCP call/result use id 2. Direction loops are illustrative, not additional executions.",
       "motionCues": [
         {
-          "triggerPhrase": "A useful reply in the failure case is simple: I could not verify room four oh two because the booking system did not respond",
+          "triggerPhrase": "A useful reply in the failure case is simple: I could not verify room one oh one because the booking system did not respond",
           "occurrence": 1,
           "action": "reveal",
           "source": "host",

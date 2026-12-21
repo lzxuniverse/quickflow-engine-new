@@ -74,6 +74,8 @@ Use the [Real-world Visual Anchor System](VISUAL_DNA.md#real-world-visual-anchor
 
 ## Reuse approved engine behavior
 
+Follow [canonical fictional example data](EXAMPLE_DATA.md) for booking stories. TypeScript adapters use `bookingExample` from `src/examples`; Python tools read the same `config/examples.json`. Keep room labels/data out of generic visual renderers. Selected narration refresh stages audio first, preserves unchanged asset hashes and remaps configured captions from measured word boundaries; do not run a wholesale rebuild or relax roadmap text-integrity checks for a copy revision.
+
 Preserve the repository `.gitattributes` when syncing/cloning: public SVG artwork is marked `-text` so Windows checkout filters cannot change approved asset bytes/checksums. Do not bypass registry hashes or change global Git line-ending settings to mask an asset mismatch. The existing asset-integrity check also exercises the Windows checkout filter.
 
 Before a new production, verify that the chosen base contains the reviewed shared engine commit; record that commit in the existing checkpoint. A video branch alone is not a release to main. Follow the authoritative [strict Git authorization rule](../AGENTS.md#strict-git-authorization--latest-owner-rule): commit and push each require the owner's explicit request for the current task; previous broad permission and routine update/fix/integration wording do not authorize them. Complete local work and checks, leave changes uncommitted, and wait for that request. Preserve published history and unrelated work. Reuse the existing QuickFlowDefaults example for scene API usage and the shared exports below; do not copy QF3's hotel/MCP data, scene IDs, layout map or asset code into a new episode.

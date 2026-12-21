@@ -4,9 +4,9 @@
 
 ### CH00.S01 — Establish a concrete failed-answer risk before explaining the mechanism
 
-You ask an AI whether room four oh two is free for your trip. It answers yes. But another guest booked that room five minutes ago. If the assistant never checked the hotel records, that confident answer could ruin your plans.
+You ask an AI whether room one oh one is free for your trip. It answers yes. But another guest booked that room five minutes ago. If the assistant never checked the hotel records, that confident answer could ruin your plans.
 
-TTS: You ask an A I whether room four oh two is free for your trip. It answers yes. But another guest booked that room five minutes ago. If the assistant never checked the hotel records, that confident answer could ruin your plans.
+TTS: You ask an A I whether room one oh one is free for your trip. It answers yes. But another guest booked that room five minutes ago. If the assistant never checked the hotel records, that confident answer could ruin your plans.
 
 ### CH00.S02 — Show the missing capability and distinguish model, host and real backend responsibilities
 
@@ -30,9 +30,9 @@ TTS: M C P gives an A I application a standard way to use external tools. The ho
 
 ### CH01.S02 — Language is not live data
 
-Imagine a guest booked room four oh two five minutes ago. A language model might know what a hotel is, and it might understand exactly what you mean by a weekend. Neither ability tells it whether that new reservation exists. The information is private to the hotel system unless the application has a way to retrieve it. A fluent sentence alone is not evidence that a check happened.
+Imagine a guest booked room one oh one five minutes ago. A language model might know what a hotel is, and it might understand exactly what you mean by a weekend. Neither ability tells it whether that new reservation exists. The information is private to the hotel system unless the application has a way to retrieve it. A fluent sentence alone is not evidence that a check happened.
 
-TTS: Imagine a guest booked room four oh two five minutes ago. A language model might know what a hotel is, and it might understand exactly what you mean by a weekend. Neither ability tells it whether that new reservation exists. The information is private to the hotel system unless the application has a way to retrieve it. A fluent sentence alone is not evidence that a check happened.
+TTS: Imagine a guest booked room one oh one five minutes ago. A language model might know what a hotel is, and it might understand exactly what you mean by a weekend. Neither ability tells it whether that new reservation exists. The information is private to the hotel system unless the application has a way to retrieve it. A fluent sentence alone is not evidence that a check happened.
 
 ### CH01.S03 — AI Application / Host
 
@@ -74,9 +74,9 @@ TTS: Here is our tool. Its name is check availability. Its description says that
 
 ### CH02.S04 — inputSchema
 
-The definition also contains an input schema. A schema is a description of the shape of the information a tool expects. Our example requires three fields: room number, check in, and check out. Each is text. The dates use year, month, and day in that order. The room number is text because a hotel could also use a label such as four oh two A.
+The definition also contains an input schema. A schema is a description of the shape of the information a tool expects. Our example requires three fields: room number, check in, and check out. Each is text. The dates use year, month, and day in that order. The room number is text because a hotel could also use a label such as one oh one A.
 
-TTS: The definition also contains an input schema. A schema is a description of the shape of the information a tool expects. Our example requires three fields: room number, check in, and check out. Each is text. The dates use year, month, and day in that order. The room number is text because a hotel could also use a label such as four oh two A.
+TTS: The definition also contains an input schema. A schema is a description of the shape of the information a tool expects. Our example requires three fields: room number, check in, and check out. Each is text. The dates use year, month, and day in that order. The room number is text because a hotel could also use a label such as one oh one A.
 
 ### CH02.S05 — Required inputs
 
@@ -130,9 +130,9 @@ TTS: The server receives the request and locates the implementation of the named
 
 ### CH03.S07 — Query booking records
 
-The tool implementation now queries the hotel booking system using its own integration. It asks about room four oh two for the two nights beginning on Friday and Saturday. Sunday is the checkout date, not a third night. In our simulated hotel, the booking system checks its records for both nights. Both are free at the moment of this check.
+The tool implementation now queries the hotel booking system using its own integration. It asks about room one oh one for the two nights beginning on Friday and Saturday. Sunday is the checkout date, not a third night. In our simulated hotel, the booking system checks its records for both nights. Both are free at the moment of this check.
 
-TTS: The tool implementation now queries the hotel booking system using its own integration. It asks about room four oh two for the two nights beginning on Friday and Saturday. Sunday is the checkout date, not a third night. In our simulated hotel, the booking system checks its records for both nights. Both are free at the moment of this check.
+TTS: The tool implementation now queries the hotel booking system using its own integration. It asks about room one oh one for the two nights beginning on Friday and Saturday. Sunday is the checkout date, not a third night. In our simulated hotel, the booking system checks its records for both nights. Both are free at the moment of this check.
 
 ### CH03.S08 — Source of truth
 
@@ -144,9 +144,9 @@ TTS: This is the first moment in our workflow when the actual availability becom
 
 ### CH04.S01 — available: true
 
-The booking system returns its answer to the tool implementation. Our example reports that room four oh two is available for the requested stay. The server packages that information into an MCP tool result. It can include readable content and structured data. Here we use a structured field named available with the value true, alongside the room number and dates.
+The booking system returns its answer to the tool implementation. Our example reports that room one oh one is available for the requested stay. The server packages that information into an MCP tool result. It can include readable content and structured data. Here we use a structured field named available with the value true, alongside the room number and dates.
 
-TTS: The booking system returns its answer to the tool implementation. Our example reports that room four oh two is available for the requested stay. The server packages that information into an M C P tool result. It can include readable content and structured data. Here we use a structured field named available with the value true, alongside the room number and dates.
+TTS: The booking system returns its answer to the tool implementation. Our example reports that room one oh one is available for the requested stay. The server packages that information into an M C P tool result. It can include readable content and structured data. Here we use a structured field named available with the value true, alongside the room number and dates.
 
 ### CH04.S02 — Result ID: 2
 
@@ -162,9 +162,9 @@ TTS: The application receives the tool result and supplies the relevant informat
 
 ### CH04.S04 — Answer with evidence
 
-The model turns the result into a sentence. Room four oh two is available for December eighteenth through December twentieth, according to the hotel system at the time of the check. Notice that the reply includes the dates. It does not claim that the room has been reserved. The tool was only asked to check availability.
+The model turns the result into a sentence. Room one oh one is available for December eighteenth through December twentieth, according to the hotel system at the time of the check. Notice that the reply includes the dates. It does not claim that the room has been reserved. The tool was only asked to check availability.
 
-TTS: The model turns the result into a sentence. Room four oh two is available for December eighteenth through December twentieth, according to the hotel system at the time of the check. Notice that the reply includes the dates. It does not claim that the room has been reserved. The tool was only asked to check availability.
+TTS: The model turns the result into a sentence. Room one oh one is available for December eighteenth through December twentieth, according to the hotel system at the time of the check. Notice that the reply includes the dates. It does not claim that the room has been reserved. The tool was only asked to check availability.
 
 ### CH04.S05 — Evidence, not certainty
 
@@ -212,17 +212,17 @@ TTS: Put the two outcomes side by side. On the left, the check completed and the
 
 ### CH05.S06 — Could not verify
 
-A useful reply in the failure case is simple: I could not verify room four oh two because the booking system did not respond. Please try again later. That answer is less satisfying than a confirmed result, but it is more accurate than a guess. The application may offer a retry when appropriate, without pretending the failed attempt succeeded.
+A useful reply in the failure case is simple: I could not verify room one oh one because the booking system did not respond. Please try again later. That answer is less satisfying than a confirmed result, but it is more accurate than a guess. The application may offer a retry when appropriate, without pretending the failed attempt succeeded.
 
-TTS: A useful reply in the failure case is simple: I could not verify room four oh two because the booking system did not respond. Please try again later. That answer is less satisfying than a confirmed result, but it is more accurate than a guess. The application may offer a retry when appropriate, without pretending the failed attempt succeeded.
+TTS: A useful reply in the failure case is simple: I could not verify room one oh one because the booking system did not respond. Please try again later. That answer is less satisfying than a confirmed result, but it is more accurate than a guess. The application may offer a retry when appropriate, without pretending the failed attempt succeeded.
 
 ## CH06 — What MCP Really Does
 
 ### CH06.S01 — Discover → Call → Result
 
-Return to our opening question. How does an AI application find out whether room four oh two is available? It learns which tool can answer the question, requests that tool with the correct inputs, and receives the result. The model helps choose the action and explain the answer. The hotel system supplies the actual availability.
+Return to our opening question. How does an AI application find out whether room one oh one is available? It learns which tool can answer the question, requests that tool with the correct inputs, and receives the result. The model helps choose the action and explain the answer. The hotel system supplies the actual availability.
 
-TTS: Return to our opening question. How does an A I application find out whether room four oh two is available? It learns which tool can answer the question, requests that tool with the correct inputs, and receives the result. The model helps choose the action and explain the answer. The hotel system supplies the actual availability.
+TTS: Return to our opening question. How does an A I application find out whether room one oh one is available? It learns which tool can answer the question, requests that tool with the correct inputs, and receives the result. The model helps choose the action and explain the answer. The hotel system supplies the actual availability.
 
 ### CH06.S02 — Same pattern, new tools
 

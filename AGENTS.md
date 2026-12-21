@@ -125,6 +125,8 @@ Instruction authority remains divided as follows; reference these documents rath
 
 ## Canonical editorial format
 
+Fictional hotel/booking examples follow [canonical example data](docs/EXAMPLE_DATA.md), owned by `config/examples.json`: Room 101, string identifier, spoken one-oh-one. Future creative and production adapters consume that shared authority; current-video revisions synchronize picture, payloads, measured narration and configured captions. Do not create video-specific canonical defaults, rewrite real room identifiers or migrate older videos.
+
 **Shared exploration mindset — owner direction:** Follow [the canonical channel storytelling voice](docs/EPISODE_FORMAT.md#shared-exploration-voice--owner-direction-21-december-2026). The narrator and audience explore the same question together; prefer natural we/our/let's rather than teacher-to-student or classroom framing. Preserve precise actor responsibilities and appropriate viewer-specific you/your; never apply a blind pronoun replacement. The centralized roadmap heading is OUR JOURNEY. Apply to future creative/engineering copy and the current video's relevant presentation, preserving approved narration/timing and older videos unless a rewrite is explicitly requested. Keep the detailed voice policy in EPISODE_FORMAT.md rather than creating a competing guide, schema or production stage.
 
 Both AG (Antigravity) and CX (CodeX) must use [QuickFlow Episode Format](docs/EPISODE_FORMAT.md) for every official long-form episode. It defines the six ordered chapter roles, conditional Build It With AI segment, and reusable Chapter Outline, Script and publication-handoff templates. Existing Studio pilots and prototypes are preserved.

@@ -4,7 +4,7 @@
   "width": 1920,
   "height": 1080,
   "fps": 30,
-  "durationInFrames": 26338,
+  "durationInFrames": 26339,
   "voice": "en-US-GuyNeural",
   "chapters": [
     {
@@ -35,37 +35,37 @@
       "chapterId": "CH04",
       "title": "Grounded Results",
       "kind": "MAIN",
-      "from": 15284
+      "from": 15285
     },
     {
       "chapterId": "CH05",
       "title": "When Things Go Wrong",
       "kind": "MAIN",
-      "from": 19282
+      "from": 19283
     },
     {
       "chapterId": "CH06",
       "title": "What MCP Really Does",
       "kind": "EPILOGUE",
-      "from": 23574
+      "from": 23575
     },
     {
       "chapterId": "quickflowintro",
       "title": "QuickFlow Intro",
       "kind": "QUICKFLOW_INTRO",
-      "from": 25614
+      "from": 25615
     },
     {
       "chapterId": "thanks-for-watching",
       "title": "Thanks for Watching",
       "kind": "OUTRO_THANKS",
-      "from": 25914
+      "from": 25915
     },
     {
       "chapterId": "CH07",
       "title": "End Screen",
       "kind": "END_SCREEN",
-      "from": 26068
+      "from": 26069
     }
   ],
   "segments": [
@@ -77,9 +77,9 @@
       "from": 0,
       "durationInFrames": 473,
       "audioFrom": 12,
-      "audioDurationSeconds": 14.856,
+      "audioDurationSeconds": 14.76,
       "asset": "audio/qf3/CH00.S01.mp3",
-      "sha256": "61630f652f67d3684b5bc8520b8f83016e4e0552e03f44e8dc886ef0e06c9ef0",
+      "sha256": "94e57c6a069a2d7f7e3458207ce6a25378e6229a8bd67e8c4ed0fe2c4d30b494",
       "cues": [
         {
           "index": 0,
@@ -87,7 +87,7 @@
           "source": "user",
           "target": "model",
           "startFrame": 15,
-          "endFrame": 103,
+          "endFrame": 100,
           "details": "Activate the named actor and relationship at this spoken phrase and retain activation to chapter end. Any repeated packet is an explanatory replay, not another backend operation."
         },
         {
@@ -95,8 +95,8 @@
           "action": "emphasize",
           "source": "model",
           "target": "user",
-          "startFrame": 129,
-          "endFrame": 161,
+          "startFrame": 126,
+          "endFrame": 158,
           "details": "Activate the named actor and relationship at this spoken phrase and retain activation to chapter end. Any repeated packet is an explanatory replay, not another backend operation."
         },
         {
@@ -104,8 +104,8 @@
           "action": "emphasize",
           "source": "booking",
           "target": "booking",
-          "startFrame": 187,
-          "endFrame": 265,
+          "startFrame": 184,
+          "endFrame": 262,
           "details": "Activate the named actor and relationship at this spoken phrase and retain activation to chapter end. Any repeated packet is an explanatory replay, not another backend operation."
         },
         {
@@ -113,8 +113,8 @@
           "action": "emphasize",
           "source": "model",
           "target": "user",
-          "startFrame": 366,
-          "endFrame": 432,
+          "startFrame": 363,
+          "endFrame": 429,
           "details": "Activate the named actor and relationship at this spoken phrase and retain activation to chapter end. Any repeated packet is an explanatory replay, not another backend operation."
         }
       ]
@@ -290,9 +290,9 @@
       "from": 2238,
       "durationInFrames": 745,
       "audioFrom": 2250,
-      "audioDurationSeconds": 23.928,
+      "audioDurationSeconds": 23.76,
       "asset": "audio/qf3/CH01.S02.mp3",
-      "sha256": "b2e9091314436beec54c33f046c252bd0c342981442d5f37629717e1f4207286",
+      "sha256": "87743e095c6d1eb7bad28bfc4e18cb433ca7f42afac78d2969790ccf4cb0cab2",
       "cues": [
         {
           "index": 0,
@@ -300,7 +300,7 @@
           "source": "model",
           "target": "booking",
           "startFrame": 15,
-          "endFrame": 106,
+          "endFrame": 101,
           "details": "Show a new reservation appearing only inside the booking system; model remains marked unknown."
         },
         {
@@ -308,8 +308,8 @@
           "action": "emphasize",
           "source": "model",
           "target": "booking",
-          "startFrame": 132,
-          "endFrame": 289,
+          "startFrame": 127,
+          "endFrame": 284,
           "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: A language model might know what a hotel is, and it might understand exactly what you mean by a weekend. Keep unrelated actors dim; do not introduce a new result."
         },
         {
@@ -317,8 +317,8 @@
           "action": "emphasize",
           "source": "model",
           "target": "booking",
-          "startFrame": 315,
-          "endFrame": 415,
+          "startFrame": 310,
+          "endFrame": 410,
           "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: Neither ability tells it whether that new reservation exists. Keep unrelated actors dim; do not introduce a new result."
         },
         {
@@ -326,8 +326,8 @@
           "action": "emphasize",
           "source": "model",
           "target": "booking",
-          "startFrame": 441,
-          "endFrame": 583,
+          "startFrame": 437,
+          "endFrame": 578,
           "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: The information is private to the hotel system unless the application has a way to retrieve it. Keep unrelated actors dim; do not introduce a new result."
         },
         {
@@ -335,8 +335,8 @@
           "action": "emphasize",
           "source": "model",
           "target": "booking",
-          "startFrame": 609,
-          "endFrame": 703,
+          "startFrame": 604,
+          "endFrame": 698,
           "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: A fluent sentence alone is not evidence that a check happened. Keep unrelated actors dim; do not introduce a new result."
         }
       ]
@@ -714,7 +714,7 @@
       "audioFrom": 7393,
       "audioDurationSeconds": 23.976,
       "asset": "audio/qf3/CH02.S04.mp3",
-      "sha256": "bfd43977ec0c24a56e8fcd5e93377dbd6586f549bf0a37413351efb4d3fd867f",
+      "sha256": "584e520da756c18ec264fc2a2da41bedf765bc31b1961ec786154777a5bbb224",
       "cues": [
         {
           "index": 0,
@@ -768,7 +768,7 @@
           "target": "model",
           "startFrame": 575,
           "endFrame": 705,
-          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: The room number is text because a hotel could also use a label such as four oh two A. Keep unrelated actors dim; do not introduce a new result."
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: The room number is text because a hotel could also use a label such as one oh one A. Keep unrelated actors dim; do not introduce a new result."
         }
       ]
     },
@@ -1241,11 +1241,11 @@
       "chapterId": "CH03",
       "kind": "MAIN",
       "from": 13938,
-      "durationInFrames": 692,
+      "durationInFrames": 693,
       "audioFrom": 13950,
-      "audioDurationSeconds": 22.152,
+      "audioDurationSeconds": 22.176,
       "asset": "audio/qf3/CH03.S07.mp3",
-      "sha256": "2f03fe51aa7b5a46fd4f6ad094401b8d75b329892d6d540c92e94e54fa752e5c",
+      "sha256": "d98561dc27b94e16e259a7e77d8770ed3899ac5efc49c05bb3f9906c370d2299",
       "cues": [
         {
           "index": 0,
@@ -1262,8 +1262,8 @@
           "source": "server",
           "target": "booking",
           "startFrame": 181,
-          "endFrame": 302,
-          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: It asks about room four oh two for the two nights beginning on Friday and Saturday. Keep unrelated actors dim; do not introduce a new result."
+          "endFrame": 303,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: It asks about room one oh one for the two nights beginning on Friday and Saturday. Keep unrelated actors dim; do not introduce a new result."
         },
         {
           "index": 2,
@@ -1271,7 +1271,7 @@
           "source": "server",
           "target": "booking",
           "startFrame": 329,
-          "endFrame": 404,
+          "endFrame": 405,
           "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: Sunday is the checkout date, not a third night. Keep unrelated actors dim; do not introduce a new result."
         },
         {
@@ -1279,8 +1279,8 @@
           "action": "emphasize",
           "source": "server",
           "target": "booking",
-          "startFrame": 430,
-          "endFrame": 562,
+          "startFrame": 431,
+          "endFrame": 563,
           "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: In our simulated hotel, the booking system checks its records for both nights. Keep unrelated actors dim; do not introduce a new result."
         },
         {
@@ -1288,8 +1288,8 @@
           "action": "emphasize",
           "source": "server",
           "target": "booking",
-          "startFrame": 588,
-          "endFrame": 650,
+          "startFrame": 589,
+          "endFrame": 651,
           "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: Both are free at the moment of this check. Keep unrelated actors dim; do not introduce a new result."
         }
       ]
@@ -1299,9 +1299,9 @@
       "chapter": 3,
       "chapterId": "CH03",
       "kind": "MAIN",
-      "from": 14630,
+      "from": 14631,
       "durationInFrames": 654,
-      "audioFrom": 14642,
+      "audioFrom": 14643,
       "audioDurationSeconds": 20.88,
       "asset": "audio/qf3/CH03.S08.mp3",
       "sha256": "98dbab2e34755a61a4f0b2b4d956dd5772d4b7a8482d64717e431c1584c6058e",
@@ -1358,12 +1358,12 @@
       "chapter": 4,
       "chapterId": "CH04",
       "kind": "MAIN",
-      "from": 15284,
+      "from": 15285,
       "durationInFrames": 746,
-      "audioFrom": 15296,
-      "audioDurationSeconds": 23.952,
+      "audioFrom": 15297,
+      "audioDurationSeconds": 23.904,
       "asset": "audio/qf3/CH04.S01.mp3",
-      "sha256": "5669bdfbb22cd2344e9ebf77177b47ee9fe6a96063589b384cd2743ed3b84fe8",
+      "sha256": "3601e6a4b118089653e20fc34992bdfa07aead49c2611313edcc08dcf659ebab",
       "cues": [
         {
           "index": 0,
@@ -1380,16 +1380,16 @@
           "source": "booking",
           "target": "server",
           "startFrame": 143,
-          "endFrame": 266,
-          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: Our example reports that room four oh two is available for the requested stay. Keep unrelated actors dim; do not introduce a new result."
+          "endFrame": 264,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: Our example reports that room one oh one is available for the requested stay. Keep unrelated actors dim; do not introduce a new result."
         },
         {
           "index": 2,
           "action": "emphasize",
           "source": "booking",
           "target": "server",
-          "startFrame": 292,
-          "endFrame": 407,
+          "startFrame": 291,
+          "endFrame": 406,
           "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: The server packages that information into an M C P tool result. Keep unrelated actors dim; do not introduce a new result."
         },
         {
@@ -1397,8 +1397,8 @@
           "action": "emphasize",
           "source": "booking",
           "target": "server",
-          "startFrame": 434,
-          "endFrame": 519,
+          "startFrame": 432,
+          "endFrame": 517,
           "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: It can include readable content and structured data. Keep unrelated actors dim; do not introduce a new result."
         },
         {
@@ -1406,8 +1406,8 @@
           "action": "emphasize",
           "source": "booking",
           "target": "server",
-          "startFrame": 545,
-          "endFrame": 705,
+          "startFrame": 543,
+          "endFrame": 704,
           "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: Here we use a structured field named available with the value true, alongside the room number and dates. Keep unrelated actors dim; do not introduce a new result."
         }
       ]
@@ -1417,9 +1417,9 @@
       "chapter": 4,
       "chapterId": "CH04",
       "kind": "MAIN",
-      "from": 16030,
+      "from": 16031,
       "durationInFrames": 714,
-      "audioFrom": 16042,
+      "audioFrom": 16043,
       "audioDurationSeconds": 22.896,
       "asset": "audio/qf3/CH04.S02.mp3",
       "sha256": "8dfa6c9f8b4ec613d07a55835f26fc1349e8047e84e688e4524669e947a474c7",
@@ -1476,9 +1476,9 @@
       "chapter": 4,
       "chapterId": "CH04",
       "kind": "MAIN",
-      "from": 16744,
+      "from": 16745,
       "durationInFrames": 627,
-      "audioFrom": 16756,
+      "audioFrom": 16757,
       "audioDurationSeconds": 19.968,
       "asset": "audio/qf3/CH04.S03.mp3",
       "sha256": "675d5a3660457c54cf48b50dbc8ef938f64f1591677c1cf5cbfc0f9cd2459797",
@@ -1526,12 +1526,12 @@
       "chapter": 4,
       "chapterId": "CH04",
       "kind": "MAIN",
-      "from": 17371,
+      "from": 17372,
       "durationInFrames": 642,
-      "audioFrom": 17383,
-      "audioDurationSeconds": 20.496,
+      "audioFrom": 17384,
+      "audioDurationSeconds": 20.424,
       "asset": "audio/qf3/CH04.S04.mp3",
-      "sha256": "69b2896330a163956d1de6b7a39405afd3177e1999a7405e09628212f141c56a",
+      "sha256": "1d0dc429f9b72a3dce4a0dd307316f039047da7eda221561db7fda0f14ac1fc8",
       "cues": [
         {
           "index": 0,
@@ -1548,16 +1548,16 @@
           "source": "model",
           "target": "user",
           "startFrame": 112,
-          "endFrame": 307,
-          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: Room four oh two is available for December eighteenth through December twentieth, according to the hotel system at the time of the check. Keep unrelated actors dim; do not introduce a new result."
+          "endFrame": 305,
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: Room one oh one is available for December eighteenth through December twentieth, according to the hotel system at the time of the check. Keep unrelated actors dim; do not introduce a new result."
         },
         {
           "index": 2,
           "action": "emphasize",
           "source": "model",
           "target": "user",
-          "startFrame": 333,
-          "endFrame": 397,
+          "startFrame": 331,
+          "endFrame": 395,
           "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: Notice that the reply includes the dates. Keep unrelated actors dim; do not introduce a new result."
         },
         {
@@ -1565,8 +1565,8 @@
           "action": "emphasize",
           "source": "model",
           "target": "user",
-          "startFrame": 423,
-          "endFrame": 498,
+          "startFrame": 420,
+          "endFrame": 496,
           "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: It does not claim that the room has been reserved. Keep unrelated actors dim; do not introduce a new result."
         },
         {
@@ -1574,8 +1574,8 @@
           "action": "emphasize",
           "source": "model",
           "target": "user",
-          "startFrame": 525,
-          "endFrame": 600,
+          "startFrame": 522,
+          "endFrame": 598,
           "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: The tool was only asked to check availability. Keep unrelated actors dim; do not introduce a new result."
         }
       ]
@@ -1585,9 +1585,9 @@
       "chapter": 4,
       "chapterId": "CH04",
       "kind": "MAIN",
-      "from": 18013,
+      "from": 18014,
       "durationInFrames": 742,
-      "audioFrom": 18025,
+      "audioFrom": 18026,
       "audioDurationSeconds": 23.832,
       "asset": "audio/qf3/CH04.S05.mp3",
       "sha256": "1f1a1a38c3ad7b116746a5c92bfbbe0e787f9f58541e8349f2bc7f40edcb5b43",
@@ -1644,9 +1644,9 @@
       "chapter": 4,
       "chapterId": "CH04",
       "kind": "MAIN",
-      "from": 18755,
+      "from": 18756,
       "durationInFrames": 527,
-      "audioFrom": 18767,
+      "audioFrom": 18768,
       "audioDurationSeconds": 16.656,
       "asset": "audio/qf3/CH04.S06.mp3",
       "sha256": "d1dc0a0e4378a2f84e3db77fe313984d9bf40953af874d41fa4b1416ce739dff",
@@ -1694,9 +1694,9 @@
       "chapter": 5,
       "chapterId": "CH05",
       "kind": "MAIN",
-      "from": 19282,
+      "from": 19283,
       "durationInFrames": 754,
-      "audioFrom": 19294,
+      "audioFrom": 19295,
       "audioDurationSeconds": 24.216,
       "asset": "audio/qf3/CH05.S01.mp3",
       "sha256": "0e44dd0f7bd9e60662d82a38793e5c3a3d57ff25ca0e87a9d349df22f4643da8",
@@ -1753,9 +1753,9 @@
       "chapter": 5,
       "chapterId": "CH05",
       "kind": "MAIN",
-      "from": 20036,
+      "from": 20037,
       "durationInFrames": 670,
-      "audioFrom": 20048,
+      "audioFrom": 20049,
       "audioDurationSeconds": 21.408,
       "asset": "audio/qf3/CH05.S02.mp3",
       "sha256": "d0d6eaf8e4c4df5bf7b20381684e50031473fee743e30d30e8ba2a76e69d6d9f",
@@ -1812,9 +1812,9 @@
       "chapter": 5,
       "chapterId": "CH05",
       "kind": "MAIN",
-      "from": 20706,
+      "from": 20707,
       "durationInFrames": 721,
-      "audioFrom": 20718,
+      "audioFrom": 20719,
       "audioDurationSeconds": 23.112,
       "asset": "audio/qf3/CH05.S03.mp3",
       "sha256": "c7a4cdf275deccca3b87d99884574a9590a4fdc17ac9bb63b79abd31d9d470b3",
@@ -1871,9 +1871,9 @@
       "chapter": 5,
       "chapterId": "CH05",
       "kind": "MAIN",
-      "from": 21427,
+      "from": 21428,
       "durationInFrames": 709,
-      "audioFrom": 21439,
+      "audioFrom": 21440,
       "audioDurationSeconds": 22.704,
       "asset": "audio/qf3/CH05.S04.mp3",
       "sha256": "797b51f4276e769f41d33310aa46cb70a8e12c22ef1bc4b884edbeeb68495e94",
@@ -1930,9 +1930,9 @@
       "chapter": 5,
       "chapterId": "CH05",
       "kind": "MAIN",
-      "from": 22136,
+      "from": 22137,
       "durationInFrames": 781,
-      "audioFrom": 22148,
+      "audioFrom": 22149,
       "audioDurationSeconds": 25.104,
       "asset": "audio/qf3/CH05.S05.mp3",
       "sha256": "06ebfaf689ffa600364a2df076a470fdc13c941a6f52b7c1afdb778eaabb5e95",
@@ -2007,12 +2007,12 @@
       "chapter": 5,
       "chapterId": "CH05",
       "kind": "MAIN",
-      "from": 22917,
+      "from": 22918,
       "durationInFrames": 657,
-      "audioFrom": 22929,
-      "audioDurationSeconds": 20.976,
+      "audioFrom": 22930,
+      "audioDurationSeconds": 20.952,
       "asset": "audio/qf3/CH05.S06.mp3",
-      "sha256": "d81870bc90e00ad8388b3b6db2df3744478d4b90d4f663f97a1ab4395c41b670",
+      "sha256": "99b63613caf560437f61272e77f087aceb28e4ba9cd74f897130933dc8b79343",
       "cues": [
         {
           "index": 0,
@@ -2020,7 +2020,7 @@
           "source": "host",
           "target": "user",
           "startFrame": 15,
-          "endFrame": 205,
+          "endFrame": 204,
           "details": "Show honest failure reply; optional retry button remains inactive; no invented status."
         },
         {
@@ -2029,7 +2029,7 @@
           "source": "host",
           "target": "user",
           "startFrame": 231,
-          "endFrame": 271,
+          "endFrame": 270,
           "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: Please try again later. Keep unrelated actors dim; do not introduce a new result."
         },
         {
@@ -2038,7 +2038,7 @@
           "source": "host",
           "target": "user",
           "startFrame": 296,
-          "endFrame": 437,
+          "endFrame": 436,
           "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: That answer is less satisfying than a confirmed result, but it is more accurate than a guess. Keep unrelated actors dim; do not introduce a new result."
         },
         {
@@ -2046,7 +2046,7 @@
           "action": "emphasize",
           "source": "host",
           "target": "user",
-          "startFrame": 463,
+          "startFrame": 462,
           "endFrame": 615,
           "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: The application may offer a retry when appropriate, without pretending the failed attempt succeeded. Keep unrelated actors dim; do not introduce a new result."
         }
@@ -2057,12 +2057,12 @@
       "chapter": 6,
       "chapterId": "CH06",
       "kind": "EPILOGUE",
-      "from": 23574,
+      "from": 23575,
       "durationInFrames": 670,
-      "audioFrom": 23586,
+      "audioFrom": 23587,
       "audioDurationSeconds": 21.432,
       "asset": "audio/qf3/CH06.S01.mp3",
-      "sha256": "d7b408fa449b2dd5eed9f644ab68f3e446fecba2deda9c712657e6b86df16fc2",
+      "sha256": "5ab612076b8f5b74a30fb64ec32c40363b957c6782cf04d842f8b633a6ed4f4e",
       "cues": [
         {
           "index": 0,
@@ -2080,14 +2080,14 @@
           "target": "server",
           "startFrame": 93,
           "endFrame": 403,
-          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: How does an A I application find out whether room four oh two is available? It learns which tool can answer the question, requests that tool with the correct inputs, and receives the result. Keep unrelated actors dim; do not introduce a new result."
+          "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: How does an A I application find out whether room one oh one is available? It learns which tool can answer the question, requests that tool with the correct inputs, and receives the result. Keep unrelated actors dim; do not introduce a new result."
         },
         {
           "index": 2,
           "action": "emphasize",
           "source": "client",
           "target": "server",
-          "startFrame": 429,
+          "startFrame": 428,
           "endFrame": 513,
           "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: The model helps choose the action and explain the answer. Keep unrelated actors dim; do not introduce a new result."
         },
@@ -2096,8 +2096,8 @@
           "action": "emphasize",
           "source": "client",
           "target": "server",
-          "startFrame": 540,
-          "endFrame": 629,
+          "startFrame": 539,
+          "endFrame": 628,
           "details": "Hold the established composition; progressively emphasize the specific evidence or distinction named in this phrase: The hotel system supplies the actual availability. Keep unrelated actors dim; do not introduce a new result."
         }
       ]
@@ -2107,9 +2107,9 @@
       "chapter": 6,
       "chapterId": "CH06",
       "kind": "EPILOGUE",
-      "from": 24244,
+      "from": 24245,
       "durationInFrames": 741,
-      "audioFrom": 24256,
+      "audioFrom": 24257,
       "audioDurationSeconds": 23.784,
       "asset": "audio/qf3/CH06.S02.mp3",
       "sha256": "bcb6a78aeb9d5f14c6fc5e84b374d40c006673dc7afd8d52f6090975db891cdd",
@@ -2175,9 +2175,9 @@
       "chapter": 6,
       "chapterId": "CH06",
       "kind": "EPILOGUE",
-      "from": 24985,
+      "from": 24986,
       "durationInFrames": 629,
-      "audioFrom": 24997,
+      "audioFrom": 24998,
       "audioDurationSeconds": 20.064,
       "asset": "audio/qf3/CH06.S03.mp3",
       "sha256": "2a34576ff4f93c6b0a5adc83db595d7280e5c9d14e57466e5ee894f88f701719",
@@ -2243,9 +2243,9 @@
       "chapter": 7,
       "chapterId": "quickflowintro",
       "kind": "QUICKFLOW_INTRO",
-      "from": 25614,
+      "from": 25615,
       "durationInFrames": 300,
-      "audioFrom": 25626,
+      "audioFrom": 25627,
       "audioDurationSeconds": 4.968,
       "asset": "audio/engine/intro-narration.mp3",
       "sha256": "a05362dd7634a0d6d824d94add0f89bc4b42224a8e5e238a86bb798399d3f8cb",
@@ -2256,9 +2256,9 @@
       "chapter": 8,
       "chapterId": "thanks-for-watching",
       "kind": "OUTRO_THANKS",
-      "from": 25914,
+      "from": 25915,
       "durationInFrames": 154,
-      "audioFrom": 25914,
+      "audioFrom": 25915,
       "audioDurationSeconds": 4.632,
       "asset": "audio/engine/outro-thanks.mp3",
       "sha256": "6152e8f31e29b268629b936d9535659e4d884e7b2778042d39cedf70d408e7dd",
@@ -2269,7 +2269,7 @@
       "chapter": 9,
       "chapterId": "CH07",
       "kind": "END_SCREEN",
-      "from": 26068,
+      "from": 26069,
       "durationInFrames": 270,
       "audioFrom": null,
       "audioDurationSeconds": 0.0,
@@ -2291,27 +2291,27 @@
   "captions": [
     {
       "from": 15,
-      "to": 103,
-      "text": "You ask an A I whether room four oh two is free for your trip."
+      "to": 100,
+      "text": "You ask an A I whether room one oh one is free for your trip."
     },
     {
-      "from": 128,
-      "to": 161,
+      "from": 125,
+      "to": 158,
       "text": "It answers yes."
     },
     {
-      "from": 187,
-      "to": 265,
+      "from": 184,
+      "to": 262,
       "text": "But another guest booked that room five minutes ago."
     },
     {
-      "from": 290,
-      "to": 386,
+      "from": 287,
+      "to": 383,
       "text": "If the assistant never checked the hotel records, that confident"
     },
     {
-      "from": 386,
-      "to": 432,
+      "from": 383,
+      "to": 429,
       "text": "answer could ruin your plans."
     },
     {
@@ -2401,37 +2401,37 @@
     },
     {
       "from": 2253,
-      "to": 2344,
-      "text": "Imagine a guest booked room four oh two five minutes ago."
+      "to": 2339,
+      "text": "Imagine a guest booked room one oh one five minutes ago."
     },
     {
-      "from": 2370,
-      "to": 2472,
+      "from": 2365,
+      "to": 2467,
       "text": "A language model might know what a hotel is, and it might understand"
     },
     {
-      "from": 2472,
-      "to": 2527,
+      "from": 2467,
+      "to": 2522,
       "text": "exactly what you mean by a weekend."
     },
     {
-      "from": 2553,
-      "to": 2653,
+      "from": 2548,
+      "to": 2648,
       "text": "Neither ability tells it whether that new reservation exists."
     },
     {
-      "from": 2679,
-      "to": 2766,
+      "from": 2674,
+      "to": 2761,
       "text": "The information is private to the hotel system unless the"
     },
     {
-      "from": 2766,
-      "to": 2821,
+      "from": 2761,
+      "to": 2816,
       "text": "application has a way to retrieve it."
     },
     {
-      "from": 2847,
-      "to": 2941,
+      "from": 2842,
+      "to": 2936,
       "text": "A fluent sentence alone is not evidence that a check happened."
     },
     {
@@ -2701,13 +2701,13 @@
     },
     {
       "from": 7956,
-      "to": 8056,
+      "to": 8058,
       "text": "The room number is text because a hotel could also use a label such"
     },
     {
-      "from": 8056,
+      "from": 8058,
       "to": 8086,
-      "text": "as four oh two A."
+      "text": "as one oh one A."
     },
     {
       "from": 8143,
@@ -3047,85 +3047,85 @@
     {
       "from": 14119,
       "to": 14206,
-      "text": "It asks about room four oh two for the two nights beginning on"
+      "text": "It asks about room one oh one for the two nights beginning on"
     },
     {
       "from": 14206,
-      "to": 14240,
+      "to": 14241,
       "text": "Friday and Saturday."
     },
     {
-      "from": 14266,
-      "to": 14342,
+      "from": 14267,
+      "to": 14343,
       "text": "Sunday is the checkout date, not a third night."
     },
     {
       "from": 14368,
-      "to": 14472,
+      "to": 14473,
       "text": "In our simulated hotel, the booking system checks its records"
     },
     {
-      "from": 14472,
-      "to": 14500,
+      "from": 14473,
+      "to": 14501,
       "text": "for both nights."
     },
     {
       "from": 14526,
-      "to": 14588,
+      "to": 14589,
       "text": "Both are free at the moment of this check."
     },
     {
-      "from": 14645,
-      "to": 14724,
+      "from": 14646,
+      "to": 14725,
       "text": "This is the first moment in our workflow when the actual"
     },
     {
-      "from": 14724,
-      "to": 14770,
+      "from": 14725,
+      "to": 14771,
       "text": "availability becomes known."
     },
     {
-      "from": 14796,
-      "to": 14904,
+      "from": 14797,
+      "to": 14905,
       "text": "The model did not invent it, and the protocol did not calculate it."
     },
     {
-      "from": 14929,
-      "to": 14992,
+      "from": 14930,
+      "to": 14993,
       "text": "The hotel system performed the check."
     },
     {
-      "from": 15017,
-      "to": 15110,
+      "from": 15018,
+      "to": 15111,
       "text": "The server has obtained a result that can now travel back to the"
     },
     {
-      "from": 15110,
-      "to": 15134,
+      "from": 15111,
+      "to": 15135,
       "text": "application."
     },
     {
-      "from": 15159,
-      "to": 15243,
+      "from": 15160,
+      "to": 15244,
       "text": "A later reservation could still change that result."
     },
     {
-      "from": 15299,
-      "to": 15401,
+      "from": 15300,
+      "to": 15402,
       "text": "The booking system returns its answer to the tool implementation."
     },
     {
-      "from": 15427,
+      "from": 15428,
       "to": 15520,
-      "text": "Our example reports that room four oh two is available for the"
+      "text": "Our example reports that room one oh one is available for the"
     },
     {
       "from": 15520,
-      "to": 15550,
+      "to": 15549,
       "text": "requested stay."
     },
     {
-      "from": 15576,
+      "from": 15575,
       "to": 15675,
       "text": "The server packages that information into an M C P tool"
     },
@@ -3136,7 +3136,7 @@
     },
     {
       "from": 15717,
-      "to": 15803,
+      "to": 15802,
       "text": "It can include readable content and structured data."
     },
     {
@@ -3145,89 +3145,89 @@
       "text": "Here we use a structured field named available with the value true,"
     },
     {
-      "from": 15934,
+      "from": 15933,
       "to": 15989,
       "text": "alongside the room number and dates."
     },
     {
-      "from": 16045,
-      "to": 16148,
+      "from": 16046,
+      "to": 16149,
       "text": "The response travels back across the same protocol boundary, from"
     },
     {
-      "from": 16148,
-      "to": 16180,
+      "from": 16149,
+      "to": 16181,
       "text": "server to client."
     },
     {
-      "from": 16205,
-      "to": 16308,
+      "from": 16206,
+      "to": 16309,
       "text": "It carries the identifier of the original call, number two."
     },
     {
-      "from": 16334,
-      "to": 16416,
+      "from": 16335,
+      "to": 16417,
       "text": "The client can associate it with the pending request."
     },
     {
-      "from": 16442,
-      "to": 16550,
+      "from": 16443,
+      "to": 16551,
       "text": "The result also indicates that the tool did not report an execution"
     },
     {
-      "from": 16550,
-      "to": 16562,
+      "from": 16551,
+      "to": 16563,
       "text": "error."
     },
     {
-      "from": 16588,
-      "to": 16686,
+      "from": 16589,
+      "to": 16687,
       "text": "That is a different fact from the availability value inside the"
     },
     {
-      "from": 16686,
-      "to": 16702,
+      "from": 16687,
+      "to": 16703,
       "text": "result."
     },
     {
-      "from": 16759,
-      "to": 16858,
+      "from": 16760,
+      "to": 16859,
       "text": "The application receives the tool result and supplies the relevant"
     },
     {
-      "from": 16858,
-      "to": 16896,
+      "from": 16859,
+      "to": 16897,
       "text": "information to the model."
     },
     {
-      "from": 16922,
-      "to": 17014,
+      "from": 16923,
+      "to": 17015,
       "text": "The exact way it does that depends on the model interface."
     },
     {
-      "from": 17039,
-      "to": 17134,
+      "from": 17040,
+      "to": 17135,
       "text": "The model now has something it did not have at the start: a result"
     },
     {
-      "from": 17134,
-      "to": 17205,
+      "from": 17135,
+      "to": 17206,
       "text": "from the hotel system for the requested dates."
     },
     {
-      "from": 17230,
-      "to": 17328,
+      "from": 17231,
+      "to": 17329,
       "text": "The application should check the returned data before relying on it."
     },
     {
-      "from": 17386,
-      "to": 17457,
+      "from": 17387,
+      "to": 17458,
       "text": "The model turns the result into a sentence."
     },
     {
-      "from": 17482,
+      "from": 17483,
       "to": 17567,
-      "text": "Room four oh two is available for December eighteenth through"
+      "text": "Room one oh one is available for December eighteenth through"
     },
     {
       "from": 17567,
@@ -3236,293 +3236,293 @@
     },
     {
       "from": 17664,
-      "to": 17678,
+      "to": 17677,
       "text": "check."
     },
     {
-      "from": 17704,
-      "to": 17768,
+      "from": 17702,
+      "to": 17767,
       "text": "Notice that the reply includes the dates."
     },
     {
-      "from": 17793,
-      "to": 17869,
+      "from": 17792,
+      "to": 17868,
       "text": "It does not claim that the room has been reserved."
     },
     {
-      "from": 17895,
-      "to": 17971,
+      "from": 17894,
+      "to": 17970,
       "text": "The tool was only asked to check availability."
     },
     {
-      "from": 18028,
-      "to": 18116,
+      "from": 18029,
+      "to": 18117,
       "text": "Compare the answer we could have generated before the call with the"
     },
     {
-      "from": 18116,
-      "to": 18162,
+      "from": 18117,
+      "to": 18163,
       "text": "answer we can generate now."
     },
     {
-      "from": 18187,
-      "to": 18235,
+      "from": 18188,
+      "to": 18236,
       "text": "Both might sound confident."
     },
     {
-      "from": 18261,
-      "to": 18355,
+      "from": 18262,
+      "to": 18356,
       "text": "Only the second has the illustrated data path behind it."
     },
     {
-      "from": 18380,
-      "to": 18473,
+      "from": 18381,
+      "to": 18474,
       "text": "Even that path does not guarantee that every backend record is"
     },
     {
-      "from": 18473,
-      "to": 18553,
+      "from": 18474,
+      "to": 18554,
       "text": "correct or that the model will summarize it perfectly."
     },
     {
-      "from": 18578,
-      "to": 18678,
+      "from": 18579,
+      "to": 18679,
       "text": "The value is that the application has a concrete result to use and"
     },
     {
-      "from": 18678,
-      "to": 18714,
+      "from": 18679,
+      "to": 18715,
       "text": "can preserve its source."
     },
     {
-      "from": 18770,
-      "to": 18836,
+      "from": 18771,
+      "to": 18837,
       "text": "The same room could be booked a minute later."
     },
     {
-      "from": 18862,
-      "to": 18946,
+      "from": 18863,
+      "to": 18947,
       "text": "A check is a snapshot, not a lock on inventory."
     },
     {
-      "from": 18972,
-      "to": 19065,
+      "from": 18973,
+      "to": 19066,
       "text": "If the guest wants to reserve the room, that is a separate action"
     },
     {
-      "from": 19065,
-      "to": 19117,
+      "from": 19066,
+      "to": 19118,
       "text": "with its own rules and permissions."
     },
     {
-      "from": 19142,
-      "to": 19241,
+      "from": 19143,
+      "to": 19242,
       "text": "For this episode our workflow ends with the answer, not a booking."
     },
     {
-      "from": 19297,
-      "to": 19389,
+      "from": 19298,
+      "to": 19390,
       "text": "Let us replay the same question with three different problems."
     },
     {
-      "from": 19414,
-      "to": 19511,
+      "from": 19415,
+      "to": 19512,
       "text": "These are alternative outcomes, not events that happened during our"
     },
     {
-      "from": 19511,
-      "to": 19541,
+      "from": 19512,
+      "to": 19542,
       "text": "successful call."
     },
     {
-      "from": 19566,
-      "to": 19662,
+      "from": 19567,
+      "to": 19663,
       "text": "First, suppose the guest says sometime this weekend but never"
     },
     {
-      "from": 19662,
-      "to": 19698,
+      "from": 19663,
+      "to": 19699,
       "text": "confirms which nights."
     },
     {
-      "from": 19723,
-      "to": 19811,
+      "from": 19724,
+      "to": 19812,
       "text": "The model should not silently choose dates when the meaning is"
     },
     {
-      "from": 19811,
-      "to": 19827,
+      "from": 19812,
+      "to": 19828,
       "text": "uncertain."
     },
     {
-      "from": 19853,
-      "to": 19944,
+      "from": 19854,
+      "to": 19945,
       "text": "The application can ask a short follow up question instead of"
     },
     {
-      "from": 19944,
-      "to": 19994,
+      "from": 19945,
+      "to": 19995,
       "text": "sending an incomplete request."
     },
     {
-      "from": 20051,
-      "to": 20144,
+      "from": 20052,
+      "to": 20145,
       "text": "Suppose instead that a request reaches the server with a checkout"
     },
     {
-      "from": 20144,
-      "to": 20193,
+      "from": 20145,
+      "to": 20194,
       "text": "date earlier than the check in date."
     },
     {
-      "from": 20219,
-      "to": 20300,
+      "from": 20220,
+      "to": 20301,
       "text": "The fields are present, but the stay is impossible."
     },
     {
-      "from": 20325,
-      "to": 20379,
+      "from": 20326,
+      "to": 20380,
       "text": "The server rejects the input."
     },
     {
-      "from": 20405,
-      "to": 20495,
+      "from": 20406,
+      "to": 20496,
       "text": "A tool execution error can describe what went wrong so the"
     },
     {
-      "from": 20495,
-      "to": 20560,
+      "from": 20496,
+      "to": 20561,
       "text": "application can ask for corrected dates."
     },
     {
-      "from": 20585,
-      "to": 20664,
+      "from": 20586,
+      "to": 20665,
       "text": "It is not a statement about whether the room is booked."
     },
     {
-      "from": 20721,
-      "to": 20817,
+      "from": 20722,
+      "to": 20818,
       "text": "Now imagine the dates are valid but the booking system cannot be"
     },
     {
-      "from": 20817,
-      "to": 20831,
+      "from": 20818,
+      "to": 20832,
       "text": "reached."
     },
     {
-      "from": 20856,
-      "to": 20952,
+      "from": 20857,
+      "to": 20953,
       "text": "The server tries to query it and receives no usable answer."
     },
     {
-      "from": 20978,
-      "to": 21083,
+      "from": 20979,
+      "to": 21084,
       "text": "Our example reports a tool execution error with an explanation"
     },
     {
-      "from": 21083,
-      "to": 21142,
+      "from": 21084,
+      "to": 21143,
       "text": "that the booking system is unavailable."
     },
     {
-      "from": 21168,
-      "to": 21268,
+      "from": 21169,
+      "to": 21269,
       "text": "A timeout or a protocol failure could also prevent a usable"
     },
     {
-      "from": 21268,
-      "to": 21285,
+      "from": 21269,
+      "to": 21286,
       "text": "result."
     },
     {
-      "from": 21310,
-      "to": 21385,
+      "from": 21311,
+      "to": 21386,
       "text": "None of these outcomes tells us the room status."
     },
     {
-      "from": 21442,
-      "to": 21535,
+      "from": 21443,
+      "to": 21536,
       "text": "There is another possibility that is not a failure at all."
     },
     {
-      "from": 21561,
-      "to": 21655,
+      "from": 21562,
+      "to": 21656,
       "text": "The booking system responds normally and says the room is already"
     },
     {
-      "from": 21655,
-      "to": 21710,
+      "from": 21656,
+      "to": 21711,
       "text": "booked for one of the requested nights."
     },
     {
-      "from": 21736,
-      "to": 21841,
+      "from": 21737,
+      "to": 21842,
       "text": "The tool returns available false, with no execution error."
     },
     {
-      "from": 21867,
-      "to": 21958,
+      "from": 21868,
+      "to": 21959,
       "text": "That is a successful check with a negative business answer."
     },
     {
-      "from": 21983,
-      "to": 22075,
+      "from": 21984,
+      "to": 22076,
       "text": "The application can tell the guest the room is not available for"
     },
     {
-      "from": 22075,
-      "to": 22094,
+      "from": 22076,
+      "to": 22095,
       "text": "that stay."
     },
     {
-      "from": 22151,
-      "to": 22208,
+      "from": 22152,
+      "to": 22209,
       "text": "Put the two outcomes side by side."
     },
     {
-      "from": 22234,
-      "to": 22324,
+      "from": 22235,
+      "to": 22325,
       "text": "On the left, the check completed and the answer is no."
     },
     {
-      "from": 22349,
-      "to": 22437,
+      "from": 22350,
+      "to": 22438,
       "text": "On the right, the check failed and the answer is unknown."
     },
     {
-      "from": 22462,
-      "to": 22548,
+      "from": 22463,
+      "to": 22549,
       "text": "The error flag describes the execution of the tool."
     },
     {
-      "from": 22573,
-      "to": 22654,
+      "from": 22574,
+      "to": 22655,
       "text": "The availability field describes the hotel room."
     },
     {
-      "from": 22679,
-      "to": 22729,
+      "from": 22680,
+      "to": 22730,
       "text": "They answer different questions."
     },
     {
-      "from": 22755,
-      "to": 22859,
+      "from": 22756,
+      "to": 22860,
       "text": "Never turn an unknown room status into a negative availability"
     },
     {
-      "from": 22859,
-      "to": 22875,
+      "from": 22860,
+      "to": 22876,
       "text": "result."
     },
     {
-      "from": 22932,
-      "to": 23032,
+      "from": 22933,
+      "to": 23034,
       "text": "A useful reply in the failure case is simple: I could not verify"
     },
     {
-      "from": 23032,
+      "from": 23034,
       "to": 23122,
-      "text": "room four oh two because the booking system did not respond."
+      "text": "room one oh one because the booking system did not respond."
     },
     {
       "from": 23148,
@@ -3540,24 +3540,24 @@
       "text": "more accurate than a guess."
     },
     {
-      "from": 23379,
+      "from": 23380,
       "to": 23475,
       "text": "The application may offer a retry when appropriate, without"
     },
     {
       "from": 23475,
-      "to": 23532,
+      "to": 23533,
       "text": "pretending the failed attempt succeeded."
     },
     {
-      "from": 23589,
-      "to": 23641,
+      "from": 23590,
+      "to": 23642,
       "text": "Return to our opening question."
     },
     {
-      "from": 23667,
+      "from": 23668,
       "to": 23763,
-      "text": "How does an A I application find out whether room four oh two is"
+      "text": "How does an A I application find out whether room one oh one is"
     },
     {
       "from": 23763,
@@ -3571,112 +3571,112 @@
     },
     {
       "from": 23904,
-      "to": 23977,
+      "to": 23978,
       "text": "with the correct inputs, and receives the result."
     },
     {
-      "from": 24002,
-      "to": 24087,
+      "from": 24003,
+      "to": 24088,
       "text": "The model helps choose the action and explain the answer."
     },
     {
-      "from": 24113,
+      "from": 24114,
       "to": 24203,
       "text": "The hotel system supplies the actual availability."
     },
     {
-      "from": 24259,
-      "to": 24327,
+      "from": 24260,
+      "to": 24328,
       "text": "This pattern is useful beyond hotels."
     },
     {
-      "from": 24353,
-      "to": 24421,
+      "from": 24354,
+      "to": 24422,
       "text": "A calendar tool could check an appointment."
     },
     {
-      "from": 24446,
-      "to": 24513,
+      "from": 24447,
+      "to": 24514,
       "text": "A database tool could retrieve a record."
     },
     {
-      "from": 24538,
-      "to": 24594,
+      "from": 24539,
+      "to": 24595,
       "text": "A code tool could inspect a file."
     },
     {
-      "from": 24620,
-      "to": 24713,
+      "from": 24621,
+      "to": 24714,
       "text": "Each needs its own server capability, integration and"
     },
     {
-      "from": 24713,
-      "to": 24735,
+      "from": 24714,
+      "to": 24736,
       "text": "permissions."
     },
     {
-      "from": 24760,
-      "to": 24859,
+      "from": 24761,
+      "to": 24860,
       "text": "But the application can use the same M C P communication"
     },
     {
-      "from": 24859,
-      "to": 24943,
+      "from": 24860,
+      "to": 24944,
       "text": "pattern instead of inventing a new protocol for each one."
     },
     {
-      "from": 25000,
-      "to": 25041,
+      "from": 25001,
+      "to": 25042,
       "text": "Remember the boundary."
     },
     {
-      "from": 25066,
-      "to": 25118,
+      "from": 25067,
+      "to": 25119,
       "text": "The model proposes an action."
     },
     {
-      "from": 25144,
-      "to": 25199,
+      "from": 25145,
+      "to": 25200,
       "text": "The application coordinates it."
     },
     {
-      "from": 25225,
-      "to": 25297,
+      "from": 25226,
+      "to": 25298,
       "text": "M C P standardizes the exchange."
     },
     {
-      "from": 25322,
-      "to": 25392,
+      "from": 25323,
+      "to": 25393,
       "text": "The external system supplies the facts."
     },
     {
-      "from": 25417,
-      "to": 25518,
+      "from": 25418,
+      "to": 25519,
       "text": "That is how an A I application can move from a plausible answer to"
     },
     {
-      "from": 25518,
-      "to": 25573,
+      "from": 25519,
+      "to": 25574,
       "text": "an answer grounded in a tool result."
     },
     {
-      "from": 25629,
-      "to": 25729,
+      "from": 25630,
+      "to": 25730,
       "text": "QuickFlow makes technology easier to understand through visual"
     },
     {
-      "from": 25729,
-      "to": 25749,
+      "from": 25730,
+      "to": 25750,
       "text": "workflows."
     },
     {
-      "from": 25917,
-      "to": 25950,
+      "from": 25918,
+      "to": 25951,
       "text": "Thanks for watching."
     },
     {
-      "from": 25975,
-      "to": 26027,
+      "from": 25976,
+      "to": 26028,
       "text": "Subscribe for more QuickFlow."
     }
   ],
@@ -3700,28 +3700,28 @@
       "title": "Tool Selection and Execution",
       "outcome": "How a tool is selected and called",
       "from": 9453,
-      "to": 15284
+      "to": 15285
     },
     {
       "id": "CH04",
       "title": "Grounded Results",
       "outcome": "How returned data supports the answer",
-      "from": 15284,
-      "to": 19282
+      "from": 15285,
+      "to": 19283
     },
     {
       "id": "CH05",
       "title": "When Things Go Wrong",
       "outcome": "How failures differ from business outcomes",
-      "from": 19282,
-      "to": 23574
+      "from": 19283,
+      "to": 23575
     },
     {
       "id": "CH06",
       "title": "What MCP Really Does",
       "outcome": "How the complete exchange fits together",
-      "from": 23574,
-      "to": 25614
+      "from": 23575,
+      "to": 25615
     }
   ],
   "roadmap": {

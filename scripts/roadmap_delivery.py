@@ -67,7 +67,28 @@ def deliver_roadmap(root, episode, old, manifest, config):
                 raise ValueError(f'Roadmap {language} subtitle needs a concise translation')
             content[i] = lines
         prepared[language] = '\n\n'.join('\n'.join(block[:2] + content[i]) for i, block in enumerate(new_blocks)) + '\n'
-    # Validate everything before updating the established delivery files.
+    write_caption_delivery(root, episode, old, manifest, prepared)
+
+
+def write_caption_delivery(root, episode, old, manifest, prepared):
+    """Write a prevalidated language set and refresh the existing delivery bindings."""
+    folder = root / "docs" / episode
+    fps = manifest["fps"]
+    languages = json.loads((root / "config/captions.json").read_text())["deliveryLanguages"]
+    if set(prepared) != set(languages):
+        raise ValueError("Incomplete configured caption language set")
+    english = prepared["en"]
+    new_blocks = _blocks(english)
+    previous_end = 0
+    for index, block in enumerate(new_blocks, 1):
+        start, end = map(_milliseconds, block[1].split(" --> "))
+        if int(block[0]) != index or not previous_end <= start < end <= manifest["durationInFrames"] * 1000 / fps:
+            raise ValueError("Invalid caption order or timing")
+        previous_end = end
+    for language, content in prepared.items():
+        blocks = _blocks(content)
+        if len(blocks) != len(new_blocks) or any(a[:2] != b[:2] or not " ".join(b[2:]).strip() for a, b in zip(new_blocks, blocks)):
+            raise ValueError(f"Caption structure/timing mismatch: {language}")
     for language, text in prepared.items():
         (folder / f'{episode}.{language}.srt').write_text(text, encoding='utf-8')
     subtitle_manifest = dict(
@@ -86,6 +107,9 @@ def deliver_roadmap(root, episode, old, manifest, config):
     target = root / 'src' / episode
     (target / 'review-captions.generated.json').write_text(json.dumps(review, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
     (target / 'review-vi.json').write_text(json.dumps([' '.join(b[2:]) for b in vietnamese], ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
+    for language in languages:
+        if language not in ('en', 'vi'):
+            (target / f'subtitles.{language}.json').write_text(json.dumps([' '.join(b[2:]) for b in _blocks(prepared[language])], ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
     package = root / 'out' / f'{episode}-YouTube-Package.md'
     if package.exists():
         text = package.read_text(encoding='utf-8')
