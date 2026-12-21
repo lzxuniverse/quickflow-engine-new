@@ -2,7 +2,7 @@ import {chapterNavigationDesign} from './tokens';
 import {chapterProgressDesign,statusPanelDesign,roadmapCardDesign} from './tokens';
 import {assignActorColors,DiagramActorColors} from './actor-colors';
 import {actorIdentityPalette} from './tokens';
-import {VideoRoadmap,roadmapCardMetrics,navigationAt,ChapterProgress} from './index';
+import {VideoRoadmap,roadmapCardMetrics,roadmapLayout,navigationAt,ChapterProgress} from './index';
 import * as Engine from './index';
 import {DefaultsExampleView} from './DefaultsExample';
 import {introEffectVolumeAt} from './QuickFlowIntro';
@@ -817,16 +817,39 @@ test('roadmap, header counter and minimal footer share content navigation and re
  assert.equal((roadmap.match(/data-chapter-state="upcoming"/g)??[]).length,6);
 });
 
-test('roadmap adapts to one chapter and pages a longer actual chapter sequence',()=>{
+test('roadmap keeps every chapter in one readable overview at every cue and on reverse seeks',()=>{
  const chapters=Array.from({length:7},(_,i)=>({id:`c${i}`,title:`Subject ${i}`,outcome:'A useful outcome',from:1000+i*300,to:1300+i*300}));
  const first=renderToStaticMarkup(<VideoRoadmap frame={30} from={0} durationInFrames={420} chapters={chapters} revealFrames={[12,24,36,48,60,72,222]}/>);
  const last=renderToStaticMarkup(<VideoRoadmap frame={300} from={0} durationInFrames={420} chapters={chapters} revealFrames={[12,24,36,48,60,72,222]}/>);
- const beforePageCue=renderToStaticMarkup(<VideoRoadmap frame={211} from={0} durationInFrames={420} chapters={chapters} revealFrames={[12,24,36,48,60,72,222]}/>);
- assert.match(beforePageCue,/data-page="1"/,'page ownership follows the next reveal cue rather than equal divisions of total duration');
- assert.equal((first.match(/data-roadmap-chapter=/g)??[]).length,6);
- assert.ok(!first.includes('Subject 6'));
- assert.equal((last.match(/data-roadmap-chapter=/g)??[]).length,1);
- assert.ok(last.includes('Subject 6'));
+ const beforeFormerSplit=renderToStaticMarkup(<VideoRoadmap frame={211} from={0} durationInFrames={420} chapters={chapters} revealFrames={[12,24,36,48,60,72,222]}/>);
+ for(const html of [first,last,beforeFormerSplit]){
+  assert.match(html,/data-roadmap-overview="all-chapters"/);
+  assert.ok(!html.includes('data-page='));
+  assert.equal((html.match(/data-roadmap-chapter=/g)??[]).length,7);
+  for(const chapter of chapters)assert.ok(html.includes(chapter.title));
+  assert.equal((html.match(/data-roadmap-chapter="[^"]+"[^>]*opacity="1"/g)??[]).length,7,'focus cues must not hide or dim any card');
+ }
+ const layout=roadmapLayout(chapters);
+ assert.equal(layout.columns,2);
+ assert.equal(layout.rows,4);
+ assert.equal(layout.cards.at(-1)!.width,layout.cards[0].width);
+ assert.equal(layout.cards.at(-1)!.height,layout.cards[0].height);
+ assert.equal(layout.cards.at(-1)!.x+layout.cards.at(-1)!.width/2,960);
+ assert.equal(layout.cards.at(-1)!.fullWidth,false);
+ for(const count of [1,3,6,7,8,10,13]){
+  const sequence=Array.from({length:count},(_,i)=>({title:`Subject ${i}`,outcome:'A useful outcome'}));
+  const {cards}=roadmapLayout(sequence);
+  assert.equal(cards.length,count);
+  assert.equal(new Set(cards.map(card=>card.width)).size,1,'all chapter cards use the same width');
+  assert.equal(new Set(cards.map(card=>card.height)).size,1,'all chapter cards use the same height');
+  for(const [i,card] of cards.entries()){
+   assert.equal(card.copy.titleSize,32);assert.equal(card.copy.outcomeSize,26);assert.equal(card.copy.ordinalSize,48);
+   assert.ok(card.copy.contentTop>=14);
+   assert.ok(card.x>=80&&card.x+card.width<=1840&&card.y>=290&&card.y+card.height<=940);
+   for(const other of cards.slice(i+1))assert.ok(card.x+card.width<=other.x||other.x+other.width<=card.x||card.y+card.height<=other.y||other.y+other.height<=card.y,'chapter cards must not overlap');
+  }
+ }
+ assert.throws(()=>roadmapLayout(Array.from({length:100},()=>({title:'Topic',outcome:'A useful outcome'}))),/cannot fit readably/,'excessive copy fails explicitly rather than hiding pages or shrinking text');
  const single=renderToStaticMarkup(<VideoRoadmap frame={30} from={0} durationInFrames={240} chapters={chapters.slice(0,1)} revealFrames={[12]}/>);
  assert.equal((single.match(/data-roadmap-chapter=/g)??[]).length,1);
 });

@@ -20,7 +20,7 @@ import {assertWorkflowCoverage} from '../style2/participation';
 import {bookingExample} from '../examples';
 import examples from '../../config/examples.json';
 import implementationPrompts from './implementation-prompts.json';
-import {ImplementationChapter,implementationPolicy,assertImplementationPrompts} from '../style2';
+import {ImplementationChapter,implementationPolicy,assertImplementationPrompts,roadmapLayout} from '../style2';
 
 test('qf3 has one complete measured implementation chapter with exactly three identical copy-ready variants',()=>{
  const chapter=timeline.chapters.find(c=>c.chapterId===implementationPolicy.chapterId)!;
@@ -437,6 +437,20 @@ test('qf3 roadmap includes the required implementation chapter and keeps the thr
  assert.match(roadmapView,/aria-label="OUR JOURNEY"/,'qf3 inherits the engine heading without its own copy');
  assert.equal(timeline.navigation.length,7);
  assert.deepEqual(timeline.navigation.map(c=>c.id),['CH01','CH02','CH03','CH04','CH05','CH06','build-it-with-ai']);
+ const overview=roadmapLayout(timeline.navigation);
+ assert.equal(overview.columns,2);
+ assert.equal(overview.rows,4);
+ assert.equal(overview.cards.at(-1)!.width,850);
+ assert.equal(overview.cards.at(-1)!.height,overview.cards[0].height);
+ assert.equal(overview.cards.at(-1)!.x,535);
+ assert.equal(overview.cards.at(-1)!.x+overview.cards.at(-1)!.width/2,960);
+ assert.equal(overview.cards.at(-1)!.y,794);
+ for(const local of [0,12,150,179,300,roadmap.durationInFrames-1]){
+  const picture=renderToStaticMarkup(React.createElement(VideoRoadmap,{frame:roadmap.from+local,from:roadmap.from,durationInFrames:roadmap.durationInFrames,chapters:timeline.navigation,revealFrames:timeline.roadmap.revealFrames}));
+  assert.equal((picture.match(/data-roadmap-chapter=/g)??[]).length,7);
+  for(const chapter of timeline.navigation)assert.ok(picture.includes(chapter.title));
+  assert.ok(!picture.includes('data-page='));
+ }
  for(const entry of timeline.navigation){
   const chapter=timeline.chapters.find(c=>c.chapterId===entry.id)!;
   assert.equal(entry.title,chapter.title);

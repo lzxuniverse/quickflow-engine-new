@@ -2,7 +2,7 @@ import copy
 import math
 import unittest
 from unittest.mock import patch
-from roadmap_timeline import assemble_roadmap, POST_AUDIO_HOLD_SECONDS
+from roadmap_timeline import assemble_roadmap, roadmap_emphasis_frames, POST_AUDIO_HOLD_SECONDS
 from roadmap_delivery import publication_chapters
 
 
@@ -54,8 +54,7 @@ class RoadmapTimelineTests(unittest.TestCase):
             audio_end = 12 + math.ceil(source['audioDurationSeconds'] * new['fps'])
             self.assertEqual(new['roadmap']['durationInFrames']-audio_end, 3*30)
             self.assertLessEqual(reveals[-1]+12, audio_end)
-            for next_page in range(6, count, 6):
-                self.assertLess(reveals[next_page-1]+12, reveals[next_page], 'every page has a fully revealed frame before switching')
+            self.assertEqual(reveals,roadmap_emphasis_frames(count,12+math.ceil(source['words'][-1]['endSeconds']*30)))
 
     def test_hold_is_fixed_across_fps_copy_density_and_existing_timeline_resize(self):
         self.assertEqual(POST_AUDIO_HOLD_SECONDS, 3)
@@ -79,12 +78,13 @@ class RoadmapTimelineTests(unittest.TestCase):
             shift = 0 if before['chapterId'] == 'hook' else -60
             self.assertEqual(after, {**before, 'from': before['from']+shift, 'audioFrom': before['audioFrom']+shift})
 
-    def test_short_multipage_narration_fails_instead_of_padding_silence(self):
+    def test_single_overview_does_not_require_per_page_waits_or_pad_silence(self):
         old, config, source = fixture(13)
         source['audioDurationSeconds'] = 1
         source['words'][-1]['endSeconds'] = 1
-        with self.assertRaisesRegex(ValueError, 'too short'):
-            assemble_roadmap(old, config, source)
+        new=assemble_roadmap(old, config, source)
+        self.assertEqual(new['roadmap']['durationInFrames'],12+30+90)
+        self.assertEqual(len(new['roadmap']['revealFrames']),13)
         old, config, source = fixture(1)
         source['audioDurationSeconds'] = .2
         source['words'] = [dict(text='Our', startSeconds=0, endSeconds=.1), dict(text='journey.', startSeconds=.1, endSeconds=.2)]
