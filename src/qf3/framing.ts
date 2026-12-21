@@ -1,12 +1,12 @@
 import {visualAnchorHeaderMetrics,visualAnchorOwnerBounds,resolveVisualAnchors,actorReferenceContext} from '../style2/visualAnchors';
 import type {ActorId,SceneVisualSpec} from './scenes.data';
 import {diagramForScene,visibleActorsForScene} from './model';
-import {fitDiagramView,unionBounds,nodeArtworkBounds,nodeLabelAnchor,textBounds,fitBoundary} from '../style2/layout';
+import {fitDiagramView,reserveDiagramBounds,unionBounds,nodeArtworkBounds,nodeLabelAnchor,textBounds,fitBoundary,type Bounds} from '../style2/layout';
 import {edgeLabelPoint} from '../style2/routing';
 
 export const endpoints={userToHost:['user','model'],hostToUser:['model','user'],modelToClient:['model','client'],clientToModel:['client','model'],clientToServer:['client','server'],serverToClient:['server','client'],serverToBooking:['server','booking'],bookingToServer:['booking','server']} as const;
 /** Episode framing data is shared by old/new camera poses, never inferred from DOM state. */
-export const framingFor=(spec:SceneVisualSpec,diagram:ReturnType<typeof diagramForScene>)=>{
+const frameDiagram=(spec:SceneVisualSpec,diagram:Pick<ReturnType<typeof diagramForScene>,'nodes'|'routes'>,cameraReference?:Bounds)=>{
  const {nodes,routes}=diagram,visibleActors=visibleActorsForScene(spec);
  const names={user:'Guest',model:'AI Model',client:'MCP Client',server:'MCP Server',booking:spec.backendLabel??'Booking System'};
  const labelPositions=Object.fromEntries(Object.entries(nodes).map(([key,node])=>[key,nodeLabelAnchor(node)])) as Record<keyof typeof nodes,{x:number;y:number}>;
@@ -26,7 +26,7 @@ export const framingFor=(spec:SceneVisualSpec,diagram:ReturnType<typeof diagramF
  if(hostActors.length){
   const hostIndex=bounds.indexOf(hostBoundary);
   for(let pass=0;pass<4;pass++){
-   const scale=fitDiagramView(unionBounds(bounds),{x:80,y:300,width:1760,height:470},1.65).scale;
+   const scale=fitDiagramView(reserveDiagramBounds(unionBounds(bounds),cameraReference),{x:80,y:300,width:1760,height:470},1.65).scale;
    const contents=hostActors.map(key=>{
     const role=key==='model'?'ai-model':'mcp-client';
     const resolved=resolveVisualAnchors(role,actorReferenceContext(0,Infinity));
@@ -44,5 +44,10 @@ export const framingFor=(spec:SceneVisualSpec,diagram:ReturnType<typeof diagramF
   ...(spec.showBackendLink?[routes.serverToBooking]:[]),
   ...(spec.dashedUnknownLink?[unknown]:[]),
  ];
- return {visibleActors,labelPositions,hostActors,hostBoundary,statusAnchor,mcpAnchor,unknown,unknownCenter,anchorRoutes,anchorObstacles:bounds,cameraBounds:unionBounds(bounds)};
+ return {visibleActors,labelPositions,hostActors,hostBoundary,statusAnchor,mcpAnchor,unknown,unknownCenter,anchorRoutes,anchorObstacles:bounds,cameraBounds:reserveDiagramBounds(unionBounds(bounds),cameraReference)};
+};
+
+export const framingFor=(spec:SceneVisualSpec,diagram:ReturnType<typeof diagramForScene>)=>{
+ const reference=diagram.cameraReference?frameDiagram(spec,diagram.cameraReference).cameraBounds:undefined;
+ return frameDiagram(spec,diagram,reference);
 };

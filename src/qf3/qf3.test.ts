@@ -14,7 +14,8 @@ import assert from 'node:assert/strict';
 import {existsSync, readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {diagramForMoment,chapterPlaybackAt,diagramForScene,packetStateAt,QF3_SCENES, qf3Actors, nodes, qf3Spec, routes, segmentAt, timeline} from './model';
-import {replayPacketAt,packetGeometryAt,firstPacketArrivalAt,packetFlightEndAt} from './packet-motion';
+import {replayPacketAt,packetGeometryAt,firstPacketArrivalAt,visibleReplayFlowsAt,qf3MotionBoundaries} from './packet-motion';
+import {resolveCueSounds} from '../audio/cue-plan';
 
 test('qf3 long and short connections share readable projected speed and phase across scene moves',()=>{
  for(const frame of [6450,6900]){
@@ -33,19 +34,30 @@ test('qf3 long and short connections share readable projected speed and phase ac
   const a=replayPacketAt(frame-1,flow.start,flow.route)!,b=replayPacketAt(frame,flow.start,flow.route)!;
   if(a.passStart===b.passStart&&a.progress<1)assert.ok(b.progress>=a.progress&&b.progress-a.progress<.03,'transition preserves accumulated phase');
  }
- for(const timing of timeline.segments){
-  const spec=QF3_SCENES[timing.id];if(!spec)continue;
-  for(const cue of soundCuesForSegment(timing)){
-   const packet=cue.id.endsWith('-p1')?spec.packet:spec.secondaryPacket;
-   assert.ok(packet);
-   const flow=chapterPlaybackAt(cue.frame,timing).flows.find(flow=>flow.route===packet!.route)!;
-   assert.equal(flow.start,cue.frame,'continuing replays must not schedule another travel sound');
-   const arrival=firstPacketArrivalAt(cue.frame,packet!.route),end=packetFlightEndAt(cue.frame,packet!.route);
-   assert.ok(cue.frame+(cue.durationSeconds??0)*30<=Math.min(arrival??end+1,timing.from+timing.durationInFrames-12)+1e-8);
+});
+import {qf3SoundCues} from './presentation';
+
+test('qf3 visible packet passages retain travel audio through error, result and replay scenes',()=>{
+ const sounds=resolveCueSounds(qf3SoundCues),boundaries=qf3MotionBoundaries();
+ assert.equal(new Set(sounds.map(sound=>sound.id)).size,sounds.length);
+ const frames=new Set([20850,21960,...boundaries.slice(0,-1).map((frame,i)=>Math.floor((frame+boundaries[i+1])/2))]);
+ let checked=0;
+ for(const frame of frames){
+  const flows=visibleReplayFlowsAt(frame);
+  for(const flow of flows){
+   const motion=replayPacketAt(frame,flow.start,flow.route);if(!motion||motion.opacity===0)continue;
+   const active=sounds.filter(sound=>sound.id.startsWith(`qf3-motion:${flow.start}:${flow.route}:`)&&frame>=sound.from&&frame<sound.from+sound.durationFrames);
+   assert.equal(active.length,1,`${frame}/${flow.route}: moving packet requires exactly one travel sound`);
+   assert.ok(active[0].volume>0&&active[0].volume<=.06);
+   checked++;
+  }
+  for(const sound of sounds.filter(sound=>frame>=sound.from&&frame<sound.from+sound.durationFrames)){
+   assert.ok(flows.some(flow=>sound.id.startsWith(`qf3-motion:${flow.start}:${flow.route}:`)),`${frame}: hidden route must not play travel sound`);
   }
  }
+ assert.ok(checked>100,'coverage includes ordinary and continued flows beyond the supplied examples');
+ assert.ok(qf3SoundCues.every(cue=>cue.kind==='travel'),'motion coverage must not repeat operation/decision sounds');
 });
-import {qf3SoundCues,soundCuesForSegment} from './presentation';
 import {CLOSING_CHAPTER_SEQUENCE,raisedCardMetrics,roadmapCardMetrics,SceneCanvas,VideoRoadmap} from '../style2';
 import roadmapConfig from './roadmap.json';
 import {routeLength,pointOnRoute,routeHeadingAt} from '../style2/motion';
@@ -144,6 +156,17 @@ test('sparse qf3 diagrams keep readable blocks and compact only two-actor port g
   const span=Math.max(...items.map(n=>n.x+n.width))-Math.min(...items.map(n=>n.x));
   const camera=fitDiagramView(frame.cameraBounds,{x:80,y:300,width:1760,height:470},1.65);
   assert.ok(span*camera.scale>=1760*(keys.length===2?.58:.84),`${id}: sparse diagram must retain readable travel space`);
+  if(keys.length===2){
+   assert.ok(diagram.cameraReference,`${id}: two-block layout must carry reference poses`);
+   const baseline={...diagram,...diagram.cameraReference,cameraReference:undefined},baselineFrame=framingFor(spec,baseline);
+   const baselineCamera=fitDiagramView(baselineFrame.cameraBounds,{x:80,y:300,width:1760,height:470},1.65);
+   const gap=(poses:typeof diagram.nodes)=>{
+    const [a,b]=keys.map(key=>poses[key]).sort((a,b)=>a.x-b.x);
+    return b.x+platformSideAnchor(b.width,b.height,'left').x-a.x-platformSideAnchor(a.width,a.height,'right').x;
+   };
+   assert.ok(camera.scale<=baselineCamera.scale+1e-10,`${id}: fitting must not undo compaction`);
+   assert.ok(Math.abs(gap(diagram.nodes)*camera.scale/(gap(baseline.nodes)*baselineCamera.scale)-2/3)<.005,`${id}: visible port gap must remain two thirds`);
+  }else assert.equal(diagram.cameraReference,undefined,`${id}: three-block framing remains unchanged`);
   for(const key of keys){assert.equal(diagram.nodes[key].width,nodes[key].width);assert.equal(diagram.nodes[key].height,nodes[key].height);}
  }
  assert.ok(count>10);

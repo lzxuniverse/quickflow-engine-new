@@ -1,4 +1,4 @@
-import {spreadSparseNodes} from '../style2/layout';
+import {sparseDiagramLayout} from '../style2/layout';
 import timeline from './timeline.generated.json';
 import introductions from './activation.generated.json';
 import {attachedElbowRoute, portPoint,type RoutePort} from '../style2/routing';
@@ -160,8 +160,10 @@ const buildDiagramForScene=(sceneId:string)=>{
   purpose='Compare model knowledge with independent live data without implying a real connection';reading='Model knowledge versus live records';sequential=false;
  }
  const spec=QF3_SCENES[sceneId];
- if(spec)actors=spreadSparseNodes(actors,[...visibleActorsForScene(spec)].filter(id=>id!=='host'));
- return {nodes:actors,routes:routeSet(actors),hostBoundary,purpose,reading,sequential,verticalModelClient};
+ const layout=spec?sparseDiagramLayout(actors,[...visibleActorsForScene(spec)].filter(id=>id!=='host')):{nodes:actors,cameraReferenceNodes:undefined};
+ actors=layout.nodes;
+ const cameraReference=layout.cameraReferenceNodes?{nodes:layout.cameraReferenceNodes,routes:routeSet(layout.cameraReferenceNodes)}:undefined;
+ return {nodes:actors,routes:routeSet(actors),cameraReference,hostBoundary,purpose,reading,sequential,verticalModelClient};
 };
 
 const sceneGeometryCache=new Map<string,ReturnType<typeof buildDiagramForScene>>();

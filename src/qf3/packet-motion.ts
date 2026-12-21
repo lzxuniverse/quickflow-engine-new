@@ -2,7 +2,23 @@ import {createPacketReplay} from '../style2/packetMotion';
 import {diagramViewAt} from '../style2/layout';
 import {visualAnchorDesign} from '../style2/visualAnchors';
 import {framingFor} from './framing';
-import {chapterPlaybackAt,routeActors,diagramForMoment,diagramForScene,segmentAt,timeline,QF3_SCENES,type RouteKey} from './model';
+import {chapterPlaybackAt,visibleActorsForScene,routeActors,diagramForMoment,diagramForScene,segmentAt,timeline,QF3_SCENES,type RouteKey} from './model';
+
+/** One visibility selection is consumed by both moving packet drawing and motion audio. */
+export const visibleReplayFlowsAt=(frame:number)=>{
+ const {timing,local,spec}=segmentAt(frame);
+ if(!spec||(timing.id==='CH05.S05'&&local>=24))return [];
+ const motion=diagramForMoment(timing,local),visible=visibleActorsForScene(spec);
+ if(motion.previousSpec&&motion.progress<1)for(const actor of visibleActorsForScene(motion.previousSpec))visible.add(actor);
+ return chapterPlaybackAt(frame,timing).flows.filter(flow=>routeActors[flow.route].every(actor=>visible.has(actor)));
+};
+/** Visibility/flow changes occur only at the existing scene, cue and layout-transition boundaries. */
+export const qf3MotionBoundaries=()=>[...new Set(timeline.segments.flatMap(segment=>[
+ segment.from,segment.from+segment.durationInFrames,
+ ...segment.cues.map(cue=>segment.from+cue.startFrame),
+ ...(QF3_SCENES[segment.id]?[segment.from+Math.min(48,segment.durationInFrames)]:[]),
+ ...(segment.id==='CH05.S05'?[segment.from+24]:[]),
+]))].sort((a,b)=>a-b);
 
 /** Geometry/camera samples are shared across flows and cached only for real transition poses. */
 const framing=new Map<string,ReturnType<typeof framingFor>>();
@@ -52,3 +68,4 @@ const scheduleFor=(start:number,route:RouteKey)=>{
 };
 export const replayPacketAt=(frame:number,start:number,route:RouteKey)=>scheduleFor(start,route).at(frame);
 export const firstPacketArrivalAt=(start:number,route:RouteKey)=>scheduleFor(start,route).firstArrival();
+export const packetPassWindows=(start:number,route:RouteKey)=>scheduleFor(start,route).passes();

@@ -4,7 +4,7 @@ import {reveal} from '../style2/motion';
 import {MechanismPanel,MechanismStrip} from '../style2';
 import {lessonAt,packetMeaning,comparisonAt} from './teaching';
 import {takeawayAt} from './text-cues';
-import {replayPacketAt} from './packet-motion';
+import {replayPacketAt,visibleReplayFlowsAt} from './packet-motion';
 import {artworkAttachmentAt} from '../style2/attachments';
 import React,{useMemo} from 'react';
 import {AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame} from 'remotion';
@@ -108,8 +108,7 @@ const ArchitectureStage: React.FC<{spec: SceneVisualSpec; timing: Qf3Segment; lo
   const levelOf=(id:string)=>activationAmountAt(timing.from+local,playback.began.get(id),12);
   const attentionOf=(id:ActorId)=>levelOf(id);
   const statusAnchor=artworkAttachmentAt(nodes.booking,timing.from+local,30,playback.began.get('booking'),attentionOf('booking'),{x:nodes.booking.width/2,y:-20});
-  const replayFlows=playback.flows
-    .filter(flow=>endpoints[flow.route].every(actor=>visibleActors.has(actor)))
+  const replayFlows=visibleReplayFlowsAt(timing.from+local)
     .map(flow=>({flow,motion:replayPacketAt(timing.from+local,flow.start,flow.route)}));
   const arrivalsFor=(actor:ActorId)=>replayFlows
     .filter(({flow,motion})=>endpoints[flow.route][1]===actor&&motion?.arrivalFrame!==undefined)
@@ -342,7 +341,7 @@ const ArchitectureStage: React.FC<{spec: SceneVisualSpec; timing: Qf3Segment; lo
         /></g>
       )}
 
-      {/* Visual direction replays do not repeat backend work, narration or SFX. */}
+      {/* Motion SFX follows visible passes; replays do not repeat backend work or narration. */}
       {replayFlows.map(({flow,motion:replay})=>{
        if(!replay)return null;
        return <g key={flow.route} data-direction-replay={flow.route} data-flow-start={flow.start} data-route-progress={replay.progress} data-screen-length={replay.screenLength} data-arrival-frame={replay.arrivalFrame} opacity={replay.opacity}>

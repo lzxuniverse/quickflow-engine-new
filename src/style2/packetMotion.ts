@@ -4,6 +4,7 @@ import type {Point} from './tokens';
 /** Composition pixels, independent of browser zoom or export resolution. */
 export const packetMotionDesign={pixelsPerSecond:110,minTravelSeconds:2,gapSeconds:.6,fadeSeconds:1/3,captionClearance:64} as const;
 export type PacketRouteSample=Readonly<{points:readonly Point[];cameraScale:number}>;
+export type PacketPassWindow=Readonly<{from:number;to:number}>;
 export const packetReplayTrack=(points:readonly Point[],clearance:number=packetMotionDesign.captionClearance)=>{
  const length=routeLength(points),inset=Math.min(.2,clearance/Math.max(1,length));
  return routeSegment(points,inset,1-inset);
@@ -46,5 +47,18 @@ export const createPacketReplay=({start,end,fps,sampleAt,clearance=packetMotionD
   while(states.at(-1)!.firstArrivalFrame===undefined&&start+states.length<=end)ensure(start+states.length);
   return states.at(-1)!.firstArrivalFrame;
  };
- return {at,firstArrival};
+ let passWindows:readonly PacketPassWindow[]|undefined;
+ const passes=()=>{
+  if(passWindows)return passWindows;
+  ensure(end);
+  const windows:PacketPassWindow[]=[];let from:number|undefined;
+  for(let i=0;i<states.length;i++){
+   const frame=start+i,moving=states[i].progress<1;
+   if(moving&&from===undefined)from=frame;
+   if(!moving&&from!==undefined){windows.push({from,to:frame});from=undefined;}
+  }
+  if(from!==undefined)windows.push({from,to:end+1});
+  passWindows=windows;return passWindows;
+ };
+ return {at,firstArrival,passes};
 };

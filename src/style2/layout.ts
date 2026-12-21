@@ -5,6 +5,12 @@ import {platformSideAnchor} from './IsoPlatform';
 import {ease} from './motion';
 
 export type Bounds=Point & {width:number;height:number};
+/** Keep the pre-compaction camera extent so auto-fit cannot undo compact spacing. */
+export const reserveDiagramBounds=(content:Bounds,reference?:Bounds):Bounds=>reference?{
+ x:content.x+content.width/2-Math.max(content.width,reference.width)/2,
+ y:content.y+content.height/2-Math.max(content.height,reference.height)/2,
+ width:Math.max(content.width,reference.width),height:Math.max(content.height,reference.height),
+}:content;
 /** Fit the complete diagram tree, including labels/badges, into a reserved region. */
 export const fitDiagramView=(content:Bounds,viewport:Bounds,maxScale=1.6,padding=24)=>{
  if(content.width<=0||content.height<=0||viewport.width<=padding*2||viewport.height<=padding*2)throw new Error('Invalid diagram camera bounds');
@@ -79,4 +85,13 @@ export const spreadSparseNodes=<T extends Record<string,Bounds>>(nodes:T,visible
  const factor=distance/(right-left),center=(left+right)/2;
  if(factor===1)return nodes;
  return Object.fromEntries(Object.entries(nodes).map(([id,node])=>[id,{...node,x:center+(node.x+node.width/2-center)*factor-node.width/2}])) as T;
+};
+
+/** Production layout contract: carry the reference poses through route/bounds construction. */
+export const sparseDiagramLayout=<T extends Record<string,Bounds>>(nodes:T,visibleIds:readonly string[])=>{
+ const compact=spreadSparseNodes(nodes,visibleIds);
+ const reference=spreadSparseNodes(nodes,visibleIds,{twoBlockConnectionScale:1});
+ const pair=[...new Set(visibleIds)].filter(id=>nodes[id]);
+ const changed=pair.length===2&&pair.some(id=>compact[id].x!==reference[id].x);
+ return {nodes:compact,cameraReferenceNodes:changed?reference:undefined};
 };

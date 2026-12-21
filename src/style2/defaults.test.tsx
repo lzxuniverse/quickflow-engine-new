@@ -24,7 +24,7 @@ import {EndScreen} from './EndScreen';
 import {activeArtworkAt,activationAmountAt,directionReplayAt,latchedIdsAt,replayProgressAt,replayArrivalAt,activityAt,chapterActivityAt,type ChapterFlow} from './activity';
 import {Style2Appearance} from './appearance';
 import {IsoNode,SystemBoundary,Connector,Packet,RaisedCard,CompletePrompt,HOT_PROMPT_LANGUAGES,RoutePulse,attachedRoute,nodeLabelAnchor,labeledNodeBounds,diagramRules,visualDefaults,entranceAt,viewAt,resolveCueSounds,OpeningEmphasis,ResultCard,OutroThanks,QuickFlowIntroView,quickFlowIntroSpec,quickFlowIntroChapter,CLOSING_CHAPTER_SEQUENCE,SceneCanvas,channelBranding,resolveChannelBranding,isChannelBrandVisible,semanticActorPalette,resolveActorCategory,resolveActorAccent} from './index';
-import {spreadSparseNodes,fitDiagramView,containsBounds,textBounds} from './layout';
+import {spreadSparseNodes,sparseDiagramLayout,reserveDiagramBounds,unionBounds,fitDiagramView,containsBounds,textBounds} from './layout';
 import {actorDefinitions,resolveSemanticActor} from './actors';
 import {SemanticActorArtwork} from './ActorArtwork';
 import {resolveVisualAnchors,visualAnchorAssets,visualAnchorRowLayout,type VisualAnchorContext} from './visualAnchors';
@@ -33,6 +33,7 @@ import {createHash} from 'node:crypto';
 import {channelArtwork} from './tokens';
 import {cardLineWidth} from './presentation';
 import {createPacketReplay,packetMotionDesign} from './packetMotion';
+import {packetTravelCues} from '../audio/cue-plan';
 import {platformSideAnchor} from './IsoPlatform';
 import {cardTextOpacityAt,narratedItemAt,spokenCueFrame} from './textTiming';
 import {MechanismPanel,MechanismStrip} from './MechanismPanel';
@@ -225,6 +226,23 @@ test('event audio has default source assets and respects explicit speech gaps',(
  const cue={id:'arrival',kind:'arrival' as const,frame:50,asset:'audio/engine/mechanical-transition.wav',durationSeconds:.8};
  assert.deepEqual(resolveCueSounds([cue],[{from:0,to:60}]),[]);
  const scheduled=resolveCueSounds([cue],[{from:40,to:90}]);assert.equal(scheduled.length,1);assert.equal(scheduled[0].durationFrames,24);assert.ok(scheduled[0].volume<=.2);
+});
+
+test('movement audio follows every visible replay pass without restarting at scene cuts',()=>{
+ const replay=createPacketReplay({start:0,end:300,fps:30,clearance:0,sampleAt:()=>({points:[{x:0,y:0},{x:330,y:0}],cameraScale:1})});
+ const passes=replay.passes();
+ assert.ok(passes.length>=3,'later visual passes must be represented');
+ const cues=packetTravelCues('request',passes,[{from:0,to:50},{from:50,to:100},{from:109,to:300}]);
+ assert.equal(cues[0].frame,0);assert.equal(cues[0].durationSeconds,3,'adjacent visible scenes keep one continuous pass');
+ for(const frame of [45,150,250])assert.equal(cues.filter(cue=>frame>=cue.frame&&frame<cue.frame+cue.durationSeconds!*30).length,1);
+ for(const frame of [95,105,205])assert.equal(cues.filter(cue=>frame>=cue.frame&&frame<cue.frame+cue.durationSeconds!*30).length,0,'invisible reposition is silent');
+ assert.ok(cues.every(cue=>cue.kind==='travel'),'replay sound never creates arrival/verified/error operation events');
+ const clipped=resolveCueSounds(packetTravelCues('clipped',[{from:0,to:120}],[{from:30,to:60},{from:75,to:90}]))[0];
+ assert.equal(clipped.playbackRate,.5,'partial visibility retains the full-pass playback rate');
+ assert.equal(clipped.trimBefore,15,'partial visibility seeks into the original source instead of restarting it');
+ assert.equal(clipped.durationFrames,30);
+ assert.throws(()=>packetTravelCues('bad',[{from:5,to:4}],[{from:0,to:10}]),/pass window/);
+ assert.throws(()=>resolveCueSounds([{id:'bad',kind:'travel',frame:10,durationSeconds:1,motionWindow:{from:20,to:50}}]),/motion sound window/);
 });
 
 test('shared outro scene and ~5s voiceover asset are present and valid',()=>{
@@ -586,6 +604,19 @@ test('sparse diagrams compact two-block gaps while preserving three-block spacin
  const wide={...nodes,b:{...nodes.b,x:3000}};
  assert.ok(spreadSparseNodes(wide,['a','b']).b.x<wide.b.x,'already-wide two-block scenes also compact');
  assert.throws(()=>spreadSparseNodes(nodes,['a','b'],{twoBlockConnectionScale:0}),/connection scale/);
+ const layout=sparseDiagramLayout(nodes,['a','b']);
+ assert.deepEqual(layout.nodes,expanded);assert.deepEqual(layout.cameraReferenceNodes,baseline);
+ const visibleBounds=(poses:typeof nodes)=>unionBounds([poses.a,poses.b]);
+ const view={x:80,y:300,width:1760,height:470},before=visibleBounds(baseline),after=visibleBounds(expanded);
+ const baselineCamera=fitDiagramView(before,view,1.65),naiveCamera=fitDiagramView(after,view,1.65);
+ assert.ok(naiveCamera.scale>baselineCamera.scale,'ordinary fit would undo part of the compaction');
+ const reserved=reserveDiagramBounds(after,before),camera=fitDiagramView(reserved,view,1.65);
+ assert.equal(camera.scale,baselineCamera.scale,'reference framing prevents compensating zoom');
+ assert.ok(Math.abs(gap(expanded)*camera.scale/(gap(baseline)*baselineCamera.scale)-2/3)<1e-10,'the ratio must hold after camera fit');
+ assert.ok(containsBounds(reserved,after));
+ assert.equal(reserveDiagramBounds(after),after,'ordinary scene bounds remain compatible');
+ assert.equal(sparseDiagramLayout(nodes,['a','b','c']).cameraReferenceNodes,undefined);
+ assert.equal(sparseDiagramLayout(vertical,['a','b']).cameraReferenceNodes,undefined);
 });
 
 test('packet replay uses projected distance, stable phase and its own arrival schedule',()=>{
@@ -750,6 +781,7 @@ test('chapter footer clearly separates past, current and future with measured in
   assert.match(coordinates,/y1="1031" y2="1031"/);
   assert.equal(sample.match(/<linearGradient[^>]*>(.*?)<\/linearGradient>/)![1],gradient[3],'all three brand stops remain present');
   assert.doesNotMatch(sample,/<filter|<animate|<text/,'no additional effects or footer labels');
+  assert.doesNotMatch(sample,/data-progress-head|<path|<polygon/,'chapter progress has no triangular playhead');
  }
  const multiple=renderToStaticMarkup(<svg><ChapterProgress frame={1350} duration={1800} chapters={chapters}/><ChapterProgress frame={1350} duration={1800} chapters={chapters}/></svg>);
  const ids=[...multiple.matchAll(/<linearGradient id="([^"]+)"/g)].map(match=>match[1]);

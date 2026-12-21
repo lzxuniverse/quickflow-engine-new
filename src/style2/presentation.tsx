@@ -149,14 +149,13 @@ export const ChapterProgress:React.FC<{frame:number;duration:number;chapters:rea
       {progressDesign.activeGradient.map((color,i)=><stop key={i} offset={`${i/(progressDesign.activeGradient.length-1)*100}%`} stopColor={color}/>)}
     </linearGradient></defs>
     <rect x="0" y="995" width="1920" height="85" fill="#0B172B" fillOpacity="0.88"/>
-    {segments.map(({status,fraction,x,height,y,head},i)=>{
+    {segments.map(({status,fraction,x,height,y},i)=>{
       return <g key={i} data-chapter-state={status} data-chapter-progress={fraction}>
        <rect x={x} y={y} width={width} height={height} rx={height/2}
         fill={status==='current'?progressDesign.currentTrack:status==='completed'?activeFill:progressDesign.upcoming}
         stroke={status==='current'?progressDesign.currentBorder:'none'} strokeWidth={status==='current'?1.5:0}/>
        {status==='current'&&<>
         <rect data-progress-fill="true" x={x} y={y} width={width*fraction} height={height} rx={height/2} fill={activeFill}/>
-        <path data-progress-head="true" d={`M${head-5} ${y-9} H${head+5} L${head} ${y-3}Z`} fill={progressDesign.currentBorder}/>
        </>}
       </g>;
     })}

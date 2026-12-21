@@ -18,7 +18,7 @@ export {QuickFlowIntro,QuickFlowIntroView,quickFlowIntroSpec,quickFlowIntroChapt
 export type {SceneKind} from './scene';
 export {settle,entranceAt,viewAt} from './motion';
 export {CueAudio} from '../audio/CueAudio';
-export {resolveCueSounds} from '../audio/cue-plan';
+export {resolveCueSounds,packetTravelCues} from '../audio/cue-plan';
 export type {SoundCue,SpeechGap} from '../audio/cue-plan';
 export {EngineTypography} from './typography';
 
@@ -61,9 +61,9 @@ export type {VisualAnchorContext,AnchorCategory,AnchorRelation} from './visualAn
 export {VisualAnchorRow} from './VisualAnchorRow';
 export type {VisualAnchorPlacement} from './VisualAnchorRow';
 
-export {spreadSparseNodes,sparseDiagramDefaults,diagramViewAt} from './layout';
+export {spreadSparseNodes,sparseDiagramLayout,reserveDiagramBounds,sparseDiagramDefaults,diagramViewAt} from './layout';
 export {createPacketReplay,packetReplayTrack,packetMotionDesign} from './packetMotion';
-export type {PacketRouteSample} from './packetMotion';
+export type {PacketRouteSample,PacketPassWindow} from './packetMotion';
 
 export {EndScreen,resolveEndScreenMessage} from './EndScreen';
 
