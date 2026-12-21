@@ -3,6 +3,7 @@ import {BadgeFrame} from '../style2/templates';
 import {reveal} from '../style2/motion';
 import {MechanismPanel,MechanismStrip} from '../style2';
 import {lessonAt,packetMeaning,comparisonAt} from './teaching';
+import {takeawayAt} from './text-cues';
 import {artworkAttachmentAt} from '../style2/attachments';
 import React,{useMemo} from 'react';
 import {AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame} from 'remotion';
@@ -98,7 +99,8 @@ const ArchitectureStage: React.FC<{spec: SceneVisualSpec; timing: Qf3Segment; lo
   const cameraBounds=target.cameraBounds;
   const lesson=lessonAt(spec,timing,local);
   const templates=templatesFor(spec),priorTemplates=templatesFor(motion.previousSpec??spec);
-  const priorLesson=motion.previousSpec?lessonAt(motion.previousSpec,timing,local):null;
+  const priorTiming=motion.previousSpec?timeline.segments.find(segment=>segment.id===motion.previousSpec!.sceneId):undefined;
+  const priorLesson=motion.previousSpec&&priorTiming?lessonAt(motion.previousSpec,priorTiming,priorTiming.durationInFrames-1):null;
   const viewportWidth=1760;
   const referenceFor=(actor:ActorId)=>actorReferenceContext(timing.from,timing.from+timing.durationInFrames,actor==='host'?hostActors.length>0:visibilityOf(actor)>0,actor==='host'?'ai-application':undefined);
   const anchorPlacement=visualAnchorPlacementFor(cameraBounds,{x:80,y:300,width:viewportWidth,height:470},current.anchorObstacles.filter(b=>b!==current.hostBoundary),1.65,current.anchorRoutes);
@@ -174,8 +176,8 @@ const ArchitectureStage: React.FC<{spec: SceneVisualSpec; timing: Qf3Segment; lo
   }
 
   // One teaching surface: detail panel OR a cue-selected takeaway, never both.
-  const currentCard = [...spec.cards].reverse().find(card =>
-    local >= cueFrame(timing, card.highlightOnCue ?? 0));
+  const currentTakeaway=takeawayAt(spec,timing,local);
+  const currentCard=currentTakeaway?.card;
 
   return (
     <g data-layout="qf3-architecture" data-scene-id={spec.sceneId} data-topology-purpose={diagram.purpose}>
@@ -386,12 +388,12 @@ const ArchitectureStage: React.FC<{spec: SceneVisualSpec; timing: Qf3Segment; lo
 
       {lesson&&spec.sceneId!=='CH05.S05'&&<g opacity={reveal(local,0,18)}><MechanismStrip x={80} y={786} width={1760} height={184} frame={local} template={templates.panel} icon={templates.icon} accent={templates.accent} {...lesson}/></g>}
       {spec.sceneId==='CH05.S05'&&local<24&&priorLesson&&<g opacity={1-reveal(local,0,24)}><MechanismStrip x={80} y={786} width={1760} height={184} frame={Infinity} template={priorTemplates.panel} icon={priorTemplates.icon} accent={priorTemplates.accent} {...priorLesson}/></g>}
-      {spec.sceneId!=='CH05.S05'&&motion.previousSpec?.sceneId==='CH05.S05'&&local<24&&comparisonAt(timing).map((state,i)=><g key={state.title} opacity={1-reveal(local,0,24)}><MechanismPanel concise x={80+i*910} y={300} width={850} height={470} frame={Infinity} template="status" icon={i===0?'result':'warning'} accent={i===0?'#50CFFF':'#FFAF7E'} {...state}/></g>)}
-      {spec.sceneId==='CH05.S05'&&comparisonAt(timing).map((state,i)=><g key={state.title} opacity={reveal(local,0,18)}><MechanismPanel concise x={80+i*910} y={300} width={850} height={470} frame={local} template="status" icon={i===0?'result':'warning'} accent={i===0?'#50CFFF':'#FFAF7E'} {...state}/></g>)}
-      {!lesson&&currentCard&&<g data-region="qf3-takeaway" opacity={reveal(local,cueFrame(timing,currentCard.highlightOnCue??0),18)}>
+      {spec.sceneId!=='CH05.S05'&&motion.previousSpec?.sceneId==='CH05.S05'&&local<24&&comparisonAt(priorTiming??timing).map((state,i)=><g key={state.title} opacity={1-reveal(local,0,24)}><MechanismPanel concise x={80+i*910} y={300} width={850} height={470} frame={Infinity} template="status" icon={i===0?'result':'warning'} accent={i===0?'#50CFFF':'#FFAF7E'} {...state}/></g>)}
+      {spec.sceneId==='CH05.S05'&&comparisonAt(timing).map((state,i)=><g key={state.title} opacity={reveal(local,state.titleAt??0,18)}><MechanismPanel concise x={80+i*910} y={300} width={850} height={470} frame={local} template="status" icon={i===0?'result':'warning'} accent={i===0?'#50CFFF':'#FFAF7E'} {...state}/></g>)}
+      {!lesson&&currentCard&&currentTakeaway&&<g data-region="qf3-takeaway" opacity={reveal(local,currentTakeaway.titleAt,18)}>
         <TakeawayCard x={440} y={810} width={1040} title={currentCard.title}
           summary={currentCard.lines[0]} accent={currentCard.accent??C.cyan}
-          template="icon-row" icon={currentCard.icon}/>
+          template="icon-row" icon={currentCard.icon} textTiming={{frame:local,titleAt:currentTakeaway.titleAt,bodyAt:currentTakeaway.bodyAt}}/>
       </g>}
 
     </g>

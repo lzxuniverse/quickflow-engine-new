@@ -31,6 +31,42 @@ import {resolveVisualAnchors,visualAnchorAssets,visualAnchorRowLayout,type Visua
 import {VisualAnchorRow} from './VisualAnchorRow';
 import {createHash} from 'node:crypto';
 import {channelArtwork} from './tokens';
+import {cardTextOpacityAt,narratedItemAt,spokenCueFrame} from './textTiming';
+import {MechanismPanel,MechanismStrip} from './MechanismPanel';
+
+test('semantic text timing follows measured words and remains deterministic when seeking',()=>{
+ const words=[{text:'Let’s',startSeconds:0,endSeconds:.2},{text:'check,',startSeconds:.3,endSeconds:.6},{text:'then',startSeconds:.7,endSeconds:.9},{text:'CHECK.',startSeconds:1.2,endSeconds:1.5}];
+ assert.equal(spokenCueFrame(words,"let's check",{offsetFrames:12}),12);
+ assert.equal(spokenCueFrame(words,'check',{fps:24,offsetFrames:12,occurrence:2}),41);
+ assert.throws(()=>spokenCueFrame(words,'missing phrase'),/not found/);
+ assert.throws(()=>spokenCueFrame(words,'check',{occurrence:3}),/not found/);
+ assert.throws(()=>spokenCueFrame(words,'check',{fps:0}),/Invalid/);
+ assert.throws(()=>spokenCueFrame(words,'check',{offsetFrames:NaN}),/Invalid/);
+ const items=[{titleAt:100,id:'later'},{titleAt:20,id:'earlier'}];
+ assert.equal(narratedItemAt(items,19),undefined);
+ for(const frame of [120,20,99,100,20])assert.equal(narratedItemAt(items,frame)?.id,frame<100?'earlier':'later');
+});
+
+test('card text reveals complete ideas without layout shifts or dim future data',()=>{
+ assert.deepEqual(cardTextOpacityAt(),{title:1,body:1});
+ assert.deepEqual(cardTextOpacityAt({frame:40,titleAt:10,bodyAt:50}),{title:1,body:0});
+ const render=(frame:number)=>renderToStaticMarkup(<svg><RaisedCard x={0} y={0} width={800} title="A complete title" lines={['One complete supporting idea']} textTiming={{frame,titleAt:10,bodyAt:50}}/></svg>);
+ const early=render(40),late=render(64);
+ assert.match(early,/data-card-title="true"[^>]*opacity="1">A complete title/);
+ assert.match(early,/data-card-body="true"[^>]*opacity="0">One complete supporting idea/);
+ assert.equal(early.replace(/opacity="[^"]+"/g,''),late.replace(/opacity="[^"]+"/g,''));
+ const result=renderToStaticMarkup(<svg><ResultCard x={0} y={0} width={600} title="Result" detail="Complete supporting idea" state={{label:'Verified',outcome:'verified'}} textTiming={{frame:40,titleAt:10,bodyAt:50}}/></svg>);
+ assert.match(result,/<text[^>]*opacity="0">Complete supporting idea/);
+ assert.match(result,/data-result-state="verified" opacity="0"/);
+ for(const Component of [MechanismPanel,MechanismStrip]){
+  const panel=(frame:number)=>renderToStaticMarkup(<svg><Component x={0} y={0} width={800} height={470} title="Context" eyebrow="" note="" fields={[{name:'Result',value:'Complete value',at:50}]} frame={frame}/></svg>);
+  assert.match(panel(49),/data-semantic-field="Result" data-value-revealed="false" opacity="0"/);
+  assert.match(panel(57),/data-semantic-field="Result" data-value-revealed="false" opacity="0.5"/);
+  assert.match(panel(64),/data-semantic-field="Result" data-value-revealed="true" opacity="1"/);
+  const field=panel(57).match(/<g data-semantic-field="Result"[^>]*>(.*?)<\/g>/)![1];
+  assert.doesNotMatch(field,/<text[^>]*opacity=/,'field labels and values share one reveal');
+ }
+});
 
 test('real-world anchors require reliable context and offline approved assets',()=>{
  const context:VisualAnchorContext={purpose:'practical-example',focal:true,from:0,until:120};

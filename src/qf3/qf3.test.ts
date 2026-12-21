@@ -22,6 +22,59 @@ import {platformSideAnchor} from '../style2/IsoPlatform';
 import {audioConfig} from '../audio/config';
 import captionConfig from '../../config/captions.json';
 import transitionConfig from '../../config/transitions.json';
+import {takeawayAt,takeawayCuesFor,textAt} from './text-cues';
+
+test('qf3 gives each takeaway a readable narration window including previously skipped cards',()=>{
+ let cards=0;
+ for(const spec of Object.values(QF3_SCENES)){
+  const timing=timeline.segments.find(segment=>segment.id===spec.sceneId)!;
+  if(lessonAt(spec,timing,0))continue;
+  const cues=takeawayCuesFor(spec,timing).sort((a,b)=>a.titleAt-b.titleAt);
+  assert.equal(new Set(cues.map(cue=>cue.titleAt)).size,spec.cards.length,spec.sceneId);
+  for(const [i,cue] of cues.entries()){
+   const until=cues[i+1]?.titleAt??timing.durationInFrames;
+   assert.ok(cue.titleAt>=0&&cue.bodyAt>=cue.titleAt);
+   assert.ok(until-cue.bodyAt>=45,`${spec.sceneId}: complete summary has reading time`);
+   assert.equal(takeawayAt(spec,timing,cue.bodyAt)?.card,cue.card);
+   assert.equal(takeawayAt(spec,timing,until-1)?.card,cue.card);
+   cards++;
+  }
+ }
+ assert.equal(cards,19);
+ const first=timeline.segments.find(segment=>segment.id==='CH01.S01')!,spec=QF3_SCENES[first.id];
+ const cues=takeawayCuesFor(spec,first);
+ assert.equal(takeawayAt(spec,first,cues[0].titleAt)?.card,spec.cards[0]);
+ assert.equal(takeawayAt(spec,first,cues[1].titleAt)?.card,spec.cards[1]);
+ const reordered=timeline.segments.find(segment=>segment.id==='CH01.S02')!,reorderedSpec=QF3_SCENES[reordered.id];
+ assert.equal(takeawayAt(reorderedSpec,reordered,reordered.cues[0].startFrame)?.card,reorderedSpec.cards[1]);
+ assert.equal(takeawayAt(reorderedSpec,reordered,reordered.durationInFrames-1)?.card,reorderedSpec.cards[0]);
+});
+
+test('qf3 introduces arguments, failures and recap ideas at their actual spoken cues',()=>{
+ for(const spec of Object.values(QF3_SCENES)){
+  const timing=timeline.segments.find(segment=>segment.id===spec.sceneId)!;
+  for(const field of lessonAt(spec,timing,0)?.fields??[])assert.ok(Number.isFinite(field.at)&&field.at!>=0&&field.at!+30<timing.durationInFrames,`${spec.sceneId}/${field.name}: reveal and hold fit unchanged scene`);
+ }
+ const lesson=(id:string)=>{const timing=timeline.segments.find(segment=>segment.id===id)!;return {timing,fields:lessonAt(QF3_SCENES[id],timing,0)!.fields};};
+ const request=lesson('CH03.S04');
+ assert.equal(request.fields[0].at,textAt(request.timing,'check availability'));
+ for(const field of request.fields.slice(1))assert.equal(field.at,textAt(request.timing,'three arguments'));
+ const missing=lesson('CH05.S01');
+ assert.equal(missing.fields[1].at,textAt(missing.timing,'never confirms which nights'));
+ assert.equal(missing.fields[2].at,textAt(missing.timing,4));
+ const reply=lesson('CH04.S04');
+ assert.equal(reply.fields[3].at,textAt(reply.timing,3));
+ const recap=lesson('CH06.S01');
+ assert.ok(recap.fields[0].at!<recap.fields[1].at!&&recap.fields[1].at!<recap.fields[2].at!);
+ assert.equal(recap.fields[2].at,textAt(recap.timing,'receives the result'));
+ const comparison=timeline.segments.find(segment=>segment.id==='CH05.S05')!;
+ for(const [i,state] of comparisonAt(comparison).entries()){
+  assert.equal(state.titleAt,textAt(comparison,i+1));
+  assert.ok(state.fields.every(field=>field.at===state.titleAt));
+ }
+ assert.throws(()=>textAt(recap.timing,'never spoken here'),/not found/);
+ assert.throws(()=>textAt(recap.timing,99),/Missing text cue/);
+});
 
 test('every qf3 chapter and visible actor participates in the shared reference system',()=>{
  const types={user:'guest',model:'ai-model',client:'mcp-client',server:'mcp-server',booking:'booking-system'};

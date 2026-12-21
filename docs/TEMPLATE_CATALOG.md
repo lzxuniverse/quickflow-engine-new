@@ -93,3 +93,5 @@ Grouped field cells now center each label and value line independently at the ce
 
 
 Concise status comparisons use the [shared comparison-card contract](VISUAL_DNA.md#concise-comparison-cards--owner-ui-update-20-december-2026), not a separate episode template. Use `concise template="status"` plus a meaningful `icon` and outcome `accent`; field data and reveal cues stay in the episode. Title wrapping, body spacing and materials are centralized in `statusPanelMetrics` / `statusPanelDesign`.
+
+Card timing follows [narration-led semantic reveals](VISUAL_DNA.md#narration-led-semantic-text-reveals--owner-update-21-december-2026): `textTiming={{frame: local, titleAt, bodyAt}}` on RaisedCard/TakeawayCard and EvidenceCard/ResultItem; `field.at` and optional `titleAt` on shared panels. Derive the anchors from existing measured narration, using public `spokenCueFrame` for subphrases. Keep complete ideas, fixed wrapped geometry and reading time; avoid typewriter effects and arbitrary per-row stagger. Untimed legacy calls remain static.

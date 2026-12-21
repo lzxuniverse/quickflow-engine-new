@@ -66,6 +66,8 @@ export {spreadSparseNodes,sparseDiagramDefaults} from './layout';
 export {EndScreen,resolveEndScreenMessage} from './EndScreen';
 
 export {VideoRoadmap,roadmapCardMetrics} from './VideoRoadmap';
+export {cardTextOpacityAt,narratedItemAt,spokenCueFrame,textRevealDesign} from './textTiming';
+export type {CardTextTiming,MeasuredWord} from './textTiming';
 export {navigationAt,type NavigationChapter,type ChapterNavigation} from './navigation';
 
 export {CanonicalTypography,canonicalTypographyTokens,canonicalSupportedGlyphs,renderTypographySvg,typographyDataUri} from './canonical';

@@ -6,6 +6,7 @@ import React,{useId} from 'react';
 import {palette as C,mixColor,visualDefaults,sceneDesign,type Point} from './tokens';
 import {reveal} from './motion';
 import {useEntrance} from './staging';
+import {cardTextOpacityAt,type CardTextTiming} from './textTiming';
 import {textBounds} from './layout';
 
 /** Arial advance metrics for the actual card weights; wrapping remains conservative. */
@@ -29,8 +30,9 @@ export const raisedCardMetrics=(title:string,lines:readonly string[],width:numbe
 };
 
 /** Default front-facing dark glass information card. */
-export const RaisedCard:React.FC<{x:number;y:number;width:number;title:string;lines:readonly string[];accent?:string;active?:boolean;emphasis?:number;height?:number;textSize?:number;lineHeight?:number;bodyTop?:number;enterAt?:number;order?:number;template?:CardTemplate;icon?:TemplateIconKind}>=({x,y,width,title,lines,template='glass',icon='data',accent=C.cyan,active=false,emphasis=active?1:0,height,textSize=27,lineHeight=47,bodyTop=100,enterAt,order=0})=>{
+export const RaisedCard:React.FC<{x:number;y:number;width:number;title:string;lines:readonly string[];accent?:string;active?:boolean;emphasis?:number;height?:number;textSize?:number;lineHeight?:number;bodyTop?:number;enterAt?:number;order?:number;template?:CardTemplate;icon?:TemplateIconKind;textTiming?:CardTextTiming}>=({x,y,width,title,lines,template='glass',icon='data',accent=C.cyan,active=false,emphasis=active?1:0,height,textSize=27,lineHeight=47,bodyTop=100,enterAt,order=0,textTiming})=>{
  const entrance=useEntrance(enterAt,order);
+ const textOpacity=cardTextOpacityAt(textTiming);
  const id=`card-${useId().replace(/:/g,'')}`;
  const {titles,body,first,textLeft,iconLeft,groupWidth,titleSize,height:measuredHeight}=raisedCardMetrics(title,lines,width,textSize,lineHeight,bodyTop,template);
  const h=height??measuredHeight;
@@ -46,15 +48,15 @@ export const RaisedCard:React.FC<{x:number;y:number;width:number;title:string;li
   {template==='status'&&<path d={`M${x+4} ${y+18} V${y+h-18}`} stroke={accent} strokeWidth="5" strokeLinecap="round"/>}
   {template==='icon-row'&&<TemplateIcon kind={icon} x={x+iconLeft} y={y+(h-52)/2} size={52} accent="#22BDF2"/>}
   {template==='step'&&<g><rect x={x+20} y={y+19} width="42" height="42" rx="8" fill="#075A9D" stroke={accent}/><text x={x+41} y={y+48} textAnchor="middle" fontSize="25" fontWeight="700">{String(order+1).padStart(2,'0')}</text></g>}
-  {titles.map((line,i)=><text data-card-title="true" key={i} x={x+textLeft} y={y+textOffset+(template==='icon-row'?43:48)+i*34} fill={template==='icon-row'?'#22BDF2':'white'} fontSize={template==='icon-row'?titleSize:31} fontWeight="700">{line}</text>)}
-  {body.map((line,i)=><text data-card-body="true" key={i} x={x+textLeft} y={y+textOffset+first+i*lineHeight} fill={visualDefaults.cardText} fontSize={textSize} fontWeight="500">{line}</text>)}
+  {titles.map((line,i)=><text data-card-title="true" key={i} x={x+textLeft} y={y+textOffset+(template==='icon-row'?43:48)+i*34} fill={template==='icon-row'?'#22BDF2':'white'} fontSize={template==='icon-row'?titleSize:31} fontWeight="700" opacity={textTiming?textOpacity.title:undefined}>{line}</text>)}
+  {body.map((line,i)=><text data-card-body="true" key={i} x={x+textLeft} y={y+textOffset+first+i*lineHeight} fill={visualDefaults.cardText} fontSize={textSize} fontWeight="500" opacity={textTiming?textOpacity.body:undefined}>{line}</text>)}
  </g>;
 };
 
 /** One bounded takeaway, using the shared card material and spacing. */
-export const TakeawayCard:React.FC<{x:number;y:number;width:number;title:string;summary:string;accent?:string;template?:CardTemplate;icon?:TemplateIconKind}>=({x,y,width,title,summary,accent=C.cyan,template='icon-row',icon='result'})=>(
+export const TakeawayCard:React.FC<{x:number;y:number;width:number;title:string;summary:string;accent?:string;template?:CardTemplate;icon?:TemplateIconKind;textTiming?:CardTextTiming}>=({x,y,width,title,summary,accent=C.cyan,template='icon-row',icon='result',textTiming})=>(
  <RaisedCard x={x} y={y} width={width} title={title} lines={[summary]} accent={accent}
-   template={template} icon={icon} active emphasis={1} textSize={27} lineHeight={34} bodyTop={76}/>
+   template={template} icon={icon} textTiming={textTiming} active emphasis={1} textSize={27} lineHeight={34} bodyTop={76}/>
 );
 
 export const wrapPrompt=(prompt:string,width:number,size:number,display=false)=>{

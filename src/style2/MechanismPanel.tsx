@@ -3,8 +3,9 @@ import React,{useId} from 'react';
 import {statusPanelDesign as statusDesign} from './tokens';
 import {cardLineWidth,wrapPrompt} from './presentation';
 import {reveal} from './motion';
+import {textRevealDesign} from './textTiming';
 export type MechanismField={name:string;value:string;at?:number;tone?:'normal'|'good'|'warning'|'error'};
-export type MechanismPanelProps={x:number;y:number;width:number;height:number;eyebrow:string;title:string;fields:readonly MechanismField[];note:string;frame:number;template?:PanelTemplate;accent?:string;icon?:TemplateIconKind;concise?:boolean};
+export type MechanismPanelProps={x:number;y:number;width:number;height:number;eyebrow:string;title:string;fields:readonly MechanismField[];note:string;frame:number;titleAt?:number;template?:PanelTemplate;accent?:string;icon?:TemplateIconKind;concise?:boolean};
 /** Concise status/comparison cards reserve a real header and balanced field surfaces. */
 export const statusPanelMetrics=(title:string,fields:readonly MechanismField[],width:number,height:number)=>{
  const padding=24,gap=12,titleLines=wrapPrompt(title,width-136,28);
@@ -28,7 +29,7 @@ export const statusPanelMetrics=(title:string,fields:readonly MechanismField[],w
  return {titleLines,headerHeight,cells};
 };
 
-const ConciseStatusPanel:React.FC<MechanismPanelProps>=({x,y,width,height,title,fields,frame,accent='#39C9FF',icon='data'})=>{
+const ConciseStatusPanel:React.FC<MechanismPanelProps>=({x,y,width,height,title,fields,frame,titleAt,accent='#39C9FF',icon='data'})=>{
  const id=`status-face-${useId().replace(/[^a-zA-Z0-9_-]/g,'')}`;
  const {titleLines,headerHeight,cells}=statusPanelMetrics(title,fields,width,height);
  const titleY=(headerHeight-titleLines.length*34)/2+28;
@@ -39,9 +40,9 @@ const ConciseStatusPanel:React.FC<MechanismPanelProps>=({x,y,width,height,title,
   <path d={`M24 ${headerHeight} H${width-24}`} stroke={statusDesign.border} strokeOpacity=".45"/>
   <rect x="24" y={(headerHeight-48)/2} width="48" height="48" rx="13" fill={accent} fillOpacity=".12" stroke={accent} strokeOpacity=".5"/>
   <TemplateIcon kind={icon} x={34} y={(headerHeight-28)/2} size={28} accent={accent}/>
-  {titleLines.map((line,i)=><text key={i} data-status-title="true" x="90" y={titleY+i*34} fontSize="28" fontWeight="700" fill={accent}>{line}</text>)}
+  {titleLines.map((line,i)=><text key={i} data-status-title="true" x="90" y={titleY+i*34} fontSize="28" fontWeight="700" fill={accent} opacity={titleAt===undefined?1:reveal(frame,titleAt,textRevealDesign.titleFrames)}>{line}</text>)}
   {cells.map((cell,i)=>{
-   const amount=reveal(frame,cell.at??0,14);
+   const amount=reveal(frame,cell.at??0,textRevealDesign.ideaFrames);
    return <g key={i} data-semantic-field={cell.name} data-value-revealed={amount===1} opacity={amount} transform={`translate(${cell.x} ${cell.y})`}>
     <rect data-status-cell="true" width={cell.width} height={cell.height} rx="12" fill={statusDesign.cell} stroke={statusDesign.border} strokeOpacity=".28"/>
     {cell.labels.map((line,j)=><text key={j} data-status-label="true" x="18" y={cell.labelY+j*24} fill={statusDesign.label} fontSize="20">{line}</text>)}
@@ -52,8 +53,8 @@ const ConciseStatusPanel:React.FC<MechanismPanelProps>=({x,y,width,height,title,
  </g>;
 };
 /** Readable semantic detail beside a diagram; cue-driven, no operation/replay side effects. */
-export const MechanismPanel:React.FC<MechanismPanelProps>=({x,y,width,height,eyebrow,title,fields,note,frame,template='fields',accent='#39C9FF',icon='data',concise=false})=>{
- if(template==='status'&&concise)return <ConciseStatusPanel {...{x,y,width,height,eyebrow,title,fields,note,frame,template,accent,icon,concise}}/>;
+export const MechanismPanel:React.FC<MechanismPanelProps>=({x,y,width,height,eyebrow,title,fields,note,frame,titleAt,template='fields',accent='#39C9FF',icon='data',concise=false})=>{
+ if(template==='status'&&concise)return <ConciseStatusPanel {...{x,y,width,height,eyebrow,title,fields,note,frame,titleAt,template,accent,icon,concise}}/>;
  const textX=template==='steps'||template==='icon-list'?76:24;
  let next=106;
  const rows=fields.map(field=>{const lines=wrapPrompt(field.value,width-textX-24,27);const row={...field,lines,y:next};next+=27+lines.length*31+13;return row;});
@@ -66,13 +67,13 @@ export const MechanismPanel:React.FC<MechanismPanelProps>=({x,y,width,height,eye
   {template==='status'&&<path d={`M4 20 V${height-20}`} stroke={accent} strokeWidth="5"/>}
   {template!=='terminal'&&<path d={`M24 1 H${width*.58} L${width*.58+8} 7 H24Z`} fill={accent} fillOpacity=".8"/>}
   {!concise&&<text x={template==='terminal'?60:24} y="31" fontSize="20" fill="#A9DCE9">{eyebrow}</text>}
-  <text x="24" y="72" fontSize="30" fontWeight="700">{title}</text>
-  {rows.map((row,i)=>{const amount=reveal(frame,row.at??0,14);return <g key={`${row.name}-${i}`} data-semantic-field={row.name} data-value-revealed={amount===1} opacity={concise?amount:.3+.7*amount}>
+  <text x="24" y="72" fontSize="30" fontWeight="700" opacity={titleAt===undefined?1:reveal(frame,titleAt,textRevealDesign.titleFrames)}>{title}</text>
+  {rows.map((row,i)=>{const amount=reveal(frame,row.at??0,textRevealDesign.ideaFrames);return <g key={`${row.name}-${i}`} data-semantic-field={row.name} data-value-revealed={amount===1} opacity={amount}>
    {(template==='steps'||template==='icon-list')&&<rect x="14" y={row.y-19} width={width-28} height={row.lines.length*31+30} rx="10" fill="#182A43" stroke="#324B67"/>}
    {template==='steps'&&<g><rect x="24" y={row.y-10} width="34" height="34" rx="6" fill="#075A9D" stroke={accent}/><text x="41" y={row.y+14} textAnchor="middle" fontSize="21" fontWeight="700">{i+1}</text></g>}
    {template==='icon-list'&&<TemplateIcon kind={icon} x={26} y={row.y-5} size={29} accent={accent}/>}
    <text x={textX} y={row.y} fontSize="20" fill="#ACC1D8">{template==='steps'?row.name.replace(/^\d+\s*[·.:-]\s*/, ''):row.name}</text>
-   {row.lines.map((line,j)=><text key={j} x={textX} y={row.y+31+j*31} opacity={amount} fontSize="27" fontWeight="600">{line}</text>)}
+   {row.lines.map((line,j)=><text key={j} x={textX} y={row.y+31+j*31} fontSize="27" fontWeight="600">{line}</text>)}
    <path d={`M${textX} ${row.y+39+(row.lines.length-1)*31} H${width-24}`} stroke="#39516B" strokeOpacity=".4"/>
   </g>})}
   {noteLines.map((line,i)=><text key={i} x="24" y={height-20-(noteLines.length-1-i)*25} fontSize="21" fill="#B8CBE0">{line}</text>)}
@@ -98,13 +99,13 @@ export const mechanismStripMetrics=(title:string,fields:readonly MechanismField[
  return {padding,gap,cells};
 };
 
-export const MechanismStrip:React.FC<MechanismPanelProps>=({x,y,width,height,title,fields,frame})=>{
+export const MechanismStrip:React.FC<MechanismPanelProps>=({x,y,width,height,title,fields,frame,titleAt})=>{
  const {cells}=mechanismStripMetrics(title,fields,width,height);
  return <g data-mechanism-strip={title} data-strip-layout="grouped-fields" transform={`translate(${x} ${y})`}>
   <rect data-strip-face="true" width={width} height={height} rx="20" fill="#151E34" stroke="#52617C" strokeOpacity=".4" strokeWidth="1.2"/>
-  <text data-strip-title="true" x={width/2} textAnchor="middle" y="36" fontSize="26" fontWeight="700" fill="#78DEEE">{title}</text>
+  <text data-strip-title="true" x={width/2} textAnchor="middle" y="36" fontSize="26" fontWeight="700" fill="#78DEEE" opacity={titleAt===undefined?1:reveal(frame,titleAt,textRevealDesign.titleFrames)}>{title}</text>
   {cells.map((cell,i)=>{
-   const amount=reveal(frame,cell.at??0,14);
+   const amount=reveal(frame,cell.at??0,textRevealDesign.ideaFrames);
    return <g key={`${cell.name}-${i}`} data-semantic-field={cell.name} data-value-revealed={amount===1} opacity={amount} transform={`translate(${cell.x} ${cell.y})`}>
     <rect data-strip-cell="true" width={cell.width} height={cell.height} rx="12" fill="#1C2940"/>
     <text data-strip-label="true" x={cell.width/2} textAnchor="middle" y={cell.labelY} fontSize="20" fontWeight="400" fill="#AABDD4">{cell.name}</text>
