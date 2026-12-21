@@ -32,6 +32,8 @@ import {VisualAnchorRow} from './VisualAnchorRow';
 import {createHash} from 'node:crypto';
 import {channelArtwork} from './tokens';
 import {cardLineWidth} from './presentation';
+import {createPacketReplay,packetMotionDesign} from './packetMotion';
+import {platformSideAnchor} from './IsoPlatform';
 import {cardTextOpacityAt,narratedItemAt,spokenCueFrame} from './textTiming';
 import {MechanismPanel,MechanismStrip} from './MechanismPanel';
 
@@ -563,9 +565,13 @@ test('reference rows prefer three distinct platforms, stay legible and contain n
 });
 
 
-test('sparse diagrams expand connector space without stretching nodes or moving vertical lanes',()=>{
+test('sparse diagrams compact two-block gaps while preserving three-block spacing and node dimensions',()=>{
  const nodes={a:{x:0,y:20,width:200,height:180},b:{x:400,y:20,width:200,height:180},c:{x:800,y:100,width:200,height:180},d:{x:1200,y:100,width:200,height:180}};
  const expanded=spreadSparseNodes(nodes,['a','b']);
+ const baseline=spreadSparseNodes(nodes,['a','b'],{twoBlockConnectionScale:1});
+ const gap=(poses:typeof nodes)=>poses.b.x+platformSideAnchor(poses.b.width,poses.b.height,'left').x-poses.a.x-platformSideAnchor(poses.a.width,poses.a.height,'right').x;
+ assert.ok(Math.abs(gap(expanded)/gap(baseline)-2/3)<1e-10);
+ assert.equal((expanded.a.x+expanded.b.x)/2,(baseline.a.x+baseline.b.x)/2);
  assert.ok(expanded.b.x-expanded.a.x>nodes.b.x-nodes.a.x);
  for(const id of ['a','b','c','d'] as const){
   assert.equal(expanded[id].width,nodes[id].width);
@@ -577,6 +583,35 @@ test('sparse diagrams expand connector space without stretching nodes or moving 
  assert.equal(spreadSparseNodes(nodes,['a']),nodes);
  const vertical={a:nodes.a,b:{...nodes.b,x:0,y:400}};
  assert.equal(spreadSparseNodes(vertical,['a','b']),vertical);
+ const wide={...nodes,b:{...nodes.b,x:3000}};
+ assert.ok(spreadSparseNodes(wide,['a','b']).b.x<wide.b.x,'already-wide two-block scenes also compact');
+ assert.throws(()=>spreadSparseNodes(nodes,['a','b'],{twoBlockConnectionScale:0}),/connection scale/);
+});
+
+test('packet replay uses projected distance, stable phase and its own arrival schedule',()=>{
+ const make=(length:number,scale=1,fps=30)=>createPacketReplay({start:10,end:1200,fps,clearance:0,sampleAt:()=>({points:[{x:0,y:0},{x:length,y:0}],cameraScale:scale})});
+ for(const [length,scale,fps] of [[330,1,30],[990,1,30],[660,.5,30],[330,1,60]]){
+  const motion=make(length,scale,fps),a=motion.at(30)!,b=motion.at(31)!;
+  assert.ok(Math.abs((b.pos.x-a.pos.x)*scale*fps-packetMotionDesign.pixelsPerSecond)<1e-8);
+  const arrival=motion.firstArrival()!;
+  assert.equal(arrival,10+Math.ceil(length*scale/packetMotionDesign.pixelsPerSecond*fps-1e-10));
+  assert.equal(motion.at(arrival-1)!.arrivalFrame,undefined);
+  assert.equal(motion.at(arrival)!.arrivalFrame,arrival);
+  assert.equal(motion.at(arrival+3)!.opacity,0);
+  const later=motion.at(arrival+100);
+  motion.at(30);assert.deepEqual(motion.at(arrival+100),later,'reverse seeks do not change the schedule');
+ }
+ const short=make(10);assert.ok(short.firstArrival()!-10>=59,'short routes retain a reading window');
+ const interrupted=createPacketReplay({start:0,end:20,fps:30,clearance:0,sampleAt:()=>({points:[{x:0,y:0},{x:1000,y:0}],cameraScale:1})});
+ assert.equal(interrupted.firstArrival(),undefined,'an interrupted flight must not invent a receive event');
+ assert.equal(interrupted.at(21),null);
+ const changing=createPacketReplay({start:0,end:600,fps:30,clearance:0,sampleAt:frame=>({points:[{x:0,y:0},{x:1000-600*Math.max(0,Math.min(1,(frame-100)/48)),y:0}],cameraScale:1})});
+ for(let frame=95;frame<=153;frame++){
+  const a=changing.at(frame-1)!,b=changing.at(frame)!;
+  assert.ok(b.progress>a.progress,'route morphing must not reset or jump the phase');
+  assert.ok(Math.abs((b.progress-a.progress)*b.screenLength*30-110)<1e-8);
+ }
+ assert.throws(()=>createPacketReplay({start:0,end:100,fps:0,sampleAt:()=>({points:[{x:0,y:0}],cameraScale:1})}),/window/);
 });
 
  test('intro assembly effects duck around measured speech',()=>{assert.equal(introEffectVolumeAt(0),1);assert.equal(introEffectVolumeAt(12),0.18);assert.equal(introEffectVolumeAt(100),0.18);assert.equal(introEffectVolumeAt(180),1);});

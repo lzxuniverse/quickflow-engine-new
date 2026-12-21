@@ -1,6 +1,8 @@
 import {typography,visualDefaults,type Point} from './tokens';
 import readableWidths from './readable-widths.json';
 import displayWidths from './block-widths.json';
+import {platformSideAnchor} from './IsoPlatform';
+import {ease} from './motion';
 
 export type Bounds=Point & {width:number;height:number};
 /** Fit the complete diagram tree, including labels/badges, into a reserved region. */
@@ -8,6 +10,12 @@ export const fitDiagramView=(content:Bounds,viewport:Bounds,maxScale=1.6,padding
  if(content.width<=0||content.height<=0||viewport.width<=padding*2||viewport.height<=padding*2)throw new Error('Invalid diagram camera bounds');
  const scale=Math.min(maxScale,(viewport.width-padding*2)/content.width,(viewport.height-padding*2)/content.height);
  return {x:viewport.x+viewport.width/2-(content.x+content.width/2)*scale,y:viewport.y+viewport.height/2-(content.y+content.height/2)*scale,scale};
+};
+/** The same deterministic camera pose is used by drawing and projected motion timing. */
+export const diagramViewAt=(content:Bounds,viewport:Bounds,{previousContent,maxScale=1.6,referenceRowReserve=0,frame,origin}:{previousContent?:Bounds;maxScale?:number;referenceRowReserve?:number;frame:number;origin:number})=>{
+ const fit=fitDiagramView(content,viewport,maxScale),previous=previousContent?fitDiagramView(previousContent,viewport,maxScale):fit;
+ const t=ease((frame-origin)/48);
+ return {x:previous.x+(fit.x-previous.x)*t,y:previous.y+(fit.y-previous.y)*t-referenceRowReserve,scale:previous.scale+(fit.scale-previous.scale)*t};
 };
 export type NodeSize=Bounds & {treatment?:'hero'|'compact';labelSide?:'above'|'below'};
 export const offsetPoint=(anchor:Point,offset:Point={x:0,y:0}):Point=>({x:anchor.x+offset.x,y:anchor.y+offset.y});
@@ -52,16 +60,23 @@ export const overlaps=(a:Bounds,b:Bounds)=>a.x<b.x+b.width&&a.x+a.width>b.x&&a.y
 export const stopAnchor=(input:Point):Point=>offsetPoint(input,{x:-16,y:42});
 
 
-export const sparseDiagramDefaults={maxActors:3,spanInNodeWidths:8.5} as const;
-/** Expand empty horizontal space without stretching actors or changing topology/order. */
-export const spreadSparseNodes=<T extends Record<string,Bounds>>(nodes:T,visibleIds:readonly string[],options:{maxActors?:number;spanInNodeWidths?:number}={}):T=>{
+export const sparseDiagramDefaults={maxActors:3,spanInNodeWidths:8.5,twoBlockConnectionScale:2/3} as const;
+/** Keep three-actor space; compact two-actor port gaps without stretching artwork. */
+export const spreadSparseNodes=<T extends Record<string,Bounds>>(nodes:T,visibleIds:readonly string[],options:{maxActors?:number;spanInNodeWidths?:number;twoBlockConnectionScale?:number}={}):T=>{
  const visible=[...new Set(visibleIds)].map(id=>nodes[id]).filter((node):node is T[string]=>Boolean(node)).sort((a,b)=>a.x-b.x);
  if(visible.length<2||visible.length>(options.maxActors??sparseDiagramDefaults.maxActors))return nodes;
  const first=visible[0],last=visible[visible.length-1],left=first.x+first.width/2,right=last.x+last.width/2;
  if(right-left<Math.max(first.width,last.width))return nodes; // Preserve genuinely vertical arrangements.
  const average=visible.reduce((sum,node)=>sum+node.width,0)/visible.length;
  const desired=average*(options.spanInNodeWidths??sparseDiagramDefaults.spanInNodeWidths)-(first.width+last.width)/2;
- const factor=Math.max(1,desired/(right-left)),center=(left+right)/2;
+ let distance=Math.max(right-left,desired);
+ if(visible.length===2){
+  const scale=options.twoBlockConnectionScale??sparseDiagramDefaults.twoBlockConnectionScale;
+  if(!(scale>0&&scale<=1))throw Error('Two-block connection scale must be in (0, 1]');
+  const portSpan=platformSideAnchor(first.width,first.height,'right').x-platformSideAnchor(last.width,last.height,'left').x;
+  distance=portSpan+(distance-portSpan)*scale;
+ }
+ const factor=distance/(right-left),center=(left+right)/2;
  if(factor===1)return nodes;
  return Object.fromEntries(Object.entries(nodes).map(([id,node])=>[id,{...node,x:center+(node.x+node.width/2-center)*factor-node.width/2}])) as T;
 };

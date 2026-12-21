@@ -4,8 +4,8 @@ import introductions from './activation.generated.json';
 import {attachedElbowRoute, portPoint,type RoutePort} from '../style2/routing';
 import type {Point} from '../style2/tokens';
 import {platformSideAnchor} from '../style2/IsoPlatform';
-import {pointOnRoute, reveal, routeLength, routeSegment,roundedRoute,routeHeadingAt,settle} from '../style2/motion';
-import {chapterActivityAt,directionReplayAt} from '../style2/activity';
+import {pointOnRoute, reveal, routeLength, routeSegment,roundedRoute,settle} from '../style2/motion';
+import {chapterActivityAt} from '../style2/activity';
 import {QF3_SCENES, type SceneVisualSpec,type ActorId} from './scenes.data';
 
 export {timeline, QF3_SCENES};
@@ -195,13 +195,6 @@ export const chapterPlaybackAt=(frame:number,timing:Qf3Segment)=>{
  }
  return chapterActivityAt(frame,events,flows,routeActors);
 };
-export const replayPacketAt=(frame:number,start:number,route:RouteKey,sceneRoutes:Record<RouteKey,readonly Point[]>,captionClearance=0)=>{
- const points=sceneRoutes[route],length=routeLength(points),inset=Math.min(.2,captionClearance/Math.max(1,length));
- const track=captionClearance>0?routeSegment(points,inset,1-inset):dockTrack(points);
- const replay=directionReplayAt(frame,start,120,18);
- return replay===null?null:{track,...replay,pos:pointOnRoute(track,replay.progress),heading:routeHeadingAt(track,replay.progress)};
-};
-
 /** Preserve actor identity and attached geometry through related scene changes. */
 export const diagramForMoment=(timing:Qf3Segment,local:number)=>{
  const target=diagramForScene(timing.id),index=timeline.segments.findIndex(s=>s.id===timing.id),prior=timeline.segments[index-1];

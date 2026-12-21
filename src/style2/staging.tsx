@@ -1,20 +1,15 @@
 import React,{createContext,useContext,useId} from 'react';
-import {entranceAt,viewAt,ease,type ViewPose} from './motion';
+import {entranceAt,viewAt,type ViewPose} from './motion';
 import {motionTiming} from './tokens';
-import {fitDiagramView,type Bounds} from './layout';
+import {diagramViewAt,type Bounds} from './layout';
 
 export type StageTiming={frame:number;fps:number;origin:number};
 const Stage=createContext<StageTiming>({frame:Infinity,fps:30,origin:0});
 export const StageTimingProvider=Stage.Provider;
 /** Transform nodes, ports, routes, packets and annotations together; never the footer. */
 export const DiagramViewport:React.FC<{content:Bounds;previousContent?:Bounds;viewport:Bounds;maxScale?:number;referenceRowReserve?:number;children:React.ReactNode}>=({content,previousContent,viewport,maxScale=1.6,referenceRowReserve=0,children})=>{
- const fit=fitDiagramView(content,viewport,maxScale);
- fit.y-=referenceRowReserve;
  const clock=useStageTiming();
- const previous=previousContent?fitDiagramView(previousContent,viewport,maxScale):fit;
- if(previousContent)previous.y-=referenceRowReserve;
- const t=ease((clock.frame-clock.origin)/48);
- const p={x:previous.x+(fit.x-previous.x)*t,y:previous.y+(fit.y-previous.y)*t,scale:previous.scale+(fit.scale-previous.scale)*t},clip=`diagram-clip-${useId().replace(/[^a-zA-Z0-9_-]/g,'')}`;
+ const p=diagramViewAt(content,viewport,{previousContent,maxScale,referenceRowReserve,frame:clock.frame,origin:clock.origin}),clip=`diagram-clip-${useId().replace(/[^a-zA-Z0-9_-]/g,'')}`;
  return <g data-diagram-viewport="reserved"><defs><clipPath id={clip}><rect {...viewport}/></clipPath></defs><g clipPath={`url(#${clip})`}><g data-diagram-camera="fit-group" data-camera-scale={p.scale} transform={`translate(${p.x} ${p.y}) scale(${p.scale})`}>{children}</g></g></g>;
 };
 export const useStageTiming=()=>useContext(Stage);

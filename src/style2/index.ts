@@ -61,7 +61,9 @@ export type {VisualAnchorContext,AnchorCategory,AnchorRelation} from './visualAn
 export {VisualAnchorRow} from './VisualAnchorRow';
 export type {VisualAnchorPlacement} from './VisualAnchorRow';
 
-export {spreadSparseNodes,sparseDiagramDefaults} from './layout';
+export {spreadSparseNodes,sparseDiagramDefaults,diagramViewAt} from './layout';
+export {createPacketReplay,packetReplayTrack,packetMotionDesign} from './packetMotion';
+export type {PacketRouteSample} from './packetMotion';
 
 export {EndScreen,resolveEndScreenMessage} from './EndScreen';
 

@@ -4,6 +4,7 @@ import {reveal} from '../style2/motion';
 import {MechanismPanel,MechanismStrip} from '../style2';
 import {lessonAt,packetMeaning,comparisonAt} from './teaching';
 import {takeawayAt} from './text-cues';
+import {replayPacketAt} from './packet-motion';
 import {artworkAttachmentAt} from '../style2/attachments';
 import React,{useMemo} from 'react';
 import {AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame} from 'remotion';
@@ -27,7 +28,6 @@ import {
   activationAmountAt,
   palette as C,
   receiveAt,
-  replayArrivalAt,
 } from '../style2';
 import {OutroThanksComposition} from '../style2/SceneLayouts';
 import {sceneRegions} from '../style2/layout';
@@ -44,8 +44,6 @@ import {
   cueFrame,
   diagramForMoment,
   chapterPlaybackAt,
-  replayPacketAt,
-  packetStateAt,
   segmentAt,
   timeline,
   type Qf3Segment,
@@ -110,54 +108,25 @@ const ArchitectureStage: React.FC<{spec: SceneVisualSpec; timing: Qf3Segment; lo
   const levelOf=(id:string)=>activationAmountAt(timing.from+local,playback.began.get(id),12);
   const attentionOf=(id:ActorId)=>levelOf(id);
   const statusAnchor=artworkAttachmentAt(nodes.booking,timing.from+local,30,playback.began.get('booking'),attentionOf('booking'),{x:nodes.booking.width/2,y:-20});
-  const p1=spec.packet?packetStateAt(spec.packet.route,local,cueFrame(timing,spec.packet.cueIndex??0),120,routes):null;
-  const p2=spec.secondaryPacket?packetStateAt(spec.secondaryPacket.route,local,cueFrame(timing,spec.secondaryPacket.cueIndex),120,routes):null;
-
-  const serverReceive =
-    (spec.packet?.route === 'clientToServer' && p1 ? receiveAt(local, p1.arrivalFrame) : undefined) ??
-    (spec.packet?.route === 'bookingToServer' && p1 ? receiveAt(local, p1.arrivalFrame) : undefined);
-  const bookingReceive =
-    spec.packet?.route === 'serverToBooking' && p1 ? receiveAt(local, p1.arrivalFrame) : undefined;
-  const clientReceive =
-    (spec.packet?.route === 'serverToClient' && p1 ? receiveAt(local, p1.arrivalFrame) : undefined) ??
-    (spec.secondaryPacket?.route === 'serverToClient' && p2 ? receiveAt(local, p2.arrivalFrame) : undefined);
-
-  const replayArrivalsFor = (actor: ActorId) =>
-    playback.flows
-      .filter((flow) => endpoints[flow.route][1] === actor && endpoints[flow.route].every((a) => visibleActors.has(a)))
-      .map((flow) => replayArrivalAt(timing.from + local, flow.start, 120, 18))
-      .filter((frame): frame is number => frame !== undefined)
-      .map((globalFrame) => globalFrame - timing.from);
-
-  const userState = activityAt(local, {arrivals: replayArrivalsFor('user')});
-  const modelState = activityAt(local, {arrivals: replayArrivalsFor('model')});
-  const clientState = activityAt(local, {
-    arrivals: [
-      ...(spec.packet?.route === 'serverToClient' && p1 ? [p1.arrivalFrame] : []),
-      ...(spec.secondaryPacket?.route === 'serverToClient' && p2 ? [p2.arrivalFrame] : []),
-      ...replayArrivalsFor('client'),
-    ],
-  });
-
-  const serverState = activityAt(local, {
-    arrivals: [
-      ...(spec.packet?.route === 'clientToServer' && p1
-        ? [p1.arrivalFrame]
-        : spec.packet?.route === 'bookingToServer' && p1
-          ? [p1.arrivalFrame]
-          : []),
-      ...replayArrivalsFor('server'),
-    ],
-    rejectedAt: spec.blockedValidation && p1 ? p1.arrivalFrame : undefined,
-  });
-
-  const bookingState = activityAt(local, {
-    arrivals: [
-      ...(spec.packet?.route === 'serverToBooking' && p1 ? [p1.arrivalFrame] : []),
-      ...replayArrivalsFor('booking'),
-    ],
-    rejectedAt: spec.blockedBackend && p1 ? p1.arrivalFrame : undefined,
-  });
+  const replayFlows=playback.flows
+    .filter(flow=>endpoints[flow.route].every(actor=>visibleActors.has(actor)))
+    .map(flow=>({flow,motion:replayPacketAt(timing.from+local,flow.start,flow.route)}));
+  const arrivalsFor=(actor:ActorId)=>replayFlows
+    .filter(({flow,motion})=>endpoints[flow.route][1]===actor&&motion?.arrivalFrame!==undefined)
+    .map(({motion})=>motion!.arrivalFrame!-timing.from).sort((a,b)=>a-b);
+  const firstArrivalFor=(actor:ActorId)=>replayFlows
+    .filter(({flow,motion})=>endpoints[flow.route][1]===actor&&motion?.firstArrivalFrame!==undefined)
+    .map(({motion})=>motion!.firstArrivalFrame!-timing.from).sort((a,b)=>a-b)[0];
+  const portReceiveFor=(actor:ActorId)=>{
+    const arrival=arrivalsFor(actor).at(-1);
+    return arrival===undefined?undefined:receiveAt(local,arrival);
+  };
+  const serverReceive=portReceiveFor('server'),bookingReceive=portReceiveFor('booking'),clientReceive=portReceiveFor('client');
+  const userState=activityAt(local,{arrivals:arrivalsFor('user')});
+  const modelState=activityAt(local,{arrivals:arrivalsFor('model')});
+  const clientState=activityAt(local,{arrivals:arrivalsFor('client')});
+  const serverState=activityAt(local,{arrivals:arrivalsFor('server'),rejectedAt:spec.blockedValidation?firstArrivalFor('server'):undefined});
+  const bookingState=activityAt(local,{arrivals:arrivalsFor('booking'),rejectedAt:spec.blockedBackend?firstArrivalFor('booking'):undefined});
 
   // Dynamic backend title & artwork variant for CH06.S02 ("Same pattern, new tools")
   let bookingLabel = spec.backendLabel ?? 'Booking System';
@@ -374,10 +343,9 @@ const ArchitectureStage: React.FC<{spec: SceneVisualSpec; timing: Qf3Segment; lo
       )}
 
       {/* Visual direction replays do not repeat backend work, narration or SFX. */}
-      {playback.flows.filter(flow=>endpoints[flow.route].every(actor=>visibleActors.has(actor))).map(flow=>{
-       const replay=replayPacketAt(timing.from+local,flow.start,flow.route,routes,64);
+      {replayFlows.map(({flow,motion:replay})=>{
        if(!replay)return null;
-       return <g key={flow.route} data-direction-replay={flow.route} data-flow-start={flow.start} data-route-progress={replay.progress} opacity={replay.opacity}>
+       return <g key={flow.route} data-direction-replay={flow.route} data-flow-start={flow.start} data-route-progress={replay.progress} data-screen-length={replay.screenLength} data-arrival-frame={replay.arrivalFrame} opacity={replay.opacity}>
         <RoutePulse id={`replay-${flow.route}`} points={replay.track} progress={replay.progress} moving outcome={flow.outcome}/>
         <Packet captionRoutes={current.anchorRoutes} badgeTemplate={flow.outcome==='rejected'?'signal':flow.route==='clientToServer'||flow.route==='serverToClient'?'bracket':'tag'} caption={spec.sceneId==='CH03.S02'?(flow.route==='userToHost'?'CONFIRM':'ASK'):packetMeaning(timing.chapterId,flow.route)} id={flow.id} label={`${flow.label} · direction replay`} x={replay.pos.x} y={replay.pos.y} outcome={flow.outcome} showLabel={flow.id!=='FLOW'&&!(timing.chapterId==='CH02'&&flow.id==='DEF')} heading={replay.heading} showOutcomeMark={flow.outcome==='rejected'}/>
        </g>;
