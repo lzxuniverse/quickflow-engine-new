@@ -25,6 +25,11 @@ export const materialAt=(material:NodeMaterial,attention:number):NodeMaterial=>{
 };
 export const diagramRules={idleOpacity:0.95,routeWidth:3,activeWidth:3,labelSize:25,branchGap:96,compactDepth:0.1} as const;
 export const typography = {family:"Arial, Helvetica, sans-serif", headline:60, node:30, compactNode:30, label:27, detail:23} as const;
+/** Journey cards separate chapter order from readable topic/outcome copy. */
+export const roadmapCardDesign={
+ face:'#101E32',border:'#29465E',divider:'#36516B',
+ title:'#F2F7FF',outcome:'#A2B3C7',ordinalGradient:brandTypography.gradient,
+} as const;
 export const iso = {dx:60,dy:-30} as const;
 export type Outcome = 'pending' | 'verified' | 'rejected';
 export const outcomeColor = (outcome:Outcome) => outcome==='verified'?palette.green:outcome==='rejected'?palette.red:palette.neutral;

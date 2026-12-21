@@ -1,5 +1,5 @@
 import React,{useId} from 'react';
-import {typography,chapterNavigationDesign,statusPanelDesign} from './tokens';
+import {typography,chapterNavigationDesign,statusPanelDesign,roadmapCardDesign} from './tokens';
 
 /** Body/annotation text only. Canonical Typography v1 owns generated display paths; readable/body text stays here. */
 const EngineTypographyView:React.FC=()=>{
@@ -27,6 +27,9 @@ const EngineTypographyView:React.FC=()=>{
    ${scope} [data-status-panel] [data-status-title] {fill:var(--status-accent) !important;}
    ${scope} [data-status-panel] [data-status-label] {fill:${statusPanelDesign.label} !important;}
    ${scope} [data-status-panel] [data-status-value] {fill:${statusPanelDesign.value} !important;}
+   ${scope} [data-video-roadmap] [data-roadmap-ordinal] {fill:var(--roadmap-ordinal-fill) !important;font-weight:700 !important;}
+   ${scope} [data-video-roadmap] [data-roadmap-title] {fill:${roadmapCardDesign.title} !important;font-weight:700 !important;}
+   ${scope} [data-video-roadmap] [data-roadmap-outcome] {fill:${roadmapCardDesign.outcome} !important;font-weight:400 !important;}
    ${scope} [data-card] text {font-weight:500 !important;}
    ${scope} [data-card] [data-card-title] {fill:#FFFFFF !important;font-weight:700 !important;}
    ${scope} [data-card-template="icon-row"] [data-card-title] {fill:#22BDF2 !important;}

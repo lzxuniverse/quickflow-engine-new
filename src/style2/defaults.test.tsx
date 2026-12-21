@@ -1,5 +1,5 @@
 import {chapterNavigationDesign} from './tokens';
-import {chapterProgressDesign,statusPanelDesign} from './tokens';
+import {chapterProgressDesign,statusPanelDesign,roadmapCardDesign} from './tokens';
 import {assignActorColors,DiagramActorColors} from './actor-colors';
 import {actorIdentityPalette} from './tokens';
 import {VideoRoadmap,roadmapCardMetrics,navigationAt,ChapterProgress} from './index';
@@ -31,6 +31,7 @@ import {resolveVisualAnchors,visualAnchorAssets,visualAnchorRowLayout,type Visua
 import {VisualAnchorRow} from './VisualAnchorRow';
 import {createHash} from 'node:crypto';
 import {channelArtwork} from './tokens';
+import {cardLineWidth} from './presentation';
 import {cardTextOpacityAt,narratedItemAt,spokenCueFrame} from './textTiming';
 import {MechanismPanel,MechanismStrip} from './MechanismPanel';
 
@@ -597,6 +598,12 @@ test('roadmap, header counter and minimal footer share content navigation and re
  assert.ok(!footer.includes('<text'));
  const roadmap=renderToStaticMarkup(<VideoRoadmap frame={450} from={300} durationInFrames={360} chapters={chapters} revealFrames={[12,30,48,66,84,102]}/>);
  for(const chapter of chapters)assert.ok(roadmap.includes(chapter.title));
+ assert.equal((roadmap.match(/data-roadmap-divider="true"/g)??[]).length,6);
+ assert.equal(roadmapCardDesign.ordinalGradient,chapterProgressDesign.activeGradient,'reuse the one brand gradient');
+ for(const color of roadmapCardDesign.ordinalGradient)assert.ok(roadmap.includes(`stop-color="${color}"`));
+ assert.match(roadmap,/data-roadmap-ordinal="true"[^>]*fill="url\(#roadmap-ordinal-/);
+ assert.match(roadmap,/\[data-roadmap-ordinal\] \{fill:var\(--roadmap-ordinal-fill\) !important/,'generic body CSS must preserve the ordinal gradient');
+ assert.ok(roadmap.includes(`fill:${roadmapCardDesign.outcome} !important;font-weight:400`));
  assert.ok(!roadmap.includes('data-chapter-counter='));
  assert.equal((roadmap.match(/data-chapter-state="upcoming"/g)??[]).length,6);
 });
@@ -619,15 +626,18 @@ test('roadmap card copy balances short and wrapped content without changing the 
  const longOutcome='See how the application retrieves information and returns an answer supported by the tool result';
  for(const [title,outcome] of [[shortTitle,shortOutcome],[longTitle,shortOutcome],[shortTitle,longOutcome],[longTitle,longOutcome]]){
   const copy=roadmapCardMetrics(title,outcome,850,178);
-  assert.equal(copy.textX,78);assert.equal(copy.textWidth,748);
-  assert.equal(copy.titleSize,32);assert.equal(copy.outcomeSize,26);assert.equal(copy.ordinalSize,24);
+  assert.equal(copy.textX,120);assert.equal(copy.textWidth,702);
+  assert.equal(copy.titleSize,32);assert.equal(copy.outcomeSize,26);assert.equal(copy.ordinalSize,48);
   const top=copy.titleY-copy.titleAscent;
   const bottom=copy.outcomeY+(copy.outcomeLines.length-1)*copy.outcomeLine+copy.outcomeDescent;
   assert.ok(Math.abs(top-(178-bottom))<1e-10,'complete title/outcome stack has balanced vertical padding');
   assert.ok(top>=14&&bottom<=164,'wrapped copy retains safe padding');
   assert.ok(copy.outcomeY-copy.outcomeAscent-(copy.titleY+(copy.titleLines.length-1)*copy.titleLine+copy.titleDescent)>=14,'title and outcome remain distinct');
   assert.equal(copy.ordinalY+(copy.ordinalDescent-copy.ordinalAscent)/2,89,'ordinal centers on the complete stack');
-  assert.ok(copy.ordinalX+27/2<copy.textX-20,'number has a separate readable gutter');
+  assert.ok(copy.ordinalX+cardLineWidth('06',copy.ordinalSize,true)/2<=copy.dividerX-16,'number has its own lane before the divider');
+  assert.ok(copy.textX-copy.dividerX>=20,'copy starts after the divider gutter');
+  assert.ok(copy.dividerTop>=24&&copy.dividerBottom<=178-24,'separator stays within padded card bounds');
+  assert.equal((copy.dividerTop+copy.dividerBottom)/2,89);
  }
  assert.equal(roadmapCardMetrics(longTitle,longOutcome,850,178).titleLines.length,2);
  assert.equal(roadmapCardMetrics(longTitle,longOutcome,850,178).outcomeLines.length,2);
