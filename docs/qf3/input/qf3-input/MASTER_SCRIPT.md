@@ -236,6 +236,33 @@ Remember the boundary. The model proposes an action. The application coordinates
 
 TTS: Remember the boundary. The model proposes an action. The application coordinates it. M C P standardizes the exchange. The external system supplies the facts. That is how an A I application can move from a plausible answer to an answer grounded in a tool result.
 
+
+## Build It With AI
+
+### build-it-with-ai.typescript — TypeScript / Node.js
+
+Let's turn this workflow into a working demo. Choose TypeScript for the Node ecosystem. Pause to copy this complete prompt into your AI coding agent.
+
+On-screen prompt:
+
+Build a local read-only MCP hotel demo in TypeScript on Node.js. Use stdio transport and npm scripts. Inspect the repository and its conventions first. Use the current stable official MCP SDK; check its docs and pin the version. Expose check_availability with required string fields room_number, check_in and check_out (YYYY-MM-DD; check_in < check_out). Use local FREE, BOOKED and OFFLINE fixtures for Room 101, December 18-20, 2026; never access a real hotel. Add an SDK client showing tools/list, tools/call and correlated results. Missing inputs require clarification before calling. On success return room_number, dates and available; BOOKED means available:false with isError:false. Invalid dates or backend failure mean isError:true with no availability value. A check never reserves a room. Test discovery, valid/free, booked, missing fields, invalid dates and offline failure. Provide install/run commands and the client exchange. Run tests and report changes, results and limitations. SDK: https://github.com/modelcontextprotocol/typescript-sdk
+
+### build-it-with-ai.python — Python
+
+For Python, use this version. Ask the agent to build and test the same workflow. The demo uses local sample data, not a real hotel.
+
+On-screen prompt:
+
+Build a local read-only MCP hotel demo in Python. Use stdio transport and the existing Python tooling. Inspect the repository and its conventions first. Use the current stable official MCP SDK; check its docs and pin the version. Expose check_availability with required string fields room_number, check_in and check_out (YYYY-MM-DD; check_in < check_out). Use local FREE, BOOKED and OFFLINE fixtures for Room 101, December 18-20, 2026; never access a real hotel. Add an SDK client showing tools/list, tools/call and correlated results. Missing inputs require clarification before calling. On success return room_number, dates and available; BOOKED means available:false with isError:false. Invalid dates or backend failure mean isError:true with no availability value. A check never reserves a room. Test discovery, valid/free, booked, missing fields, invalid dates and offline failure. Provide install/run commands and the client exchange. Run tests and report changes, results and limitations. SDK: https://github.com/modelcontextprotocol/python-sdk
+
+### build-it-with-ai.go — Go
+
+Here is the Go version. Each prompt includes the same contract and failure cases. Pick one language, then let the agent implement it.
+
+On-screen prompt:
+
+Build a local read-only MCP hotel demo in Go. Use stdio transport, a Go module and the standard Go test runner. Inspect the repository and its conventions first. Use the current stable official MCP SDK; check its docs and pin the version. Expose check_availability with required string fields room_number, check_in and check_out (YYYY-MM-DD; check_in < check_out). Use local FREE, BOOKED and OFFLINE fixtures for Room 101, December 18-20, 2026; never access a real hotel. Add an SDK client showing tools/list, tools/call and correlated results. Missing inputs require clarification before calling. On success return room_number, dates and available; BOOKED means available:false with isError:false. Invalid dates or backend failure mean isError:true with no availability value. A check never reserves a room. Test discovery, valid/free, booked, missing fields, invalid dates and offline failure. Provide install/run commands and the client exchange. Run tests and report changes, results and limitations. SDK: https://github.com/modelcontextprotocol/go-sdk
+
 ## CH07 — End Screen
 
 Silent 9-second end screen.

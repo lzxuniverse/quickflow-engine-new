@@ -119,7 +119,9 @@ def write_caption_delivery(root, episode, old, manifest, prepared):
         old_by_id = {c['chapterId']: c for c in old['chapters']}
         replacements = {}
         for chapter in manifest['chapters']:
-            old_chapter = old_by_id[chapter['chapterId']]
+            old_chapter = old_by_id.get(chapter['chapterId'])
+            if old_chapter is None:
+                continue
             replacements[stamp(old_chapter['from'])] = stamp(chapter['from'])
             replacements[f"{old_chapter['from']:,}"] = f"{chapter['from']:,}"
         text = re.sub('|'.join(re.escape(k) for k in sorted(replacements, key=len, reverse=True)), lambda m: replacements[m[0]], text)

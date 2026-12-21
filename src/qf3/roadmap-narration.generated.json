@@ -2,9 +2,9 @@
   "segments": [
     {
       "id": "video-roadmap",
-      "text": "Let's follow the journey from a simple question to a real-world answer, and discover how M C P makes it possible.",
+      "text": "Let's follow one question through the complete workflow. We'll see how it works, and what happens when things go wrong. Then we'll share three prompts to build it with an AI coding agent.",
       "startFrame": 0,
-      "windowFrames": 900,
+      "windowFrames": 3000,
       "asset": "audio/qf3/video-roadmap.mp3",
       "voice": "en-US-GuyNeural",
       "rate": "+0%",
@@ -17,113 +17,173 @@
         "pitch": "+0Hz",
         "captions": false
       },
-      "audioDurationSeconds": 6.864,
-      "sha256": "bab50e200924de70ac87a8f1df512a22692d161ae714cd6e5d9554621eda1d53",
+      "audioDurationSeconds": 11.592,
+      "sha256": "7980c2ac5952c32b8396f6dfe6fe962167904aa45a7d0c9afc8594be78fd5622",
       "words": [
         {
           "text": "Let's",
           "startSeconds": 0.1,
-          "endSeconds": 0.36250000000000004
+          "endSeconds": 0.38749999999999996
         },
         {
           "text": "follow",
-          "startSeconds": 0.375,
-          "endSeconds": 0.625
+          "startSeconds": 0.4,
+          "endSeconds": 0.6875
         },
         {
-          "text": "the",
-          "startSeconds": 0.65,
-          "endSeconds": 0.7625000000000001
-        },
-        {
-          "text": "journey",
-          "startSeconds": 0.775,
-          "endSeconds": 1.0875
-        },
-        {
-          "text": "from",
-          "startSeconds": 1.1125,
-          "endSeconds": 1.2875
-        },
-        {
-          "text": "a",
-          "startSeconds": 1.3125,
-          "endSeconds": 1.3625
-        },
-        {
-          "text": "simple",
-          "startSeconds": 1.3875,
-          "endSeconds": 1.75
+          "text": "one",
+          "startSeconds": 0.7125,
+          "endSeconds": 0.925
         },
         {
           "text": "question",
+          "startSeconds": 0.95,
+          "endSeconds": 1.4125
+        },
+        {
+          "text": "through",
+          "startSeconds": 1.4375,
+          "endSeconds": 1.625
+        },
+        {
+          "text": "the",
+          "startSeconds": 1.65,
+          "endSeconds": 1.75
+        },
+        {
+          "text": "complete",
           "startSeconds": 1.775,
           "endSeconds": 2.175
         },
         {
-          "text": "to",
+          "text": "workflow",
           "startSeconds": 2.2,
-          "endSeconds": 2.325
+          "endSeconds": 2.7625
         },
         {
-          "text": "a",
-          "startSeconds": 2.35,
-          "endSeconds": 2.4125
+          "text": "We'll",
+          "startSeconds": 3.6375,
+          "endSeconds": 3.8375000000000004
         },
         {
-          "text": "real-world",
-          "startSeconds": 2.4375,
-          "endSeconds": 2.975
-        },
-        {
-          "text": "answer",
-          "startSeconds": 3.0,
-          "endSeconds": 3.375
-        },
-        {
-          "text": "and",
-          "startSeconds": 3.6625,
-          "endSeconds": 3.725
-        },
-        {
-          "text": "discover",
-          "startSeconds": 3.75,
-          "endSeconds": 4.2125
+          "text": "see",
+          "startSeconds": 3.8625,
+          "endSeconds": 4.0125
         },
         {
           "text": "how",
-          "startSeconds": 4.2375,
-          "endSeconds": 4.3999999999999995
-        },
-        {
-          "text": "M",
-          "startSeconds": 4.4125,
-          "endSeconds": 4.574999999999999
-        },
-        {
-          "text": "C",
-          "startSeconds": 4.6,
-          "endSeconds": 4.8
-        },
-        {
-          "text": "P",
-          "startSeconds": 4.825,
-          "endSeconds": 5.05
-        },
-        {
-          "text": "makes",
-          "startSeconds": 5.075,
-          "endSeconds": 5.275
+          "startSeconds": 4.0375,
+          "endSeconds": 4.199999999999999
         },
         {
           "text": "it",
-          "startSeconds": 5.3,
-          "endSeconds": 5.3999999999999995
+          "startSeconds": 4.2125,
+          "endSeconds": 4.300000000000001
         },
         {
-          "text": "possible",
-          "startSeconds": 5.425,
+          "text": "works",
+          "startSeconds": 4.325,
+          "endSeconds": 4.6375
+        },
+        {
+          "text": "and",
+          "startSeconds": 4.8125,
+          "endSeconds": 4.95
+        },
+        {
+          "text": "what",
+          "startSeconds": 4.975,
+          "endSeconds": 5.1125
+        },
+        {
+          "text": "happens",
+          "startSeconds": 5.1375,
+          "endSeconds": 5.525
+        },
+        {
+          "text": "when",
+          "startSeconds": 5.55,
+          "endSeconds": 5.7
+        },
+        {
+          "text": "things",
+          "startSeconds": 5.725,
           "endSeconds": 5.975
+        },
+        {
+          "text": "go",
+          "startSeconds": 6.0,
+          "endSeconds": 6.175
+        },
+        {
+          "text": "wrong",
+          "startSeconds": 6.1875,
+          "endSeconds": 6.5375
+        },
+        {
+          "text": "Then",
+          "startSeconds": 7.425,
+          "endSeconds": 7.625
+        },
+        {
+          "text": "we'll",
+          "startSeconds": 7.6375,
+          "endSeconds": 7.775
+        },
+        {
+          "text": "share",
+          "startSeconds": 7.8,
+          "endSeconds": 8.025
+        },
+        {
+          "text": "three",
+          "startSeconds": 8.05,
+          "endSeconds": 8.275
+        },
+        {
+          "text": "prompts",
+          "startSeconds": 8.2875,
+          "endSeconds": 8.6875
+        },
+        {
+          "text": "to",
+          "startSeconds": 8.7125,
+          "endSeconds": 8.825000000000001
+        },
+        {
+          "text": "build",
+          "startSeconds": 8.85,
+          "endSeconds": 9.1
+        },
+        {
+          "text": "it",
+          "startSeconds": 9.125,
+          "endSeconds": 9.225
+        },
+        {
+          "text": "with",
+          "startSeconds": 9.25,
+          "endSeconds": 9.3875
+        },
+        {
+          "text": "an",
+          "startSeconds": 9.4,
+          "endSeconds": 9.525
+        },
+        {
+          "text": "AI",
+          "startSeconds": 9.5375,
+          "endSeconds": 9.85
+        },
+        {
+          "text": "coding",
+          "startSeconds": 9.875,
+          "endSeconds": 10.25
+        },
+        {
+          "text": "agent",
+          "startSeconds": 10.275,
+          "endSeconds": 10.6875
         }
       ]
     }

@@ -71,6 +71,7 @@ export type {PacketRouteSample,PacketPassWindow} from './packetMotion';
 export {EndScreen,resolveEndScreenMessage} from './EndScreen';
 
 export {VideoRoadmap,roadmapCardMetrics} from './VideoRoadmap';
+export {ImplementationChapter,implementationPolicy,assertImplementationPrompts} from './ImplementationChapter';
 export {roadmapCardDesign} from './tokens';
 export {cardTextOpacityAt,singleIdeaTiming,narratedItemAt,spokenCueFrame,textRevealDesign} from './textTiming';
 export type {CardTextTiming,MeasuredWord} from './textTiming';

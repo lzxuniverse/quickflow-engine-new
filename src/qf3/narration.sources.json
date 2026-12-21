@@ -11538,6 +11538,437 @@
           "endSeconds": 19.2
         }
       ]
+    },
+    {
+      "id": "build-it-with-ai.typescript",
+      "text": "Let's turn this workflow into a working demo. Choose TypeScript for the Node ecosystem. Pause to copy this complete prompt into your AI coding agent.",
+      "startFrame": 0,
+      "windowFrames": 3000,
+      "asset": "audio/qf3/build-it-with-ai.typescript.mp3",
+      "voice": "en-US-GuyNeural",
+      "rate": "+0%",
+      "inputSettings": {
+        "provider": "edge-tts",
+        "englishVoice": "en-US-GuyNeural",
+        "locale": "en-US",
+        "rate": "+0%",
+        "volume": "+0%",
+        "pitch": "+0Hz",
+        "captions": false
+      },
+      "audioDurationSeconds": 10.776,
+      "sha256": "74cdc8324738320341e965435f2e0ec8524aa53d189cef024fcdcc22b7e12d1d",
+      "words": [
+        {
+          "text": "Let's",
+          "startSeconds": 0.1,
+          "endSeconds": 0.4
+        },
+        {
+          "text": "turn",
+          "startSeconds": 0.4125,
+          "endSeconds": 0.6375
+        },
+        {
+          "text": "this",
+          "startSeconds": 0.6625,
+          "endSeconds": 0.8374999999999999
+        },
+        {
+          "text": "workflow",
+          "startSeconds": 0.8625,
+          "endSeconds": 1.3875000000000002
+        },
+        {
+          "text": "into",
+          "startSeconds": 1.4,
+          "endSeconds": 1.6124999999999998
+        },
+        {
+          "text": "a",
+          "startSeconds": 1.6375,
+          "endSeconds": 1.7249999999999999
+        },
+        {
+          "text": "working",
+          "startSeconds": 1.75,
+          "endSeconds": 2.1375
+        },
+        {
+          "text": "demo",
+          "startSeconds": 2.15,
+          "endSeconds": 2.5625
+        },
+        {
+          "text": "Choose",
+          "startSeconds": 3.45,
+          "endSeconds": 3.7875
+        },
+        {
+          "text": "TypeScript",
+          "startSeconds": 3.8125,
+          "endSeconds": 4.4
+        },
+        {
+          "text": "for",
+          "startSeconds": 4.425,
+          "endSeconds": 4.5375
+        },
+        {
+          "text": "the",
+          "startSeconds": 4.55,
+          "endSeconds": 4.6375
+        },
+        {
+          "text": "Node",
+          "startSeconds": 4.65,
+          "endSeconds": 4.8875
+        },
+        {
+          "text": "ecosystem",
+          "startSeconds": 4.9,
+          "endSeconds": 5.6375
+        },
+        {
+          "text": "Pause",
+          "startSeconds": 6.525,
+          "endSeconds": 6.8500000000000005
+        },
+        {
+          "text": "to",
+          "startSeconds": 6.875,
+          "endSeconds": 6.9875
+        },
+        {
+          "text": "copy",
+          "startSeconds": 7.0125,
+          "endSeconds": 7.3500000000000005
+        },
+        {
+          "text": "this",
+          "startSeconds": 7.375,
+          "endSeconds": 7.5625
+        },
+        {
+          "text": "complete",
+          "startSeconds": 7.575,
+          "endSeconds": 7.9625
+        },
+        {
+          "text": "prompt",
+          "startSeconds": 7.975,
+          "endSeconds": 8.35
+        },
+        {
+          "text": "into",
+          "startSeconds": 8.375,
+          "endSeconds": 8.525
+        },
+        {
+          "text": "your",
+          "startSeconds": 8.55,
+          "endSeconds": 8.7375
+        },
+        {
+          "text": "AI",
+          "startSeconds": 8.7625,
+          "endSeconds": 9.049999999999999
+        },
+        {
+          "text": "coding",
+          "startSeconds": 9.075,
+          "endSeconds": 9.45
+        },
+        {
+          "text": "agent",
+          "startSeconds": 9.475,
+          "endSeconds": 9.8875
+        }
+      ]
+    },
+    {
+      "id": "build-it-with-ai.python",
+      "text": "For Python, use this version. Ask the agent to build and test the same workflow. The demo uses local sample data, not a real hotel.",
+      "startFrame": 0,
+      "windowFrames": 3000,
+      "asset": "audio/qf3/build-it-with-ai.python.mp3",
+      "voice": "en-US-GuyNeural",
+      "rate": "+0%",
+      "inputSettings": {
+        "provider": "edge-tts",
+        "englishVoice": "en-US-GuyNeural",
+        "locale": "en-US",
+        "rate": "+0%",
+        "volume": "+0%",
+        "pitch": "+0Hz",
+        "captions": false
+      },
+      "audioDurationSeconds": 10.44,
+      "sha256": "b4dff09d2b8ac64c3ebfdc9f60b5ee05b4fc80a30e53e6ea642acfa4653391cf",
+      "words": [
+        {
+          "text": "For",
+          "startSeconds": 0.1,
+          "endSeconds": 0.3375
+        },
+        {
+          "text": "Python",
+          "startSeconds": 0.3625,
+          "endSeconds": 0.8374999999999999
+        },
+        {
+          "text": "use",
+          "startSeconds": 1.025,
+          "endSeconds": 1.25
+        },
+        {
+          "text": "this",
+          "startSeconds": 1.275,
+          "endSeconds": 1.45
+        },
+        {
+          "text": "version",
+          "startSeconds": 1.475,
+          "endSeconds": 1.9000000000000001
+        },
+        {
+          "text": "Ask",
+          "startSeconds": 2.775,
+          "endSeconds": 3.0875
+        },
+        {
+          "text": "the",
+          "startSeconds": 3.1125,
+          "endSeconds": 3.2125
+        },
+        {
+          "text": "agent",
+          "startSeconds": 3.225,
+          "endSeconds": 3.5500000000000003
+        },
+        {
+          "text": "to",
+          "startSeconds": 3.575,
+          "endSeconds": 3.6750000000000003
+        },
+        {
+          "text": "build",
+          "startSeconds": 3.7,
+          "endSeconds": 4.0
+        },
+        {
+          "text": "and",
+          "startSeconds": 4.025,
+          "endSeconds": 4.112500000000001
+        },
+        {
+          "text": "test",
+          "startSeconds": 4.125,
+          "endSeconds": 4.4
+        },
+        {
+          "text": "the",
+          "startSeconds": 4.425,
+          "endSeconds": 4.5375
+        },
+        {
+          "text": "same",
+          "startSeconds": 4.5625,
+          "endSeconds": 4.8375
+        },
+        {
+          "text": "workflow",
+          "startSeconds": 4.8625,
+          "endSeconds": 5.4125
+        },
+        {
+          "text": "The",
+          "startSeconds": 6.2875,
+          "endSeconds": 6.425
+        },
+        {
+          "text": "demo",
+          "startSeconds": 6.4375,
+          "endSeconds": 6.7375
+        },
+        {
+          "text": "uses",
+          "startSeconds": 6.7625,
+          "endSeconds": 7.1375
+        },
+        {
+          "text": "local",
+          "startSeconds": 7.1625,
+          "endSeconds": 7.475
+        },
+        {
+          "text": "sample",
+          "startSeconds": 7.5,
+          "endSeconds": 7.8875
+        },
+        {
+          "text": "data",
+          "startSeconds": 7.9,
+          "endSeconds": 8.1875
+        },
+        {
+          "text": "not",
+          "startSeconds": 8.45,
+          "endSeconds": 8.649999999999999
+        },
+        {
+          "text": "a",
+          "startSeconds": 8.6625,
+          "endSeconds": 8.6875
+        },
+        {
+          "text": "real",
+          "startSeconds": 8.7125,
+          "endSeconds": 8.9875
+        },
+        {
+          "text": "hotel",
+          "startSeconds": 9.0125,
+          "endSeconds": 9.5375
+        }
+      ]
+    },
+    {
+      "id": "build-it-with-ai.go",
+      "text": "Here is the Go version. Each prompt includes the same contract and failure cases. Pick one language, then let the agent implement it.",
+      "startFrame": 0,
+      "windowFrames": 3000,
+      "asset": "audio/qf3/build-it-with-ai.go.mp3",
+      "voice": "en-US-GuyNeural",
+      "rate": "+0%",
+      "inputSettings": {
+        "provider": "edge-tts",
+        "englishVoice": "en-US-GuyNeural",
+        "locale": "en-US",
+        "rate": "+0%",
+        "volume": "+0%",
+        "pitch": "+0Hz",
+        "captions": false
+      },
+      "audioDurationSeconds": 9.84,
+      "sha256": "b3b751c90f7e9e6a1e5e80e92ba58b34f83414414ecfa86390884f2e8384f61e",
+      "words": [
+        {
+          "text": "Here",
+          "startSeconds": 0.1,
+          "endSeconds": 0.375
+        },
+        {
+          "text": "is",
+          "startSeconds": 0.4,
+          "endSeconds": 0.525
+        },
+        {
+          "text": "the",
+          "startSeconds": 0.55,
+          "endSeconds": 0.6625000000000001
+        },
+        {
+          "text": "Go",
+          "startSeconds": 0.675,
+          "endSeconds": 0.8500000000000001
+        },
+        {
+          "text": "version",
+          "startSeconds": 0.8625,
+          "endSeconds": 1.3250000000000002
+        },
+        {
+          "text": "Each",
+          "startSeconds": 2.2,
+          "endSeconds": 2.45
+        },
+        {
+          "text": "prompt",
+          "startSeconds": 2.475,
+          "endSeconds": 2.8625000000000003
+        },
+        {
+          "text": "includes",
+          "startSeconds": 2.8875,
+          "endSeconds": 3.2750000000000004
+        },
+        {
+          "text": "the",
+          "startSeconds": 3.3,
+          "endSeconds": 3.4124999999999996
+        },
+        {
+          "text": "same",
+          "startSeconds": 3.425,
+          "endSeconds": 3.6999999999999997
+        },
+        {
+          "text": "contract",
+          "startSeconds": 3.725,
+          "endSeconds": 4.2625
+        },
+        {
+          "text": "and",
+          "startSeconds": 4.2875,
+          "endSeconds": 4.375
+        },
+        {
+          "text": "failure",
+          "startSeconds": 4.4,
+          "endSeconds": 4.8125
+        },
+        {
+          "text": "cases",
+          "startSeconds": 4.825,
+          "endSeconds": 5.3375
+        },
+        {
+          "text": "Pick",
+          "startSeconds": 6.225,
+          "endSeconds": 6.475
+        },
+        {
+          "text": "one",
+          "startSeconds": 6.4875,
+          "endSeconds": 6.7
+        },
+        {
+          "text": "language",
+          "startSeconds": 6.725,
+          "endSeconds": 7.1875
+        },
+        {
+          "text": "then",
+          "startSeconds": 7.3625,
+          "endSeconds": 7.55
+        },
+        {
+          "text": "let",
+          "startSeconds": 7.5625,
+          "endSeconds": 7.7375
+        },
+        {
+          "text": "the",
+          "startSeconds": 7.7625,
+          "endSeconds": 7.875
+        },
+        {
+          "text": "agent",
+          "startSeconds": 7.9,
+          "endSeconds": 8.25
+        },
+        {
+          "text": "implement",
+          "startSeconds": 8.275,
+          "endSeconds": 8.762500000000001
+        },
+        {
+          "text": "it",
+          "startSeconds": 8.775,
+          "endSeconds": 8.9625
+        }
+      ]
     }
   ]
 }

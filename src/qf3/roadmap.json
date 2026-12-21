@@ -1,36 +1,42 @@
 {
   "hookChapterId": "CH00",
   "openingLabel": "The Starting Question",
-  "narration": "Let's follow the journey from a simple question to a real-world answer, and discover how MCP makes it possible.",
-  "ttsText": "Let's follow the journey from a simple question to a real-world answer, and discover how M C P makes it possible.",
+  "narration": "Let's follow one question through the complete workflow. We'll see how it works, and what happens when things go wrong. Then we'll share three prompts to build it with an AI coding agent.",
+  "ttsText": "Let's follow one question through the complete workflow. We'll see how it works, and what happens when things go wrong. Then we'll share three prompts to build it with an AI coding agent.",
   "outcomes": {
     "CH01": "Why AI needs access to external systems",
     "CH02": "How an application learns which tools are available",
     "CH03": "How a tool is selected and called",
     "CH04": "How returned data supports the answer",
     "CH05": "How failures differ from business outcomes",
-    "CH06": "How the complete exchange fits together"
+    "CH06": "How the complete exchange fits together",
+    "build-it-with-ai": "Turn the workflow into a working demo with an AI coding agent"
   },
   "captionTranslations": {
     "vi": [
-      "Hãy theo hành trình từ một câu hỏi đơn giản đến câu trả lời từ thế giới thực,",
-      "và khám phá cách MCP biến điều đó thành hiện thực."
+      "Hãy theo một câu hỏi qua toàn bộ workflow.",
+      "Ta sẽ xem cách nó hoạt động và điều gì xảy ra khi có lỗi.",
+      "Sau đó, ta sẽ chia sẻ ba prompt để AI coding agent triển khai."
     ],
     "es": [
-      "Sigamos una pregunta sencilla hasta una respuesta del mundo real,",
-      "y descubramos cómo MCP lo hace posible."
+      "Sigamos una pregunta a través de todo el flujo.",
+      "Veremos cómo funciona y qué ocurre cuando algo falla.",
+      "Después compartiremos tres prompts para un agente de programación."
     ],
     "fr": [
-      "Suivons une simple question vers une réponse ancrée dans le réel,",
-      "et découvrons comment MCP le permet."
+      "Suivons une question à travers tout le flux.",
+      "Voyons son fonctionnement et ce qui se passe en cas d’erreur.",
+      "Puis nous partagerons trois prompts pour un agent de code."
     ],
     "de": [
-      "Folgen wir einer einfachen Frage bis zur Antwort aus der realen Welt,",
-      "und entdecken wir, wie MCP das möglich macht."
+      "Folgen wir einer Frage durch den gesamten Ablauf.",
+      "Wir sehen, wie er funktioniert und was bei Fehlern geschieht.",
+      "Danach teilen wir drei Prompts für einen Coding-Agenten."
     ],
     "pt-BR": [
-      "Vamos de uma pergunta simples a uma resposta do mundo real,",
-      "e descobrir como o MCP torna isso possível."
+      "Vamos seguir uma pergunta por todo o fluxo.",
+      "Veremos como funciona e o que acontece quando algo falha.",
+      "Depois, compartilharemos três prompts para um agente de código."
     ]
   }
 }

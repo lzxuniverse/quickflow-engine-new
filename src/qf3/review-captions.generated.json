@@ -1,5 +1,5 @@
 {
-  "sourceEnglishSha256": "985d98de756cb9f318bcc920368440fb04a840626c89da1518b2ad674120169a",
+  "sourceEnglishSha256": "6a0c1fc250f8fa982273d39a6625b10d4f37032afeb605731a710c30652051e0",
   "cues": [
     {
       "fromMs": 500,
@@ -87,1369 +87,1429 @@
     },
     {
       "fromMs": 51733,
-      "toMs": 54633,
-      "en": "Let's follow the journey from a simple question to a real-world",
-      "vi": "Hãy theo hành trình từ một câu hỏi đơn giản đến câu trả lời từ thế giới thực,"
+      "toMs": 54400,
+      "en": "Let's follow one question through the complete workflow.",
+      "vi": "Hãy theo một câu hỏi qua toàn bộ workflow."
     },
     {
-      "fromMs": 54633,
-      "toMs": 57633,
-      "en": "answer, and discover how MCP makes it possible.",
-      "vi": "và khám phá cách MCP biến điều đó thành hiện thực."
+      "fromMs": 55267,
+      "toMs": 58200,
+      "en": "We'll see how it works, and what happens when things go wrong.",
+      "vi": "Ta sẽ xem cách nó hoạt động và điều gì xảy ra khi có lỗi."
     },
     {
-      "fromMs": 62000,
-      "toMs": 66033,
+      "fromMs": 59033,
+      "toMs": 62333,
+      "en": "Then we'll share three prompts to build it with an AI coding agent.",
+      "vi": "Sau đó, ta sẽ chia sẻ ba prompt để AI coding agent triển khai."
+    },
+    {
+      "fromMs": 66733,
+      "toMs": 70766,
       "en": "MCP gives an AI application a standard way to use external tools.",
       "vi": "MCP cung cấp cho ứng dụng AI một cách chuẩn hóa để dùng công cụ bên ngoài."
     },
     {
-      "fromMs": 66867,
-      "toMs": 69467,
+      "fromMs": 71600,
+      "toMs": 74200,
       "en": "The hotel system supplies the actual answer.",
       "vi": "Hệ thống khách sạn mới là nơi cung cấp câu trả lời thực sự."
     },
     {
-      "fromMs": 70333,
-      "toMs": 73200,
+      "fromMs": 75066,
+      "toMs": 77933,
       "en": "MCP stands for Model Context Protocol.",
       "vi": "MCP là viết tắt của Model Context Protocol."
     },
     {
-      "fromMs": 75100,
-      "toMs": 77967,
+      "fromMs": 79833,
+      "toMs": 82700,
       "en": "Imagine a guest booked room 101 five minutes ago.",
       "vi": "Hãy tưởng tượng một vị khách vừa đặt phòng 101 cách đây năm phút."
     },
     {
-      "fromMs": 78833,
-      "toMs": 82233,
+      "fromMs": 83566,
+      "toMs": 86966,
       "en": "A language model might know what a hotel is, and it might understand",
       "vi": "Mô hình ngôn ngữ có thể biết khách sạn là gì và hiểu"
     },
     {
-      "fromMs": 82233,
-      "toMs": 84067,
+      "fromMs": 86966,
+      "toMs": 88800,
       "en": "exactly what you mean by a weekend.",
       "vi": "chính xác ý bạn muốn nói khi nhắc đến cuối tuần."
     },
     {
-      "fromMs": 84933,
-      "toMs": 88267,
+      "fromMs": 89666,
+      "toMs": 93000,
       "en": "Neither ability tells it whether that new reservation exists.",
       "vi": "Cả hai khả năng đó đều không cho biết đơn đặt phòng mới ấy có tồn tại hay không."
     },
     {
-      "fromMs": 89133,
-      "toMs": 92033,
+      "fromMs": 93866,
+      "toMs": 96766,
       "en": "The information is private to the hotel system unless the",
       "vi": "Thông tin đó thuộc riêng hệ thống khách sạn trừ khi"
     },
     {
-      "fromMs": 92033,
-      "toMs": 93867,
+      "fromMs": 96766,
+      "toMs": 98600,
       "en": "application has a way to retrieve it.",
       "vi": "ứng dụng có cách truy xuất nó."
     },
     {
-      "fromMs": 94733,
-      "toMs": 97867,
+      "fromMs": 99466,
+      "toMs": 102600,
       "en": "A fluent sentence alone is not evidence that a check happened.",
       "vi": "Một câu trả lời trôi chảy tự nó không phải bằng chứng rằng đã có bước kiểm tra."
     },
     {
-      "fromMs": 99933,
-      "toMs": 102133,
+      "fromMs": 104666,
+      "toMs": 106866,
       "en": "Start with the person asking the question.",
       "vi": "Bắt đầu từ người đặt câu hỏi."
     },
     {
-      "fromMs": 103000,
-      "toMs": 106900,
+      "fromMs": 107733,
+      "toMs": 111633,
       "en": "Next comes the application, the chat interface and the software behind it.",
       "vi": "Tiếp theo là ứng dụng, gồm giao diện trò chuyện và phần mềm phía sau."
     },
     {
-      "fromMs": 107767,
-      "toMs": 109733,
+      "fromMs": 112500,
+      "toMs": 114466,
       "en": "We call this application the host.",
       "vi": "Ta gọi ứng dụng này là host."
     },
     {
-      "fromMs": 110600,
-      "toMs": 114300,
+      "fromMs": 115333,
+      "toMs": 119033,
       "en": "It coordinates the model and manages the connection to external tools.",
       "vi": "Nó điều phối mô hình và quản lý kết nối tới các công cụ bên ngoài."
     },
     {
-      "fromMs": 115167,
-      "toMs": 118433,
+      "fromMs": 119900,
+      "toMs": 123166,
       "en": "The model may run elsewhere, so the box around it in our diagram",
       "vi": "Mô hình có thể chạy ở nơi khác, nên khung bao quanh nó trong sơ đồ"
     },
     {
-      "fromMs": 118433,
-      "toMs": 121867,
+      "fromMs": 123166,
+      "toMs": 126600,
       "en": "represents coordination, not necessarily the same computer.",
       "vi": "thể hiện sự điều phối, không nhất thiết cùng một máy tính."
     },
     {
-      "fromMs": 123767,
-      "toMs": 127367,
+      "fromMs": 128500,
+      "toMs": 132100,
       "en": "Inside that application is a connector called the MCP client.",
       "vi": "Bên trong ứng dụng đó là bộ kết nối gọi là MCP client."
     },
     {
-      "fromMs": 128200,
-      "toMs": 132867,
+      "fromMs": 132933,
+      "toMs": 137600,
       "en": "Across the connection is the MCP server, which offers specific capabilities.",
       "vi": "Phía bên kia kết nối là MCP server, nơi cung cấp các chức năng cụ thể."
     },
     {
-      "fromMs": 133700,
-      "toMs": 137633,
+      "fromMs": 138433,
+      "toMs": 142366,
       "en": "Behind the server is the booking system, where room records are maintained.",
       "vi": "Phía sau server là hệ thống đặt phòng, nơi lưu giữ hồ sơ phòng."
     },
     {
-      "fromMs": 138500,
-      "toMs": 141500,
+      "fromMs": 143233,
+      "toMs": 146233,
       "en": "The server needs an actual integration with that system.",
       "vi": "Server cần có tích hợp thực sự với hệ thống đó."
     },
     {
-      "fromMs": 142367,
-      "toMs": 145600,
+      "fromMs": 147100,
+      "toMs": 150333,
       "en": "MCP does not create that integration or grant access to",
       "vi": "MCP không tự tạo ra tích hợp đó hay tự cấp quyền truy cập"
     },
     {
-      "fromMs": 145600,
-      "toMs": 147133,
+      "fromMs": 150333,
+      "toMs": 151866,
       "en": "private records by itself.",
       "vi": "vào dữ liệu nội bộ."
     },
     {
-      "fromMs": 149033,
-      "toMs": 152567,
+      "fromMs": 153766,
+      "toMs": 157300,
       "en": "For this example, assume the hotel has configured an authorized,",
       "vi": "Trong ví dụ này, giả sử khách sạn đã cấu hình một kết nối chỉ đọc"
     },
     {
-      "fromMs": 152733,
-      "toMs": 153867,
+      "fromMs": 157466,
+      "toMs": 158600,
       "en": "read only connection.",
       "vi": "được cấp phép."
     },
     {
-      "fromMs": 154733,
-      "toMs": 157967,
+      "fromMs": 159466,
+      "toMs": 162700,
       "en": "The guest wants to check a stay from Friday, December eighteenth, to",
       "vi": "Khách muốn kiểm tra kỳ lưu trú từ thứ Sáu ngày 18 tháng 12 đến"
     },
     {
-      "fromMs": 157967,
-      "toMs": 160667,
+      "fromMs": 162700,
+      "toMs": 165400,
       "en": "Sunday, December twentieth, twenty twenty six.",
       "vi": "Chủ nhật ngày 20 tháng 12 năm 2026."
     },
     {
-      "fromMs": 161500,
-      "toMs": 164600,
+      "fromMs": 166233,
+      "toMs": 169333,
       "en": "All records and tool definitions you see are simulated.",
       "vi": "Mọi bản ghi và định nghĩa công cụ bạn thấy đều là mô phỏng."
     },
     {
-      "fromMs": 165467,
-      "toMs": 168200,
+      "fromMs": 170200,
+      "toMs": 172933,
       "en": "We will follow the same room and dates all the way through.",
       "vi": "Ta sẽ theo dõi cùng một căn phòng và ngày này xuyên suốt video."
     },
     {
-      "fromMs": 170100,
-      "toMs": 173633,
+      "fromMs": 174833,
+      "toMs": 178366,
       "en": "Before the application can ask the hotel anything, it needs to know",
       "vi": "Trước khi ứng dụng có thể hỏi khách sạn bất cứ điều gì, nó cần biết"
     },
     {
-      "fromMs": 173633,
-      "toMs": 175167,
+      "fromMs": 178366,
+      "toMs": 179900,
       "en": "which capabilities are offered.",
       "vi": "những khả năng nào đang được cung cấp."
     },
     {
-      "fromMs": 176033,
-      "toMs": 178633,
+      "fromMs": 180766,
+      "toMs": 183366,
       "en": "Think of opening a menu before placing an order.",
       "vi": "Hãy nghĩ như việc mở thực đơn trước khi gọi món."
     },
     {
-      "fromMs": 179500,
-      "toMs": 182867,
+      "fromMs": 184233,
+      "toMs": 187600,
       "en": "The menu tells you what you can request, not whether the kitchen has",
       "vi": "Thực đơn cho bạn biết có thể yêu cầu gì, chứ không nói bếp đã"
     },
     {
-      "fromMs": 182867,
-      "toMs": 184333,
+      "fromMs": 187600,
+      "toMs": 189066,
       "en": "already prepared your meal.",
       "vi": "chuẩn bị xong món ăn của bạn hay chưa."
     },
     {
-      "fromMs": 185200,
-      "toMs": 188833,
+      "fromMs": 189933,
+      "toMs": 193566,
       "en": "In our case, the menu describes operations, not hotel rooms.",
       "vi": "Trong trường hợp này, thực đơn mô tả các thao tác, không phải phòng khách sạn."
     },
     {
-      "fromMs": 189700,
-      "toMs": 192733,
+      "fromMs": 194433,
+      "toMs": 197466,
       "en": "It might include several tools, but we will focus on one.",
       "vi": "Nó có thể gồm nhiều công cụ, nhưng ta sẽ tập trung vào một công cụ."
     },
     {
-      "fromMs": 194633,
-      "toMs": 196967,
+      "fromMs": 199366,
+      "toMs": 201700,
       "en": "The client sends a request named tools list.",
       "vi": "Client gửi một yêu cầu có tên là tools/list."
     },
     {
-      "fromMs": 197833,
-      "toMs": 201367,
+      "fromMs": 202566,
+      "toMs": 206100,
       "en": "That is the actual MCP method name, shown on the connection.",
       "vi": "Đó là tên phương thức MCP thực sự, hiển thị trên đường kết nối."
     },
     {
-      "fromMs": 202233,
-      "toMs": 205300,
+      "fromMs": 206966,
+      "toMs": 210033,
       "en": "The server replies with the tools available to that client.",
       "vi": "Server phản hồi lại danh sách công cụ khả dụng cho client đó."
     },
     {
-      "fromMs": 206133,
-      "toMs": 209267,
+      "fromMs": 210866,
+      "toMs": 214000,
       "en": "In this example the application already knows which server to",
       "vi": "Trong ví dụ này, ứng dụng đã biết cần liên hệ server nào"
     },
     {
-      "fromMs": 209267,
-      "toMs": 211100,
+      "fromMs": 214000,
+      "toMs": 215833,
       "en": "contact and that it supports tools.",
       "vi": "và biết server đó hỗ trợ công cụ."
     },
     {
-      "fromMs": 211933,
-      "toMs": 215367,
+      "fromMs": 216666,
+      "toMs": 220100,
       "en": "A client can also reuse a valid cached list, so discovery",
       "vi": "Client cũng có thể dùng lại danh sách đã lưu đệm hợp lệ, nên bước khám phá"
     },
     {
-      "fromMs": 215367,
-      "toMs": 218100,
+      "fromMs": 220100,
+      "toMs": 222833,
       "en": "does not necessarily happen again for every question.",
       "vi": "không nhất thiết phải lặp lại cho mọi câu hỏi."
     },
     {
-      "fromMs": 220000,
-      "toMs": 221067,
+      "fromMs": 224733,
+      "toMs": 225800,
       "en": "Here is our tool.",
       "vi": "Đây là công cụ của chúng ta."
     },
     {
-      "fromMs": 221900,
-      "toMs": 223767,
+      "fromMs": 226633,
+      "toMs": 228500,
       "en": "Its name is check availability.",
       "vi": "Tên của nó là check_availability."
     },
     {
-      "fromMs": 224633,
-      "toMs": 227633,
+      "fromMs": 229366,
+      "toMs": 232366,
       "en": "Its description says that it checks whether a specific room is",
       "vi": "Phần mô tả cho biết nó kiểm tra xem một phòng cụ thể có"
     },
     {
-      "fromMs": 227633,
-      "toMs": 229167,
+      "fromMs": 232366,
+      "toMs": 233900,
       "en": "available for a given stay.",
       "vi": "trống trong khoảng thời gian lưu trú hay không."
     },
     {
-      "fromMs": 230000,
-      "toMs": 233000,
+      "fromMs": 234733,
+      "toMs": 237733,
       "en": "Notice the difference between this description and an answer.",
       "vi": "Hãy chú ý sự khác biệt giữa mô tả này và một câu trả lời."
     },
     {
-      "fromMs": 233867,
-      "toMs": 236433,
+      "fromMs": 238600,
+      "toMs": 241166,
       "en": "The description explains what the operation does.",
       "vi": "Mô tả giải thích thao tác đó làm gì."
     },
     {
-      "fromMs": 237267,
-      "toMs": 239533,
+      "fromMs": 242000,
+      "toMs": 244266,
       "en": "It does not say whether any room is free.",
       "vi": "Nó không hề nói phòng nào đang trống."
     },
     {
-      "fromMs": 240400,
-      "toMs": 243667,
+      "fromMs": 245133,
+      "toMs": 248400,
       "en": "The application can present this definition to the model as an",
       "vi": "Ứng dụng có thể đưa định nghĩa này cho mô hình như một"
     },
     {
-      "fromMs": 243667,
-      "toMs": 244633,
+      "fromMs": 248400,
+      "toMs": 249366,
       "en": "available action.",
       "vi": "hành động khả dụng."
     },
     {
-      "fromMs": 246533,
-      "toMs": 249233,
+      "fromMs": 251266,
+      "toMs": 253966,
       "en": "The definition also contains an input schema.",
       "vi": "Định nghĩa còn chứa một inputSchema."
     },
     {
-      "fromMs": 250100,
-      "toMs": 253933,
+      "fromMs": 254833,
+      "toMs": 258666,
       "en": "A schema is a description of the shape of the information a tool expects.",
       "vi": "Schema là bản mô tả cấu trúc dữ liệu mà công cụ yêu cầu."
     },
     {
-      "fromMs": 254767,
-      "toMs": 258867,
+      "fromMs": 259500,
+      "toMs": 263600,
       "en": "Our example requires three fields: room number, check in, and check out.",
       "vi": "Ví dụ của ta cần ba trường: room_number, check_in và check_out."
     },
     {
-      "fromMs": 259733,
-      "toMs": 260700,
+      "fromMs": 264466,
+      "toMs": 265433,
       "en": "Each is text.",
       "vi": "Mỗi trường đều là chuỗi văn bản."
     },
     {
-      "fromMs": 261567,
-      "toMs": 264333,
+      "fromMs": 266300,
+      "toMs": 269066,
       "en": "The dates use year, month, and day in that order.",
       "vi": "Ngày tháng dùng thứ tự năm, tháng, ngày."
     },
     {
-      "fromMs": 265200,
-      "toMs": 268600,
+      "fromMs": 269933,
+      "toMs": 273333,
       "en": "The room number is text because a hotel could also use a label such",
       "vi": "Số phòng là dạng văn bản vì khách sạn có thể dùng nhãn như"
     },
     {
-      "fromMs": 268600,
-      "toMs": 269533,
+      "fromMs": 273333,
+      "toMs": 274266,
       "en": "as 101A.",
       "vi": "101A."
     },
     {
-      "fromMs": 271433,
-      "toMs": 272933,
+      "fromMs": 276166,
+      "toMs": 277666,
       "en": "Why do we need both dates?",
       "vi": "Tại sao ta cần cả hai mốc ngày?"
     },
     {
-      "fromMs": 273767,
-      "toMs": 276500,
+      "fromMs": 278500,
+      "toMs": 281233,
       "en": "A room can be free on Friday and booked on Saturday.",
       "vi": "Một phòng có thể trống vào thứ Sáu nhưng đã kín vào thứ Bảy."
     },
     {
-      "fromMs": 277367,
-      "toMs": 280033,
+      "fromMs": 282100,
+      "toMs": 284766,
       "en": "A room number alone cannot describe the whole stay.",
       "vi": "Chỉ riêng số phòng không thể mô tả trọn vẹn kỳ lưu trú."
     },
     {
-      "fromMs": 280900,
-      "toMs": 284833,
+      "fromMs": 285633,
+      "toMs": 289566,
       "en": "The schema gives the application and model a common description of the inputs.",
       "vi": "Schema cho ứng dụng và mô hình một mô tả chung về đầu vào."
     },
     {
-      "fromMs": 285667,
-      "toMs": 289100,
+      "fromMs": 290400,
+      "toMs": 293833,
       "en": "It reduces the need for a custom discovery format for every tool,",
       "vi": "Nó giảm nhu cầu tạo định dạng khám phá riêng cho từng công cụ,"
     },
     {
-      "fromMs": 289300,
-      "toMs": 292367,
+      "fromMs": 294033,
+      "toMs": 297100,
       "en": "but someone still has to implement the hotel integration and adapt",
       "vi": "nhưng vẫn cần người xây dựng tích hợp khách sạn và chuyển đổi"
     },
     {
-      "fromMs": 292367,
-      "toMs": 294233,
+      "fromMs": 297100,
+      "toMs": 298966,
       "en": "the definition to the model interface.",
       "vi": "định nghĩa đó sang giao diện của mô hình."
     },
     {
-      "fromMs": 296167,
-      "toMs": 298800,
+      "fromMs": 300900,
+      "toMs": 303533,
       "en": "At this point no availability check has happened.",
       "vi": "Tại thời điểm này chưa hề có bước kiểm tra phòng trống nào diễn ra."
     },
     {
-      "fromMs": 299667,
-      "toMs": 303133,
+      "fromMs": 304400,
+      "toMs": 307866,
       "en": "The application has learned how to ask a question of the hotel system.",
       "vi": "Ứng dụng mới chỉ học cách đặt câu hỏi với hệ thống khách sạn."
     },
     {
-      "fromMs": 304000,
-      "toMs": 305633,
+      "fromMs": 308733,
+      "toMs": 310366,
       "en": "It has not learned the answer.",
       "vi": "Nó chưa hề biết câu trả lời."
     },
     {
-      "fromMs": 306467,
-      "toMs": 309533,
+      "fromMs": 311200,
+      "toMs": 314266,
       "en": "Keep the tool definition on screen as we move to the next step,",
       "vi": "Hãy giữ định nghĩa công cụ trên màn hình khi chuyển sang bước tiếp theo,"
     },
     {
-      "fromMs": 309800,
-      "toMs": 313700,
+      "fromMs": 314533,
+      "toMs": 318433,
       "en": "because those empty fields are about to become the arguments for a real request.",
       "vi": "vì những ô trống đó sắp trở thành tham số cho một yêu cầu thực sự."
     },
     {
-      "fromMs": 315600,
-      "toMs": 317400,
+      "fromMs": 320333,
+      "toMs": 322133,
       "en": "Now return to the guest question.",
       "vi": "Giờ hãy quay lại câu hỏi của vị khách."
     },
     {
-      "fromMs": 318267,
-      "toMs": 321500,
+      "fromMs": 323000,
+      "toMs": 326233,
       "en": "The model receives the question and the available tool definition",
       "vi": "Mô hình nhận câu hỏi cùng định nghĩa công cụ khả dụng"
     },
     {
-      "fromMs": 321500,
-      "toMs": 322633,
+      "fromMs": 326233,
+      "toMs": 327366,
       "en": "from the application.",
       "vi": "từ ứng dụng."
     },
     {
-      "fromMs": 323500,
-      "toMs": 327067,
+      "fromMs": 328233,
+      "toMs": 331800,
       "en": "In this workflow, the model identifies check availability as the",
       "vi": "Trong luồng này, mô hình xác định check_availability là"
     },
     {
-      "fromMs": 327067,
-      "toMs": 328133,
+      "fromMs": 331800,
+      "toMs": 332866,
       "en": "appropriate action.",
       "vi": "hành động phù hợp."
     },
     {
-      "fromMs": 329000,
-      "toMs": 333167,
+      "fromMs": 333733,
+      "toMs": 337900,
       "en": "That choice belongs to the model and application, not to the MCP protocol.",
       "vi": "Lựa chọn đó thuộc về mô hình và ứng dụng, không thuộc giao thức MCP."
     },
     {
-      "fromMs": 334033,
-      "toMs": 336700,
+      "fromMs": 338766,
+      "toMs": 341433,
       "en": "Other applications can select tools differently.",
       "vi": "Các ứng dụng khác có thể chọn công cụ theo cách khác."
     },
     {
-      "fromMs": 337567,
-      "toMs": 341233,
+      "fromMs": 342300,
+      "toMs": 345966,
       "en": "MCP does not prescribe a particular decision algorithm.",
       "vi": "MCP không áp đặt một thuật toán quyết định cụ thể nào."
     },
     {
-      "fromMs": 343100,
-      "toMs": 345500,
+      "fromMs": 347833,
+      "toMs": 350233,
       "en": "The phrase this weekend needs a concrete meaning.",
       "vi": "Cụm từ \"cuối tuần này\" cần một ý nghĩa cụ thể."
     },
     {
-      "fromMs": 346333,
-      "toMs": 349733,
+      "fromMs": 351066,
+      "toMs": 354466,
       "en": "In our example the application confirms the intended dates with the",
       "vi": "Trong ví dụ này, ứng dụng xác nhận ngày dự định với"
     },
     {
-      "fromMs": 349733,
-      "toMs": 350933,
+      "fromMs": 354466,
+      "toMs": 355666,
       "en": "guest before proceeding.",
       "vi": "khách trước khi tiếp tục."
     },
     {
-      "fromMs": 351800,
-      "toMs": 355067,
+      "fromMs": 356533,
+      "toMs": 359800,
       "en": "The guest confirms Friday the eighteenth through Sunday the twentieth.",
       "vi": "Khách xác nhận từ thứ Sáu ngày 18 đến Chủ nhật ngày 20."
     },
     {
-      "fromMs": 355900,
-      "toMs": 360000,
+      "fromMs": 360633,
+      "toMs": 364733,
       "en": "The model can now propose the room number and both dates as structured arguments.",
       "vi": "Mô hình giờ có thể đề xuất số phòng và hai mốc ngày thành tham số có cấu trúc."
     },
     {
-      "fromMs": 360833,
-      "toMs": 363733,
+      "fromMs": 365566,
+      "toMs": 368466,
       "en": "These are the values that fill the slots we saw earlier.",
       "vi": "Đây chính là các giá trị điền vào những ô trống ta thấy lúc trước."
     },
     {
-      "fromMs": 365600,
-      "toMs": 368767,
+      "fromMs": 370333,
+      "toMs": 373500,
       "en": "The application checks that the proposed operation is allowed.",
       "vi": "Ứng dụng kiểm tra xem thao tác đề xuất có được phép không."
     },
     {
-      "fromMs": 369600,
-      "toMs": 373033,
+      "fromMs": 374333,
+      "toMs": 377766,
       "en": "This example assumes the guest has authorized the read only check.",
       "vi": "Ví dụ này giả định khách đã cho phép thực hiện kiểm tra chỉ đọc."
     },
     {
-      "fromMs": 373900,
-      "toMs": 377400,
+      "fromMs": 378633,
+      "toMs": 382133,
       "en": "A tool being listed does not mean every possible use is permitted.",
       "vi": "Một công cụ được liệt kê không có nghĩa mọi cách dùng đều được phép."
     },
     {
-      "fromMs": 378267,
-      "toMs": 381800,
+      "fromMs": 383000,
+      "toMs": 386533,
       "en": "The host is responsible for coordinating permissions, and the server",
       "vi": "Host chịu trách nhiệm điều phối quyền hạn, còn server"
     },
     {
-      "fromMs": 381800,
-      "toMs": 383767,
+      "fromMs": 386533,
+      "toMs": 388500,
       "en": "must enforce its own access rules.",
       "vi": "phải thực thi các quy tắc truy cập của riêng mình."
     },
     {
-      "fromMs": 384600,
-      "toMs": 387767,
+      "fromMs": 389333,
+      "toMs": 392500,
       "en": "We are checking availability, not making a reservation or",
       "vi": "Ta chỉ đang kiểm tra phòng trống, không đặt phòng hay"
     },
     {
-      "fromMs": 387767,
-      "toMs": 389000,
+      "fromMs": 392500,
+      "toMs": 393733,
       "en": "changing a room record.",
       "vi": "thay đổi dữ liệu phòng."
     },
     {
-      "fromMs": 390900,
-      "toMs": 394100,
+      "fromMs": 395633,
+      "toMs": 398833,
       "en": "The host hands the approved request to its MCP client.",
       "vi": "Host chuyển yêu cầu đã duyệt cho MCP client của mình."
     },
     {
-      "fromMs": 394967,
-      "toMs": 397900,
+      "fromMs": 399700,
+      "toMs": 402633,
       "en": "The client sends the method named tools call to the server.",
       "vi": "Client gửi phương thức có tên tools/call tới server."
     },
     {
-      "fromMs": 398733,
-      "toMs": 402667,
+      "fromMs": 403466,
+      "toMs": 407400,
       "en": "The message identifies check availability and includes the three arguments.",
       "vi": "Thông điệp chỉ định check_availability kèm theo ba tham số."
     },
     {
-      "fromMs": 403500,
-      "toMs": 406167,
+      "fromMs": 408233,
+      "toMs": 410900,
       "en": "Notice where the standardized protocol begins.",
       "vi": "Hãy chú ý nơi giao thức chuẩn hóa bắt đầu."
     },
     {
-      "fromMs": 407000,
-      "toMs": 410767,
+      "fromMs": 411733,
+      "toMs": 415500,
       "en": "It is the link between the MCP client and the MCP server.",
       "vi": "Đó là liên kết giữa MCP client và MCP server."
     },
     {
-      "fromMs": 411633,
-      "toMs": 414767,
+      "fromMs": 416366,
+      "toMs": 419500,
       "en": "The model interface on one side and the hotel integration on the",
       "vi": "Giao diện mô hình ở một bên và tích hợp khách sạn ở bên kia"
     },
     {
-      "fromMs": 414767,
-      "toMs": 416467,
+      "fromMs": 419500,
+      "toMs": 421200,
       "en": "other may use different formats.",
       "vi": "có thể dùng các định dạng khác nhau."
     },
     {
-      "fromMs": 418333,
-      "toMs": 421567,
+      "fromMs": 423066,
+      "toMs": 426300,
       "en": "A request also has an identifier, so the application can",
       "vi": "Mỗi yêu cầu còn có một mã định danh để ứng dụng có thể"
     },
     {
-      "fromMs": 421567,
-      "toMs": 424300,
+      "fromMs": 426300,
+      "toMs": 429033,
       "en": "associate a reply with the operation that produced it.",
       "vi": "ghép nối phản hồi với đúng thao tác đã tạo ra nó."
     },
     {
-      "fromMs": 425133,
-      "toMs": 427567,
+      "fromMs": 429866,
+      "toMs": 432300,
       "en": "We will show request number two for this call.",
       "vi": "Ta sẽ hiển thị mã yêu cầu số 2 cho lời gọi này."
     },
     {
-      "fromMs": 428433,
-      "toMs": 431800,
+      "fromMs": 433166,
+      "toMs": 436533,
       "en": "Real protocol messages carry additional information, which we",
       "vi": "Thông điệp giao thức thực tế mang thêm nhiều thông tin khác,"
     },
     {
-      "fromMs": 431800,
-      "toMs": 433733,
+      "fromMs": 436533,
+      "toMs": 438466,
       "en": "omit from our diagrams for clarity.",
       "vi": "được lược bớt trong sơ đồ để dễ theo dõi."
     },
     {
-      "fromMs": 434567,
-      "toMs": 437533,
+      "fromMs": 439300,
+      "toMs": 442266,
       "en": "The important part here is that both ends agree on the meaning of",
       "vi": "Điểm quan trọng là cả hai đầu thống nhất ý nghĩa của"
     },
     {
-      "fromMs": 437533,
-      "toMs": 438867,
+      "fromMs": 442266,
+      "toMs": 443600,
       "en": "the method and its fields.",
       "vi": "phương thức và các trường dữ liệu."
     },
     {
-      "fromMs": 440767,
-      "toMs": 444000,
+      "fromMs": 445500,
+      "toMs": 448733,
       "en": "The server receives the request and locates the implementation of",
       "vi": "Server nhận yêu cầu và tìm phần cài đặt của"
     },
     {
-      "fromMs": 444000,
-      "toMs": 444800,
+      "fromMs": 448733,
+      "toMs": 449533,
       "en": "the named tool.",
       "vi": "công cụ được gọi tên."
     },
     {
-      "fromMs": 445667,
-      "toMs": 448033,
+      "fromMs": 450400,
+      "toMs": 452766,
       "en": "It validates the inputs before using them.",
       "vi": "Nó kiểm tra hợp lệ đầu vào trước khi sử dụng."
     },
     {
-      "fromMs": 448900,
-      "toMs": 452733,
+      "fromMs": 453633,
+      "toMs": 457466,
       "en": "A correctly shaped date is not enough if the departure comes before the arrival.",
       "vi": "Định dạng ngày đúng vẫn chưa đủ nếu ngày trả phòng sớm hơn ngày nhận phòng."
     },
     {
-      "fromMs": 453600,
-      "toMs": 457667,
+      "fromMs": 458333,
+      "toMs": 462400,
       "en": "The server also checks whether the caller is allowed to access the requested data.",
       "vi": "Server cũng kiểm tra xem bên gọi có quyền truy cập dữ liệu yêu cầu không."
     },
     {
-      "fromMs": 458533,
-      "toMs": 462167,
+      "fromMs": 463266,
+      "toMs": 466900,
       "en": "These checks belong to the actual implementation, not to the model",
       "vi": "Những bước kiểm tra này thuộc phần cài đặt thực tế, chứ không để mô hình"
     },
     {
-      "fromMs": 462167,
-      "toMs": 463233,
+      "fromMs": 466900,
+      "toMs": 467966,
       "en": "guessing what is safe.",
       "vi": "tự đoán điều gì là an toàn."
     },
     {
-      "fromMs": 465100,
-      "toMs": 468700,
+      "fromMs": 469833,
+      "toMs": 473433,
       "en": "The tool implementation now queries the hotel booking system using",
       "vi": "Phần cài đặt công cụ giờ truy vấn hệ thống đặt phòng bằng"
     },
     {
-      "fromMs": 468700,
-      "toMs": 469767,
+      "fromMs": 473433,
+      "toMs": 474500,
       "en": "its own integration.",
       "vi": "tích hợp riêng của nó."
     },
     {
-      "fromMs": 470633,
-      "toMs": 473533,
+      "fromMs": 475366,
+      "toMs": 478266,
       "en": "It asks about room 101 for the two nights beginning on",
       "vi": "Nó hỏi về phòng 101 cho hai đêm bắt đầu vào"
     },
     {
-      "fromMs": 473533,
-      "toMs": 474700,
+      "fromMs": 478266,
+      "toMs": 479433,
       "en": "Friday and Saturday.",
       "vi": "thứ Sáu và thứ Bảy."
     },
     {
-      "fromMs": 475567,
-      "toMs": 478100,
+      "fromMs": 480300,
+      "toMs": 482833,
       "en": "Sunday is the checkout date, not a third night.",
       "vi": "Chủ nhật là ngày trả phòng, không phải đêm thứ ba."
     },
     {
-      "fromMs": 478933,
-      "toMs": 482433,
+      "fromMs": 483666,
+      "toMs": 487166,
       "en": "In our simulated hotel, the booking system checks its records",
       "vi": "Trong khách sạn mô phỏng của ta, hệ thống đặt phòng kiểm tra dữ liệu"
     },
     {
-      "fromMs": 482433,
-      "toMs": 483367,
+      "fromMs": 487166,
+      "toMs": 488100,
       "en": "for both nights.",
       "vi": "cho cả hai đêm."
     },
     {
-      "fromMs": 484200,
-      "toMs": 486300,
+      "fromMs": 488933,
+      "toMs": 491033,
       "en": "Both are free at the moment of this check.",
       "vi": "Cả hai đêm đều trống tại thời điểm kiểm tra này."
     },
     {
-      "fromMs": 488200,
-      "toMs": 490833,
+      "fromMs": 492933,
+      "toMs": 495566,
       "en": "This is the first moment in our workflow when the actual",
       "vi": "Đây là thời điểm đầu tiên trong luồng mà tình trạng phòng trống"
     },
     {
-      "fromMs": 490833,
-      "toMs": 492367,
+      "fromMs": 495566,
+      "toMs": 497100,
       "en": "availability becomes known.",
       "vi": "thực sự được biết."
     },
     {
-      "fromMs": 493233,
-      "toMs": 496833,
+      "fromMs": 497966,
+      "toMs": 501566,
       "en": "The model did not invent it, and the protocol did not calculate it.",
       "vi": "Mô hình không tự bịa ra, và giao thức không tự tính ra."
     },
     {
-      "fromMs": 497667,
-      "toMs": 499767,
+      "fromMs": 502400,
+      "toMs": 504500,
       "en": "The hotel system performed the check.",
       "vi": "Chính hệ thống khách sạn đã thực hiện việc kiểm tra."
     },
     {
-      "fromMs": 500600,
-      "toMs": 504500,
+      "fromMs": 505333,
+      "toMs": 509233,
       "en": "The server has obtained a result that can now travel back to the application.",
       "vi": "Server đã nhận được kết quả để có thể gửi ngược lại cho ứng dụng."
     },
     {
-      "fromMs": 505333,
-      "toMs": 508133,
+      "fromMs": 510066,
+      "toMs": 512866,
       "en": "A later reservation could still change that result.",
       "vi": "Một đơn đặt phòng đến sau đó vẫn có thể làm thay đổi kết quả này."
     },
     {
-      "fromMs": 510000,
-      "toMs": 513400,
+      "fromMs": 514733,
+      "toMs": 518133,
       "en": "The booking system returns its answer to the tool implementation.",
       "vi": "Hệ thống đặt phòng trả kết quả về cho phần cài đặt công cụ."
     },
     {
-      "fromMs": 514267,
-      "toMs": 518300,
+      "fromMs": 519000,
+      "toMs": 523033,
       "en": "Our example reports that room 101 is available for the requested stay.",
       "vi": "Ví dụ của ta báo rằng phòng 101 còn trống cho kỳ lưu trú yêu cầu."
     },
     {
-      "fromMs": 519167,
-      "toMs": 523033,
+      "fromMs": 523900,
+      "toMs": 527766,
       "en": "The server packages that information into an MCP tool result.",
       "vi": "Server đóng gói thông tin đó thành một kết quả công cụ MCP."
     },
     {
-      "fromMs": 523900,
-      "toMs": 526733,
+      "fromMs": 528633,
+      "toMs": 531466,
       "en": "It can include readable content and structured data.",
       "vi": "Nó có thể gồm nội dung dễ đọc và dữ liệu có cấu trúc."
     },
     {
-      "fromMs": 527600,
-      "toMs": 530867,
+      "fromMs": 532333,
+      "toMs": 535600,
       "en": "Here we use a structured field named available with the value true,",
       "vi": "Ở đây ta dùng trường có cấu trúc tên available với giá trị true,"
     },
     {
-      "fromMs": 531100,
-      "toMs": 532967,
+      "fromMs": 535833,
+      "toMs": 537700,
       "en": "alongside the room number and dates.",
       "vi": "kèm theo số phòng và ngày lưu trú."
     },
     {
-      "fromMs": 534867,
-      "toMs": 538300,
+      "fromMs": 539600,
+      "toMs": 543033,
       "en": "The response travels back across the same protocol boundary, from",
       "vi": "Phản hồi đi ngược qua cùng ranh giới giao thức đó, từ"
     },
     {
-      "fromMs": 538300,
-      "toMs": 539367,
+      "fromMs": 543033,
+      "toMs": 544100,
       "en": "server to client.",
       "vi": "server về client."
     },
     {
-      "fromMs": 540200,
-      "toMs": 543633,
+      "fromMs": 544933,
+      "toMs": 548366,
       "en": "It carries the identifier of the original call, number two.",
       "vi": "Nó mang theo mã định danh của lời gọi gốc là số 2."
     },
     {
-      "fromMs": 544500,
-      "toMs": 547233,
+      "fromMs": 549233,
+      "toMs": 551966,
       "en": "The client can associate it with the pending request.",
       "vi": "Client có thể khớp nó với yêu cầu đang chờ."
     },
     {
-      "fromMs": 548100,
-      "toMs": 552100,
+      "fromMs": 552833,
+      "toMs": 556833,
       "en": "The result also indicates that the tool did not report an execution error.",
       "vi": "Kết quả cũng cho biết công cụ không gặp lỗi thực thi."
     },
     {
-      "fromMs": 552967,
-      "toMs": 556767,
+      "fromMs": 557700,
+      "toMs": 561500,
       "en": "That is a different fact from the availability value inside the result.",
       "vi": "Đó là một thông tin tách biệt với giá trị phòng trống bên trong kết quả."
     },
     {
-      "fromMs": 558667,
-      "toMs": 561967,
+      "fromMs": 563400,
+      "toMs": 566700,
       "en": "The application receives the tool result and supplies the relevant",
       "vi": "Ứng dụng nhận kết quả công cụ và cung cấp thông tin liên quan"
     },
     {
-      "fromMs": 561967,
-      "toMs": 563233,
+      "fromMs": 566700,
+      "toMs": 567966,
       "en": "information to the model.",
       "vi": "cho mô hình."
     },
     {
-      "fromMs": 564100,
-      "toMs": 567167,
+      "fromMs": 568833,
+      "toMs": 571900,
       "en": "The exact way it does that depends on the model interface.",
       "vi": "Cách thực hiện cụ thể tùy thuộc vào giao diện của mô hình."
     },
     {
-      "fromMs": 568000,
-      "toMs": 571167,
+      "fromMs": 572733,
+      "toMs": 575900,
       "en": "The model now has something it did not have at the start: a result",
       "vi": "Mô hình giờ có thứ nó chưa từng có lúc đầu: một kết quả"
     },
     {
-      "fromMs": 571167,
-      "toMs": 573533,
+      "fromMs": 575900,
+      "toMs": 578266,
       "en": "from the hotel system for the requested dates.",
       "vi": "từ hệ thống khách sạn cho đúng những ngày được yêu cầu."
     },
     {
-      "fromMs": 574367,
-      "toMs": 577633,
+      "fromMs": 579100,
+      "toMs": 582366,
       "en": "The application should check the returned data before relying on it.",
       "vi": "Ứng dụng nên kiểm tra dữ liệu trả về trước khi dựa vào nó."
     },
     {
-      "fromMs": 579567,
-      "toMs": 581933,
+      "fromMs": 584300,
+      "toMs": 586666,
       "en": "The model turns the result into a sentence.",
       "vi": "Mô hình diễn đạt kết quả thành một câu trả lời."
     },
     {
-      "fromMs": 582767,
-      "toMs": 585567,
+      "fromMs": 587500,
+      "toMs": 590300,
       "en": "Room 101 is available for December eighteenth through",
       "vi": "Phòng 101 còn trống từ ngày 18 tháng 12 đến"
     },
     {
-      "fromMs": 585567,
-      "toMs": 589233,
+      "fromMs": 590300,
+      "toMs": 593966,
       "en": "December twentieth, according to the hotel system at the time of the check.",
       "vi": "ngày 20 tháng 12, theo hệ thống khách sạn tại thời điểm kiểm tra."
     },
     {
-      "fromMs": 590067,
-      "toMs": 592233,
+      "fromMs": 594800,
+      "toMs": 596966,
       "en": "Notice that the reply includes the dates.",
       "vi": "Chú ý rằng câu trả lời có nêu rõ ngày tháng."
     },
     {
-      "fromMs": 593067,
-      "toMs": 595600,
+      "fromMs": 597800,
+      "toMs": 600333,
       "en": "It does not claim that the room has been reserved.",
       "vi": "Nó không hề khẳng định rằng phòng đã được giữ chỗ."
     },
     {
-      "fromMs": 596467,
-      "toMs": 599000,
+      "fromMs": 601200,
+      "toMs": 603733,
       "en": "The tool was only asked to check availability.",
       "vi": "Công cụ chỉ được yêu cầu kiểm tra tình trạng trống."
     },
     {
-      "fromMs": 600967,
-      "toMs": 603900,
+      "fromMs": 605700,
+      "toMs": 608633,
       "en": "Compare the answer we could have generated before the call with the",
       "vi": "Hãy so sánh câu trả lời có thể sinh ra trước lời gọi với"
     },
     {
-      "fromMs": 603900,
-      "toMs": 605433,
+      "fromMs": 608633,
+      "toMs": 610166,
       "en": "answer we can generate now.",
       "vi": "câu trả lời ta có thể tạo ra lúc này."
     },
     {
-      "fromMs": 606267,
-      "toMs": 607867,
+      "fromMs": 611000,
+      "toMs": 612600,
       "en": "Both might sound confident.",
       "vi": "Cả hai đều có thể nghe rất tự tin."
     },
     {
-      "fromMs": 608733,
-      "toMs": 611867,
+      "fromMs": 613466,
+      "toMs": 616600,
       "en": "Only the second has the illustrated data path behind it.",
       "vi": "Chỉ câu thứ hai có đường dẫn dữ liệu minh họa đứng phía sau."
     },
     {
-      "fromMs": 612700,
-      "toMs": 615800,
+      "fromMs": 617433,
+      "toMs": 620533,
       "en": "Even that path does not guarantee that every backend record is",
       "vi": "Ngay cả đường dẫn đó cũng không đảm bảo mọi dữ liệu gốc đều"
     },
     {
-      "fromMs": 615800,
-      "toMs": 618467,
+      "fromMs": 620533,
+      "toMs": 623200,
       "en": "correct or that the model will summarize it perfectly.",
       "vi": "chính xác hay mô hình sẽ tóm tắt hoàn hảo."
     },
     {
-      "fromMs": 619300,
-      "toMs": 622633,
+      "fromMs": 624033,
+      "toMs": 627366,
       "en": "The value is that the application has a concrete result to use and",
       "vi": "Giá trị nằm ở chỗ ứng dụng có kết quả cụ thể để dùng"
     },
     {
-      "fromMs": 622633,
-      "toMs": 623833,
+      "fromMs": 627366,
+      "toMs": 628566,
       "en": "can preserve its source.",
       "vi": "và giữ được nguồn gốc của nó."
     },
     {
-      "fromMs": 625700,
-      "toMs": 627900,
+      "fromMs": 630433,
+      "toMs": 632633,
       "en": "The same room could be booked a minute later.",
       "vi": "Cùng căn phòng đó có thể bị đặt chỉ một phút sau."
     },
     {
-      "fromMs": 628767,
-      "toMs": 631567,
+      "fromMs": 633500,
+      "toMs": 636300,
       "en": "A check is a snapshot, not a lock on inventory.",
       "vi": "Một lần kiểm tra chỉ là ảnh chụp tại thời điểm đó, không phải khóa giữ phòng."
     },
     {
-      "fromMs": 632433,
-      "toMs": 635533,
+      "fromMs": 637166,
+      "toMs": 640266,
       "en": "If the guest wants to reserve the room, that is a separate action",
       "vi": "Nếu khách muốn đặt phòng, đó là một hành động riêng biệt"
     },
     {
-      "fromMs": 635533,
-      "toMs": 637267,
+      "fromMs": 640266,
+      "toMs": 642000,
       "en": "with its own rules and permissions.",
       "vi": "với các quy tắc và quyền hạn riêng."
     },
     {
-      "fromMs": 638100,
-      "toMs": 641400,
+      "fromMs": 642833,
+      "toMs": 646133,
       "en": "For this episode our workflow ends with the answer, not a booking.",
       "vi": "Trong tập này, luồng xử lý kết thúc ở câu trả lời, không đặt phòng."
     },
     {
-      "fromMs": 643267,
-      "toMs": 646333,
+      "fromMs": 648000,
+      "toMs": 651066,
       "en": "Let us replay the same question with three different problems.",
       "vi": "Hãy chạy lại cùng câu hỏi đó với ba sự cố khác nhau."
     },
     {
-      "fromMs": 647167,
-      "toMs": 651400,
+      "fromMs": 651900,
+      "toMs": 656133,
       "en": "These are alternative outcomes, not events that happened during our successful call.",
       "vi": "Đây là các nhánh thay thế, không phải sự việc đã xảy ra trong lần gọi thành công."
     },
     {
-      "fromMs": 652233,
-      "toMs": 655433,
+      "fromMs": 656966,
+      "toMs": 660166,
       "en": "First, suppose the guest says sometime this weekend but never",
       "vi": "Thứ nhất, giả sử khách chỉ nói \"cuối tuần này\" nhưng không"
     },
     {
-      "fromMs": 655433,
-      "toMs": 656633,
+      "fromMs": 660166,
+      "toMs": 661366,
       "en": "confirms which nights.",
       "vi": "xác nhận rõ những đêm nào."
     },
     {
-      "fromMs": 657467,
-      "toMs": 660933,
+      "fromMs": 662200,
+      "toMs": 665666,
       "en": "The model should not silently choose dates when the meaning is uncertain.",
       "vi": "Mô hình không nên âm thầm tự chọn ngày khi ý nghĩa chưa rõ ràng."
     },
     {
-      "fromMs": 661800,
-      "toMs": 664833,
+      "fromMs": 666533,
+      "toMs": 669566,
       "en": "The application can ask a short follow up question instead of",
       "vi": "Ứng dụng có thể hỏi lại một câu ngắn gọn thay vì"
     },
     {
-      "fromMs": 664833,
-      "toMs": 666500,
+      "fromMs": 669566,
+      "toMs": 671233,
       "en": "sending an incomplete request.",
       "vi": "gửi đi một yêu cầu thiếu thông tin."
     },
     {
-      "fromMs": 668400,
-      "toMs": 671500,
+      "fromMs": 673133,
+      "toMs": 676233,
       "en": "Suppose instead that a request reaches the server with a checkout",
       "vi": "Giờ giả sử một yêu cầu đến server có ngày trả phòng"
     },
     {
-      "fromMs": 671500,
-      "toMs": 673133,
+      "fromMs": 676233,
+      "toMs": 677866,
       "en": "date earlier than the check in date.",
       "vi": "sớm hơn ngày nhận phòng."
     },
     {
-      "fromMs": 674000,
-      "toMs": 676700,
+      "fromMs": 678733,
+      "toMs": 681433,
       "en": "The fields are present, but the stay is impossible.",
       "vi": "Các trường đều có mặt, nhưng kỳ lưu trú là bất khả thi."
     },
     {
-      "fromMs": 677533,
-      "toMs": 679333,
+      "fromMs": 682266,
+      "toMs": 684066,
       "en": "The server rejects the input.",
       "vi": "Server từ chối đầu vào đó."
     },
     {
-      "fromMs": 680200,
-      "toMs": 683200,
+      "fromMs": 684933,
+      "toMs": 687933,
       "en": "A tool execution error can describe what went wrong so the",
       "vi": "Lỗi thực thi công cụ có thể mô tả điều gì sai để"
     },
     {
-      "fromMs": 683200,
-      "toMs": 685367,
+      "fromMs": 687933,
+      "toMs": 690100,
       "en": "application can ask for corrected dates.",
       "vi": "ứng dụng hỏi lại ngày chính xác."
     },
     {
-      "fromMs": 686200,
-      "toMs": 688833,
+      "fromMs": 690933,
+      "toMs": 693566,
       "en": "It is not a statement about whether the room is booked.",
       "vi": "Nó không phải tuyên bố rằng phòng đã bị đặt."
     },
     {
-      "fromMs": 690733,
-      "toMs": 694400,
+      "fromMs": 695466,
+      "toMs": 699133,
       "en": "Now imagine the dates are valid but the booking system cannot be reached.",
       "vi": "Giờ hãy tưởng tượng ngày tháng hợp lệ nhưng không thể kết nối hệ thống đặt phòng."
     },
     {
-      "fromMs": 695233,
-      "toMs": 698433,
+      "fromMs": 699966,
+      "toMs": 703166,
       "en": "The server tries to query it and receives no usable answer.",
       "vi": "Server thử truy vấn và không nhận được phản hồi dùng được."
     },
     {
-      "fromMs": 699300,
-      "toMs": 702800,
+      "fromMs": 704033,
+      "toMs": 707533,
       "en": "Our example reports a tool execution error with an explanation",
       "vi": "Ví dụ của ta báo lỗi thực thi công cụ kèm giải thích"
     },
     {
-      "fromMs": 702800,
-      "toMs": 704767,
+      "fromMs": 707533,
+      "toMs": 709500,
       "en": "that the booking system is unavailable.",
       "vi": "rằng hệ thống đặt phòng hiện không khả dụng."
     },
     {
-      "fromMs": 705633,
-      "toMs": 709533,
+      "fromMs": 710366,
+      "toMs": 714266,
       "en": "A timeout or a protocol failure could also prevent a usable result.",
       "vi": "Hết thời gian chờ hoặc lỗi giao thức cũng có thể làm mất kết quả."
     },
     {
-      "fromMs": 710367,
-      "toMs": 712867,
+      "fromMs": 715100,
+      "toMs": 717600,
       "en": "None of these outcomes tells us the room status.",
       "vi": "Không một kết quả lỗi nào trong số này cho biết trạng thái phòng."
     },
     {
-      "fromMs": 714767,
-      "toMs": 717867,
+      "fromMs": 719500,
+      "toMs": 722600,
       "en": "There is another possibility that is not a failure at all.",
       "vi": "Còn một khả năng nữa hoàn toàn không phải là lỗi."
     },
     {
-      "fromMs": 718733,
-      "toMs": 721867,
+      "fromMs": 723466,
+      "toMs": 726600,
       "en": "The booking system responds normally and says the room is already",
       "vi": "Hệ thống đặt phòng phản hồi bình thường và báo phòng đã"
     },
     {
-      "fromMs": 721867,
-      "toMs": 723700,
+      "fromMs": 726600,
+      "toMs": 728433,
       "en": "booked for one of the requested nights.",
       "vi": "có người đặt cho một trong các đêm yêu cầu."
     },
     {
-      "fromMs": 724567,
-      "toMs": 728067,
+      "fromMs": 729300,
+      "toMs": 732800,
       "en": "The tool returns available false, with no execution error.",
       "vi": "Công cụ trả về available: false, không có lỗi thực thi."
     },
     {
-      "fromMs": 728933,
-      "toMs": 731967,
+      "fromMs": 733666,
+      "toMs": 736700,
       "en": "That is a successful check with a negative business answer.",
       "vi": "Đó là một lần kiểm tra thành công với kết quả nghiệp vụ phủ định."
     },
     {
-      "fromMs": 732800,
-      "toMs": 736500,
+      "fromMs": 737533,
+      "toMs": 741233,
       "en": "The application can tell the guest the room is not available for that stay.",
       "vi": "Ứng dụng có thể báo cho khách rằng phòng không còn trống trong kỳ lưu trú đó."
     },
     {
-      "fromMs": 738400,
-      "toMs": 740300,
+      "fromMs": 743133,
+      "toMs": 745033,
       "en": "Put the two outcomes side by side.",
       "vi": "Hãy đặt hai kết quả này cạnh nhau."
     },
     {
-      "fromMs": 741167,
-      "toMs": 744167,
+      "fromMs": 745900,
+      "toMs": 748900,
       "en": "On the left, the check completed and the answer is no.",
       "vi": "Bên trái, việc kiểm tra hoàn tất và câu trả lời là không trống."
     },
     {
-      "fromMs": 745000,
-      "toMs": 747933,
+      "fromMs": 749733,
+      "toMs": 752666,
       "en": "On the right, the check failed and the answer is unknown.",
       "vi": "Bên phải, việc kiểm tra thất bại và trạng thái là không rõ."
     },
     {
-      "fromMs": 748767,
-      "toMs": 751633,
+      "fromMs": 753500,
+      "toMs": 756366,
       "en": "The error flag describes the execution of the tool.",
       "vi": "Cờ lỗi mô tả quá trình thực thi công cụ."
     },
     {
-      "fromMs": 752467,
-      "toMs": 755167,
+      "fromMs": 757200,
+      "toMs": 759900,
       "en": "The availability field describes the hotel room.",
       "vi": "Trường availability mô tả tình trạng phòng khách sạn."
     },
     {
-      "fromMs": 756000,
-      "toMs": 757667,
+      "fromMs": 760733,
+      "toMs": 762400,
       "en": "They answer different questions.",
       "vi": "Chúng trả lời hai câu hỏi khác nhau."
     },
     {
-      "fromMs": 758533,
-      "toMs": 762533,
+      "fromMs": 763266,
+      "toMs": 767266,
       "en": "Never turn an unknown room status into a negative availability result.",
       "vi": "Đừng bao giờ biến trạng thái phòng không rõ thành kết quả đã kín phòng."
     },
     {
-      "fromMs": 764433,
-      "toMs": 767800,
+      "fromMs": 769166,
+      "toMs": 772533,
       "en": "A useful reply in the failure case is simple: I could not verify",
       "vi": "Câu trả lời hữu ích khi gặp lỗi rất đơn giản: Tôi không thể xác minh"
     },
     {
-      "fromMs": 767800,
-      "toMs": 770733,
+      "fromMs": 772533,
+      "toMs": 775466,
       "en": "room 101 because the booking system did not respond.",
       "vi": "phòng 101 vì hệ thống đặt phòng không phản hồi."
     },
     {
-      "fromMs": 771600,
-      "toMs": 772933,
+      "fromMs": 776333,
+      "toMs": 777666,
       "en": "Please try again later.",
       "vi": "Vui lòng thử lại sau."
     },
     {
-      "fromMs": 773767,
-      "toMs": 777100,
+      "fromMs": 778500,
+      "toMs": 781833,
       "en": "That answer is less satisfying than a confirmed result, but it is",
       "vi": "Câu trả lời đó kém trọn vẹn hơn kết quả xác nhận, nhưng"
     },
     {
-      "fromMs": 777100,
-      "toMs": 778467,
+      "fromMs": 781833,
+      "toMs": 783200,
       "en": "more accurate than a guess.",
       "vi": "chính xác hơn nhiều so với đoán bừa."
     },
     {
-      "fromMs": 779333,
-      "toMs": 782500,
+      "fromMs": 784066,
+      "toMs": 787233,
       "en": "The application may offer a retry when appropriate, without",
       "vi": "Ứng dụng có thể gợi ý thử lại khi phù hợp, mà không"
     },
     {
-      "fromMs": 782500,
-      "toMs": 784433,
+      "fromMs": 787233,
+      "toMs": 789166,
       "en": "pretending the failed attempt succeeded.",
       "vi": "giả vờ rằng lần thử thất bại đã thành công."
     },
     {
-      "fromMs": 786333,
-      "toMs": 788067,
+      "fromMs": 791066,
+      "toMs": 792800,
       "en": "Return to our opening question.",
       "vi": "Quay lại câu hỏi mở đầu của chúng ta."
     },
     {
-      "fromMs": 788933,
-      "toMs": 792700,
+      "fromMs": 793666,
+      "toMs": 797433,
       "en": "How does an AI application find out whether room 101 is available?",
       "vi": "Làm thế nào một ứng dụng AI biết được phòng 101 có trống không?"
     },
     {
-      "fromMs": 793533,
-      "toMs": 796800,
+      "fromMs": 798266,
+      "toMs": 801533,
       "en": "It learns which tool can answer the question, requests that tool",
       "vi": "Nó học xem công cụ nào trả lời được câu hỏi, gọi công cụ đó"
     },
     {
-      "fromMs": 796800,
-      "toMs": 799267,
+      "fromMs": 801533,
+      "toMs": 804000,
       "en": "with the correct inputs, and receives the result.",
       "vi": "với đúng đầu vào, rồi nhận kết quả trả về."
     },
     {
-      "fromMs": 800100,
-      "toMs": 802933,
+      "fromMs": 804833,
+      "toMs": 807666,
       "en": "The model helps choose the action and explain the answer.",
       "vi": "Mô hình giúp chọn hành động và diễn đạt câu trả lời."
     },
     {
-      "fromMs": 803800,
-      "toMs": 806767,
+      "fromMs": 808533,
+      "toMs": 811500,
       "en": "The hotel system supplies the actual availability.",
       "vi": "Hệ thống khách sạn cung cấp tình trạng trống thực sự."
     },
     {
-      "fromMs": 808667,
-      "toMs": 810933,
+      "fromMs": 813400,
+      "toMs": 815666,
       "en": "This pattern is useful beyond hotels.",
       "vi": "Mô hình này hữu ích vượt xa phạm vi khách sạn."
     },
     {
-      "fromMs": 811800,
-      "toMs": 814067,
+      "fromMs": 816533,
+      "toMs": 818800,
       "en": "A calendar tool could check an appointment.",
       "vi": "Công cụ lịch có thể kiểm tra một cuộc hẹn."
     },
     {
-      "fromMs": 814900,
-      "toMs": 817133,
+      "fromMs": 819633,
+      "toMs": 821866,
       "en": "A database tool could retrieve a record.",
       "vi": "Công cụ cơ sở dữ liệu có thể truy xuất một bản ghi."
     },
     {
-      "fromMs": 817967,
-      "toMs": 819833,
+      "fromMs": 822700,
+      "toMs": 824566,
       "en": "A code tool could inspect a file.",
       "vi": "Công cụ mã nguồn có thể kiểm tra một tệp tin."
     },
     {
-      "fromMs": 820700,
-      "toMs": 824533,
+      "fromMs": 825433,
+      "toMs": 829266,
       "en": "Each needs its own server capability, integration and permissions.",
       "vi": "Mỗi công cụ cần khả năng server, tích hợp và quyền hạn riêng."
     },
     {
-      "fromMs": 825367,
-      "toMs": 828667,
+      "fromMs": 830100,
+      "toMs": 833400,
       "en": "But the application can use the same MCP communication",
       "vi": "Nhưng ứng dụng có thể dùng chung một khuôn mẫu giao tiếp MCP"
     },
     {
-      "fromMs": 828667,
-      "toMs": 831467,
+      "fromMs": 833400,
+      "toMs": 836200,
       "en": "pattern instead of inventing a new protocol for each one.",
       "vi": "thay vì phát minh giao thức mới cho từng công cụ."
     },
     {
-      "fromMs": 833367,
-      "toMs": 834733,
+      "fromMs": 838100,
+      "toMs": 839466,
       "en": "Remember the boundary.",
       "vi": "Hãy nhớ rõ ranh giới."
     },
     {
-      "fromMs": 835567,
-      "toMs": 837300,
+      "fromMs": 840300,
+      "toMs": 842033,
       "en": "The model proposes an action.",
       "vi": "Mô hình đề xuất hành động."
     },
     {
-      "fromMs": 838167,
-      "toMs": 840000,
+      "fromMs": 842900,
+      "toMs": 844733,
       "en": "The application coordinates it.",
       "vi": "Ứng dụng điều phối hành động đó."
     },
     {
-      "fromMs": 840867,
-      "toMs": 843267,
+      "fromMs": 845600,
+      "toMs": 848000,
       "en": "MCP standardizes the exchange.",
       "vi": "MCP chuẩn hóa quá trình trao đổi."
     },
     {
-      "fromMs": 844100,
-      "toMs": 846433,
+      "fromMs": 848833,
+      "toMs": 851166,
       "en": "The external system supplies the facts.",
       "vi": "Hệ thống bên ngoài cung cấp dữ kiện thực tế."
     },
     {
-      "fromMs": 847267,
-      "toMs": 850633,
+      "fromMs": 852000,
+      "toMs": 855366,
       "en": "That is how an AI application can move from a plausible answer to",
       "vi": "Đó là cách một ứng dụng AI đi từ câu trả lời nghe có vẻ hợp lý sang"
     },
     {
-      "fromMs": 850633,
-      "toMs": 852467,
+      "fromMs": 855366,
+      "toMs": 857200,
       "en": "an answer grounded in a tool result.",
       "vi": "câu trả lời có căn cứ từ kết quả công cụ."
     },
     {
-      "fromMs": 854333,
-      "toMs": 858333,
+      "fromMs": 859067,
+      "toMs": 861533,
+      "en": "Let's turn this workflow into a working demo.",
+      "vi": "Hãy biến workflow này thành một demo chạy được."
+    },
+    {
+      "fromMs": 862400,
+      "toMs": 864633,
+      "en": "Choose TypeScript for the Node ecosystem.",
+      "vi": "Chọn TypeScript cho hệ sinh thái Node."
+    },
+    {
+      "fromMs": 865467,
+      "toMs": 868867,
+      "en": "Pause to copy this complete prompt into your AI coding agent.",
+      "vi": "Hãy tạm dừng để chép prompt đầy đủ này vào AI coding agent."
+    },
+    {
+      "fromMs": 873267,
+      "toMs": 875100,
+      "en": "For Python, use this version.",
+      "vi": "Với Python, hãy dùng phiên bản này."
+    },
+    {
+      "fromMs": 875933,
+      "toMs": 878600,
+      "en": "Ask the agent to build and test the same workflow.",
+      "vi": "Yêu cầu agent xây dựng và kiểm thử cùng workflow."
+    },
+    {
+      "fromMs": 879433,
+      "toMs": 882733,
+      "en": "The demo uses local sample data, not a real hotel.",
+      "vi": "Demo dùng dữ liệu mẫu cục bộ, không phải khách sạn thật."
+    },
+    {
+      "fromMs": 887133,
+      "toMs": 888367,
+      "en": "Here is the Go version.",
+      "vi": "Đây là phiên bản Go."
+    },
+    {
+      "fromMs": 889233,
+      "toMs": 892400,
+      "en": "Each prompt includes the same contract and failure cases.",
+      "vi": "Mỗi prompt đều có cùng contract và các trường hợp lỗi."
+    },
+    {
+      "fromMs": 893233,
+      "toMs": 896000,
+      "en": "Pick one language, then let the agent implement it.",
+      "vi": "Chọn một ngôn ngữ rồi để agent triển khai."
+    },
+    {
+      "fromMs": 900400,
+      "toMs": 904400,
       "en": "QuickFlow makes technology easier to understand through visual workflows.",
       "vi": "QuickFlow giúp bạn hiểu công nghệ dễ dàng hơn qua sơ đồ trực quan."
     },
     {
-      "fromMs": 863933,
-      "toMs": 865033,
+      "fromMs": 910000,
+      "toMs": 911100,
       "en": "Thanks for watching.",
       "vi": "Cảm ơn bạn đã theo dõi."
     },
     {
-      "fromMs": 865867,
-      "toMs": 867600,
+      "fromMs": 911934,
+      "toMs": 913667,
       "en": "Subscribe for more QuickFlow.",
       "vi": "Đăng ký kênh để xem thêm QuickFlow."
     }

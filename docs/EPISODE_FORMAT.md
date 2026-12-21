@@ -9,11 +9,11 @@ This is the canonical ENGINE definition of the six production phases for CX (Cod
 | Phase | Canonical name | Purpose and completion evidence |
 | --- | --- | --- |
 | P01 | Research & Topic Definition — Nghiên cứu và xác định chủ đề | Define the audience, concrete problem, viewer question, learning objectives and scope. Gather authoritative sources and distinguish verified facts from illustrative examples. Output: topic brief and source notes. |
-| P02 | Chapter Outline & Script — Dàn ý chương và kịch bản | Develop the six chapter roles, complete English narration and exact intended graphic copy. Check content against the topic and sources; plan substantive runtime and the conditional Build It With AI segment. Output: Chapter Outline and Script. |
+| P02 | Chapter Outline & Script — Dàn ý chương và kịch bản | Develop the six chapter roles, complete English narration and exact intended graphic copy. Check content against the topic and sources; plan substantive runtime and the mandatory Build It With AI chapter. Output: Chapter Outline and Script. |
 | P03 | Storyboard & Creative Handoff — Storyboard và bàn giao sáng tạo | Specify scene layouts, actors/packet identities, routes, mechanism states, visual direction and speech-linked event anchors. Identify required assets and preserve the thumbnail prompt without generating a thumbnail. Output: implementable creative package with estimated timing and source references; estimates are not measured audio timings. |
 | P04 | Audio & Timeline — Voiceover và timeline | Validate/reuse the creative package, generate narration only when authorized, verify final source audio and word timings, and construct measured scene/audio windows. Use the fixed narrator, prepare timed English cues and Vietnamese Studio review text during production, and deliver the configured multilingual SRT package under the canonical caption policy. Output: verified audio assets, measured timeline/cues and SRT; final timing replaces estimates. |
 | P05 | Remotion Motion Graphics & Audio-Visual Synchronization — Hình ảnh, animation và đồng bộ hình–tiếng | Implement the existing active composition using shared Style 2 components. Build readable diagrams, deterministic motion and correct causal order; run proportional non-exporting technical checks. Derive cues from measured audio and verify affected behavior under the [scoped synchronization rules](VISUAL_DNA.md#audio-visual-synchronization-check). Output: implemented composition and concise actual checks; no separate automatic QA/audit pass. |
-| P06 | Delivery — Hoàn thiện và bàn giao | Apply the canonical readiness checklist, confirm content matches the topic, and review the actual scoped P05 checks and known issues. Deliver the project, separate SRT, final chapter timestamps, description/implementation prompt when applicable, and handoff with checks, limits and remaining blockers. Output: a render-ready project only when all required checks pass; no automatic render, export, upload or publication. |
+| P06 | Delivery — Hoàn thiện và bàn giao | Apply the canonical readiness checklist, confirm content matches the topic, and review the actual scoped P05 checks and known issues. Deliver the project, separate SRT, final chapter timestamps, description and all three implementation prompts, and handoff with checks, limits and remaining blockers. Output: a render-ready project only when all required checks pass; no automatic render, export, upload or publication. |
 
 GE/CG provide research and independent QC handoffs according to the task assignment. CX/AG integrate compatible creative inputs and own P04-P06 on the video's branch in the single shared working directory (`E:\Media\quickflow-engine-new`), taking turns when handed off (only one agent editing the checkout at a time) under [AGENTS.md](../AGENTS.md). The phase table does not authorize launching extra agents, an automatic QC pass, or merging/pushing to `main`. Keep one active composition per video; the owner retains final visual approval.
 
@@ -30,7 +30,7 @@ Keep these internal roles and their order. Adapt audience-facing titles and paci
 | 3. Follow the Flow | Follow one recognizable request, event or transaction. Show its starting point, path and each important state change. Keep its identity traceable. |
 | 4. Under the Hood | Explain the mechanism behind the result teased in the Hook. Show what the system checks, decides and does; make cause and effect visible through diagrams and motion. |
 | 5. When Things Go Wrong | Show one meaningful failure, edge case or trade-off specific to the episode that explains the mechanism's limits. |
-| 6. Takeaways | Return to the Hook question. Visually recap the problem, mechanism and outcome; close with one memorable, applicable principle. When implementation is actionable, finish this chapter with Build It With AI. |
+| 6. Takeaways | Return to the Hook question. Visually recap the problem, mechanism and outcome; close with one memorable, applicable principle. Follow this recap with the mandatory standalone Build It With AI chapter. |
 
 ## Shared exploration voice — owner direction, 21 December 2026
 
@@ -40,18 +40,21 @@ Prefer inclusive we, our and let's when narrator and audience inspect the same e
 
 The shared roadmap title is **OUR JOURNEY**, supplied once by VideoRoadmap and inherited by the current and future productions. Use production-specific inclusive journey narration without reading the chapter list aloud. Apply this voice to future outlines, scripts, transitions, on-screen orientation and implementation invitations, within the existing chapter structure and P01-P06 workflow. Preserve accurate learning objectives and necessary technical language; this is an editorial posture, not a word ban or a tutorial format. Retain approved narration/audio and old videos unless an owner-requested rewrite needs changes. QF3's existing "Let's follow the journey..." roadmap introduction already fits this direction; its title update requires no audio or timeline regeneration.
 
-## Conditional segment: Build It With AI
+## Mandatory chapter: Build It With AI
 
-Include this as the final segment of Takeaways when the episode provides a concrete, actionable implementation. It is not a seventh chapter role. For architecture-only episodes with no clear implementation task, end Takeaways after the recap and principle.
+Latest owner rule, 21 December 2026: **every official video includes a standalone audience-facing Build It With AI chapter**, after the substantive recap and before QuickFlowIntro → OutroThanks → End Screen. The six storytelling roles remain; this additional application chapter is mandatory, appears in OUR JOURNEY/navigation/progress/publication chapters, and is never hidden inside a takeaway or skipped as NOT APPLICABLE. Older approved videos are not migrated automatically.
 
-Provide one complete, standalone English prompt the viewer can copy into their own AI coding agent. The finished prompt must:
+QuickFlow first helps a global audience understand a topic's workflow quickly. It then gives viewers a complete brief for an AI coding agent to implement it, without requiring a coding tutorial. Conceptual, architecture and historical topics still supply a concrete, faithful application: the explained system, a bounded demo, simulation or verification tool for its mechanism. Do not invent a claim that an entire historical/production system can be reproduced from a short example.
 
-- State the desired outcome and the mechanism explained in the episode.
-- Ask the agent to inspect the relevant workflow and existing conventions before editing.
-- Define the scope and relevant constraints while allowing adaptation to the viewer's codebase.
-- Include a concrete acceptance criterion and a relevant test or verification step.
+Provide **exactly three complete, standalone English prompts for three distinct programming languages**. Choose widely used, topic-appropriate languages with maintained tooling; verify current official SDK/framework documentation. Shared defaults are TypeScript / Node.js, Python and Go in config/implementation.json, not a permanent claim that they are the world's top three. Adapt the selected trio to the actual topic when needed; the number stays three. Each variant states its language/tooling and has the same episode-aligned outcome, contract, constraints and acceptance tests.
 
-On screen, show each complete standalone implementation prompt inside **one single full-width card** (`CompletePrompt` with `variants`) rather than splitting one prompt across multiple cards, so viewers can pause or screenshot the whole prompt cleanly. Provide **3–5 variants for popular programming languages** (for example `TypeScript / Node.js`, `Python`, `Go`, `Java / Spring`, `Rust` via `HOT_PROMPT_LANGUAGES`) so global audiences can apply the pattern in their own stack. The description contains the same complete prompts as an optional copyable version; do not require visiting the description to obtain a prompt. Keep readable text (at least 20–22px at 1080p) without clipping. Every prompt must be self-contained, require no access to the video or internal engine files, and align with what the episode actually teaches. Replace every placeholder before handoff.
+Every prompt must state the desired outcome and explained mechanism; tell the agent to inspect the repository's conventions, dependencies and tests first; define inputs, observable outputs and scope; preserve relevant existing behavior; include a meaningful failure case, verification and a request to implement, run tests and report changes/results/limitations. It must work without this video, engine files, placeholder values or private resources. Use the canonical fictional example data when relevant. No promise that agent automation removes the need to verify its output.
+
+Use the shared ImplementationChapter and CompletePrompt: one full-width card containing the **entire** active-language prompt, with a clear language selector. Show the three variants once in order using measured page ownership, not an endless loop. Keep readable 20–22px body text at 1080p, no clipping, and a stable pause/copy opportunity. Narration briefly invites viewers to choose their stack; do not read every word of all prompts or add a code tutorial. Shared timing defaults give each page at least eight seconds and three seconds after its measured narration. Reuse the fixed narrator, chapter transitions and existing delivery pipeline.
+
+The description includes the same three complete prompts; the standalone implementation-prompt file is required too. Keep the actual YouTube description within 5000 characters by shortening surrounding copy, not truncating prompts or inventing public download links. Original prompt content has one episode source consumed by display and publication. Preserve schemaVersion/rulesVersion 1.0 and existing scene kinds; the legacy applicability field remains for compatibility, but new/revised packages must use APPLICABLE. A missing chapter, fewer/more than three variants, missing handoff, mismatched display/publication or unreadable card is an integration failure, never permission to silently omit the chapter.
+
+This rule is part of existing P01–P06. It supersedes all conditional/optional implementation-prompt guidance. Do not add a production phase, input-package schema, duplicate composition, automatic visual QA loop, render, publish or Git operation.
 
 ## Required closing order: `quickflowintro` → `thanks-for-watching` → End Screen
 
@@ -82,7 +85,7 @@ Deliverable owner / integration owner: [assignments]
 Hook question: [specific question answered in Takeaways]  
 Tracked request, event or transaction: [recognizable identity]  
 Target runtime: [estimated total; check canonical duration policy]  
-Build It With AI: [include or omit, with topic-specific reason]
+Build It With AI: [required standalone chapter; concrete implementation goal and three language variants]
 
 | Chapter role | Audience-facing title | One objective | Estimated start / duration | Substantive example or evidence |
 | --- | --- | --- | --- | --- |
@@ -91,7 +94,7 @@ Build It With AI: [include or omit, with topic-specific reason]
 | Follow the Flow | [title] | [objective] | [estimate] | [tracked message and state changes] |
 | Under the Hood | [title] | [objective] | [estimate] | [checks, decisions and mechanism] |
 | When Things Go Wrong | [title] | [objective] | [estimate] | [specific failure or trade-off] |
-| Takeaways | [title] | [objective] | [estimate] | [answer, visual recap, principle; conditional implementation segment] |
+| Takeaways | [title] | [objective] | [estimate] | [answer, visual recap and principle; followed by required implementation chapter] |
 
 ## Reusable Script template
 
@@ -108,7 +111,7 @@ On-screen text means intentional graphic content, not a narration subtitle overl
 | --- | --- | --- | --- | --- | --- | --- |
 | [role / title] | [scene ID] | [start–end estimate] | [full spoken text] | [actors, visible route, mechanism and reaction] | [exact text] | [spoken trigger, state change, transition; measured frame once available] |
 
-For Takeaways, explicitly script the answer to the Hook question, short visual recap and final principle. If Build It With AI applies, add its complete on-screen standalone prompt as the last segment, allow a stable pause/screenshot opportunity, and include the same prompt in the description draft.
+For Takeaways, explicitly script the answer to the Hook question, short visual recap and final principle. Always follow Takeaways with the standalone Build It With AI chapter. Show all three complete language prompts with stable pause/copy opportunities, and include the identical prompts in the description draft.
 
 ## Reusable publication-handoff template
 
@@ -146,11 +149,11 @@ Description-ready chapters: [paste timestamp + audience title lines derived from
 [Final YouTube Chapters.]  
 [Relevant references used by this episode.]
 
-Build It With AI: [include the completed prompt below only when the conditional segment applies; otherwise remove this block and record the omission reason in the handoff.]
+Build It With AI: [required chapter; include all three completed language-specific prompts shown on screen.]
 
 Implementation goal: [same concrete goal shown on screen]
 
-Full standalone English prompt to complete:
+Repeat the following standalone English prompt structure for each of exactly three programming languages:
 
 > Implement [desired outcome] using [the mechanism explained in the episode]. Before editing, inspect the relevant [workflow] and the codebase's existing conventions, dependencies and tests. Adapt the solution to that codebase. Limit changes to [scope]; preserve [relevant behavior] and respect [specific constraints]. The implementation must [concrete acceptance criterion describing observable behavior]. Verify it with [relevant test or verification procedure, including the important failure case]. Report the changes, verification performed and any blocker.
 

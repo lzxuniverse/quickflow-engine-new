@@ -18,6 +18,7 @@ from roadmap_delivery import deliver_roadmap
 from roadmap_delivery import write_caption_delivery
 from scene_refresh import refresh_timeline, refresh_caption_delivery, validate_revision_text
 from example_config import BOOKING_EXAMPLE
+from implementation_timeline import POLICY as IMPLEMENTATION_POLICY, validate_implementation_package, sentence_captions
 
 ROOT = Path(__file__).resolve().parents[1]
 if ROOT != Path(r"E:\Media\quickflow-engine-new").resolve() or Path.cwd().resolve() != ROOT:
@@ -66,6 +67,8 @@ def find_phrase_occurrence(words, text: str, occurrence: int = 1):
 
 
 def load_package_scenes():
+    implementation = json.loads((ROOT / 'src/qf3/implementation-prompts.json').read_text(encoding='utf-8'))
+    validate_implementation_package(ROOT, 'qf3', implementation)
     chapters = []
     scenes = []
     for ch_index, ch_rel in enumerate(PACKAGE_MANIFEST["chapters"]):
@@ -194,6 +197,8 @@ async def main():
         source = results_by_id[sid]
         words = source["words"]
         duration = 12 + math.ceil(source["audioDurationSeconds"] * 30) + 15
+        if sc['chapterId'] == IMPLEMENTATION_POLICY['chapterId']:
+            duration = max(round(IMPLEMENTATION_POLICY['minimumVariantSeconds'] * 30), 12 + math.ceil(source['audioDurationSeconds'] * 30) + round(IMPLEMENTATION_POLICY['postNarrationHoldSeconds'] * 30))
         offset = cursor + 12
 
         measured_cues = []
@@ -232,7 +237,11 @@ async def main():
                 "cues": measured_cues,
             }
         )
-        all_captions.extend(captions(words, offset, sc["ttsText"]))
+        if sc['chapterId'] == IMPLEMENTATION_POLICY['chapterId']:
+            variant=next(v for v in json.loads((ROOT/'src/qf3/implementation-prompts.json').read_text(encoding='utf-8'))['variants'] if v['sceneId']==sid)
+            all_captions.extend(sentence_captions(source,offset,30,variant['sentences']))
+        else:
+            all_captions.extend(captions(words, offset, sc["ttsText"]))
         cursor += duration
 
     chapters = [

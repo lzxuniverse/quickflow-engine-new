@@ -19,6 +19,38 @@ import {routeActors,routeEndpoints,workflowActors,workflowPlans,sceneMotionContr
 import {assertWorkflowCoverage} from '../style2/participation';
 import {bookingExample} from '../examples';
 import examples from '../../config/examples.json';
+import implementationPrompts from './implementation-prompts.json';
+import {ImplementationChapter,implementationPolicy,assertImplementationPrompts} from '../style2';
+
+test('qf3 has one complete measured implementation chapter with exactly three identical copy-ready variants',()=>{
+ const chapter=timeline.chapters.find(c=>c.chapterId===implementationPolicy.chapterId)!;
+ assert.ok(chapter);
+ assert.equal(timeline.chapters.at(-4)!.chapterId,chapter.chapterId,'application chapter follows the full recap and precedes channel closing');
+ const pages=timeline.segments.filter(s=>s.chapterId===chapter.chapterId);
+ assert.equal(pages.length,3);
+ assert.deepEqual(pages.map(s=>s.id),implementationPrompts.variants.map(v=>v.sceneId));
+ const markdown=readFileSync('out/qf3-Implementation-Prompt.md','utf8');
+ const description=readFileSync('out/qf3-YouTube-Package.md','utf8').replace(/\r\n/g,'\n');
+ assert.ok(description.split('## Description\n')[1].split('\n## Keywords')[0].length<=5000);
+ for(const [index,page] of pages.entries()){
+  const variant=implementationPrompts.variants[index];
+  assert.ok(markdown.includes(variant.prompt)&&description.includes(variant.prompt),'on-screen prompt is identical to copyable text');
+  assert.ok(page.durationInFrames>=implementationPolicy.minimumVariantSeconds*timeline.fps);
+  assert.equal(page.durationInFrames-(page.audioFrom!-page.from)-Math.ceil(page.audioDurationSeconds*timeline.fps),3*timeline.fps);
+  const html=renderToStaticMarkup(React.createElement(ImplementationChapter,{id:'qf3-prompt-check',frame:page.from+60,fps:timeline.fps,from:chapter.from,variants:implementationPrompts.variants,activeIndex:index,navigation:{chapters:timeline.navigation}}));
+  assert.equal((html.match(/data-full-prompt="true"/g)??[]).length,1);
+  assert.equal((html.match(/data-card-face="true"/g)??[]).length,1,'whole prompt stays on one full-width card');
+  assert.ok(html.includes(`data-prompt-language="${variant.language}"`));
+  assert.match(html,/CHAPTER 7 OF 7/);
+  assert.equal((html.match(/data-prompt-tab="/g)??[]).length,3);
+  assert.ok(!html.includes('data-layout="qf3-architecture"'));
+ }
+ assertImplementationPrompts(implementationPrompts.variants);
+ assert.throws(()=>assertImplementationPrompts(implementationPrompts.variants.slice(0,2)),/exactly three/);
+ assert.throws(()=>assertImplementationPrompts([...implementationPrompts.variants,implementationPrompts.variants[0]]),/exactly three/);
+ const end=pages.at(-1)!;
+ assert.equal(end.from+end.durationInFrames,timeline.chapters.find(c=>c.kind==='QUICKFLOW_INTRO')!.from);
+});
 
 test('qf3 consumes the shared Room 101 example in display, payloads and measured narration',()=>{
  assert.equal(bookingExample.roomNumber,'101');
@@ -133,7 +165,9 @@ import {resolveCueSounds} from '../audio/cue-plan';
 
 test('qf3 one-shot flights retain readable projected speed and do not restart at scene cuts',()=>{
  let checked=0;
- for(const frame of [6200,6850]){
+ const discovery=timeline.segments.find(s=>s.id==='CH02.S01')!;
+ const samples=['serverToClient','clientToModel'].map(route=>{const flow=chapterFlowPlan(discovery).flows.find(flow=>flow.route===route)!;return Math.floor((flow.start+flow.end!-1)/2);});
+ for(const frame of samples){
   const {timing}=segmentAt(frame),sample=packetGeometryAt(frame);
   for(const flow of visibleReplayFlowsAt(frame).filter(flow=>flow.route==='serverToClient'||flow.route==='clientToModel')){
    const a=replayPacketAt(frame,flow.start,flow.route)!,b=replayPacketAt(frame+1,flow.start,flow.route)!;
@@ -333,15 +367,15 @@ test('sparse qf3 diagrams keep readable blocks and compact only two-actor port g
  assert.ok(count>10);
 });
 
-test('qf3 has official ID, 10 chapters (with required closing sequence), 41 segments including roadmap, >=600s timeline', () => {
+test('qf3 retains one official ID, the required implementation chapter and closing sequence', () => {
   assert.match(qf3Spec.id, /^qf[1-9][0-9]*$/);
   assert.equal(qf3Spec.id, 'qf3');
   assert.equal(qf3Spec.width, 1920);
   assert.equal(qf3Spec.height, 1080);
   assert.equal(qf3Spec.fps, 30);
   assert.ok(qf3Spec.durationInFrames / qf3Spec.fps >= 600);
-  assert.equal(timeline.chapters.length, 10);
-  assert.equal(timeline.segments.length, 41);
+  assert.equal(timeline.chapters.length, 11);
+  assert.equal(timeline.segments.length, 44);
   assert.deepEqual(
     timeline.chapters.slice(-3,-1).map((c) => c.chapterId),
     [...CLOSING_CHAPTER_SEQUENCE],
@@ -369,7 +403,7 @@ test('qf3 has official ID, 10 chapters (with required closing sequence), 41 segm
     } else {
       assert.equal(segment.audioFrom, segment.from + 12);
       assert.ok(segment.audioFrom + Math.ceil(segment.audioDurationSeconds * 30) <= end);
-      if(segment.kind!=='ROADMAP')assert.ok(QF3_SCENES[segment.id], `Missing scene visual config for ${segment.id}`);
+      if(segment.kind!=='ROADMAP')assert.ok(QF3_SCENES[segment.id]||implementationPrompts.variants.some(v=>v.sceneId===segment.id), `Missing scene visual config for ${segment.id}`);
     }
   }
   assert.equal(end, qf3Spec.durationInFrames);
@@ -395,14 +429,14 @@ test('all qf3 narration assets use fixed en-US-GuyNeural voice and match sha256'
   }
 });
 
-test('qf3 roadmap uses exactly its six real content chapters and measured reading time',()=>{
+test('qf3 roadmap includes the required implementation chapter and keeps the three-second hold',()=>{
  const roadmap=timeline.segments.find(s=>s.kind==='ROADMAP')!;
  assert.ok(roadmap);
  assert.equal(timeline.segments.filter(s=>s.kind==='ROADMAP').length,1);
  const roadmapView=renderToStaticMarkup(React.createElement(VideoRoadmap,{frame:roadmap.from+300,from:roadmap.from,durationInFrames:roadmap.durationInFrames,chapters:timeline.navigation,revealFrames:timeline.roadmap.revealFrames}));
  assert.match(roadmapView,/aria-label="OUR JOURNEY"/,'qf3 inherits the engine heading without its own copy');
- assert.equal(timeline.navigation.length,6);
- assert.deepEqual(timeline.navigation.map(c=>c.id),['CH01','CH02','CH03','CH04','CH05','CH06']);
+ assert.equal(timeline.navigation.length,7);
+ assert.deepEqual(timeline.navigation.map(c=>c.id),['CH01','CH02','CH03','CH04','CH05','CH06','build-it-with-ai']);
  for(const entry of timeline.navigation){
   const chapter=timeline.chapters.find(c=>c.chapterId===entry.id)!;
   assert.equal(entry.title,chapter.title);
@@ -416,7 +450,7 @@ test('qf3 roadmap uses exactly its six real content chapters and measured readin
  assert.equal(roadmap.from+roadmap.durationInFrames,timeline.navigation[0].from);
  assert.ok(roadmap.durationInFrames>=8*30&&roadmap.durationInFrames<=15*30);
  assert.equal(roadmap.from+roadmap.durationInFrames-roadmap.audioFrom!-Math.ceil(roadmap.audioDurationSeconds*30),3*30,'the post-audio hold is exactly three seconds');
- assert.ok(timeline.roadmap.revealFrames.at(-1)!+12<=roadmap.audioFrom!-roadmap.from+Math.ceil(roadmap.audioDurationSeconds*30),'all six entries finish revealing before the hold');
+ assert.ok(timeline.roadmap.revealFrames.at(-1)!+12<=roadmap.audioFrom!-roadmap.from+Math.ceil(roadmap.audioDurationSeconds*30),'all seven entries finish revealing before the hold');
  assert.equal(timeline.navigation.at(-1)!.to,timeline.chapters.find(c=>c.kind==='QUICKFLOW_INTRO')!.from);
 });
 
@@ -437,7 +471,7 @@ test('qf3 opening has an audience label, followed by roadmap and numbered conten
  assert.ok(!roadmap.includes(roadmapConfig.openingLabel));
  assert.ok(!roadmap.includes('data-chapter-counter='));
  const firstChapter=headerAt(timeline.navigation[0].from);
- assert.match(firstChapter,/CHAPTER 1 OF 6/);
+ assert.match(firstChapter,/CHAPTER 1 OF 7/);
  assert.match(firstChapter,/data-chapter-label="true"[^>]*>The Missing Connection</);
  assert.ok(!firstChapter.includes(roadmapConfig.openingLabel));
  for(const frame of [-1,timeline.navigation.at(-1)!.to]){
