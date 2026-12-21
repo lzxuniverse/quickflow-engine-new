@@ -19,6 +19,9 @@ export type SceneVisualSpec = {
   kind: 'opening' | 'architecture' | 'evidence' | 'results';
   heroActor?: ActorId;
   activeActors: readonly ActorId[];
+  workflowSummary?:boolean;
+  /** Explicitly separate narrated counterexamples; not an input-package field. */
+  transactionId?:string;
   dashedUnknownLink?: boolean;
   showMcpLabel?: boolean;
   showBackendLink?: boolean;
@@ -102,7 +105,7 @@ export const QF3_SCENES: Record<string, SceneVisualSpec> = {
     subtitle: 'The host coordinates the user chat, the AI model, and permissions',
     kind: 'architecture',
     heroActor: 'host',
-    activeActors: ['user', 'host', 'model', 'client'],
+    activeActors: ['user', 'host', 'model'],
     showMcpLabel: false,
     showBackendLink: false,
     packet: {id: 'Q1', label: 'User Prompt', route: 'userToHost', outcome: 'pending', cueIndex: 0},
@@ -151,7 +154,7 @@ export const QF3_SCENES: Record<string, SceneVisualSpec> = {
     activeActors: ['client', 'server'],
     showMcpLabel: true,
     showBackendLink: false,
-    packet: {id: 'LIST', label: 'Discover Tools', route: 'clientToServer', outcome: 'pending', cueIndex: 0},
+    packet: {id: '1', label: 'Discover Tools', route: 'clientToServer', outcome: 'pending', cueIndex: 0},
     cards: [
       {title:'Capability Menu',icon:'tool', lines: ['Client asks what operations exist', 'Reveals tool definitions, not room state'], accent: C.cyan},
       {title:'Focus Tool',icon:'tool', lines: ['Server may offer multiple tools', 'We follow one: check_availability'], accent: C.violet, highlightOnCue: 3},
@@ -182,7 +185,7 @@ export const QF3_SCENES: Record<string, SceneVisualSpec> = {
     activeActors: ['server', 'client', 'host', 'model'],
     showMcpLabel: true,
     showBackendLink: false,
-    packet: {id: 'DEF', label: 'Tool Definition', route: 'serverToClient', outcome: 'pending', cueIndex: 0},
+    packet: {id: '1', label: 'Tool Definition', route: 'serverToClient', outcome: 'pending', cueIndex: 0},
     secondaryPacket: {id: 'DEF', label: 'check_availability', route: 'clientToModel', outcome: 'pending', cueIndex: 2},
     bookingStatus: 'Availability not checked',
     cards: [
@@ -225,7 +228,7 @@ export const QF3_SCENES: Record<string, SceneVisualSpec> = {
     subtitle: 'Knowing how to call a tool does not give you the hotel’s answer',
     kind: 'evidence',
     heroActor: 'client',
-    activeActors: ['model', 'client', 'server', 'booking'],
+    activeActors: ['model', 'client', 'server'],
     showMcpLabel: true,
     showBackendLink: false,
     bookingStatus: 'Availability not checked',
@@ -426,7 +429,7 @@ export const QF3_SCENES: Record<string, SceneVisualSpec> = {
     subtitle: 'Grounded answers beat guesses, yet remain snapshots at check time',
     kind: 'evidence',
     heroActor: 'host',
-    activeActors: ['booking', 'host', 'model'],
+    activeActors: ['booking', 'host', 'model', 'client', 'server'],
     showMcpLabel: true,
     showBackendLink: true,
     cards: [
@@ -451,6 +454,7 @@ export const QF3_SCENES: Record<string, SceneVisualSpec> = {
     ],
   },
   'CH05.S01': {
+    transactionId:'missing-dates',
     sceneId: 'CH05.S01',
     heading: 'MISSING DATES',
     subtitle: 'Alternate branch: incomplete inputs trigger clarification, not a tool call',
@@ -466,6 +470,7 @@ export const QF3_SCENES: Record<string, SceneVisualSpec> = {
     ],
   },
   'CH05.S02': {
+    transactionId:'invalid-dates',
     sceneId: 'CH05.S02',
     heading: 'INVALID DATE RANGE',
     subtitle: 'Server validation gate stops bad dates before touching the backend',
@@ -483,6 +488,7 @@ export const QF3_SCENES: Record<string, SceneVisualSpec> = {
     ],
   },
   'CH05.S03': {
+    transactionId:'backend-unavailable',
     sceneId: 'CH05.S03',
     heading: 'BACKEND UNAVAILABLE',
     subtitle: 'Disconnected booking database returns an error — never a guessed status',
@@ -502,6 +508,7 @@ export const QF3_SCENES: Record<string, SceneVisualSpec> = {
     ],
   },
   'CH05.S04': {
+    transactionId:'room-booked',
     sceneId: 'CH05.S04',
     heading: 'AVAILABLE: FALSE',
     subtitle: 'A booked room is a successful tool response (isError: false)',
@@ -534,12 +541,13 @@ export const QF3_SCENES: Record<string, SceneVisualSpec> = {
     ],
   },
   'CH05.S06': {
+    transactionId:'honest-failure-answer',
     sceneId: 'CH05.S06',
     heading: 'COULD NOT VERIFY',
     subtitle: 'When the check fails, the assistant reports the failure honestly',
     kind: 'results',
     heroActor: 'user',
-    activeActors: ['host', 'user'],
+    activeActors: ['host', 'model', 'user'],
     showMcpLabel: false,
     showBackendLink: false,
     packet: {id: 'MSG', label: 'Could not verify', route: 'hostToUser', outcome: 'rejected', cueIndex: 0},
@@ -553,13 +561,13 @@ export const QF3_SCENES: Record<string, SceneVisualSpec> = {
     heading: 'DISCOVER → CALL → RESULT',
     subtitle: 'Three clean stages connect the AI application to live hotel records',
     kind: 'results',
+    workflowSummary:true,
     heroActor: 'server',
     activeActors: ['user', 'host', 'model', 'client', 'server', 'booking'],
     showMcpLabel: true,
     showBackendLink: true,
     bookingStatus: 'Source of Truth',
     bookingOutcome: 'verified',
-    packet: {id: 'MCP', label: '1 · 2 · 3 Flow', route: 'clientToServer', outcome: 'verified', cueIndex: 0},
     cards: [
       {title:'1 · Discover',icon:'tool', lines: ['tools/list + inputSchema', 'Learn available operations'], accent: C.cyan},
       {title:'2 · Call',icon:'integration', lines: ['tools/call + Request ID', 'Host approves · Server validates'], accent: C.amber, highlightOnCue: 1},
@@ -587,6 +595,7 @@ export const QF3_SCENES: Record<string, SceneVisualSpec> = {
     heading: 'MCP AND MODEL RESPONSIBILITIES',
     subtitle: 'Clear architectural boundaries turn language models into grounded assistants',
     kind: 'results',
+    workflowSummary:true,
     heroActor: 'host',
     activeActors: ['user', 'host', 'model', 'client', 'server', 'booking'],
     showMcpLabel: true,

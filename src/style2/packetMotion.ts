@@ -11,7 +11,7 @@ export const packetReplayTrack=(points:readonly Point[],clearance:number=packetM
 };
 type FlightState=Readonly<{progress:number;passStart:number;gapLeft:number;firstArrivalFrame?:number;arrivalFrame?:number}>;
 /** A memoized pure frame schedule: changing geometry never recomputes phase from a new modulo. */
-export const createPacketReplay=({start,end,fps,sampleAt,clearance=packetMotionDesign.captionClearance}:{start:number;end:number;fps:number;sampleAt:(frame:number)=>PacketRouteSample;clearance?:number})=>{
+export const createPacketReplay=({start,end,fps,sampleAt,clearance=packetMotionDesign.captionClearance,playback='once'}:{start:number;end:number;fps:number;sampleAt:(frame:number)=>PacketRouteSample;clearance?:number;playback?:'once'|'repeat'})=>{
  if(!Number.isInteger(start)||!Number.isInteger(end)||end<start||!Number.isFinite(fps)||fps<=0)throw Error('Invalid packet replay window');
  const gapFrames=Math.max(1,Math.round(packetMotionDesign.gapSeconds*fps)),fadeFrames=Math.max(1,Math.round(packetMotionDesign.fadeSeconds*fps));
  const states:FlightState[]=[{progress:0,passStart:start,gapLeft:0}];
@@ -28,6 +28,7 @@ export const createPacketReplay=({start,end,fps,sampleAt,clearance=packetMotionD
   while(start+states.length<=until){
    const at=start+states.length,previous=states.at(-1)!;
    if(previous.progress===1){
+    if(playback==='once')break;
     states.push(previous.gapLeft>1?{...previous,gapLeft:previous.gapLeft-1}:{...previous,progress:0,passStart:at,gapLeft:0});
    }else{
     const next=previous.progress+1/geometry(at).travelSteps,progress=next>=1-1e-10?1:next,arrived=progress===1;
@@ -39,7 +40,8 @@ export const createPacketReplay=({start,end,fps,sampleAt,clearance=packetMotionD
  const at=(frame:number)=>{
   if(frame<start||frame>end)return null;
   ensure(frame);
-  const state=states[Math.floor(frame)-start],g=geometry(Math.floor(frame));
+  const state=states[Math.floor(frame)-start];if(!state)return null;
+  const g=geometry(Math.floor(frame));
   const fade=Math.min(1,(frame-state.passStart)/fadeFrames,(1-state.progress)*g.travelSteps/fadeFrames);
   return {...state,track:g.track,screenLength:g.screenLength,opacity:ease(fade),pos:pointOnRoute(g.track,state.progress),heading:routeHeadingAt(g.track,state.progress)};
  };

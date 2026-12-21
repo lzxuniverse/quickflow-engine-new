@@ -1,6 +1,8 @@
 import copy
+import math
 import unittest
-from roadmap_timeline import assemble_roadmap
+from unittest.mock import patch
+from roadmap_timeline import assemble_roadmap, POST_AUDIO_HOLD_SECONDS
 from roadmap_delivery import publication_chapters
 
 
@@ -15,8 +17,8 @@ def fixture(count=6):
                     durationInFrames=len(segments)*300,
                     captions=[dict(text='Original', to=s['from']+42, **{'from': s['from']+12}) for s in segments])
     config = dict(hookChapterId='hook', ttsText='Our journey.', outcomes={f'c{i}': 'Understand the topic' for i in range(count)})
-    source = dict(text='Our journey.', voice='en-US-GuyNeural', asset='roadmap.mp3', sha256='new', audioDurationSeconds=1,
-                  words=[dict(text='Our', startSeconds=0, endSeconds=.4), dict(text='journey', startSeconds=.5, endSeconds=1)])
+    source = dict(text='Our journey.', voice='en-US-GuyNeural', asset='roadmap.mp3', sha256='new', audioDurationSeconds=6,
+                  words=[dict(text='Our', startSeconds=0, endSeconds=.4), dict(text='journey', startSeconds=.5, endSeconds=6)])
     return manifest, config, source
 
 
@@ -49,7 +51,45 @@ class RoadmapTimelineTests(unittest.TestCase):
             reveals = new['roadmap']['revealFrames']
             self.assertEqual(len(reveals), count)
             self.assertEqual(reveals, sorted(reveals))
-            self.assertGreaterEqual(new['roadmap']['durationInFrames']-reveals[-1], 4*30)
+            audio_end = 12 + math.ceil(source['audioDurationSeconds'] * new['fps'])
+            self.assertEqual(new['roadmap']['durationInFrames']-audio_end, 3*30)
+            self.assertLessEqual(reveals[-1]+12, audio_end)
+            for next_page in range(6, count, 6):
+                self.assertLess(reveals[next_page-1]+12, reveals[next_page], 'every page has a fully revealed frame before switching')
+
+    def test_hold_is_fixed_across_fps_copy_density_and_existing_timeline_resize(self):
+        self.assertEqual(POST_AUDIO_HOLD_SECONDS, 3)
+        for fps in (24, 30, 60):
+            old, config, source = fixture()
+            old['fps'] = fps
+            source['audioDurationSeconds'] = 6.123
+            config['outcomes'] = {key: 'A concise outcome ' * 30 for key in config['outcomes']}
+            new = assemble_roadmap(old, config, source)
+            self.assertEqual(new['roadmap']['durationInFrames'], 12+math.ceil(6.123*fps)+3*fps)
+        old, config, source = fixture()
+        with patch('roadmap_timeline.POST_AUDIO_HOLD_SECONDS', 5):
+            previous = assemble_roadmap(old, config, source)
+        revised = assemble_roadmap(previous, config, source)
+        self.assertEqual(revised['durationInFrames'], previous['durationInFrames']-60)
+        self.assertEqual(assemble_roadmap(revised, config, source), revised)
+        for before, after in zip(previous['segments'], revised['segments']):
+            if before['kind'] == 'ROADMAP':
+                self.assertEqual(after['durationInFrames'], before['durationInFrames']-60)
+                continue
+            shift = 0 if before['chapterId'] == 'hook' else -60
+            self.assertEqual(after, {**before, 'from': before['from']+shift, 'audioFrom': before['audioFrom']+shift})
+
+    def test_short_multipage_narration_fails_instead_of_padding_silence(self):
+        old, config, source = fixture(13)
+        source['audioDurationSeconds'] = 1
+        source['words'][-1]['endSeconds'] = 1
+        with self.assertRaisesRegex(ValueError, 'too short'):
+            assemble_roadmap(old, config, source)
+        old, config, source = fixture(1)
+        source['audioDurationSeconds'] = .2
+        source['words'] = [dict(text='Our', startSeconds=0, endSeconds=.1), dict(text='journey.', startSeconds=.1, endSeconds=.2)]
+        with self.assertRaisesRegex(ValueError, 'too short'):
+            assemble_roadmap(old, config, source)
 
     def test_missing_outcome_stale_script_or_wrong_voice_fails(self):
         old, config, source = fixture()

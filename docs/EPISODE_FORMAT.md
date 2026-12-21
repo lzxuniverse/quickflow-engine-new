@@ -32,6 +32,14 @@ Keep these internal roles and their order. Adapt audience-facing titles and paci
 | 5. When Things Go Wrong | Show one meaningful failure, edge case or trade-off specific to the episode that explains the mechanism's limits. |
 | 6. Takeaways | Return to the Hook question. Visually recap the problem, mechanism and outcome; close with one memorable, applicable principle. When implementation is actionable, finish this chapter with Build It With AI. |
 
+## Shared exploration voice — owner direction, 21 December 2026
+
+QuickFlow tells a story with the audience as fellow explorers. The narrator follows a concrete question, traces evidence and discovers how the workflow fits together alongside the viewer. Guide attention and explain cause and effect in plain language; avoid an instructor-to-student stance, classroom framing, quizzes or language that talks down to the audience. Understanding is the outcome, rather than a teacher/student relationship.
+
+Prefer inclusive we, our and let's when narrator and audience inspect the same example: "Let's follow one request" or "Now we can see where the result comes from." Use these naturally, not in every sentence. Keep you/your when genuinely addressing the viewer's own situation, choice or implementation; never mechanically replace pronouns in quotations, code, actor labels or technical actions. Clients, servers, users and other actors retain their precise responsibilities; inclusive narration does not imply that the audience performs an actor's operation. State established facts clearly without manufactured uncertainty, suspense or claims of personal experience.
+
+The shared roadmap title is **OUR JOURNEY**, supplied once by VideoRoadmap and inherited by the current and future productions. Use production-specific inclusive journey narration without reading the chapter list aloud. Apply this voice to future outlines, scripts, transitions, on-screen orientation and implementation invitations, within the existing chapter structure and P01-P06 workflow. Preserve accurate learning objectives and necessary technical language; this is an editorial posture, not a word ban or a tutorial format. Retain approved narration/audio and old videos unless an owner-requested rewrite needs changes. QF3's existing "Let's follow the journey..." roadmap introduction already fits this direction; its title update requires no audio or timeline regeneration.
+
 ## Conditional segment: Build It With AI
 
 Include this as the final segment of Takeaways when the episode provides a concrete, actionable implementation. It is not a seventh chapter role. For architecture-only episodes with no clear implementation task, end Takeaways after the recap and principle.
@@ -156,7 +164,7 @@ For new or explicitly revised official openings, provide at least 30 seconds of 
 
 ## Video roadmap and audience navigation
 
-After the Hook and before the first content chapter, include the shared [Video Roadmap System](VISUAL_DNA.md#video-roadmap-system). This is an opening orientation segment, not a seventh editorial role or an additional content chapter. Use the real chapter sequence, topic titles and a concise learning outcome for each; do not read the list aloud. Author a short natural journey introduction based on the episode topic. Plan approximately 8–15 seconds, measured narration and sufficient reading time; longer lists may need more time. Keep Hook story timing substantive and intact.
+After the Hook and before the first content chapter, include the shared [Video Roadmap System](VISUAL_DNA.md#video-roadmap-system), headed OUR JOURNEY. It is opening orientation, not another editorial role or content chapter. Use the real chapter sequence, topic titles and concise outcomes without reading the list aloud. Author a short natural inclusive journey introduction. Follow the canonical measured-audio-plus-3-second hold policy; viewers can skim or pause. Approximately 8–15 seconds is guidance for the whole segment, not a minimum that adds silence. Longer lists reveal/page during narration without extending the post-audio hold. Keep Hook story timing intact and synchronize downstream timing when the roadmap duration changes.
 
 Use the same chapter sequence for the roadmap, primary top-right chapter title, subordinate CHAPTER X OF N, minimal footer and publication timestamps. Hook and closing remain useful YouTube entries but are excluded from content counts. Future Chapter Outlines should provide the learning outcomes and roadmap narration as normal editorial context, without changing the Input Package schema. Existing approved episodes are retimed only when integrated within an authorized task.
 

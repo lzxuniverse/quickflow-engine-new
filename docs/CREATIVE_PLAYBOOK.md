@@ -32,6 +32,8 @@ Plan substantive runtime >=600s at natural pace (~150 WPM), no maximum, no fille
 
 ## P02 — Audience-first master script
 
+Follow the canonical [shared exploration voice](EPISODE_FORMAT.md#shared-exploration-voice--owner-direction-21-december-2026): narrator and audience accompany each other through a concrete question, using natural we/our/let's without a teacher-to-student posture. Use OUR JOURNEY for the shared roadmap title and production-specific inclusive narration. Preserve accurate actors, evidence and appropriate viewer-specific language; do not turn this into a mechanical pronoun substitution or another editorial stage.
+
 ### Global Mass Tech standard (mandatory)
 Assume a curious international viewer familiar with everyday technology but not necessarily programming, cryptography, databases or distributed systems. Research at expert depth; communicate at accessible depth without distorting facts. A developer should still learn the real mechanism and its limitations.
 - Use plain international English, concise speakable sentences (typically 8–20 words, not a rigid limit), active voice, concrete verbs and familiar examples. Avoid unexplained acronyms, idioms, local cultural assumptions, jargon chains and textbook definitions.

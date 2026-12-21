@@ -1,6 +1,6 @@
 {
-  "sourceEnglishSha256": "ac84f56dfcdea9bf67268f9ad4bb13f70cc825025601019dfda5cbd3cc87f125",
-  "sourceTextSha256": "a4522f0cd9d253d5e2b53d596419139c5330db8f1f9ddf064597626c2060f1c4",
+  "sourceEnglishSha256": "fcccfd5ca21afc795de5d215a6ef3f063232d6c43b0d09b2cb7d1e2845e97569",
+  "sourceTextSha256": "bb6d89fd7e541da46fb6bdcbf38eeddb4e269db09b0b925f18d7e3df2ee3e502",
   "languages": [
     "en",
     "vi",
@@ -9,7 +9,7 @@
     "de",
     "pt-BR"
   ],
-  "cueCount": 241,
+  "cueCount": 242,
   "files": {
     "en": "qf3.en.srt",
     "vi": "qf3.vi.srt",
@@ -19,11 +19,11 @@
     "pt-BR": "qf3.pt-BR.srt"
   },
   "sha256": {
-    "en": "ac84f56dfcdea9bf67268f9ad4bb13f70cc825025601019dfda5cbd3cc87f125",
-    "vi": "e3aea50f365c1d1332ec551301c350491c3e8b14187c292b8ca1b77bfec2de6a",
-    "es": "d78ea3d584107f87e45c97465b7963097992b38282e6f9fdab74c25ffc029251",
-    "fr": "d7b58a5fa9d78d8a0b341869cf351fa7b60fab3e4ee665e62c7afea4ba6b956c",
-    "de": "107de085ad309037b01e4686909a4081d0e33a849998b51e38361c05896c1190",
-    "pt-BR": "a55ec3979b9a7b76273c5c9397cb73ee1e9c30d30eef99d3278d3435b1eceb08"
+    "en": "fcccfd5ca21afc795de5d215a6ef3f063232d6c43b0d09b2cb7d1e2845e97569",
+    "vi": "5f6630bf8b466dd10e4ce3b6c66f03abb3bbc44558911f5460b93948584fd377",
+    "es": "fedbd086ba53da37d7ff4a859a75132d67e6a26a971e6d5493ec5bd1981ef1cc",
+    "fr": "84b5c3ef44929f82e09b399c3594783ecce5431669799616b409b295fbeb77c0",
+    "de": "070b821f754a79ee4e5c20146bba0ce9ee38cb40f7eff7e6e8966484c22faf5d",
+    "pt-BR": "bc751b33f53b8752fa076cd0f2fc5c4da6a548e3d1fae229b8829a80012614b6"
   }
 }

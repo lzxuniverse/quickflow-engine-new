@@ -70,6 +70,13 @@ def deliver_roadmap(root, episode, old, manifest, config):
     # Validate everything before updating the established delivery files.
     for language, text in prepared.items():
         (folder / f'{episode}.{language}.srt').write_text(text, encoding='utf-8')
+    subtitle_manifest = dict(
+        sourceEnglishSha256=hashlib.sha256((folder / f'{episode}.en.srt').read_bytes()).hexdigest(),
+        sourceTextSha256=hashlib.sha256(json.dumps([' '.join(block[2:]) for block in new_blocks], ensure_ascii=False, separators=(',', ':')).encode('utf-8')).hexdigest(),
+        languages=languages, cueCount=len(new_blocks),
+        files={language: f'{episode}.{language}.srt' for language in languages},
+        sha256={language: hashlib.sha256((folder / f'{episode}.{language}.srt').read_bytes()).hexdigest() for language in languages})
+    (folder / 'subtitles.manifest.json').write_text(json.dumps(subtitle_manifest, indent=2)+'\n', encoding='utf-8')
     (root / 'out' / f'{episode}-Captions.en.srt').write_text(english, encoding='utf-8')
     vietnamese = _blocks(prepared['vi'])
     review = {'sourceEnglishSha256': hashlib.sha256((folder / f'{episode}.en.srt').read_bytes()).hexdigest(), 'cues': []}

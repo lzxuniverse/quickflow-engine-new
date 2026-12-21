@@ -13,35 +13,160 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {existsSync, readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
-import {diagramForMoment,chapterPlaybackAt,diagramForScene,packetStateAt,QF3_SCENES, qf3Actors, nodes, qf3Spec, routes, segmentAt, timeline} from './model';
+import {diagramForMoment,chapterPlaybackAt,chapterFlowPlan,sceneActivityFor,recapReceiptsAt,diagramProjectionAt,visibleActorsForScene,diagramForScene,packetStateAt,QF3_SCENES, qf3Actors, nodes, qf3Spec, routes, segmentAt, timeline} from './model';
+import {recapActivityFor} from './recap-timing';
+import {routeActors,routeEndpoints,workflowActors,workflowPlans,sceneMotionContracts} from './recap-plan';
+import {assertWorkflowCoverage} from '../style2/participation';
+import {receiveForPort,portPoint} from '../style2/routing';
+
+test('all qf3 packet arrivals target one physical input, including full recap and reverse backend results',()=>{
+ const chapters=timeline.segments.filter((s,i,a)=>QF3_SCENES[s.id]&&a.findIndex(x=>x.chapterId===s.chapterId)===i);
+ const receipts=chapters.flatMap(timing=>chapterFlowPlan(timing).receipts??[]);
+ assert.equal(receipts.length,61);
+ assert.deepEqual(new Set(receipts.map(receipt=>receipt.route)),new Set(Object.keys(routeEndpoints)),'all request and return legs covered');
+ for(const receipt of receipts){
+  const {from,to}=routeEndpoints[receipt.route];
+  assert.equal(receipt.actor,to.actor);
+  for(const frame of [receipt.frame,receipt.frame+7,receipt.frame+16,receipt.frame-1,receipt.frame+7]){
+   const {timing,local}=segmentAt(frame),diagram=diagramForMoment(timing,local).diagram;
+   const active=Object.entries(diagram.nodes).flatMap(([actor,node])=>node.ports.flatMap(port=>{
+    const cue=receiveForPort(frame,actor,port,[receipt],routeEndpoints);
+    return cue?[{actor,port:port.id,direction:port.direction}]:[];
+   }));
+   assert.deepEqual(active,frame>=receipt.frame&&frame<receipt.frame+16?[{actor:to.actor,port:to.port,direction:'in'}]:[],`${receipt.route}@${frame} must not illuminate sender or unrelated ports`);
+   const route=diagram.routes[receipt.route],expected=portPoint(diagram.nodes[to.actor],to.port);
+   assert.deepEqual(route.at(-1),expected,'receive cue and visible conduit share the actual port');
+   assert.equal(diagram.nodes[from.actor].ports.find(port=>port.id===from.port)?.direction,'out');
+  }
+ }
+});
+
+test('every qf3 scene declares real workflow coverage and tool examples close their actual exchange',()=>{
+ assert.deepEqual(Object.keys(sceneMotionContracts).sort(),Object.keys(QF3_SCENES).sort(),'no scene can silently omit its motion contract');
+ const all=timeline.segments.filter((s,i,a)=>QF3_SCENES[s.id]&&a.findIndex(x=>x.chapterId===s.chapterId)===i).flatMap(s=>chapterFlowPlan(s).flows);
+ for(const spec of Object.values(QF3_SCENES)){
+  const contract=sceneMotionContracts[spec.sceneId];
+  const teaching=(contract.scenes??[spec.sceneId]).map(id=>timeline.segments.find(s=>s.id===id)!);
+  assertWorkflowCoverage({contract,flows:all,routes:routeActors,from:teaching[0].from,to:teaching.at(-1)!.from+teaching.at(-1)!.durationInFrames,
+   participants:new Set(teaching.flatMap(s=>[...visibleActorsForScene(QF3_SCENES[s.id])]))});
+  const timing=timeline.segments.find(s=>s.id===spec.sceneId)!;
+  if(contract.kind==='static')assert.equal(sceneActivityFor(timing).flows.length,0,'emphasis cues cannot masquerade as tool calls');
+ }
+ const timing=timeline.segments.find(s=>s.id==='CH06.S02')!;
+ const plan=sceneActivityFor(timing).flows;
+ assert.deepEqual(plan.map(flow=>flow.route),['clientToServer','serverToBooking','bookingToServer','serverToClient']);
+ assert.ok(plan.every(flow=>flow.id!=='FLOW'&&flow.outcome==='pending'),'generic pattern makes no invented successful domain-value claim');
+ assert.deepEqual(plan.map(flow=>flow.caption),['CALL','TOOL REQUEST','TOOL DATA','RESULT']);
+ assert.ok(plan[1].start>=timing.from+timing.cues[3].startFrame,'backend identity settles before integration motion begins');
+ assert.ok(timing.from+timing.durationInFrames-plan.at(-1)!.end!>=60,'the complete result has at least two seconds of hold');
+ const input={contract:sceneMotionContracts[timing.id],flows:plan.slice(0,2),routes:routeActors,from:timing.from,to:timing.from+timing.durationInFrames,participants:visibleActorsForScene(QF3_SCENES[timing.id])};
+ assert.throws(()=>assertWorkflowCoverage(input),/Incomplete workflow/,'reintroducing the reported missing return is a deterministic failure');
+ for(const id of ['CH00.S02','CH00.S03','CH01.S01','CH01.S04','CH04.S05'])assert.ok(workflowPlans[id]?.length,'the other narrated gaps found in this revision have explicit plans');
+ // Actual visible flights, not just declared arrows, keep participants and captions attached.
+ for(const flow of all){
+  const frame=Math.floor((flow.start+flow.end!-1)/2),{timing,spec}=segmentAt(frame);
+  assert.ok(spec);
+  assert.ok(routeActors[flow.route].every(actor=>visibleActorsForScene(spec!).has(actor)));
+  assert.ok(visibleReplayFlowsAt(frame).some(item=>item.start===flow.start&&item.route===flow.route));
+  if(!flow.caption)continue;
+  const motion=replayPacketAt(frame,flow.start,flow.route)!,framing=framingFor(spec!,diagramForMoment(timing,frame-timing.from).diagram);
+  const caption=packetCaptionAt(motion.pos,flow.caption,motion.heading,framing.anchorRoutes);
+  assert.ok(framing.anchorRoutes.every(route=>!routeCrossesBounds(route,caption.bounds,8)));
+ }
+});
+
+test('qf3 scope follows story participants and both complete recaps return the answer to Guest',()=>{
+ assert.deepEqual([...visibleActorsForScene(QF3_SCENES['CH03.S06'])],['server'],'MCP/backend display flags cannot add idle actors during validation');
+ for(const id of ['CH03.S07','CH03.S08','CH04.S01'])assert.deepEqual(new Set(visibleActorsForScene(QF3_SCENES[id])),new Set(['server','booking']),id);
+ assert.ok(!visibleActorsForScene(QF3_SCENES['CH05.S01']).has('client'),'missing dates must not show an unused tool-call client');
+ assert.ok(!visibleActorsForScene(QF3_SCENES['CH05.S02']).has('booking'),'invalid input must not imply a backend lookup');
+ for(const spec of Object.values(QF3_SCENES)){
+  const visible=visibleActorsForScene(spec);
+  for(const actor of visible)assert.ok(spec.activeActors.includes(actor)||actor==='host','only an ownership enclosure may be derived');
+  const timing=timeline.segments.find(segment=>segment.id===spec.sceneId)!;
+  for(const flow of sceneActivityFor(timing).flows)assert.ok(routeActors[flow.route].every(actor=>visible.has(actor)),`${spec.sceneId}: no route outside participation scope`);
+  if(!spec.workflowSummary)continue;
+  const recap=recapActivityFor(timing,diagramProjectionAt,timeline.fps);
+  assert.ok(workflowActors.every(actor=>visible.has(actor)));
+  const engaged=new Set(recap.events.flatMap(event=>[...event.ids]));
+  assert.ok(workflowActors.every(actor=>engaged.has(actor)),'every summary block has an actual authored participation beat');
+  assert.equal(recap.flows[0].route,'userToHost');assert.equal(recap.flows.at(-1)!.route,'hostToUser');
+  for(let i=1;i<recap.flights.length;i++)assert.ok(recap.flights[i].start>recap.flights[i-1].arrival);
+  const answer=recap.flights.at(-1)!;
+  assert.ok(answer.arrival<timing.from+timing.durationInFrames,'the answer completes within unchanged narration timing');
+  const flow=chapterPlaybackAt(answer.arrival,timing).flows.find(flow=>flow.route==='hostToUser')!;
+  assert.equal(replayPacketAt(answer.arrival,flow.start,flow.route)!.arrivalFrame,answer.arrival);
+  assert.ok(recapReceiptsAt(answer.arrival,timing).some(receipt=>receipt.actor==='user'&&receipt.frame===answer.arrival));
+  assert.ok(chapterPlaybackAt(answer.arrival,timing).active.has('user'));
+ }
+});
 import {replayPacketAt,packetGeometryAt,firstPacketArrivalAt,visibleReplayFlowsAt,qf3MotionBoundaries} from './packet-motion';
 import {resolveCueSounds} from '../audio/cue-plan';
 
-test('qf3 long and short connections share readable projected speed and phase across scene moves',()=>{
- for(const frame of [6450,6900]){
+test('qf3 one-shot flights retain readable projected speed and do not restart at scene cuts',()=>{
+ let checked=0;
+ for(const frame of [6200,6850]){
   const {timing}=segmentAt(frame),sample=packetGeometryAt(frame);
-  for(const flow of chapterPlaybackAt(frame,timing).flows.filter(flow=>flow.route==='serverToClient'||flow.route==='clientToModel')){
+  for(const flow of visibleReplayFlowsAt(frame).filter(flow=>flow.route==='serverToClient'||flow.route==='clientToModel')){
    const a=replayPacketAt(frame,flow.start,flow.route)!,b=replayPacketAt(frame+1,flow.start,flow.route)!;
    assert.ok(Math.abs(Math.hypot(b.pos.x-a.pos.x,b.pos.y-a.pos.y)*sample.cameraScale*timeline.fps-110)<1e-7);
    const first=firstPacketArrivalAt(flow.start,flow.route)!;
    assert.equal(replayPacketAt(first,flow.start,flow.route)!.firstArrivalFrame,first);
    assert.equal(replayPacketAt(first-1,flow.start,flow.route)!.arrivalFrame,undefined);
+   assert.equal(replayPacketAt(first+1,flow.start,flow.route),null);
+   checked++;
   }
  }
+ assert.equal(checked,2);
  const transition=timeline.segments.find(s=>s.id==='CH02.S03')!;
  for(const frame of [transition.from,transition.from+24,transition.from+48]){
-  const flow=chapterPlaybackAt(frame,transition).flows.find(flow=>flow.route==='serverToClient')!;
-  const a=replayPacketAt(frame-1,flow.start,flow.route)!,b=replayPacketAt(frame,flow.start,flow.route)!;
-  if(a.passStart===b.passStart&&a.progress<1)assert.ok(b.progress>=a.progress&&b.progress-a.progress<.03,'transition preserves accumulated phase');
+  assert.equal(visibleReplayFlowsAt(frame).some(flow=>flow.route==='serverToClient'),false,'a scene cut cannot restart the completed definition delivery');
  }
+});
+
+test('qf3 serializes every narrated exchange and holds completion while blocks stay active',()=>{
+ const chapters=timeline.segments.filter((segment,index,all)=>QF3_SCENES[segment.id]&&all.findIndex(s=>s.chapterId===segment.chapterId)===index);
+ for(const timing of chapters){
+  const plan=chapterFlowPlan(timing);
+  for(const [index,flow] of plan.flows.entries()){
+   assert.ok(flow.end!==undefined&&flow.end>flow.start);
+   if(index>0)assert.ok(flow.start>=plan.flows[index-1].end!,`${timing.chapterId}: no overlapping request/response legs`);
+   const mid=Math.floor((flow.start+flow.end!-1)/2),current=segmentAt(mid).timing;
+   assert.equal(chapterPlaybackAt(mid,current).movingFlows.length,1);
+   assert.equal(chapterPlaybackAt(mid,current).movingFlows[0].route,flow.route);
+   assert.equal(firstPacketArrivalAt(flow.start,flow.route),flow.end!-1);
+   assert.equal(replayPacketAt(flow.end!,flow.start,flow.route),null);
+  }
+ }
+ const recap=timeline.segments.find(segment=>segment.id==='CH06.S01')!;
+ for(const local of [426,501,561,621]){
+  const frame=recap.from+local;
+  const routes=visibleReplayFlowsAt(frame).map(flow=>flow.route);
+  assert.equal(routes.length,1);
+  assert.ok(['bookingToServer','serverToClient','clientToModel','hostToUser'].includes(routes[0]),'the return cannot emit another outbound request');
+ }
+ for(const id of ['CH06.S01','CH06.S03']){
+  const segment=timeline.segments.find(segment=>segment.id===id)!;
+  const frame=sceneActivityFor(segment).flows.at(-1)!.end!;
+  const {timing}=segmentAt(frame),state=chapterPlaybackAt(frame,timing);
+  assert.equal(visibleReplayFlowsAt(frame).length,0);
+  assert.ok(workflowActors.every(actor=>state.active.has(actor)));
+  assert.ok(recapReceiptsAt(frame,timing).some(receipt=>receipt.actor==='user'));
+ }
+ const validation=chapterFlowPlan(timeline.segments.find(s=>s.id==='CH05.S02')!).flows;
+ const invalid=validation.filter(flow=>flow.transactionId==='invalid-dates');
+ assert.deepEqual(invalid.map(flow=>flow.route),['clientToServer','serverToClient'],'invalid arguments never query the backend');
+ assert.ok(validation.some(flow=>flow.transactionId==='backend-unavailable'&&flow.route==='serverToClient'&&flow.outcome==='rejected'));
+ assert.ok(validation.some(flow=>flow.transactionId==='room-booked'&&flow.route==='serverToClient'&&flow.outcome==='verified'),'a later distinct counterexample retains its separate result');
 });
 import {qf3SoundCues} from './presentation';
 
-test('qf3 visible packet passages retain travel audio through error, result and replay scenes',()=>{
+test('qf3 visible one-shot passages have matching audio and completed passages stay silent',()=>{
  const sounds=resolveCueSounds(qf3SoundCues),boundaries=qf3MotionBoundaries();
  assert.equal(new Set(sounds.map(sound=>sound.id)).size,sounds.length);
- const frames=new Set([20850,21960,...boundaries.slice(0,-1).map((frame,i)=>Math.floor((frame+boundaries[i+1])/2))]);
- let checked=0;
+ const plans=timeline.segments.filter((s,i,a)=>QF3_SCENES[s.id]&&a.findIndex(x=>x.chapterId===s.chapterId)===i).flatMap(s=>chapterFlowPlan(s).flows);
+ const frames=new Set([20850,21960,...plans.flatMap(flow=>[Math.floor((flow.start+flow.end!-1)/2),flow.end!]),...boundaries.slice(0,-1).map((frame,i)=>Math.floor((frame+boundaries[i+1])/2))]);
+ const checked=new Set<string>();
  for(const frame of frames){
   const flows=visibleReplayFlowsAt(frame);
   for(const flow of flows){
@@ -49,13 +174,13 @@ test('qf3 visible packet passages retain travel audio through error, result and 
    const active=sounds.filter(sound=>sound.id.startsWith(`qf3-motion:${flow.start}:${flow.route}:`)&&frame>=sound.from&&frame<sound.from+sound.durationFrames);
    assert.equal(active.length,1,`${frame}/${flow.route}: moving packet requires exactly one travel sound`);
    assert.ok(active[0].volume>0&&active[0].volume<=.06);
-   checked++;
+   checked.add(`${flow.start}:${flow.route}`);
   }
   for(const sound of sounds.filter(sound=>frame>=sound.from&&frame<sound.from+sound.durationFrames)){
    assert.ok(flows.some(flow=>sound.id.startsWith(`qf3-motion:${flow.start}:${flow.route}:`)),`${frame}: hidden route must not play travel sound`);
   }
  }
- assert.ok(checked>100,'coverage includes ordinary and continued flows beyond the supplied examples');
+ assert.equal(checked.size,plans.length,'every bounded flight, including errors and both recaps, has movement audio');
  assert.ok(qf3SoundCues.every(cue=>cue.kind==='travel'),'motion coverage must not repeat operation/decision sounds');
 });
 import {CLOSING_CHAPTER_SEQUENCE,raisedCardMetrics,roadmapCardMetrics,SceneCanvas,VideoRoadmap} from '../style2';
@@ -67,7 +192,7 @@ import captionConfig from '../../config/captions.json';
 import transitionConfig from '../../config/transitions.json';
 import {takeawayAt,takeawayCuesFor,textAt} from './text-cues';
 
-test('qf3 gives each takeaway a readable narration window including previously skipped cards',()=>{
+test('qf3 gives every complete takeaway one synchronized cue and a readable narration window',()=>{
  let cards=0;
  for(const spec of Object.values(QF3_SCENES)){
   const timing=timeline.segments.find(segment=>segment.id===spec.sceneId)!;
@@ -76,7 +201,8 @@ test('qf3 gives each takeaway a readable narration window including previously s
   assert.equal(new Set(cues.map(cue=>cue.titleAt)).size,spec.cards.length,spec.sceneId);
   for(const [i,cue] of cues.entries()){
    const until=cues[i+1]?.titleAt??timing.durationInFrames;
-   assert.ok(cue.titleAt>=0&&cue.bodyAt>=cue.titleAt);
+   assert.ok(cue.titleAt>=0);
+   assert.equal(cue.titleAt,cue.bodyAt,'a one-idea card cannot show an orphan title');
    assert.ok(until-cue.bodyAt>=45,`${spec.sceneId}: complete summary has reading time`);
    assert.equal(takeawayAt(spec,timing,cue.bodyAt)?.card,cue.card);
    assert.equal(takeawayAt(spec,timing,until-1)?.card,cue.card);
@@ -84,12 +210,17 @@ test('qf3 gives each takeaway a readable narration window including previously s
   }
  }
  assert.equal(cards,19);
+ const hook=timeline.segments.find(segment=>segment.id==='CH00.S01')!,hookSpec=QF3_SCENES[hook.id];
+ assert.equal(takeawayAt(hookSpec,hook,100),undefined,'do not mount a title-only card while the initial question is narrated');
+ assert.equal(takeawayAt(hookSpec,hook,129)?.card.title,'The Risk');
+ assert.deepEqual(takeawayCuesFor(hookSpec,hook).map(cue=>[cue.titleAt,cue.bodyAt]),[[129,129],[187,187]]);
  const first=timeline.segments.find(segment=>segment.id==='CH01.S01')!,spec=QF3_SCENES[first.id];
  const cues=takeawayCuesFor(spec,first);
  assert.equal(takeawayAt(spec,first,cues[0].titleAt)?.card,spec.cards[0]);
  assert.equal(takeawayAt(spec,first,cues[1].titleAt)?.card,spec.cards[1]);
  const reordered=timeline.segments.find(segment=>segment.id==='CH01.S02')!,reorderedSpec=QF3_SCENES[reordered.id];
- assert.equal(takeawayAt(reorderedSpec,reordered,reordered.cues[0].startFrame)?.card,reorderedSpec.cards[1]);
+ const earliest=takeawayCuesFor(reorderedSpec,reordered).find(cue=>cue.card===reorderedSpec.cards[1])!;
+ assert.equal(takeawayAt(reorderedSpec,reordered,earliest.titleAt)?.card,reorderedSpec.cards[1]);
  assert.equal(takeawayAt(reorderedSpec,reordered,reordered.durationInFrames-1)?.card,reorderedSpec.cards[0]);
 });
 
@@ -238,6 +369,8 @@ test('qf3 roadmap uses exactly its six real content chapters and measured readin
  const roadmap=timeline.segments.find(s=>s.kind==='ROADMAP')!;
  assert.ok(roadmap);
  assert.equal(timeline.segments.filter(s=>s.kind==='ROADMAP').length,1);
+ const roadmapView=renderToStaticMarkup(React.createElement(VideoRoadmap,{frame:roadmap.from+300,from:roadmap.from,durationInFrames:roadmap.durationInFrames,chapters:timeline.navigation,revealFrames:timeline.roadmap.revealFrames}));
+ assert.match(roadmapView,/aria-label="OUR JOURNEY"/,'qf3 inherits the engine heading without its own copy');
  assert.equal(timeline.navigation.length,6);
  assert.deepEqual(timeline.navigation.map(c=>c.id),['CH01','CH02','CH03','CH04','CH05','CH06']);
  for(const entry of timeline.navigation){
@@ -252,8 +385,8 @@ test('qf3 roadmap uses exactly its six real content chapters and measured readin
  assert.equal(roadmap.from,1537,'Approved hook must remain unchanged');
  assert.equal(roadmap.from+roadmap.durationInFrames,timeline.navigation[0].from);
  assert.ok(roadmap.durationInFrames>=8*30&&roadmap.durationInFrames<=15*30);
- assert.ok(roadmap.audioFrom!+Math.ceil(roadmap.audioDurationSeconds*30)+4*30<=roadmap.from+roadmap.durationInFrames);
- assert.ok(timeline.roadmap.revealFrames.at(-1)!+4*30<=roadmap.durationInFrames);
+ assert.equal(roadmap.from+roadmap.durationInFrames-roadmap.audioFrom!-Math.ceil(roadmap.audioDurationSeconds*30),3*30,'the post-audio hold is exactly three seconds');
+ assert.ok(timeline.roadmap.revealFrames.at(-1)!+12<=roadmap.audioFrom!-roadmap.from+Math.ceil(roadmap.audioDurationSeconds*30),'all six entries finish revealing before the hold');
  assert.equal(timeline.navigation.at(-1)!.to,timeline.chapters.find(c=>c.kind==='QUICKFLOW_INTRO')!.from);
 });
 
@@ -346,6 +479,9 @@ test('complete configured multilingual SRT package, review captions, and out/ pu
   const review = JSON.parse(readFileSync(new URL('./review-captions.generated.json', import.meta.url), 'utf8'));
   assert.equal(review.sourceEnglishSha256, createHash('sha256').update(readFileSync(enSrtPath)).digest('hex'));
   assert.equal(review.cues.length, enBlocks.length);
+  const subtitleManifest=JSON.parse(readFileSync(new URL('../../docs/qf3/subtitles.manifest.json',import.meta.url),'utf8'));
+  assert.equal(subtitleManifest.sourceEnglishSha256,review.sourceEnglishSha256,'retiming must refresh subtitle source binding');
+  for(const language of captionConfig.deliveryLanguages)assert.equal(subtitleManifest.sha256[language],createHash('sha256').update(readFileSync(new URL(`../../docs/qf3/qf3.${language}.srt`,import.meta.url))).digest('hex'));
 
   for (const rel of ['out/qf3-Thumbnail-Prompt.md', 'out/qf3-Captions.en.srt', 'out/qf3-YouTube-Package.md']) {
     const p = new URL(`../../${rel}`, import.meta.url);

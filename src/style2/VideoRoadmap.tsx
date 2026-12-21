@@ -25,10 +25,13 @@ export const roadmapCardMetrics=(title:string,outcome:string,width:number,height
 };
 
 /** Titles come from the navigation sequence, never from an independent content list. */
-export const VideoRoadmap:React.FC<{frame:number;from:number;durationInFrames:number;chapters:readonly NavigationChapter[];revealFrames:readonly number[];heading?:string}>=({frame,from,durationInFrames,chapters,revealFrames,heading='Your learning journey'})=>{
+export const VideoRoadmap:React.FC<{frame:number;from:number;durationInFrames:number;chapters:readonly NavigationChapter[];revealFrames:readonly number[];heading?:string}>=({frame,from,durationInFrames,chapters,revealFrames,heading='OUR JOURNEY'})=>{
  const gradientId=`roadmap-ordinal-${useId().replace(/[^a-zA-Z0-9_-]/g,'')}`;
  if(!chapters.length||chapters.length!==revealFrames.length)throw Error('Roadmap needs chapters and matching reveal cues');
- const local=frame-from,pages=Math.ceil(chapters.length/6),page=Math.min(pages-1,Math.floor(Math.max(0,local)/Math.ceil(durationInFrames/pages)));
+ const local=frame-from,pages=Math.ceil(chapters.length/6);
+ // Page ownership follows its first reveal, so the fixed post-audio hold never advances a page.
+ let page=0;
+ for(let next=1;next<pages;next++)if(local>=revealFrames[next*6])page=next;
  const items=chapters.slice(page*6,page*6+6),columns=items.length<=3?1:2,rows=Math.ceil(items.length/columns);
  const cellWidth=columns===1?1500:850,cellHeight=Math.min(200,600/rows),left=columns===1?210:80;
  return <SceneCanvas id="video-roadmap" frame={frame} entranceAt={from} headingAt={from} scene="video-roadmap" heading={heading}>

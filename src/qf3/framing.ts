@@ -1,6 +1,7 @@
 import {visualAnchorHeaderMetrics,visualAnchorOwnerBounds,resolveVisualAnchors,actorReferenceContext} from '../style2/visualAnchors';
 import type {ActorId,SceneVisualSpec} from './scenes.data';
-import {diagramForScene,visibleActorsForScene} from './model';
+import type {diagramForScene} from './model';
+import {visibleActorsForScene} from './participants';
 import {fitDiagramView,reserveDiagramBounds,unionBounds,nodeArtworkBounds,nodeLabelAnchor,textBounds,fitBoundary,type Bounds} from '../style2/layout';
 import {edgeLabelPoint} from '../style2/routing';
 
@@ -20,7 +21,7 @@ const frameDiagram=(spec:SceneVisualSpec,diagram:Pick<ReturnType<typeof diagramF
  const bounds=Object.keys(nodes).filter(key=>visibleActors.has(key as ActorId)).map(key=>actorBounds(key as keyof typeof nodes));
  if(hostActors.length)bounds.push(hostBoundary);
  if(spec.bookingStatus&&visibleActors.has('booking')){const width=Math.max(400,textBounds(spec.bookingStatus,{x:0,y:0},24).width+80);bounds.push({x:statusAnchor.x-width/2,y:statusAnchor.y-60,width,height:110});}
- if(spec.showMcpLabel)bounds.push({x:Math.min(nodes.client.x+nodes.client.width,nodes.server.x)-65,y:mcpAnchor.y-28,width:Math.abs(nodes.server.x-nodes.client.x-nodes.client.width)+130,height:110});
+ if(spec.showMcpLabel&&visibleActors.has('client')&&visibleActors.has('server'))bounds.push({x:Math.min(nodes.client.x+nodes.client.width,nodes.server.x)-65,y:mcpAnchor.y-28,width:Math.abs(nodes.server.x-nodes.client.x-nodes.client.width)+130,height:110});
  if(spec.dashedUnknownLink)bounds.push({x:unknownCenter.x-210,y:unknownCenter.y-60,width:420,height:70});
  // Resolve camera-dependent row dimensions before finalizing the enclosing boundary.
  if(hostActors.length){
@@ -37,14 +38,26 @@ const frameDiagram=(spec:SceneVisualSpec,diagram:Pick<ReturnType<typeof diagramF
    bounds[hostIndex]=hostBoundary;
   }
  }
+ const anchorObstacles=[...bounds];
+ // Camera reservation is not a collision obstacle for that actor's own reference row.
+ // A focused single actor still needs room for its attached real-world reference row.
+ const domainActors=Object.keys(nodes).filter(key=>visibleActors.has(key as ActorId)) as (keyof typeof nodes)[];
+ if(!hostActors.length&&domainActors.length===1){
+  const key=domainActors[0],roles={user:'guest',model:'ai-model',client:'mcp-client',server:'mcp-server',booking:'booking-system'};
+  const resolved=resolveVisualAnchors(roles[key],actorReferenceContext(0,Infinity));
+  for(let pass=0;pass<4;pass++){
+   const scale=fitDiagramView(reserveDiagramBounds(unionBounds(bounds),cameraReference),{x:80,y:300,width:1760,height:470},1.65).scale;
+   bounds[0]=visualAnchorOwnerBounds(actorBounds(key),labelPositions[key],resolved.roleSymbol?1:resolved.logos.length,scale);
+  }
+ }
  const anchorRoutes=[
   ...(visibleActors.has('user')&&visibleActors.has('model')?[routes.userToHost]:[]),
   ...(visibleActors.has('model')&&visibleActors.has('client')?[routes.modelToClient]:[]),
   ...(visibleActors.has('client')&&visibleActors.has('server')?[routes.clientToServer]:[]),
-  ...(spec.showBackendLink?[routes.serverToBooking]:[]),
+  ...(spec.showBackendLink&&visibleActors.has('server')&&visibleActors.has('booking')?[routes.serverToBooking]:[]),
   ...(spec.dashedUnknownLink?[unknown]:[]),
  ];
- return {visibleActors,labelPositions,hostActors,hostBoundary,statusAnchor,mcpAnchor,unknown,unknownCenter,anchorRoutes,anchorObstacles:bounds,cameraBounds:reserveDiagramBounds(unionBounds(bounds),cameraReference)};
+ return {visibleActors,labelPositions,hostActors,hostBoundary,statusAnchor,mcpAnchor,unknown,unknownCenter,anchorRoutes,anchorObstacles,cameraBounds:reserveDiagramBounds(unionBounds(bounds),cameraReference)};
 };
 
 export const framingFor=(spec:SceneVisualSpec,diagram:ReturnType<typeof diagramForScene>)=>{

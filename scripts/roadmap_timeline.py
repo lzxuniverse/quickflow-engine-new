@@ -3,6 +3,8 @@ import copy
 import math
 from captions import captions
 
+POST_AUDIO_HOLD_SECONDS = 3
+
 
 def assemble_roadmap(manifest, config, source):
     result = copy.deepcopy(manifest)
@@ -27,10 +29,14 @@ def assemble_roadmap(manifest, config, source):
     if source['voice'] != result['voice'] or not words or source['text'] != config['ttsText']:
         raise ValueError('Roadmap requires matching voice and measured word timings')
     audio_end = 12 + math.ceil(source['audioDurationSeconds'] * fps)
-    # Each page gets a full reading hold. Longer lists extend, never shrink type.
+    narration_end = 12 + math.ceil(words[-1]['endSeconds'] * fps)
+    if narration_end > audio_end:
+        raise ValueError('Roadmap word timing exceeds measured audio')
+    if narration_end < 24:
+        raise ValueError('Roadmap narration is too short to finish its reveal before the post-audio hold')
+    # Orientation is a skim/pause surface, not a reading-time extension after speech.
     pages = math.ceil(len(content) / 6)
-    reading_words = sum(len((c['title'] + ' ' + config['outcomes'][c['chapterId']]).split()) for c in content)
-    duration = max(8 * fps, audio_end + 5 * fps, math.ceil(reading_words / 5 * fps), pages * 7 * fps)
+    duration = audio_end + round(POST_AUDIO_HOLD_SECONDS * fps)
     sid = 'video-roadmap'
     if any(s['id'] == sid for s in retained):
         raise ValueError('Reserved roadmap segment ID already in use')
@@ -65,13 +71,20 @@ def assemble_roadmap(manifest, config, source):
     for entry in result['navigation']:
         chapter_index = next(j for j, c in enumerate(result['chapters']) if c['chapterId'] == entry['id'])
         entry['to'] = result['chapters'][chapter_index + 1]['from'] if chapter_index + 1 < len(result['chapters']) else cursor
-    # Reveal pages during measured narration, then hold the last page to read.
-    narration_end = 12 + math.ceil(words[-1]['endSeconds'] * fps)
+    # Complete every page's reveal during narration; the final page then holds for exactly 3s.
     result['roadmap'] = dict(segmentId=sid, durationInFrames=duration,
                              revealFrames=[12 + round((narration_end - 12) * i / max(1, len(content))) for i in range(len(content))])
     result['roadmap']['from'] = roadmap['from']
     if pages > 1:
-        # Page changes follow the same reveal schedule; each page gets >=5 seconds.
-        page_duration = math.ceil(duration / pages)
-        result['roadmap']['revealFrames'] = [(i // 6) * page_duration + 12 + (i % 6) * round(fps * .35) for i in range(len(content))]
+        reveals = []
+        for page in range(pages):
+            start = 12 + (narration_end - 12) * page // pages
+            end = 12 + (narration_end - 12) * (page + 1) // pages
+            count = min(6, len(content) - page * 6)
+            if end - start < 12 + count:
+                raise ValueError('Roadmap narration is too short to reveal every page; do not pad the post-audio hold')
+            reveals.extend(start + round((end - start - 13) * i / max(1, count - 1)) for i in range(count))
+        result['roadmap']['revealFrames'] = reveals
+    else:
+        result['roadmap']['revealFrames'] = [min(frame, max(12, narration_end - 12)) for frame in result['roadmap']['revealFrames']]
     return result

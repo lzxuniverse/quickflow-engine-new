@@ -3,6 +3,11 @@ import {reveal} from './motion';
 /** Whole semantic units only: no character slicing, layout motion or playback state. */
 export const textRevealDesign={titleFrames:12,ideaFrames:14} as const;
 export type CardTextTiming=Readonly<{frame:number;titleAt:number;bodyAt:number}>;
+/** One title + one complete idea share the later safe cue, including legacy two-anchor callers. */
+export const singleIdeaTiming=<T extends {titleAt:number;bodyAt:number}>(timing:T):T=>{
+ const at=Math.max(timing.titleAt,timing.bodyAt);
+ return {...timing,titleAt:at,bodyAt:at};
+};
 export const cardTextOpacityAt=(timing?:CardTextTiming)=>timing?{
  title:reveal(timing.frame,timing.titleAt,textRevealDesign.titleFrames),
  body:reveal(timing.frame,timing.bodyAt,textRevealDesign.ideaFrames),

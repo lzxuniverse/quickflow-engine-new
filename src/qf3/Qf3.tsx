@@ -27,7 +27,7 @@ import {
   activityAt,
   activationAmountAt,
   palette as C,
-  receiveAt,
+  receiveForPort,
 } from '../style2';
 import {OutroThanksComposition} from '../style2/SceneLayouts';
 import {sceneRegions} from '../style2/layout';
@@ -44,12 +44,14 @@ import {
   cueFrame,
   diagramForMoment,
   chapterPlaybackAt,
+  packetReceiptsAt,
   segmentAt,
   timeline,
   type Qf3Segment,
 } from './model';
 import type {ActorId, SceneVisualSpec} from './scenes.data';
 import {qf3SoundCues} from './presentation';
+import {routeEndpoints} from './recap-plan';
 import {visualAnchorHeaderMetrics,actorReferenceContext,visualAnchorDesign,visualAnchorPlacementFor} from '../style2/visualAnchors';
 
 
@@ -110,17 +112,12 @@ const ArchitectureStage: React.FC<{spec: SceneVisualSpec; timing: Qf3Segment; lo
   const statusAnchor=artworkAttachmentAt(nodes.booking,timing.from+local,30,playback.began.get('booking'),attentionOf('booking'),{x:nodes.booking.width/2,y:-20});
   const replayFlows=visibleReplayFlowsAt(timing.from+local)
     .map(flow=>({flow,motion:replayPacketAt(timing.from+local,flow.start,flow.route)}));
-  const arrivalsFor=(actor:ActorId)=>replayFlows
-    .filter(({flow,motion})=>endpoints[flow.route][1]===actor&&motion?.arrivalFrame!==undefined)
-    .map(({motion})=>motion!.arrivalFrame!-timing.from).sort((a,b)=>a-b);
-  const firstArrivalFor=(actor:ActorId)=>replayFlows
-    .filter(({flow,motion})=>endpoints[flow.route][1]===actor&&motion?.firstArrivalFrame!==undefined)
-    .map(({motion})=>motion!.firstArrivalFrame!-timing.from).sort((a,b)=>a-b)[0];
-  const portReceiveFor=(actor:ActorId)=>{
-    const arrival=arrivalsFor(actor).at(-1);
-    return arrival===undefined?undefined:receiveAt(local,arrival);
-  };
-  const serverReceive=portReceiveFor('server'),bookingReceive=portReceiveFor('booking'),clientReceive=portReceiveFor('client');
+  const receipts=packetReceiptsAt(timing.from+local,timing);
+  const arrivalsFor=(actor:ActorId)=>receipts.filter(receipt=>receipt.actor===actor).map(receipt=>receipt.frame-timing.from).sort((a,b)=>a-b);
+  const firstArrivalFor=(actor:ActorId)=>arrivalsFor(actor).find(frame=>frame>=0);
+  const receivingPorts=(actor:keyof typeof nodes)=>nodes[actor].ports.map(port=>({...port,
+    receive:receiveForPort(timing.from+local,actor,port,receipts,routeEndpoints),
+  }));
   const userState=activityAt(local,{arrivals:arrivalsFor('user')});
   const modelState=activityAt(local,{arrivals:arrivalsFor('model')});
   const clientState=activityAt(local,{arrivals:arrivalsFor('client')});
@@ -170,11 +167,9 @@ const ArchitectureStage: React.FC<{spec: SceneVisualSpec; timing: Qf3Segment; lo
         {id:'guest-model',forward:'userToHost',back:'hostToUser',visible:visibleActors.has('user')&&visibleActors.has('model')},
         {id:'model-client',forward:'modelToClient',back:'clientToModel',visible:visibleActors.has('model')&&visibleActors.has('client')},
         {id:'client-server',forward:'clientToServer',back:'serverToClient',visible:visibleActors.has('client')&&visibleActors.has('server')},
-        {id:'server-booking',forward:'serverToBooking',back:'bookingToServer',visible:Boolean(spec.showBackendLink)},
+        {id:'server-booking',forward:'serverToBooking',back:'bookingToServer',visible:Boolean(spec.showBackendLink)&&visibleActors.has('server')&&visibleActors.has('booking')},
       ] as const).map(link=>{
-        const primary=spec.packet?.route===link.forward||spec.packet?.route===link.back;
-        const secondary=spec.secondaryPacket?.route===link.back;
-        if(!link.visible&&!primary&&!secondary)return null;
+        if(!link.visible)return null;
         const replay=playback.flows.find(flow=>flow.route===link.forward||flow.route===link.back);
         const reverse=replay?.route===link.back;
         const active=playback.active.has(`route:${link.forward}`)||playback.active.has(`route:${link.back}`);
@@ -233,6 +228,7 @@ const ArchitectureStage: React.FC<{spec: SceneVisualSpec; timing: Qf3Segment; lo
         opacity={visibilityOf('user')}
         labelPosition={labelPositions.user}
         state={userState}
+        ports={receivingPorts('user')}
       />
       )}
       {visibleActors.has('model')&&(
@@ -253,6 +249,7 @@ const ArchitectureStage: React.FC<{spec: SceneVisualSpec; timing: Qf3Segment; lo
         opacity={visibilityOf('model')}
         labelPosition={labelPositions.model}
         state={modelState}
+        ports={receivingPorts('model')}
       />
       )}
       {visibleActors.has('client')&&(
@@ -273,10 +270,7 @@ const ArchitectureStage: React.FC<{spec: SceneVisualSpec; timing: Qf3Segment; lo
         opacity={visibilityOf('client')}
         labelPosition={labelPositions.client}
         state={clientState}
-        ports={nodes.client.ports.map((p) => ({
-          ...p,
-          receive: p.id === 'in' ? clientReceive : undefined,
-        }))}
+        ports={receivingPorts('client')}
       />
       )}
       {visibleActors.has('server')&&(
@@ -297,10 +291,7 @@ const ArchitectureStage: React.FC<{spec: SceneVisualSpec; timing: Qf3Segment; lo
         opacity={visibilityOf('server')}
         labelPosition={labelPositions.server}
         state={serverState}
-        ports={nodes.server.ports.map((p) => ({
-          ...p,
-          receive: p.id === 'in' || p.id === 'in-booking' ? serverReceive : undefined,
-        }))}
+        ports={receivingPorts('server')}
       />
       )}
       {visibleActors.has('booking')&&(
@@ -321,10 +312,7 @@ const ArchitectureStage: React.FC<{spec: SceneVisualSpec; timing: Qf3Segment; lo
         opacity={visibilityOf('booking')}
         labelPosition={labelPositions.booking}
         state={bookingState}
-        ports={nodes.booking.ports.map((p) => ({
-          ...p,
-          receive: p.id === 'in' ? bookingReceive : undefined,
-        }))}
+        ports={receivingPorts('booking')}
       />
       )}
 
@@ -341,12 +329,12 @@ const ArchitectureStage: React.FC<{spec: SceneVisualSpec; timing: Qf3Segment; lo
         /></g>
       )}
 
-      {/* Motion SFX follows visible passes; replays do not repeat backend work or narration. */}
+      {/* Each transaction leg has one bounded packet and its matching movement sound. */}
       {replayFlows.map(({flow,motion:replay})=>{
        if(!replay)return null;
        return <g key={flow.route} data-direction-replay={flow.route} data-flow-start={flow.start} data-route-progress={replay.progress} data-screen-length={replay.screenLength} data-arrival-frame={replay.arrivalFrame} opacity={replay.opacity}>
         <RoutePulse id={`replay-${flow.route}`} points={replay.track} progress={replay.progress} moving outcome={flow.outcome}/>
-        <Packet captionRoutes={current.anchorRoutes} badgeTemplate={flow.outcome==='rejected'?'signal':flow.route==='clientToServer'||flow.route==='serverToClient'?'bracket':'tag'} caption={spec.sceneId==='CH03.S02'?(flow.route==='userToHost'?'CONFIRM':'ASK'):packetMeaning(timing.chapterId,flow.route)} id={flow.id} label={`${flow.label} · direction replay`} x={replay.pos.x} y={replay.pos.y} outcome={flow.outcome} showLabel={flow.id!=='FLOW'&&!(timing.chapterId==='CH02'&&flow.id==='DEF')} heading={replay.heading} showOutcomeMark={flow.outcome==='rejected'}/>
+        <Packet captionRoutes={current.anchorRoutes} badgeTemplate={flow.outcome==='rejected'?'signal':flow.route==='clientToServer'||flow.route==='serverToClient'?'bracket':'tag'} caption={flow.caption??(spec.sceneId==='CH03.S02'?(flow.route==='userToHost'?'CONFIRM':'ASK'):packetMeaning(timing.chapterId,flow.route))} id={flow.id} label={flow.label} x={replay.pos.x} y={replay.pos.y} outcome={flow.outcome} showLabel={flow.id!=='FLOW'&&!(timing.chapterId==='CH02'&&flow.id==='DEF')} heading={replay.heading} showOutcomeMark={flow.outcome==='rejected'}/>
        </g>;
       })}
 
@@ -357,7 +345,7 @@ const ArchitectureStage: React.FC<{spec: SceneVisualSpec; timing: Qf3Segment; lo
       {spec.sceneId==='CH05.S05'&&local<24&&priorLesson&&<g opacity={1-reveal(local,0,24)}><MechanismStrip x={80} y={786} width={1760} height={184} frame={Infinity} template={priorTemplates.panel} icon={priorTemplates.icon} accent={priorTemplates.accent} {...priorLesson}/></g>}
       {spec.sceneId!=='CH05.S05'&&motion.previousSpec?.sceneId==='CH05.S05'&&local<24&&comparisonAt(priorTiming??timing).map((state,i)=><g key={state.title} opacity={1-reveal(local,0,24)}><MechanismPanel concise x={80+i*910} y={300} width={850} height={470} frame={Infinity} template="status" icon={i===0?'result':'warning'} accent={i===0?'#50CFFF':'#FFAF7E'} {...state}/></g>)}
       {spec.sceneId==='CH05.S05'&&comparisonAt(timing).map((state,i)=><g key={state.title} opacity={reveal(local,state.titleAt??0,18)}><MechanismPanel concise x={80+i*910} y={300} width={850} height={470} frame={local} template="status" icon={i===0?'result':'warning'} accent={i===0?'#50CFFF':'#FFAF7E'} {...state}/></g>)}
-      {!lesson&&currentCard&&currentTakeaway&&<g data-region="qf3-takeaway" opacity={reveal(local,currentTakeaway.titleAt,18)}>
+      {!lesson&&currentCard&&currentTakeaway&&<g data-region="qf3-takeaway">
         <TakeawayCard x={440} y={810} width={1040} title={currentCard.title}
           summary={currentCard.lines[0]} accent={currentCard.accent??C.cyan}
           template="icon-row" icon={currentCard.icon} textTiming={{frame:local,titleAt:currentTakeaway.titleAt,bodyAt:currentTakeaway.bodyAt}}/>
