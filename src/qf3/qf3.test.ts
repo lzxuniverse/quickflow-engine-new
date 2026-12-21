@@ -15,7 +15,7 @@ import {existsSync, readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {diagramForMoment,chapterPlaybackAt,replayPacketAt,diagramForScene,packetStateAt,QF3_SCENES, qf3Actors, nodes, qf3Spec, routes, segmentAt, timeline} from './model';
 import {qf3SoundCues} from './presentation';
-import {CLOSING_CHAPTER_SEQUENCE,raisedCardMetrics,SceneCanvas,VideoRoadmap} from '../style2';
+import {CLOSING_CHAPTER_SEQUENCE,raisedCardMetrics,roadmapCardMetrics,SceneCanvas,VideoRoadmap} from '../style2';
 import roadmapConfig from './roadmap.json';
 import {routeLength,pointOnRoute,routeHeadingAt} from '../style2/motion';
 import {platformSideAnchor} from '../style2/IsoPlatform';
@@ -138,6 +138,9 @@ test('qf3 roadmap uses exactly its six real content chapters and measured readin
   assert.equal(entry.title,chapter.title);
   assert.equal(entry.from,chapter.from);
   assert.ok(entry.outcome.length>0);
+  const copy=roadmapCardMetrics(entry.title,entry.outcome,850,178);
+  assert.equal(copy.contentTop,(178-copy.contentHeight)/2);
+  assert.ok(copy.contentTop>=14,'actual QF3 journey copy must retain balanced safe padding');
  }
  assert.equal(roadmap.from,1537,'Approved hook must remain unchanged');
  assert.equal(roadmap.from+roadmap.durationInFrames,timeline.navigation[0].from);

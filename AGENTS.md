@@ -320,3 +320,6 @@ Comparison-card UI owner update: use the [shared concise status-panel contract](
 
 
 Channel branding distinction: follow [the shared open-underline contract](docs/VISUAL_DNA.md#channel-underline--owner-correction-20-december-2026). Corner branding uses ChannelName underlined with central stroke/gap/color tokens and a one-shot global-frame line reveal plus traveling highlight. Do not enclose the logo in a nameplate/background/border. Later scenes/roadmap/chapters do not replay the entrance; EndScreen stays static and the large Intro wordmark remains plain. Preserve approved PNG pixels/alpha/colors/aspect/crop/placement and canonical scene headlines. Never filter the logo or duplicate a per-episode brand component. Shared SceneCanvas and EndScreen enforce this for existing/future consumers; no narration/timing/audio/subtitle changes.
+
+
+Journey-card text balance: follow [the canonical roadmap contract](docs/VISUAL_DNA.md#video-roadmap-system). VideoRoadmap uses shared roadmapCardMetrics to center the full title/outcome stack vertically, retain one shared left reading gutter and center the separate ordinal column. Wrap at the existing readable sizes; no top-pinned baselines, per-episode/per-card offsets, type shrinking or timing changes. Apply shared layout fixes to the current video only; leave older episode sources/branches untouched.

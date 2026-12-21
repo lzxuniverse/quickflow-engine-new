@@ -2,7 +2,7 @@ import {chapterNavigationDesign} from './tokens';
 import {chapterProgressDesign,statusPanelDesign} from './tokens';
 import {assignActorColors,DiagramActorColors} from './actor-colors';
 import {actorIdentityPalette} from './tokens';
-import {VideoRoadmap,navigationAt,ChapterProgress} from './index';
+import {VideoRoadmap,roadmapCardMetrics,navigationAt,ChapterProgress} from './index';
 import * as Engine from './index';
 import {DefaultsExampleView} from './DefaultsExample';
 import {introEffectVolumeAt} from './QuickFlowIntro';
@@ -577,6 +577,28 @@ test('roadmap adapts to one chapter and pages a longer actual chapter sequence',
  assert.equal((single.match(/data-roadmap-chapter=/g)??[]).length,1);
 });
 
+test('roadmap card copy balances short and wrapped content without changing the type scale',()=>{
+ const shortTitle='A concise topic',shortOutcome='A useful learning outcome';
+ const longTitle='Understanding how applications discover and execute available tools';
+ const longOutcome='See how the application retrieves information and returns an answer supported by the tool result';
+ for(const [title,outcome] of [[shortTitle,shortOutcome],[longTitle,shortOutcome],[shortTitle,longOutcome],[longTitle,longOutcome]]){
+  const copy=roadmapCardMetrics(title,outcome,850,178);
+  assert.equal(copy.textX,78);assert.equal(copy.textWidth,748);
+  assert.equal(copy.titleSize,32);assert.equal(copy.outcomeSize,26);assert.equal(copy.ordinalSize,24);
+  const top=copy.titleY-copy.titleAscent;
+  const bottom=copy.outcomeY+(copy.outcomeLines.length-1)*copy.outcomeLine+copy.outcomeDescent;
+  assert.ok(Math.abs(top-(178-bottom))<1e-10,'complete title/outcome stack has balanced vertical padding');
+  assert.ok(top>=14&&bottom<=164,'wrapped copy retains safe padding');
+  assert.ok(copy.outcomeY-copy.outcomeAscent-(copy.titleY+(copy.titleLines.length-1)*copy.titleLine+copy.titleDescent)>=14,'title and outcome remain distinct');
+  assert.equal(copy.ordinalY+(copy.ordinalDescent-copy.ordinalAscent)/2,89,'ordinal centers on the complete stack');
+  assert.ok(copy.ordinalX+27/2<copy.textX-20,'number has a separate readable gutter');
+ }
+ assert.equal(roadmapCardMetrics(longTitle,longOutcome,850,178).titleLines.length,2);
+ assert.equal(roadmapCardMetrics(longTitle,longOutcome,850,178).outcomeLines.length,2);
+ assert.throws(()=>roadmapCardMetrics('W'.repeat(100),shortOutcome,850,178),/Shorten roadmap/);
+ assert.throws(()=>roadmapCardMetrics(longTitle,longOutcome,850,100),/card height/);
+});
+
 
 test('packet captions clear connector bends, reverse travel and nearby crossing segments',()=>{
  const bend=[{x:0,y:0},{x:200,y:0},{x:200,y:90},{x:500,y:90}];
@@ -712,7 +734,7 @@ test('chapter activity is reusable across productions and coalesces repeated sam
 });
 
 test('public engine entry and existing defaults example carry the corrected production defaults',()=>{
- for(const name of ['MechanismStrip','MechanismPanel','mechanismStripMetrics','statusPanelMetrics','chapterActivityAt'] as const)assert.equal(typeof Engine[name],'function');
+ for(const name of ['MechanismStrip','MechanismPanel','mechanismStripMetrics','statusPanelMetrics','chapterActivityAt','roadmapCardMetrics'] as const)assert.equal(typeof Engine[name],'function');
  assert.equal(Engine.chapterProgressDesign,chapterProgressDesign);
  assert.equal(Engine.chapterNavigationDesign,chapterNavigationDesign);
  const html=renderToStaticMarkup(<DefaultsExampleView frame={60} soundEnabled={false}/>);

@@ -65,7 +65,7 @@ export {spreadSparseNodes,sparseDiagramDefaults} from './layout';
 
 export {EndScreen,resolveEndScreenMessage} from './EndScreen';
 
-export {VideoRoadmap} from './VideoRoadmap';
+export {VideoRoadmap,roadmapCardMetrics} from './VideoRoadmap';
 export {navigationAt,type NavigationChapter,type ChapterNavigation} from './navigation';
 
 export {CanonicalTypography,canonicalTypographyTokens,canonicalSupportedGlyphs,renderTypographySvg,typographyDataUri} from './canonical';
