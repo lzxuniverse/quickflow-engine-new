@@ -1,4 +1,4 @@
-import React,{useId} from 'react';
+import React,{useId,useMemo} from 'react';
 import {SceneCanvas} from './scene';
 import {ChapterProgress} from './presentation';
 import {reveal} from './motion';
@@ -24,27 +24,45 @@ export const roadmapCardMetrics=(title:string,outcome:string,width:number,height
   ordinalY:height/2+(roadmapType.ordinalAscent-roadmapType.ordinalDescent)/2};
 };
 
-/** Titles come from the navigation sequence, never from an independent content list. */
+/** Fit the complete sequence without paging, scaling text or hiding chapter entries. */
+export const roadmapLayout=(chapters:readonly Pick<NavigationChapter,'title'|'outcome'>[])=>{
+ if(!chapters.length)throw Error('Roadmap needs at least one chapter');
+ const area=design.layout;
+ for(const columns of chapters.length<=3?[1,2,3]:[2,3]){
+  const rows=Math.ceil(chapters.length/columns),width=columns===1?1500:(area.width-(columns-1)*area.columnGap)/columns;
+  const height=Math.min(area.maxCardHeight,(area.height-(rows-1)*area.rowGap)/rows);
+  try{
+   const cards=chapters.map((chapter,i)=>{
+    const row=Math.floor(i/columns),count=Math.min(columns,chapters.length-row*columns);
+    const cardWidth=width,rowWidth=count*width+(count-1)*area.columnGap;
+    const x=area.x+(area.width-rowWidth)/2+(i%columns)*(width+area.columnGap),y=area.y+row*(height+area.rowGap);
+    return {x,y,width:cardWidth,height,fullWidth:false,copy:roadmapCardMetrics(chapter.title,chapter.outcome,cardWidth,height)};
+   });
+   return {columns,rows,cards};
+  }catch{
+   // A wider grid may fit the actual copy; typography always keeps its readable scale.
+  }
+ }
+ throw Error('Complete roadmap cannot fit readably in one frame; shorten chapter copy or consolidate the outline, never paginate or shrink the text');
+};
+
+/** One persistent overview, sourced from navigation; cues emphasize rather than hide entries. */
 export const VideoRoadmap:React.FC<{frame:number;from:number;durationInFrames:number;chapters:readonly NavigationChapter[];revealFrames:readonly number[];heading?:string}>=({frame,from,durationInFrames,chapters,revealFrames,heading='OUR JOURNEY'})=>{
  const gradientId=`roadmap-ordinal-${useId().replace(/[^a-zA-Z0-9_-]/g,'')}`;
  if(!chapters.length||chapters.length!==revealFrames.length)throw Error('Roadmap needs chapters and matching reveal cues');
- const local=frame-from,pages=Math.ceil(chapters.length/6);
- // Page ownership follows its first reveal, so the fixed post-audio hold never advances a page.
- let page=0;
- for(let next=1;next<pages;next++)if(local>=revealFrames[next*6])page=next;
- const items=chapters.slice(page*6,page*6+6),columns=items.length<=3?1:2,rows=Math.ceil(items.length/columns);
- const cellWidth=columns===1?1500:850,cellHeight=Math.min(200,600/rows),left=columns===1?210:80;
+ const local=frame-from,layout=useMemo(()=>roadmapLayout(chapters),[chapters]);
  return <SceneCanvas id="video-roadmap" frame={frame} entranceAt={from} headingAt={from} scene="video-roadmap" heading={heading}>
-  <g data-video-roadmap="true" data-page={page+1} style={{'--roadmap-ordinal-fill':`url(#${gradientId})`} as React.CSSProperties}>
+  <g data-video-roadmap="true" data-roadmap-overview="all-chapters" data-roadmap-columns={layout.columns} style={{'--roadmap-ordinal-fill':`url(#${gradientId})`} as React.CSSProperties}>
    <defs><linearGradient id={gradientId} x1="0" y1="0" x2="1" y2="0">
     {design.ordinalGradient.map((color,index)=><stop key={color} offset={`${index*50}%`} stopColor={color}/>)}
    </linearGradient></defs>
-   {items.map((chapter,i)=>{
-    const x=left+(i%columns)*910,y=290+Math.floor(i/columns)*cellHeight;
-    const copy=roadmapCardMetrics(chapter.title,chapter.outcome,cellWidth,cellHeight-22);
-    return <g key={chapter.id} data-roadmap-chapter={chapter.id} opacity={reveal(local,revealFrames[page*6+i],12)} transform={`translate(${x} ${y})`}>
-     <rect x="0" y="0" width={cellWidth} height={cellHeight-22} rx="14" fill={design.face} stroke={design.border}/>
-     <text data-roadmap-ordinal="true" x={copy.ordinalX} y={copy.ordinalY} textAnchor="middle" fill={`url(#${gradientId})`} fontSize={copy.ordinalSize} fontWeight="700">{String(page*6+i+1).padStart(2,'0')}</text>
+   {chapters.map((chapter,i)=>{
+    const {x,y,width,height,fullWidth,copy}=layout.cards[i];
+    const focus=reveal(local,revealFrames[i],12)*(1-reveal(local,revealFrames[i+1]??durationInFrames,12));
+    return <g key={chapter.id} data-roadmap-chapter={chapter.id} data-roadmap-full-width={fullWidth||undefined} opacity="1" transform={`translate(${x} ${y})`}>
+     <rect x="0" y="0" width={width} height={height} rx="14" fill={design.face} stroke={design.border}/>
+     <rect data-roadmap-focus="true" x="0" y="0" width={width} height={height} rx="14" fill="none" stroke={design.focus} strokeWidth="1.5" opacity={focus*.55}/>
+     <text data-roadmap-ordinal="true" x={copy.ordinalX} y={copy.ordinalY} textAnchor="middle" fill={`url(#${gradientId})`} fontSize={copy.ordinalSize} fontWeight="700">{String(i+1).padStart(2,'0')}</text>
      <line data-roadmap-divider="true" x1={copy.dividerX} x2={copy.dividerX} y1={copy.dividerTop} y2={copy.dividerBottom} stroke={design.divider} strokeWidth="1"/>
      {copy.titleLines.map((line,j)=><text data-roadmap-title="true" key={j} x={copy.textX} y={copy.titleY+j*copy.titleLine} fill={design.title} fontSize={copy.titleSize} fontWeight="700">{line}</text>)}
      {copy.outcomeLines.map((line,j)=><text data-roadmap-outcome="true" key={j} x={copy.textX} y={copy.outcomeY+j*copy.outcomeLine} fill={design.outcome} fontSize={copy.outcomeSize}>{line}</text>)}

@@ -6,6 +6,13 @@ from captions import captions
 POST_AUDIO_HOLD_SECONDS = 3
 
 
+def roadmap_emphasis_frames(count, narration_end):
+    """Compatibility field revealFrames now guides emphasis on an always-visible overview."""
+    if count < 1 or narration_end < 24:
+        raise ValueError('Roadmap needs chapters and narration long enough for its emphasis')
+    return [min(12 + round((narration_end - 12) * i / count), max(12, narration_end - 12)) for i in range(count)]
+
+
 def assemble_roadmap(manifest, config, source):
     result = copy.deepcopy(manifest)
     original = result['segments']
@@ -35,7 +42,6 @@ def assemble_roadmap(manifest, config, source):
     if narration_end < 24:
         raise ValueError('Roadmap narration is too short to finish its reveal before the post-audio hold')
     # Orientation is a skim/pause surface, not a reading-time extension after speech.
-    pages = math.ceil(len(content) / 6)
     duration = audio_end + round(POST_AUDIO_HOLD_SECONDS * fps)
     sid = 'video-roadmap'
     if any(s['id'] == sid for s in retained):
@@ -71,20 +77,8 @@ def assemble_roadmap(manifest, config, source):
     for entry in result['navigation']:
         chapter_index = next(j for j, c in enumerate(result['chapters']) if c['chapterId'] == entry['id'])
         entry['to'] = result['chapters'][chapter_index + 1]['from'] if chapter_index + 1 < len(result['chapters']) else cursor
-    # Complete every page's reveal during narration; the final page then holds for exactly 3s.
+    # All entries remain visible in one overview; attention moves during narration only.
     result['roadmap'] = dict(segmentId=sid, durationInFrames=duration,
-                             revealFrames=[12 + round((narration_end - 12) * i / max(1, len(content))) for i in range(len(content))])
+                             revealFrames=roadmap_emphasis_frames(len(content), narration_end))
     result['roadmap']['from'] = roadmap['from']
-    if pages > 1:
-        reveals = []
-        for page in range(pages):
-            start = 12 + (narration_end - 12) * page // pages
-            end = 12 + (narration_end - 12) * (page + 1) // pages
-            count = min(6, len(content) - page * 6)
-            if end - start < 12 + count:
-                raise ValueError('Roadmap narration is too short to reveal every page; do not pad the post-audio hold')
-            reveals.extend(start + round((end - start - 13) * i / max(1, count - 1)) for i in range(count))
-        result['roadmap']['revealFrames'] = reveals
-    else:
-        result['roadmap']['revealFrames'] = [min(frame, max(12, narration_end - 12)) for frame in result['roadmap']['revealFrames']]
     return result

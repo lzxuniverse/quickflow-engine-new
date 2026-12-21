@@ -29,6 +29,7 @@ export const typography = {family:"Arial, Helvetica, sans-serif", headline:60, n
 export const roadmapCardDesign={
  face:'#101E32',border:'#29465E',divider:'#36516B',
  title:'#F2F7FF',outcome:'#A2B3C7',ordinalGradient:brandTypography.gradient,
+ focus:'#78DEEE',layout:{x:80,y:290,width:1760,height:650,columnGap:60,rowGap:22,maxCardHeight:178},
 } as const;
 export const iso = {dx:60,dy:-30} as const;
 export type Outcome = 'pending' | 'verified' | 'rejected';
