@@ -9,6 +9,9 @@ import {lessonAt,comparisonAt} from './teaching';
 import {artworkAttachmentAt,packetCaptionAt,routeCrossesBounds} from '../style2/attachments';
 import {activationAmountAt} from '../style2/activity';
 import {framingFor} from './framing';
+import {ArchitectureStage} from './Qf3';
+import {StageTimingProvider} from '../style2/staging';
+import {cardLineWidth} from '../style2/presentation';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {existsSync, readFileSync} from 'node:fs';
@@ -43,6 +46,16 @@ test('qf3 has one complete measured implementation chapter with exactly three id
   assert.ok(html.includes(`data-prompt-language="${variant.language}"`));
   assert.match(html,/CHAPTER 7 OF 7/);
   assert.equal((html.match(/data-prompt-tab="/g)??[]).length,3);
+  const body=[...html.matchAll(/<text data-card-body="true"[^>]*y="([^"]+)"[^>]*font-size="([^"]+)"[^>]*>(.*?)<\/text>/g)];
+  const decode=(s:string)=>s.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#x27;/g,"'").replace(/&amp;/g,'&');
+  assert.equal(body.map(m=>decode(m[3])).join(' '),variant.prompt.replace(/\s+/g,' ').trim(),'larger typography retains every word and identifier');
+  assert.ok(body.length>7,'wrap into shorter lines instead of leaving most of the card empty');
+  for(const [i,line] of body.entries()){
+   assert.equal(Number(line[2]),32);
+   assert.ok(cardLineWidth(decode(line[3]),32)<=1744);
+   if(i)assert.equal(Number(line[1])-Number(body[i-1][1]),42);
+  }
+  assert.ok(Number(body.at(-1)![1])+32*.28+28<=970,'last baseline and descenders clear card bottom');
   assert.ok(!html.includes('data-layout="qf3-architecture"'));
  }
  assertImplementationPrompts(implementationPrompts.variants);
@@ -50,6 +63,24 @@ test('qf3 has one complete measured implementation chapter with exactly three id
  assert.throws(()=>assertImplementationPrompts([...implementationPrompts.variants,implementationPrompts.variants[0]]),/exactly three/);
  const end=pages.at(-1)!;
  assert.equal(end.from+end.durationInFrames,timeline.chapters.find(c=>c.kind==='QUICKFLOW_INTRO')!.from);
+});
+
+test('qf3 Host contains current artwork, labels and references throughout the reported transition and reverse seeks',()=>{
+ const samples=[3135,3150,3165,3150,3135];
+ const rendered=new Map<number,string>();
+ for(const frame of samples){
+  const {timing,local,spec}=segmentAt(frame);
+  assert.ok(spec);
+  const current=framingFor(spec!,diagramForMoment(timing,local).diagram);
+  const html=renderToStaticMarkup(React.createElement(StageTimingProvider,{value:{frame,fps:30,origin:timing.from}},React.createElement('svg',null,React.createElement(ArchitectureStage,{spec:spec!,timing,local}))));
+  const rect=html.match(/data-boundary-body="true" x="([^"]+)" y="([^"]+)" width="([^"]+)" height="([^"]+)"/)!;
+  assert.ok(rect,'actual episode boundary is rendered');
+  const bounds={x:Number(rect[1]),y:Number(rect[2]),width:Number(rect[3]),height:Number(rect[4])};
+  for(const owner of current.hostContents)assert.ok(containsBounds(bounds,owner,39.99),`f${frame}: border cuts a current owner`);
+  const geometry=rect[0];
+  if(rendered.has(frame))assert.equal(geometry,rendered.get(frame),'reverse seeks reproduce geometry');
+  rendered.set(frame,geometry);
+ }
 });
 
 test('qf3 consumes the shared Room 101 example in display, payloads and measured narration',()=>{

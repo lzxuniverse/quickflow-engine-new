@@ -84,7 +84,7 @@ const Qf3SourceAudio=React.memo(()=><>
       )}
 </>);
 
-const ArchitectureStage: React.FC<{spec: SceneVisualSpec; timing: Qf3Segment; local: number}> = ({
+export const ArchitectureStage: React.FC<{spec: SceneVisualSpec; timing: Qf3Segment; local: number}> = ({
   spec,
   timing,
   local,
@@ -98,7 +98,7 @@ const ArchitectureStage: React.FC<{spec: SceneVisualSpec; timing: Qf3Segment; lo
   if(previous&&motion.progress<1)for(const actor of previous.visibleActors)visibleActors.add(actor);
   const visibilityOf=(actor:ActorId)=>current.visibleActors.has(actor)?previous&&!previous.visibleActors.has(actor)?motion.progress:1:1-motion.progress;
   const {labelPositions,hostActors,unknown,unknownCenter}=current;
-  const hostBoundary=previous&&previous.hostActors.length?Object.fromEntries(Object.entries(current.hostBoundary).map(([key,value])=>[key,previous.hostBoundary[key as keyof typeof previous.hostBoundary]+(value-previous.hostBoundary[key as keyof typeof previous.hostBoundary])*motion.progress])) as typeof current.hostBoundary:current.hostBoundary;
+  const hostBoundary=current.hostBoundary;
   const cameraBounds=target.cameraBounds;
   const lesson=lessonAt(spec,timing,local);
   const templates=templatesFor(spec),priorTemplates=templatesFor(motion.previousSpec??spec);
@@ -158,6 +158,9 @@ const ArchitectureStage: React.FC<{spec: SceneVisualSpec; timing: Qf3Segment; lo
         y={hostBoundary.y}
         width={hostBoundary.width}
         height={hostBoundary.height}
+        contentBounds={current.hostContents}
+        padding={40}
+        titleBand={current.hostTitleBand}
         label="AI Application / Host"
         actorKey="host"
         visualAnchorContext={referenceFor('host')}

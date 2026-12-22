@@ -113,6 +113,8 @@ export const chapterProgressDesign={
 } as const;
 export const statusPanelDesign={faceTop:'#15263D',faceBottom:'#0B1728',header:'#172B43',cell:'#1B2C43',border:'#57738E',label:'#AABDD4',value:'#F2F7FF'} as const;
 export const chapterNavigationDesign={titleColor:'#22D3EE',counterColor:'#22D3EE'} as const;
+/** Full implementation copy stays readable at reduced preview sizes; never shrink to fit. */
+export const completePromptDesign={textSize:32,lineHeight:42,bodyTop:90,bottomPadding:28} as const;
 
 /** End-screen backgrounds must not imply exact YouTube overlay borders. */
 export const endScreenDefaults={slotFill:'#0B172B',slotStroke:'none'} as const;

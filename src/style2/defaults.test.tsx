@@ -408,6 +408,9 @@ test('CompletePrompt renders a full prompt in one single card and supports 3-5 h
  assert.match(multi,/data-prompt-language="Python"/);
  assert.match(multi,/data-prompt-count="5"/);
  assert.equal((multi.match(/data-prompt-tab="/g)??[]).length,5);
+ assert.match(multi,/data-card-body="true"[^>]*font-size="32"/);
+ assert.throws(()=>renderToStaticMarkup(<svg><CompletePrompt variants={[{language:'Example',prompt:'Long complete instruction. '.repeat(250)}]}/></svg>),/do not clip text or shrink type/);
+ assert.throws(()=>renderToStaticMarkup(<svg><CompletePrompt variants={[{language:'Example',prompt:'identifier'.repeat(100)}]}/></svg>),/do not clip text or shrink type/);
 });
 
 test('QuickFlowIntro renders 10s (300-frame) Iron-Man-style intro with circuit traces, 3 crystals, texts and audio',()=>{
@@ -518,6 +521,14 @@ test('artwork attachments use the exact floating, scaling and rotating artwork p
 test('group titles center on their own current boundary rather than a fixed left inset',()=>{
  const html=renderToStaticMarkup(<svg><SystemBoundary id="host" x={100} y={200} width={500} height={400} label="AI Application / Host"/></svg>);
  assert.match(html,/data-group-title="host" data-attachment-owner="host" data-attachment-space="boundary" x="350" y="242" text-anchor="middle"/);
+});
+
+test('SystemBoundary fits current content poses instead of a stale interpolated rectangle',()=>{
+ for(const x of [100,500,900,500,100]){
+  const html=renderToStaticMarkup(<svg><SystemBoundary id="moving-group" x={0} y={0} width={100} height={100} contentBounds={[{x,y:200,width:240,height:300}]} padding={40} titleBand={80} label="Application"/></svg>);
+  assert.ok(html.includes(`data-boundary-body="true" x="${x-40}" y="80" width="320" height="460"`));
+  assert.ok(html.includes(`data-group-title="moving-group" data-attachment-owner="moving-group" data-attachment-space="boundary" x="${x+120}" y="122"`));
+ }
 });
 
 test('badge and card template families preserve content and explicit geometry',()=>{

@@ -3,7 +3,7 @@ import {navigationAt,type ChapterNavigation} from './navigation';
 import cardTextWidths from './card-text-widths.json';
 import {TemplateIcon,type CardTemplate,type TemplateIconKind} from './templates';
 import React,{useId} from 'react';
-import {palette as C,mixColor,visualDefaults,sceneDesign,type Point} from './tokens';
+import {palette as C,mixColor,visualDefaults,sceneDesign,completePromptDesign,type Point} from './tokens';
 import {reveal} from './motion';
 import {useEntrance} from './staging';
 import {cardTextOpacityAt,singleIdeaTiming,type CardTextTiming} from './textTiming';
@@ -85,14 +85,19 @@ export const CompletePrompt:React.FC<{prompt?:string;variants?:readonly PromptVa
   const list:readonly PromptVariant[]=variants&&variants.length?variants:[{language:'Universal',prompt,title}];
   const idx=activeIndex!==undefined?Math.max(0,Math.min(list.length-1,activeIndex)):Number.isFinite(frame)?Math.floor(Math.max(0,frame-origin)/framesPerVariant)%list.length:0;
   const active=list[idx];
-  const width=1800,x=60,y=list.length>1?325:280,height=list.length>1?645:690,size=22,lineHeight=29;
-  const bodyTop=80;
-  const candidates=[{size,lineHeight},{size:21,lineHeight:24},{size:20,lineHeight:20}];
-  const layout=candidates.map(c=>({...c,lines:wrapPrompt(active.prompt,width-64,c.size)}))
-    .find(c=>bodyTop+Math.max(0,c.lines.length-1)*c.lineHeight+c.size+18<=height);
-  if(!layout)throw Error('Full prompt exceeds the readable single-card layout; revise prompt length, do not clip text.');
-  const {lines,size:effectiveSize,lineHeight:effectiveLineHeight}=layout;
+  const width=1800,x=60,y=list.length>1?325:280,height=list.length>1?645:690;
+  // The old prompt-only API preserves legacy productions. Official chapters supply variants.
+  const layout=variants?.length
+    ? {...completePromptDesign,lines:wrapPrompt(active.prompt,width-64,completePromptDesign.textSize)}
+    : [{textSize:22,lineHeight:29},{textSize:21,lineHeight:24},{textSize:20,lineHeight:20}]
+      .map(style=>({...style,bodyTop:80,bottomPadding:18,lines:wrapPrompt(active.prompt,width-64,style.textSize)}))
+      .find(style=>style.bodyTop+Math.max(0,style.lines.length-1)*style.lineHeight+style.textSize+18<=height);
+  if(!layout)throw Error('Full prompt exceeds the readable single-card layout; revise prompt length, do not clip text or shrink type.');
+  const {textSize,lineHeight,bodyTop,bottomPadding,lines}=layout;
   const cardTitle=active.title??`${title}${list.length>1?` · ${active.language}`:''}`;
+  const metrics=raisedCardMetrics(cardTitle,lines,width,textSize,lineHeight,bodyTop);
+  const bottom=metrics.first+Math.max(0,metrics.body.length-1)*lineHeight+textSize*.28;
+  if(variants?.length&&(bottom+bottomPadding>height||metrics.body.some(line=>cardLineWidth(line,textSize)>width-56)||metrics.titles.some(line=>cardLineWidth(line,metrics.titleSize,true)>width-56)))throw Error('Full prompt exceeds the readable single-card layout; revise prompt length, do not clip text or shrink type.');
   return <g data-full-prompt="true" data-prompt-language={active.language} data-prompt-count={list.length}>
     {list.length>1&&<g data-prompt-languages="true">
       {list.map((v,i)=>{
@@ -103,7 +108,7 @@ export const CompletePrompt:React.FC<{prompt?:string;variants?:readonly PromptVa
         </g>;
       })}
     </g>}
-    <RaisedCard x={x} y={y} width={width} height={height} title={cardTitle} lines={lines} accent={active.accent??C.cyan} active textSize={effectiveSize} lineHeight={effectiveLineHeight} bodyTop={bodyTop}/>
+    <RaisedCard x={x} y={y} width={width} height={height} title={cardTitle} lines={lines} accent={active.accent??C.cyan} active textSize={textSize} lineHeight={lineHeight} bodyTop={bodyTop}/>
   </g>;
 };
 

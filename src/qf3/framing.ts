@@ -13,6 +13,7 @@ const frameDiagram=(spec:SceneVisualSpec,diagram:Pick<ReturnType<typeof diagramF
  const labelPositions=Object.fromEntries(Object.entries(nodes).map(([key,node])=>[key,nodeLabelAnchor(node)])) as Record<keyof typeof nodes,{x:number;y:number}>;
  const actorBounds=(key:keyof typeof nodes)=>unionBounds([nodeArtworkBounds(nodes[key]),textBounds(names[key],labelPositions[key],30)]);
  const hostActors=(['model','client'] as const).filter(key=>visibleActors.has(key));
+ let hostContents:Bounds[]=[],hostTitleBand=80;
  let hostBoundary=hostActors.length?fitBoundary(hostActors.map(actorBounds),40,spec.permissionGate&&spec.permissionGate!=='none'?108:80):{x:0,y:0,width:0,height:0};
  const statusAnchor={x:nodes.booking.x+nodes.booking.width/2,y:nodes.booking.y-28};
  const mcpAnchor=edgeLabelPoint(routes.clientToServer,{text:'MCP',offset:56});
@@ -28,13 +29,14 @@ const frameDiagram=(spec:SceneVisualSpec,diagram:Pick<ReturnType<typeof diagramF
   const hostIndex=bounds.indexOf(hostBoundary);
   for(let pass=0;pass<4;pass++){
    const scale=fitDiagramView(reserveDiagramBounds(unionBounds(bounds),cameraReference),{x:80,y:300,width:1760,height:470},1.65).scale;
-   const contents=hostActors.map(key=>{
+   hostContents=hostActors.map(key=>{
     const role=key==='model'?'ai-model':'mcp-client';
     const resolved=resolveVisualAnchors(role,actorReferenceContext(0,Infinity));
     return visualAnchorOwnerBounds(actorBounds(key),labelPositions[key],resolved.roleSymbol?1:resolved.logos.length,scale);
    });
    const {titleBand}=visualAnchorHeaderMetrics(scale,Boolean(spec.permissionGate&&spec.permissionGate!=='none'));
-   hostBoundary=fitBoundary(contents,40,titleBand);
+   hostTitleBand=titleBand;
+   hostBoundary=fitBoundary(hostContents,40,hostTitleBand);
    bounds[hostIndex]=hostBoundary;
   }
  }
@@ -57,7 +59,7 @@ const frameDiagram=(spec:SceneVisualSpec,diagram:Pick<ReturnType<typeof diagramF
   ...(spec.showBackendLink&&visibleActors.has('server')&&visibleActors.has('booking')?[routes.serverToBooking]:[]),
   ...(spec.dashedUnknownLink?[unknown]:[]),
  ];
- return {visibleActors,labelPositions,hostActors,hostBoundary,statusAnchor,mcpAnchor,unknown,unknownCenter,anchorRoutes,anchorObstacles,cameraBounds:reserveDiagramBounds(unionBounds(bounds),cameraReference)};
+ return {visibleActors,labelPositions,hostActors,hostBoundary,hostContents,hostTitleBand,statusAnchor,mcpAnchor,unknown,unknownCenter,anchorRoutes,anchorObstacles,cameraBounds:reserveDiagramBounds(unionBounds(bounds),cameraReference)};
 };
 
 export const framingFor=(spec:SceneVisualSpec,diagram:ReturnType<typeof diagramForScene>)=>{
