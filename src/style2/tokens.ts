@@ -124,3 +124,11 @@ export const completePromptDesign={
 
 /** End-screen backgrounds must not imply exact YouTube overlay borders. */
 export const endScreenDefaults={slotFill:'#0B172B',slotStroke:'none'} as const;
+
+/** Thumbnail-only framing; video headers, timing and branding remain independent. */
+export const thumbnailDesign={
+ heading:{x:70,y:70,width:1780,height:350,size:180},
+ content:{x:80,y:460,width:1760,height:470},
+ durationSafeArea:{x:1640,y:940,width:280,height:140},
+ light:'#163A62',request:'#22D3EE',result:'#A78BFA',
+} as const;
