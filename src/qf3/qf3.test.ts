@@ -20,6 +20,7 @@ import {diagramForMoment,chapterPlaybackAt,chapterFlowPlan,sceneActivityFor,reca
 import {recapActivityFor} from './recap-timing';
 import {routeActors,routeEndpoints,workflowActors,workflowPlans,sceneMotionContracts} from './recap-plan';
 import {assertWorkflowCoverage} from '../style2/participation';
+import {timelineOwnsNarration} from '../audio/config';
 import {bookingExample} from '../examples';
 import examples from '../../config/examples.json';
 import implementationPrompts from './implementation-prompts.json';
@@ -551,6 +552,15 @@ test('mechanical transition SFX fits inside narration gaps and covers closing ch
   for (const c of qf3SoundCues) {
     assert.ok(Number.isFinite(c.frame) && (c.durationSeconds ?? 0) > 0);
   }
+});
+
+test('closing components own their narration once without duplicate global audio',()=>{
+ const global=timeline.segments.filter(segment=>segment.asset&&segment.audioFrom!==null&&timelineOwnsNarration(segment.kind));
+ assert.equal(global.length,41,'all story, roadmap and implementation narration remains on the global track');
+ for(const kind of ['QUICKFLOW_INTRO','OUTRO_THANKS','END_SCREEN'])assert.equal(timelineOwnsNarration(kind),false);
+ for(const kind of ['PROLOGUE','MAIN','EPILOGUE','ROADMAP'])assert.equal(timelineOwnsNarration(kind),true);
+ assert.ok(!global.some(segment=>segment.asset?.includes('intro-narration')||segment.asset?.includes('outro-thanks')));
+ assert.match(readFileSync(new URL('./Qf3.tsx',import.meta.url),'utf8'),/timelineOwnsNarration\(s.kind\)/);
 });
 
 test('qf3 is registered once, resolves shared functional actor shapes (not qf2 silhouettes), and mounts Vietnamese StudioReviewCaptions', () => {

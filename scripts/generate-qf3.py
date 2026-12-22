@@ -11,7 +11,7 @@ import sys
 import shutil
 from pathlib import Path
 
-from captions import captions, srt_text
+from captions import captions, srt_text, normalize_token, find_phrase_occurrence
 from closing_timeline import POLICY, finalize_closing_timeline
 from roadmap_timeline import assemble_roadmap
 from roadmap_delivery import deliver_roadmap
@@ -45,25 +45,6 @@ CHAPTER_TITLES = json.loads((ROOT / "src/qf3/chapter-titles.json").read_text(enc
 OUTRO_CONFIG_PATH = ROOT / "config/outro.json"
 END_SCREEN_FRAMES = round(POLICY["youtube"]["defaultSeconds"] * 30)
 QUICKFLOW_INTRO_FRAMES = 300  # Exact 10.000s at 30 fps
-
-
-def normalize_token(token: str) -> str:
-    return re.sub(r"[^a-z0-9']", "", token.lower().replace("\u2019", "'"))
-
-
-def find_phrase_occurrence(words, text: str, occurrence: int = 1):
-    wanted = [normalize_token(w) for w in text.split() if normalize_token(w)]
-    tokens = [normalize_token(w["text"]) for w in words]
-    seen = 0
-    for i in range(len(tokens) - len(wanted) + 1):
-        if tokens[i : i + len(wanted)] == wanted:
-            seen += 1
-            if seen == occurrence:
-                return {
-                    "startSeconds": words[i]["startSeconds"],
-                    "endSeconds": words[i + len(wanted) - 1]["endSeconds"],
-                }
-    raise RuntimeError(f"Spoken cue not found in Edge word metadata (occ={occurrence}): {text!r}")
 
 
 def load_package_scenes():
@@ -371,7 +352,7 @@ async def refresh_selected(scene_ids, text_replacements, spoken_replacements):
     finally:
         audio.ASSETS, audio.MANIFEST = original_assets, original_manifest
     after_sources = {**old_sources, **refreshed}
-    candidate = refresh_timeline(before['timeline'], old_sources, after_sources, scenes, selected, find_phrase_occurrence)
+    candidate = refresh_timeline(before['timeline'], old_sources, after_sources, scenes, selected)
     display = json.loads(DISPLAY_MAP_PATH.read_text(encoding='utf-8'))
     display[f"{BOOKING_EXAMPLE['spokenNumber']} A"] = f"{BOOKING_EXAMPLE['number']}A"
     display[BOOKING_EXAMPLE['spokenNumber']] = BOOKING_EXAMPLE['number']

@@ -1065,7 +1065,7 @@ test('chapter activity is reusable across productions and coalesces repeated sam
 });
 
 test('public engine entry and existing defaults example carry the corrected production defaults',()=>{
- for(const name of ['MechanismStrip','MechanismPanel','mechanismStripMetrics','statusPanelMetrics','chapterActivityAt','roadmapCardMetrics'] as const)assert.equal(typeof Engine[name],'function');
+ for(const name of ['SceneCanvas','SystemBoundary','ImplementationChapter','CompletePrompt','promptComposerLayout','VideoRoadmap','roadmapLayout','MechanismStrip','MechanismPanel','mechanismStripMetrics','statusPanelMetrics','chapterActivityAt','roadmapCardMetrics','compileSequentialFlows','assertWorkflowCoverage','receiveForPort','spokenCueFrame','EndScreen'] as const)assert.equal(typeof Engine[name],'function');
  assert.equal(Engine.chapterProgressDesign,chapterProgressDesign);
  assert.equal(Engine.chapterNavigationDesign,chapterNavigationDesign);
  const html=renderToStaticMarkup(<DefaultsExampleView frame={60} soundEnabled={false}/>);
@@ -1077,4 +1077,13 @@ test('public engine entry and existing defaults example carry the corrected prod
  assert.doesNotMatch(html,/data-canonical-fallback|data-channel-nameplate/);
  const route=html.match(/data-testid="example-incoming" d="([^"]+)"/)!;
  assert.ok(route,'default connections use shared node ports');
+ const variants=['TypeScript','Python','Go'].map(language=>({language,prompt:'Validate event_id. Return success:true.',paragraphs:['Validate event_id.','Return success:true.'],highlightTerms:['event_id','success:true']}));
+ const chapter=Engine.implementationPolicy.chapterId;
+ const prompt=renderToStaticMarkup(<Engine.ImplementationChapter id="generic-implementation" frame={60} fps={30} from={0} variants={variants} activeIndex={1} navigation={{chapters:[{id:chapter,title:'Build It With AI',outcome:'Build the workflow',from:0,to:180}]}}/>);
+ assert.match(prompt,/data-prompt-composer="agent-input"/);
+ assert.match(prompt,/data-prompt-language="Python"/);
+ assert.match(prompt,/data-prompt-paragraph="1"/);
+ assert.match(prompt,/data-prompt-token="identifier"/);
+ assert.match(prompt,/data-composer-toolbar="true"/);
+ assert.match(prompt,/font-size="32"/);
 });

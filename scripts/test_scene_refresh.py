@@ -3,7 +3,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
-from captions import srt_text
+from captions import srt_text, find_phrase_occurrence
 from example_config import BOOKING_EXAMPLE, booking_room_label, booking_room_spoken
 from scene_refresh import refresh_timeline, refresh_caption_delivery, validate_word_topology, validate_revision_text
 from roadmap_delivery import write_caption_delivery
@@ -26,6 +26,18 @@ def fixture():
 
 
 class SceneRefreshTests(unittest.TestCase):
+    def test_shared_measured_phrase_lookup_and_default_refresh(self):
+        words = [dict(text=text, startSeconds=index*.5, endSeconds=index*.5+.3)
+                 for index, text in enumerate(['Check', 'status.', 'Check', 'STATUS!'])]
+        self.assertEqual(find_phrase_occurrence(words, 'check status', 2),
+                         dict(startSeconds=1.0, endSeconds=1.8))
+        with self.assertRaisesRegex(RuntimeError, 'occ=3'):
+            find_phrase_occurrence(words, 'check status', 3)
+        old, before, after, creative = fixture()
+        refreshed = refresh_timeline(old, {'scene':before}, {'scene':after}, creative, {'scene'})
+        self.assertEqual(refreshed['segments'][0]['cues'][0]['startFrame'], 12)
+        self.assertEqual(refreshed['segments'][0]['cues'][0]['endFrame'], 21)
+
     def assemble(self, old, before, after, creative):
         return refresh_timeline(old, {'scene':before}, {'scene':after}, creative, {'scene'}, lambda words, phrase, occurrence: words[0])
 

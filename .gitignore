@@ -1,6 +1,10 @@
 node_modules/
+
+# Generated builds, rendered media, bundles and publishing deliverables.
+# Keep all production outputs in out/ so they stay out of Git.
 dist/
 out/
+
 *.log
 __pycache__/
 *.py[cod]

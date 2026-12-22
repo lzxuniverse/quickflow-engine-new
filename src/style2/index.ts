@@ -21,6 +21,7 @@ export {QuickFlowIntro,QuickFlowIntroView,quickFlowIntroSpec,quickFlowIntroChapt
 export type {SceneKind} from './scene';
 export {settle,entranceAt,viewAt} from './motion';
 export {CueAudio} from '../audio/CueAudio';
+export {timelineOwnsNarration} from '../audio/config';
 export {resolveCueSounds,packetTravelCues} from '../audio/cue-plan';
 export type {SoundCue,SpeechGap} from '../audio/cue-plan';
 export {EngineTypography} from './typography';

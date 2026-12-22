@@ -2,12 +2,8 @@
 import copy
 import math
 import re
-from captions import srt_text
+from captions import srt_text, find_phrase_occurrence, normalize_token as normalize
 from roadmap_delivery import _blocks, _milliseconds
-
-
-def normalize(text):
-    return re.sub(r"[^a-z0-9']", '', text.lower().replace('\u2019', "'"))
 
 
 def word_span(source, start, end, offset, fps):
@@ -36,7 +32,7 @@ def validate_revision_text(before, after, replacements):
         raise ValueError('Undeclared narration edit; provide explicit spoken changes and corresponding translations')
 
 
-def refresh_timeline(old, before_sources, after_sources, scenes, selected, phrase_finder):
+def refresh_timeline(old, before_sources, after_sources, scenes, selected, phrase_finder=find_phrase_occurrence):
     result = copy.deepcopy(old)
     fps = old['fps']
     old_segments = {s['id']: s for s in old['segments']}

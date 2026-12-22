@@ -37,7 +37,7 @@ import {sceneRegions} from '../style2/layout';
 import {framingFor,endpoints} from './framing';
 import {pathData,routeSegment} from '../style2/motion';
 import {TransitionSound} from '../audio/TransitionSound';
-import {audioConfig} from '../audio/config';
+import {audioConfig,timelineOwnsNarration} from '../audio/config';
 import {StudioReviewCaptions} from '../studio/ReviewCaptions';
 import reviewCaptions from './review-captions.generated.json';
 import roadmapConfig from './roadmap.json';
@@ -70,7 +70,7 @@ const transitionBoundaries = timeline.segments.slice(1).map((s, i) => ({
 const Qf3SourceAudio=React.memo(()=><>
  <TransitionSound boundaries={transitionBoundaries.filter(b=>b.chapter)}/>
       {timeline.segments.map((s) =>
-        s.asset && s.audioFrom !== null && s.kind !== 'OUTRO_THANKS' ? (
+        s.asset && s.audioFrom !== null && timelineOwnsNarration(s.kind) ? (
           <Sequence
             key={s.id}
             from={s.audioFrom}
