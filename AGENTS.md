@@ -101,7 +101,7 @@ Preserve the permanent NEVER AUTO RENDER rule below; live Studio preview and non
 
 ## QC team and prompt handoff
 
-The QC team is CG (ChatGPT chatbot) and GE (Gemini chatbot), acting as independent Studio testers. When the owner asks for a QC prompt, automatically follow [the canonical QC workflow and two prompt templates](docs/QC_WORKFLOW.md): provide current engine and episode context, then require QC to return exactly two sections: a Vietnamese list of items to fix/improve, and one standalone copyable prompt for CodeX/Antigravity to implement. Evidence and review limits belong inside that implementation prompt; use the canonical workflow for the exact output contract. This is ENGINE guidance for both AG (Antigravity) and CX (CodeX). Do not launch a QC pass automatically, modify a video while preparing its prompt, or replace owner approval with a QC result.
+The QC team is CG (ChatGPT chatbot) and GE (Gemini chatbot), acting as independent Studio testers. Use the single reusable [CG Video Testing Prompt Template](docs/QC_WORKFLOW.md) after completing a video or when the owner requests a testing prompt. Populate it directly from existing production metadata; do not precompute CG's analysis or build checkpoint/scene-mapping/QA infrastructure. CG resets to frame 0, independently selects necessary semantic checkpoints and inspects the entire video efficiently, returning one consolidated Fix Prompt or a verified PASS with honest coverage/access limits. Do not impose fixed testing durations or checkpoint counts, launch testing automatically, modify video media while preparing the prompt, or replace owner approval with a testing result.
 
 ## Automatic Input Package production routing (ENGINE)
 

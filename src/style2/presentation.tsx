@@ -3,7 +3,7 @@ import {navigationAt,type ChapterNavigation} from './navigation';
 import cardTextWidths from './card-text-widths.json';
 import {TemplateIcon,type CardTemplate,type TemplateIconKind} from './templates';
 import React,{useId} from 'react';
-import {palette as C,mixColor,visualDefaults,sceneDesign,type Point} from './tokens';
+import {palette as C,mixColor,visualDefaults,sceneDesign,completePromptDesign,type Point} from './tokens';
 import {reveal} from './motion';
 import {useEntrance} from './staging';
 import {cardTextOpacityAt,singleIdeaTiming,type CardTextTiming} from './textTiming';
@@ -76,8 +76,52 @@ export const wrapPrompt=(prompt:string,width:number,size:number,display=false)=>
 
 import {useStageTiming} from './staging';
 
-export type PromptVariant={language:string;prompt:string;title?:string;accent?:string};
+export type PromptVariant={language:string;prompt:string;title?:string;accent?:string;paragraphs?:readonly string[];highlightTerms?:readonly string[]};
 export const HOT_PROMPT_LANGUAGES=['TypeScript / Node.js','Python','Go','Java / Spring','Rust'] as const;
+
+/** Presentation-only accents preserve every character; no topic-specific parser or copy rewrite. */
+export const promptTextRuns=(line:string,terms?:readonly string[])=>{
+  const code=/https?:\/\/[^\s]+|`[^`]+`|\b[a-zA-Z][a-zA-Z0-9]*(?:_[a-zA-Z0-9]+)+\b|\b[a-z]+(?:[A-Z][a-zA-Z0-9]*)+\b|\b[a-zA-Z][\w]*(?:\/[a-zA-Z][\w]*)+\b|\b(?:true|false|null)\b/g;
+  const selected=terms?.filter(Boolean).slice().sort((a,b)=>b.length-a.length).map(term=>`\\b${term.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}\\b`);
+  const pattern=terms?new RegExp(`https?:\\/\\/[^\\s]+${selected?.length?'|'+selected.join('|'):''}`,'g'):code;
+  const runs:{text:string;kind:'text'|'instruction'|'identifier'|'literal'|'reference';bold:boolean}[]=[];
+  let from=0;
+  for(const match of line.matchAll(pattern)){
+    const start=match.index!;
+    if(start>from)runs.push({text:line.slice(from,start),kind:'text',bold:false});
+    const text=match[0];
+    const kind=/^https?:/.test(text)?'reference':/^(Build|Use|Inspect|Expose|Add|Test|Provide|Run|Never|never)$/.test(text)?'instruction':/^(?:[a-zA-Z]+:)?(true|false|null|[A-Z][A-Z0-9_-]+|\d+(?:-\d+)*)$/.test(text)?'literal':'identifier';
+    runs.push({text,kind,bold:kind==='instruction'});
+    from=start+text.length;
+  }
+  if(from<line.length)runs.push({text:line.slice(from),kind:'text',bold:false});
+  return runs;
+};
+
+/** Fit complete authored paragraphs in the existing reserved area without reducing type. */
+export const promptComposerLayout=(variant:PromptVariant,count:number)=>{
+  const d=completePromptDesign,normalize=(s:string)=>s.replace(/\s+/g,' ').trim();
+  const paragraphs=variant.paragraphs??variant.prompt.trim().split(/\n\s*\n/);
+  if(paragraphs.some(p=>!p.trim())||normalize(paragraphs.join(' '))!==normalize(variant.prompt))throw Error('Prompt paragraphs must preserve the complete canonical copy.');
+  const textWidth=d.width-2*(d.shellPadding+d.padding);
+  const rows:{text:string;paragraph:number;baseline:number}[]=[];
+  let baseline=d.padding+d.textSize*1.12;
+  paragraphs.forEach((paragraph,index)=>{
+    if(index)baseline+=d.paragraphGap;
+    wrapPrompt(paragraph,textWidth,d.textSize).forEach(text=>{
+      if(rows.length)baseline+=d.lineHeight;
+      if(promptTextRuns(text,variant.highlightTerms).reduce((sum,run)=>sum+cardLineWidth(run.text,d.textSize,run.bold),0)>textWidth)throw Error('Full prompt exceeds the readable single-card layout; do not clip text or shrink type.');
+      rows.push({text,paragraph:index,baseline});
+    });
+  });
+  const needed=d.headerHeight+baseline+d.textSize*.28+d.padding+d.footerHeight;
+  const y=Math.min(d.preferredY,d.bottom-needed),height=d.bottom-y;
+  if(y<d.minY)throw Error('Full prompt exceeds the readable single-card layout; revise paragraph grouping or copy, do not clip text or shrink type.');
+  const input={x:d.x+d.shellPadding,y:y+d.headerHeight,width:d.width-2*d.shellPadding,height:height-d.headerHeight-d.footerHeight};
+  const tabWidth=(d.width-(count-1)*d.tabGap)/count;
+  if(!(count>0)||tabWidth<160)throw Error('Prompt language tabs exceed the reserved width.');
+  return {x:d.x,y,width:d.width,height,input,rows,textWidth,tabWidth,tabY:y-d.tabPanelGap-d.tabHeight};
+};
 
 /** One stable screenshot-ready card per prompt; cycles cleanly across 3-5 hot languages when variants are supplied. */
 export const CompletePrompt:React.FC<{prompt?:string;variants?:readonly PromptVariant[];title?:string;activeIndex?:number;framesPerVariant?:number}>=({prompt='',variants,title='AI Agent Implementation Prompt',activeIndex,framesPerVariant=180})=>{
@@ -85,25 +129,49 @@ export const CompletePrompt:React.FC<{prompt?:string;variants?:readonly PromptVa
   const list:readonly PromptVariant[]=variants&&variants.length?variants:[{language:'Universal',prompt,title}];
   const idx=activeIndex!==undefined?Math.max(0,Math.min(list.length-1,activeIndex)):Number.isFinite(frame)?Math.floor(Math.max(0,frame-origin)/framesPerVariant)%list.length:0;
   const active=list[idx];
-  const width=1800,x=60,y=list.length>1?325:280,height=list.length>1?645:690,size=22,lineHeight=29;
-  const bodyTop=80;
-  const candidates=[{size,lineHeight},{size:21,lineHeight:24},{size:20,lineHeight:20}];
-  const layout=candidates.map(c=>({...c,lines:wrapPrompt(active.prompt,width-64,c.size)}))
-    .find(c=>bodyTop+Math.max(0,c.lines.length-1)*c.lineHeight+c.size+18<=height);
-  if(!layout)throw Error('Full prompt exceeds the readable single-card layout; revise prompt length, do not clip text.');
-  const {lines,size:effectiveSize,lineHeight:effectiveLineHeight}=layout;
-  const cardTitle=active.title??`${title}${list.length>1?` · ${active.language}`:''}`;
-  return <g data-full-prompt="true" data-prompt-language={active.language} data-prompt-count={list.length}>
-    {list.length>1&&<g data-prompt-languages="true">
-      {list.map((v,i)=>{
-        const tabW=Math.min(330,Math.floor((width-(list.length-1)*14)/list.length)),tabX=x+i*(tabW+14),isCurrent=i===idx;
-        return <g key={v.language} data-prompt-tab={v.language} data-active={isCurrent}>
-          <rect x={tabX} y={272} width={tabW} height="40" rx="12" fill={isCurrent?'#193B62':'#11233D'} stroke={isCurrent?(v.accent??C.cyan):'#50739B'} strokeWidth={isCurrent?2:1.2}/>
-          <text x={tabX+tabW/2} y="299" textAnchor="middle" fill={isCurrent?'#FFFFFF':C.muted} fontSize="19" fontWeight={isCurrent?'700':'500'}>{v.language}</text>
+  const width=1800,x=60,y=list.length>1?325:280,height=list.length>1?645:690;
+  if(variants?.length){
+    const d=completePromptDesign,accent=active.accent??d.accent;
+    const {x,y,width,height,input,rows,tabWidth,tabY}=promptComposerLayout(active,list.length);
+    const heading=active.title??title;
+    if(cardLineWidth(heading,26,true)>width-340)throw Error('Prompt composer heading exceeds its reserved toolbar width.');
+    return <g data-full-prompt="true" data-prompt-composer="agent-input" data-prompt-language={active.language} data-prompt-count={list.length}>
+      {list.length>1&&<g data-prompt-languages="true">{list.map((v,i)=>{
+        const tabW=tabWidth,tabX=x+i*(tabW+d.tabGap),selected=i===idx;
+        return <g key={v.language} data-prompt-tab={v.language} data-active={selected}>
+          <rect x={tabX} y={tabY} width={tabW} height={d.tabHeight} rx="12" fill={selected?d.toolbar:d.input} stroke={selected?accent:d.border} strokeWidth={selected?2:1}/>
+          <text x={tabX+tabW/2} y={tabY+27} textAnchor="middle" fill={selected?'#FFFFFF':d.muted} fontSize="19" fontWeight={selected?'700':'500'}>{v.language}</text>
         </g>;
-      })}
-    </g>}
-    <RaisedCard x={x} y={y} width={width} height={height} title={cardTitle} lines={lines} accent={active.accent??C.cyan} active textSize={effectiveSize} lineHeight={effectiveLineHeight} bodyTop={bodyTop}/>
+      })}</g>}
+      <rect data-card-face="true" x={x} y={y} width={width} height={height} rx="24" fill={d.shell} stroke={d.border} strokeWidth="1.5"/>
+      <g data-composer-header="true">
+        <rect x={x+24} y={y+18} width="32" height="32" rx="9" fill={d.toolbar} stroke={d.border}/>
+        <path d={`M${x+32} ${y+34} h16 M${x+40} ${y+26} v16`} stroke={accent} strokeWidth="2" strokeLinecap="round"/>
+        <text x={x+72} y={y+42} fill="#F2F6FC" fontSize="26" fontWeight="600">{heading}</text>
+        <text x={x+width-28} y={y+40} textAnchor="end" fill={d.muted} fontSize="20" fontWeight="600">AI AGENT / PROMPT</text>
+      </g>
+      <rect data-composer-input="true" {...input} rx="18" fill={d.input} stroke={d.border} strokeWidth="1"/>
+      {rows.map((row,i)=><text data-card-body="true" data-prompt-paragraph={row.paragraph} key={i} x={input.x+d.padding} y={input.y+row.baseline} fill={d.text} fontSize={d.textSize} fontWeight="400">{promptTextRuns(row.text,active.highlightTerms).map((run,j)=><tspan key={j} data-prompt-token={run.kind} fill={run.kind==='text'?d.text:d[run.kind]} fontWeight={run.bold?600:400} textDecoration={run.kind==='reference'?'underline':undefined}>{run.text}</tspan>)}</text>)}
+      <g data-composer-toolbar="true" aria-label="Illustrative AI agent composer controls">
+        <circle cx={x+44} cy={y+height-38} r="18" fill={d.toolbar} stroke={d.border}/>
+        <path d={`M${x+36} ${y+height-38} h16 M${x+44} ${y+height-46} v16`} stroke={d.muted} strokeWidth="2" strokeLinecap="round"/>
+        <rect x={x+78} y={y+height-56} width="128" height="36" rx="18" fill={d.toolbar} stroke={d.border}/>
+        <text x={x+96} y={y+height-31} fill={d.text} fontSize="21" fontWeight="500">Agent</text>
+        <path d={`M${x+174} ${y+height-41} l5 5 5 -5`} fill="none" stroke={d.muted} strokeWidth="2"/>
+        <circle cx={x+width-245} cy={y+height-38} r="4" fill={accent}/>
+        <text x={x+width-230} y={y+height-31} fill={d.muted} fontSize="20">Prompt ready</text>
+        <rect x={x+width-66} y={y+height-60} width="44" height="44" rx="14" fill={accent}/>
+        <path d={`M${x+width-44} ${y+height-27} v-20 m-8 8 8 -8 8 8`} fill="none" stroke={d.input} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
+      </g>
+    </g>;
+  }
+  // Preserve the prompt-only primitive used by older productions.
+  const layout=[{textSize:22,lineHeight:29},{textSize:21,lineHeight:24},{textSize:20,lineHeight:20}]
+    .map(style=>({...style,lines:wrapPrompt(active.prompt,width-64,style.textSize)}))
+    .find(style=>80+Math.max(0,style.lines.length-1)*style.lineHeight+style.textSize+18<=height);
+  if(!layout)throw Error('Full prompt exceeds the readable single-card layout; revise prompt length, do not clip text or shrink type.');
+  return <g data-full-prompt="true" data-prompt-language={active.language} data-prompt-count={list.length}>
+    <RaisedCard x={x} y={y} width={width} height={height} title={active.title??title} lines={layout.lines} accent={active.accent??C.cyan} active textSize={layout.textSize} lineHeight={layout.lineHeight} bodyTop={80}/>
   </g>;
 };
 

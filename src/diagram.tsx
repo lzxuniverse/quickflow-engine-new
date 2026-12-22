@@ -13,7 +13,7 @@ import {artworkPoseAt,packetCaptionAt} from './style2/attachments';
 import {useAppearance} from './style2/appearance';
 import {IsoPlatform} from './style2/IsoPlatform';
 import {edgeLabelPoint,type EdgeLabelSpec,type RoutePort} from './style2/routing';
-import {nodeLabelAnchor,nodeArtworkBounds,textBounds,offsetPoint,type Bounds} from './style2/layout';
+import {nodeLabelAnchor,nodeArtworkBounds,textBounds,offsetPoint,fitBoundary,type Bounds} from './style2/layout';
 /** Include once inside each composition's SVG. All resources are editable. */
 const Style2DefsView = () => <defs>
   <linearGradient id="style2-title" x1="0" x2="1"><stop stopColor={C.cyan}/><stop offset="1" stopColor={C.violet}/></linearGradient>
@@ -170,8 +170,10 @@ export const OutcomeBadge:React.FC<{x?:number;y?:number;anchor?:Point;offset?:Po
     {detail&&<text x={p.x} y={top+63} textAnchor="middle" fill={C.muted} fontSize="20" fontWeight="500">{detail}</text>}
   </g>;
 };
-export const SystemBoundary:React.FC<Point & {id?:string;width:number;height:number;label:string;opacity?:number;level?:0|1;titleTemplate?:BadgeTemplate|'plain';actorKey?:string;visualAnchorContext?:VisualAnchorContext;visualAnchorPlacement?:VisualAnchorPlacement;children?:React.ReactNode}> = ({id,x,y,width,height,label,opacity=1,level=0,titleTemplate='plain',actorKey,visualAnchorContext,visualAnchorPlacement,children}) => {
+export const SystemBoundary:React.FC<Point & {id?:string;width:number;height:number;contentBounds?:readonly Bounds[];padding?:number;titleBand?:number;label:string;opacity?:number;level?:0|1;titleTemplate?:BadgeTemplate|'plain';actorKey?:string;visualAnchorContext?:VisualAnchorContext;visualAnchorPlacement?:VisualAnchorPlacement;children?:React.ReactNode}> = ({id,x,y,width,height,contentBounds,padding=32,titleBand=56,label,opacity=1,level=0,titleTemplate='plain',actorKey,visualAnchorContext,visualAnchorPlacement,children}) => {
  const stage=useStageTiming();
+ // Fit current owner poses directly; interpolating an already moving fit lags behind its actors.
+ if(contentBounds?.length)({x,y,width,height}=fitBoundary(contentBounds,padding,titleBand));
  return <g data-boundary={id??label} data-level={level} opacity={opacity}>
  <rect data-boundary-body="true" x={x} y={y} width={width} height={height} rx={level?18:24} fill={visualDefaults.boundaryFill} fillOpacity=".14" stroke={visualDefaults.boundaryStroke} strokeOpacity=".75" strokeWidth={visualDefaults.boundaryWidth} strokeDasharray={level?'7 8':undefined}/>
  {titleTemplate!=='plain'&&<BadgeFrame x={x+width/2-Math.min(width-24,textBounds(label,{x:0,y:0},24).width+36)/2} y={y+14} width={Math.min(width-24,textBounds(label,{x:0,y:0},24).width+36)} height={40} template={titleTemplate} accent="#70CADA"/>}

@@ -1,6 +1,6 @@
 import {assignActorColors} from '../style2/actor-colors';
 import {fitDiagramView,containsBounds} from '../style2/layout';
-import {templatesFor} from './template-plan';
+import {templatesFor,implementationPromptViews} from './template-plan';
 import {actorReferenceContext,visualAnchorPlacementFor,visualAnchorRowLayout,resolveVisualAnchors} from '../style2/visualAnchors';
 import React from 'react';
 import {renderToStaticMarkup} from 'react-dom/server';
@@ -9,6 +9,9 @@ import {lessonAt,comparisonAt} from './teaching';
 import {artworkAttachmentAt,packetCaptionAt,routeCrossesBounds} from '../style2/attachments';
 import {activationAmountAt} from '../style2/activity';
 import {framingFor} from './framing';
+import {ArchitectureStage} from './Qf3';
+import {StageTimingProvider} from '../style2/staging';
+import {cardLineWidth,promptComposerLayout} from '../style2/presentation';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {existsSync, readFileSync} from 'node:fs';
@@ -37,12 +40,28 @@ test('qf3 has one complete measured implementation chapter with exactly three id
   assert.ok(markdown.includes(variant.prompt)&&description.includes(variant.prompt),'on-screen prompt is identical to copyable text');
   assert.ok(page.durationInFrames>=implementationPolicy.minimumVariantSeconds*timeline.fps);
   assert.equal(page.durationInFrames-(page.audioFrom!-page.from)-Math.ceil(page.audioDurationSeconds*timeline.fps),3*timeline.fps);
-  const html=renderToStaticMarkup(React.createElement(ImplementationChapter,{id:'qf3-prompt-check',frame:page.from+60,fps:timeline.fps,from:chapter.from,variants:implementationPrompts.variants,activeIndex:index,navigation:{chapters:timeline.navigation}}));
+  const html=renderToStaticMarkup(React.createElement(ImplementationChapter,{id:'qf3-prompt-check',frame:page.from+60,fps:timeline.fps,from:chapter.from,variants:implementationPromptViews,activeIndex:index,navigation:{chapters:timeline.navigation}}));
   assert.equal((html.match(/data-full-prompt="true"/g)??[]).length,1);
   assert.equal((html.match(/data-card-face="true"/g)??[]).length,1,'whole prompt stays on one full-width card');
+  assert.match(html,/data-prompt-composer="agent-input"/);
+  assert.match(html,/data-composer-input="true"/);
+  assert.match(html,/data-composer-toolbar="true"/);
   assert.ok(html.includes(`data-prompt-language="${variant.language}"`));
   assert.match(html,/CHAPTER 7 OF 7/);
   assert.equal((html.match(/data-prompt-tab="/g)??[]).length,3);
+  const body=[...html.matchAll(/<text data-card-body="true"[^>]*y="([^"]+)"[^>]*font-size="([^"]+)"[^>]*>(.*?)<\/text>/g)];
+  const layout=promptComposerLayout(implementationPromptViews[index],3);
+  const decode=(s:string)=>s.replace(/<[^>]*>/g,'').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#x27;/g,"'").replace(/&amp;/g,'&');
+  assert.equal(body.map(m=>decode(m[3])).join(' '),variant.prompt.replace(/\s+/g,' ').trim(),'larger typography retains every word and identifier');
+  assert.ok(body.length>7,'wrap into shorter lines instead of leaving most of the card empty');
+  for(const [i,line] of body.entries()){
+   assert.equal(Number(line[2]),32);
+   assert.ok(cardLineWidth(decode(line[3]),32)<=layout.textWidth);
+   if(i)assert.ok([44,56].includes(Math.round(Number(line[1])-Number(body[i-1][1]))));
+  }
+  assert.equal(new Set(layout.rows.map(row=>row.paragraph)).size,3);
+  assert.ok(layout.y<264,'long paragraphs gain room above, never shrink text');
+  assert.ok(Number(body.at(-1)![1])+32*.28+32<=layout.input.y+layout.input.height+.001,'full copy clears input bottom and toolbar');
   assert.ok(!html.includes('data-layout="qf3-architecture"'));
  }
  assertImplementationPrompts(implementationPrompts.variants);
@@ -50,6 +69,24 @@ test('qf3 has one complete measured implementation chapter with exactly three id
  assert.throws(()=>assertImplementationPrompts([...implementationPrompts.variants,implementationPrompts.variants[0]]),/exactly three/);
  const end=pages.at(-1)!;
  assert.equal(end.from+end.durationInFrames,timeline.chapters.find(c=>c.kind==='QUICKFLOW_INTRO')!.from);
+});
+
+test('qf3 Host contains current artwork, labels and references throughout the reported transition and reverse seeks',()=>{
+ const samples=[3135,3150,3165,3150,3135];
+ const rendered=new Map<number,string>();
+ for(const frame of samples){
+  const {timing,local,spec}=segmentAt(frame);
+  assert.ok(spec);
+  const current=framingFor(spec!,diagramForMoment(timing,local).diagram);
+  const html=renderToStaticMarkup(React.createElement(StageTimingProvider,{value:{frame,fps:30,origin:timing.from}},React.createElement('svg',null,React.createElement(ArchitectureStage,{spec:spec!,timing,local}))));
+  const rect=html.match(/data-boundary-body="true" x="([^"]+)" y="([^"]+)" width="([^"]+)" height="([^"]+)"/)!;
+  assert.ok(rect,'actual episode boundary is rendered');
+  const bounds={x:Number(rect[1]),y:Number(rect[2]),width:Number(rect[3]),height:Number(rect[4])};
+  for(const owner of current.hostContents)assert.ok(containsBounds(bounds,owner,39.99),`f${frame}: border cuts a current owner`);
+  const geometry=rect[0];
+  if(rendered.has(frame))assert.equal(geometry,rendered.get(frame),'reverse seeks reproduce geometry');
+  rendered.set(frame,geometry);
+ }
 });
 
 test('qf3 consumes the shared Room 101 example in display, payloads and measured narration',()=>{

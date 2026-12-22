@@ -31,7 +31,7 @@ import {resolveVisualAnchors,visualAnchorAssets,visualAnchorRowLayout,type Visua
 import {VisualAnchorRow} from './VisualAnchorRow';
 import {createHash} from 'node:crypto';
 import {channelArtwork} from './tokens';
-import {cardLineWidth} from './presentation';
+import {cardLineWidth,promptTextRuns,promptComposerLayout} from './presentation';
 import {createPacketReplay,packetMotionDesign} from './packetMotion';
 import {packetTravelCues} from '../audio/cue-plan';
 import {resolveSceneParticipants,compileWorkflowRecap,compileSequentialFlows,assertWorkflowCoverage,type WorkflowCoverage} from './participation';
@@ -408,6 +408,48 @@ test('CompletePrompt renders a full prompt in one single card and supports 3-5 h
  assert.match(multi,/data-prompt-language="Python"/);
  assert.match(multi,/data-prompt-count="5"/);
  assert.equal((multi.match(/data-prompt-tab="/g)??[]).length,5);
+ assert.match(multi,/data-card-body="true"[^>]*font-size="32"/);
+ assert.match(multi,/data-prompt-composer="agent-input"/);
+ assert.match(multi,/data-composer-header="true"/);
+ assert.match(multi,/data-composer-input="true"/);
+ assert.match(multi,/data-composer-toolbar="true"/);
+ assert.ok(!single.includes('data-prompt-composer'),'legacy prompt-only presentation stays compatible');
+ assert.throws(()=>renderToStaticMarkup(<svg><CompletePrompt variants={[{language:'Example',title:'Heading '.repeat(100),prompt:'Do this task.'}]}/></svg>),/toolbar width/);
+ assert.throws(()=>renderToStaticMarkup(<svg><CompletePrompt variants={[{language:'Example',prompt:'Long complete instruction. '.repeat(250)}]}/></svg>),/do not clip text or shrink type/);
+ assert.throws(()=>renderToStaticMarkup(<svg><CompletePrompt variants={[{language:'Example',prompt:'identifier'.repeat(100)}]}/></svg>),/do not clip text or shrink type/);
+});
+
+test('prompt accents preserve copy and classify technical text without episode-specific rules',()=>{
+ const copy='Build an API using user_id and isReady; READY means true. Test tools/call. Docs: https://example.com/sdk. Preserve café, < and >.';
+ const terms=['Build','user_id','isReady','READY','true','tools/call'];
+ const runs=promptTextRuns(copy,terms);
+ assert.equal(runs.map(run=>run.text).join(''),copy);
+ for(const [text,kind] of [['Build','instruction'],['user_id','identifier'],['isReady','identifier'],['READY','literal'],['true','literal'],['tools/call','identifier'],['https://example.com/sdk.','reference']]){
+  assert.ok(runs.some(run=>run.text===text&&run.kind===kind),`${text}: ${kind}`);
+ }
+ assert.ok(!promptTextRuns(copy).some(run=>run.kind==='instruction'),'ordinary verbs are not automatically emphasized');
+ assert.ok(!promptTextRuns(copy,[]).some(run=>run.kind==='identifier'||run.kind==='literal'),'authored empty selection keeps only references accented');
+ const html=renderToStaticMarkup(<svg><EngineTypography/><CompletePrompt variants={[{language:'Example',prompt:copy,highlightTerms:terms}]}/></svg>);
+ for(const kind of ['instruction','identifier','literal','reference'])assert.ok(html.includes(`data-prompt-token="${kind}"`));
+ assert.match(html,/data-prompt-token="reference"[^>]*text-decoration="underline"/);
+ assert.ok(html.includes('[data-prompt-token="identifier"] {fill:#67E8F9 !important;}'));
+});
+
+test('prompt composer adapts to paragraph length with full-width equal tabs and protected padding',()=>{
+ const short={language:'Example',prompt:'Validate inputs and return a structured response.'};
+ const paragraphs=Array.from({length:3},()=>(short.prompt+' ').repeat(8).trim());
+ const long={...short,prompt:paragraphs.join(' '),paragraphs};
+ const compact=promptComposerLayout(short,3),expanded=promptComposerLayout(long,3);
+ assert.ok(expanded.y<compact.y,'longer copy uses available space above');
+ for(const variant of [short,long])for(const count of [1,3,5]){
+  const layout=promptComposerLayout(variant,count);
+  assert.ok(layout.y>=208&&layout.y<=264);
+  assert.equal(layout.y+layout.height,970,'footer stays on its existing surface');
+  assert.ok(Math.abs(layout.tabWidth*count+14*(count-1)-layout.width)<.001,'tabs span the entire panel equally');
+  assert.ok(layout.rows.at(-1)!.baseline+32*.28+32<=layout.input.height+.001);
+  assert.equal(layout.rows.map(row=>row.text).join(' '),variant.prompt.replace(/\s+/g,' ').trim());
+ }
+ assert.throws(()=>promptComposerLayout({...short,paragraphs:['Different copy']},3),/canonical copy/);
 });
 
 test('QuickFlowIntro renders 10s (300-frame) Iron-Man-style intro with circuit traces, 3 crystals, texts and audio',()=>{
@@ -518,6 +560,14 @@ test('artwork attachments use the exact floating, scaling and rotating artwork p
 test('group titles center on their own current boundary rather than a fixed left inset',()=>{
  const html=renderToStaticMarkup(<svg><SystemBoundary id="host" x={100} y={200} width={500} height={400} label="AI Application / Host"/></svg>);
  assert.match(html,/data-group-title="host" data-attachment-owner="host" data-attachment-space="boundary" x="350" y="242" text-anchor="middle"/);
+});
+
+test('SystemBoundary fits current content poses instead of a stale interpolated rectangle',()=>{
+ for(const x of [100,500,900,500,100]){
+  const html=renderToStaticMarkup(<svg><SystemBoundary id="moving-group" x={0} y={0} width={100} height={100} contentBounds={[{x,y:200,width:240,height:300}]} padding={40} titleBand={80} label="Application"/></svg>);
+  assert.ok(html.includes(`data-boundary-body="true" x="${x-40}" y="80" width="320" height="460"`));
+  assert.ok(html.includes(`data-group-title="moving-group" data-attachment-owner="moving-group" data-attachment-space="boundary" x="${x+120}" y="122"`));
+ }
 });
 
 test('badge and card template families preserve content and explicit geometry',()=>{
