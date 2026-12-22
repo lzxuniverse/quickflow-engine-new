@@ -1,6 +1,6 @@
 # CG video testing handoff
 
-Maintain the single reusable template below for CG (or GE when assigned). After completing a video, or when the owner requests its testing prompt, populate it directly from existing production metadata and provide the copyable result. This prepares a handoff; it does not run testing.
+Maintain the single reusable template below for CG (or GE when assigned). The Current Engineering Owner must populate it directly from existing production metadata and deliver the video-specific copyable result after refinement and technical self-validation, as a mandatory final P06 deliverable without a separate CEO request. Also provide it when explicitly requested. This prepares a handoff; it does not run testing.
 
 Use the current production ID/topic, registered composition and Studio URL, FPS/duration, existing chapter timestamps, concise approved content summary, and relevant narration/scene references. Reuse the timeline, script, delivery and handoff information already available. Do not generate semantic checkpoints, scene maps, motion analysis or additional QA infrastructure, or perform CG's analysis in advance. No fixed testing duration or checkpoint count. Preserve unrelated production functionality and checks.
 

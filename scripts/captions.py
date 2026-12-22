@@ -3,12 +3,30 @@ import math
 import re
 import textwrap
 
+def normalize_token(token: str) -> str:
+    return re.sub(r"[^a-z0-9']", "", token.lower().replace("\u2019", "'"))
+
+
+def find_phrase_occurrence(words, text: str, occurrence: int = 1):
+    wanted = [normalize_token(w) for w in text.split() if normalize_token(w)]
+    tokens = [normalize_token(w["text"]) for w in words]
+    seen = 0
+    for i in range(len(tokens) - len(wanted) + 1):
+        if tokens[i : i + len(wanted)] == wanted:
+            seen += 1
+            if seen == occurrence:
+                return {
+                    "startSeconds": words[i]["startSeconds"],
+                    "endSeconds": words[i + len(wanted) - 1]["endSeconds"],
+                }
+    raise RuntimeError(f"Spoken cue not found in Edge word metadata (occ={occurrence}): {text!r}")
+
+
 def captions(words, offset, narration):
     # Edge boundaries omit punctuation. Restore it from the exact spoken script,
     # retaining the provider's measured word times rather than guessing durations.
     tokens = narration.split()
-    normalize = lambda t: re.sub(r"[^a-z0-9']", "", t.lower().replace("’", "'"))
-    if [normalize(t) for t in tokens] != [normalize(w["text"]) for w in words]:
+    if [normalize_token(t) for t in tokens] != [normalize_token(w["text"]) for w in words]:
         raise RuntimeError("Caption/script token alignment changed; inspect the measured word metadata")
     words = [{**w, "text": t} for w, t in zip(words, tokens)]
     groups, group = [], []

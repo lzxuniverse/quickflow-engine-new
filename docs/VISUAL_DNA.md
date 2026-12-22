@@ -207,6 +207,8 @@ Use the final narration text and measured word timings, not outline estimates. R
 
 ## Audio-Visual Synchronization Check
 
+Narration playback has exactly one owner. Use shared `timelineOwnsNarration(kind)` when mounting a generic timeline voice track: shared closing components already play their own audio. Keep their runtime timing/subtitle metadata, but do not play those manifest voice assets a second time. This prevents doubled closing narration without retiming or regenerating approved assets.
+
 CX/AG owns synchronization as part of building the video. Integrate it into P04/P05 using measured word timings bound to the actual audio assets, explicit speech-to-event anchors, correct frame conversion and causal state order. Content correctness and synchronization remain production responsibilities. This is not a separate automatic QA pass or review gate.
 
 - During initial construction, derive all speech-linked cues from the measured audio timeline. Reuse existing deterministic timeline/asset checks; do not add a second full-video audit after building.

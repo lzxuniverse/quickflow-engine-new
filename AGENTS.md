@@ -31,6 +31,7 @@ Owner override: this shared-workspace rule supersedes older QuickFlow instructio
 ## Production ownership and handoffs
 
 - AG (Antigravity) and CX (CodeX) are both active production agents. Either may build, revise, or take over a QuickFlow video on its working branch; neither agent is backup-only.
+- The Current Engineering Owner is the assigned AG/CX agent continuing that video. This owner carries P04–P06 through refinement, technical self-validation and final handoff, including automatic delivery of the video-specific CG Testing Prompt. No separate CEO request is required; this does not authorize running CG testing or Git operations.
 - Routine work runs sequentially in the shared checkout (`E:\Media\quickflow-engine-new`) on the assigned video or task branch, with AG and CX taking turns as assigned.
 - AG and CX support each other on the same video, continuing the existing composition and preserving each other's completed and uncommitted work. Share handoff context through this repository; do not create separate agent workspaces or duplicate video implementations.
 - Give each video exactly one active composition with a stable ID. Update it in place and use Git history for prior revisions.
@@ -101,7 +102,7 @@ Preserve the permanent NEVER AUTO RENDER rule below; live Studio preview and non
 
 ## QC team and prompt handoff
 
-The QC team is CG (ChatGPT chatbot) and GE (Gemini chatbot), acting as independent Studio testers. Use the single reusable [CG Video Testing Prompt Template](docs/QC_WORKFLOW.md) after completing a video or when the owner requests a testing prompt. Populate it directly from existing production metadata; do not precompute CG's analysis or build checkpoint/scene-mapping/QA infrastructure. CG resets to frame 0, independently selects necessary semantic checkpoints and inspects the entire video efficiently, returning one consolidated Fix Prompt or a verified PASS with honest coverage/access limits. Do not impose fixed testing durations or checkpoint counts, launch testing automatically, modify video media while preparing the prompt, or replace owner approval with a testing result.
+The QC team is CG (ChatGPT chatbot) and GE (Gemini chatbot), acting as independent Studio testers. The Current Engineering Owner must populate and deliver the single reusable [CG Video Testing Prompt Template](docs/QC_WORKFLOW.md) as a mandatory final production deliverable after video refinement and technical self-validation, without a separate CEO request; also supply it on explicit request. Populate it directly from existing production metadata; do not precompute CG's analysis or build checkpoint/scene-mapping/QA infrastructure. CG resets to frame 0, independently selects necessary semantic checkpoints and inspects the entire video efficiently, returning one consolidated Fix Prompt or a verified PASS with honest coverage/access limits. Do not impose fixed testing durations or checkpoint counts, launch testing automatically, modify video media while preparing the prompt, or replace owner approval with a testing result.
 
 ## Automatic Input Package production routing (ENGINE)
 
