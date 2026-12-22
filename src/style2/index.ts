@@ -2,7 +2,7 @@
 export {SceneCanvas,isChannelBrandVisible} from './scene';
 export {IsoNode,NodeLabel,Port,Packet,Connector,RoutePulse,OutcomeBadge,SystemBoundary,ComparisonPanel,SignatureMarks} from '../diagram';
 export type {NodeProps,NodePort,ComparisonRow} from '../diagram';
-export {RaisedCard,CompletePrompt,HOT_PROMPT_LANGUAGES,ChapterProgress,MechanicalTransition,SceneTransition} from './presentation';
+export {RaisedCard,CompletePrompt,promptComposerLayout,HOT_PROMPT_LANGUAGES,ChapterProgress,MechanicalTransition,SceneTransition} from './presentation';
 export type {PromptVariant} from './presentation';
 export {endScreenDefaults,palette,typography,visualDefaults,diagramRules,sceneDesign,semanticActorPalette,channelBranding,resolveChannelBranding,motionTiming,chapterNavigationDesign,chapterProgressDesign,statusPanelDesign,channelUnderlineDesign,completePromptDesign} from './tokens';
 export type {ActorCategory} from './tokens';

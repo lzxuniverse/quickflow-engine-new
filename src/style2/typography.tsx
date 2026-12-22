@@ -1,5 +1,5 @@
 import React,{useId} from 'react';
-import {typography,chapterNavigationDesign,statusPanelDesign,roadmapCardDesign} from './tokens';
+import {typography,chapterNavigationDesign,statusPanelDesign,roadmapCardDesign,completePromptDesign} from './tokens';
 
 /** Body/annotation text only. Canonical Typography v1 owns generated display paths; readable/body text stays here. */
 const EngineTypographyView:React.FC=()=>{
@@ -34,6 +34,11 @@ const EngineTypographyView:React.FC=()=>{
    ${scope} [data-card] [data-card-title] {fill:#FFFFFF !important;font-weight:700 !important;}
    ${scope} [data-card-template="icon-row"] [data-card-title] {fill:#22BDF2 !important;}
    ${scope} [data-card] [data-card-body] {fill:#F2F7FF !important;font-weight:500 !important;}
+   ${scope} [data-prompt-composer] [data-card-body] {fill:${completePromptDesign.text} !important;font-weight:400 !important;}
+   ${scope} [data-prompt-composer] [data-prompt-token="instruction"] {fill:${completePromptDesign.instruction} !important;font-weight:600 !important;}
+   ${scope} [data-prompt-composer] [data-prompt-token="identifier"] {fill:${completePromptDesign.identifier} !important;}
+   ${scope} [data-prompt-composer] [data-prompt-token="literal"] {fill:${completePromptDesign.literal} !important;}
+   ${scope} [data-prompt-composer] [data-prompt-token="reference"] {fill:${completePromptDesign.reference} !important;}
   `}</style>
   <g data-engine-typography={id}/>
  </>;

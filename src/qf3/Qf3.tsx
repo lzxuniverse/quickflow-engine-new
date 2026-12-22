@@ -1,7 +1,7 @@
 import {bookingExample} from '../examples';
 import implementationPrompts from './implementation-prompts.json';
 import {ImplementationChapter} from '../style2';
-import {templatesFor} from './template-plan';
+import {templatesFor,implementationPromptViews} from './template-plan';
 import {BadgeFrame} from '../style2/templates';
 import {reveal} from '../style2/motion';
 import {MechanismPanel,MechanismStrip} from '../style2';
@@ -376,7 +376,7 @@ export const Qf3: React.FC = () => {
           chapters={chapterNavigation.chapters} revealFrames={timeline.roadmap.revealFrames}/>
       ) : timing.chapterId === implementationPrompts.chapterId ? (
         <ImplementationChapter id="qf3-implementation" frame={frame} fps={timeline.fps} from={chapter.from}
-          variants={implementationPrompts.variants}
+          variants={implementationPromptViews}
           activeIndex={implementationPrompts.variants.findIndex(variant=>variant.sceneId===timing.id)} navigation={chapterNavigation}/>
       ) : timing.kind === 'OUTRO_THANKS' ? (
         <Sequence from={timing.from} durationInFrames={timing.durationInFrames}>

@@ -1,6 +1,14 @@
 import type {SceneVisualSpec} from './scenes.data';
+import implementationPrompts from './implementation-prompts.json';
 import type {BadgeTemplate,CardTemplate,PanelTemplate,TemplateIconKind} from '../style2/templates';
 export type SceneTemplates={panel:PanelTemplate;card:CardTemplate;badge:BadgeTemplate;icon:TemplateIconKind;accent:string};
+/** Display-only grouping: setup, contract/exchange, then verification/delivery. Canonical copy stays intact. */
+export const implementationPromptViews=implementationPrompts.variants.map(variant=>{
+ const starts=[0,variant.prompt.indexOf('Expose check_availability'),variant.prompt.indexOf('Test discovery'),variant.prompt.length];
+ if(starts.some((offset,index)=>index>0&&offset<=starts[index-1]))throw Error('qf3 prompt paragraph anchors must match the current copy');
+ return {...variant,paragraphs:starts.slice(0,-1).map((offset,index)=>variant.prompt.slice(offset,starts[index+1]).trim()),
+  highlightTerms:['check_availability','tools/list','tools/call','FREE','BOOKED','OFFLINE','available:false','isError:false','isError:true']};
+});
 /** Authored by teaching purpose, never randomized or changed each frame. */
 export const templatesFor=(spec:SceneVisualSpec):SceneTemplates=>{
  const id=spec.sceneId,chapter=id.slice(0,4);
