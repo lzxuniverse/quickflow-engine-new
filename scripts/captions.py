@@ -77,3 +77,45 @@ def srt_text(cues, fps, duration_in_frames):
         blocks.append(f'{index}\n{stamp(cue["from"])} --> {stamp(cue["to"])}\n'+ "\n".join(lines))
         previous_end = cue["to"]
     return "\n\n".join(blocks) + "\n"
+
+
+YOUTUBE_TITLE_LIMIT = 100
+YOUTUBE_DESCRIPTION_LIMIT = 5000
+
+
+def validate_youtube_translations(translations, languages):
+    """Ensure every configured subtitle language has YouTube-safe title and description metadata."""
+    missing = [lang for lang in languages if lang not in translations]
+    if missing:
+        raise ValueError(f"Missing YouTube title/description translations for: {', '.join(missing)}")
+    for lang in languages:
+        entry = translations[lang]
+        title = (entry.get("title") or "").strip()
+        description = (entry.get("description") or "").strip()
+        if not title:
+            raise ValueError(f"YouTube title for {lang} must be non-empty")
+        if len(title) > YOUTUBE_TITLE_LIMIT:
+            raise ValueError(f"YouTube title for {lang} exceeds {YOUTUBE_TITLE_LIMIT} characters ({len(title)})")
+        if "<" in title or ">" in title:
+            raise ValueError(f"YouTube title for {lang} contains forbidden '<' or '>' characters")
+        if not description:
+            raise ValueError(f"YouTube description for {lang} must be non-empty")
+        if len(description) > YOUTUBE_DESCRIPTION_LIMIT:
+            raise ValueError(f"YouTube description for {lang} exceeds {YOUTUBE_DESCRIPTION_LIMIT} characters ({len(description)})")
+        if "<" in description or ">" in description:
+            raise ValueError(f"YouTube description for {lang} contains forbidden '<' or '>' characters")
+
+
+def format_subtitle_upload_entries(episode, languages, translations, subtitle_dir=None):
+    """Pair each configured .srt file with its validated YouTube Title and Description."""
+    validate_youtube_translations(translations, languages)
+    base = subtitle_dir or f"docs/{episode}"
+    return [
+        {
+            "language": lang,
+            "srt": f"{base}/{episode}.{lang}.srt",
+            "title": translations[lang]["title"].strip(),
+            "description": translations[lang]["description"].strip(),
+        }
+        for lang in languages
+    ]
