@@ -1065,6 +1065,10 @@ test('chapter activity is reusable across productions and coalesces repeated sam
 });
 
 test('public engine entry and existing defaults example carry the corrected production defaults',()=>{
+ const thumb=renderToStaticMarkup(<Engine.ThumbnailCanvas headline="FOLLOW THE DATA"><circle cx="960" cy="700" r="80"/></Engine.ThumbnailCanvas>);
+ assert.match(thumb,/data-thumbnail="quickflow"/);
+ assert.match(thumb,/data-treatment="metallic"/);
+ assert.doesNotMatch(thumb,/data-channel-decoration|<audio|NaN|Infinity/);
  for(const name of ['SceneCanvas','SystemBoundary','ImplementationChapter','CompletePrompt','promptComposerLayout','VideoRoadmap','roadmapLayout','MechanismStrip','MechanismPanel','mechanismStripMetrics','statusPanelMetrics','chapterActivityAt','roadmapCardMetrics','compileSequentialFlows','assertWorkflowCoverage','receiveForPort','spokenCueFrame','EndScreen'] as const)assert.equal(typeof Engine[name],'function');
  assert.equal(Engine.chapterProgressDesign,chapterProgressDesign);
  assert.equal(Engine.chapterNavigationDesign,chapterNavigationDesign);

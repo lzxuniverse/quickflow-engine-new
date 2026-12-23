@@ -68,7 +68,16 @@ For example, improving default anchor behavior in a shared diagram component is 
 
 ### Engine inheritance for the next production
 
-Use the [existing engineering reuse map](docs/ENGINEERING_PLAYBOOK.md#reuse-approved-engine-behavior) and public `src/style2/index.ts` API. Recurring fixes belong in shared code with a representative deterministic regression; the active episode must consume that same implementation. Topic copy, actor/route rosters, authored topology, narration and cue selection remain episode adapters, not reusable engine defaults. Do not clone QF3 or its topic assets to create the next video.
+Use the [existing engineering reuse map](docs/ENGINEERING_PLAYBOOK.md#reuse-approved-engine-behavior) and public `src/style2/index.ts` API. **Shift-left quality: Fix once. Prevent recurrence. Reuse everywhere applicable.**
+
+- For every confirmed defect, the Current Engineering Owner identifies whether the root cause is episode-specific or reusable at ENGINE level before choosing the fix. Do not wait for the same systemic defect to recur.
+- Correct reusable causes in the appropriate existing shared component, utility, configuration or production mechanism; the current episode must consume that same implementation. Where technically practical, prevent recurrence with existing types, assertions, validators or a small representative regression in the existing tests. Prefer preventing invalid states or rejecting invalid input over relying on repeated human review.
+- Verify the normal production path actually uses the corrected behavior/default. An unused helper or a fix present only in episode code is not Engine inheritance. Preserve compatibility and follow the base-commit/Git rules below; do not claim an unintegrated video-branch change is available on main.
+- Keep episode-specific defects and creative choices in their episode adapters. Topic copy, actor/route rosters, authored topology, narration and cue selection are not global defaults. ENGINE review does not require an artificial shared-code change for a purely local defect. Do not clone qf3 or its topic assets into future productions.
+- Apply lightweight affected-scope technical checks during P04/P05 construction and refinement, while the relevant component/cue is being integrated; P06 completes delivery checks rather than postponing all validation until CG. Recheck changed or failed dependencies only. Prefer architectural prevention and deterministic validation over growing production prompts with repeated natural-language reminders.
+- Preserve the responsibility split: AG builds the assigned video; the Current Engineering Owner refines, technically validates and fixes implementation; CG independently reviews the actual video in Remotion Studio; CEO retains final approval. Existing AG/CX production and handoff permissions remain unchanged. Technical checks complement visual and semantic review, never replace it or constitute a visual PASS.
+
+Use the existing workflow and test infrastructure only: no extra production stage, QA subsystem, redundant guide, new dependency or exhaustive review-fix-repeat loop. Keep verification proportional to the confirmed defect and reuse valid evidence to reduce future context, testing time and quota.
 
 Before starting a new production, verify that its base commit includes the reviewed shared engine changes. Changes present only on a video branch do not automatically exist on main or another checkout. Record the inherited engine commit in the existing episode checkpoint. Follow the [strict Git authorization rule](#strict-git-authorization--latest-owner-rule): integration or handoff wording does not implicitly authorize a commit or push. Perform branch integration only within the owner's explicit request; prefer fast-forwards and preserve published history and other agents' work. Start future video/task branches from the approved main base, not legacy agent branches. Do not add a stage, package schema, QA pipeline or visual review loop. Existing lightweight checks plus affected-scope verification remain sufficient.
 
@@ -192,9 +201,15 @@ AG (Antigravity) and CX (CodeX) must never initiate rendering or exporting on th
 
 Standalone voiceover asset generation is allowed when requested. This does not authorize exporting a Remotion composition as audio or any other media. Never connect generation or export to Studio startup or routine checks.
 
+## Thumbnail prompt handoff — latest owner rule
+
+For every completed video, the Current Engineering Owner delivers one complete copy-ready English prompt for the owner to paste into CG (ChatGPT) to generate the thumbnail. Populate the single canonical [Thumbnail Master Prompt](docs/THUMBNAIL_MASTER_PROMPT.md) with the final video topic, exact approved Thumbnail Text and optional concise factual context. Use public/images/canonical-thumbnail.png as the current reference image and tell the owner to attach it to CG. Reuse existing assets/THUMBNAIL_SPEC.md for valid episode context; the current master supersedes older conflicting thumbnail style. Standardize visual identity, not the MCP objects, platform selection or composition. Save the final prompt to the existing out/qfN-Thumbnail-Prompt.md and include the exact same prompt in one copyable text block in the delivery message. If packaging text is not approved, identify it as proposed rather than silently finalizing it.
+
+The thumbnail prompt is the required deliverable; building a Remotion thumbnail, registering a qfN-thumbnail Still or delivering a thumbnail Studio page is not required. Do not automatically build thumbnails or invoke image generation. The owner generates the image with CG and retains final approval. Preserve existing thumbnail compositions and shared components; revise or remove them only when explicitly requested. No new generator, validator, production stage or subsystem is needed. Follow the existing P06 handoff in docs/ENGINEERING_PLAYBOOK.md and thumbnail visual direction in docs/VISUAL_DNA.md. Video rendering/export restrictions remain unchanged.
+
 ## One active composition per video
 
-- Every video has exactly one active Remotion composition with a stable ID.
+- Every video has exactly one active Remotion video composition with a stable ID. An existing or explicitly requested separate thumbnail Still is not a duplicate video; it is not a required production deliverable.
 - Apply visual, timing, audio, caption and QA fixes directly to that composition.
 - Never create duplicate compositions for revisions, audio variants or QA. Use Git history to review or recover previous versions.
 - QA targets the active composition and the affected scene or time range.

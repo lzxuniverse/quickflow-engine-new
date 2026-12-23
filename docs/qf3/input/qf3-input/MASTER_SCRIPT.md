@@ -1,4 +1,4 @@
-# QF3 — How MCP Lets AI Use Real Tools
+# QF3 — How Model Context Protocol (MCP) Actually Works
 
 ## CH00 — Opening Hook
 

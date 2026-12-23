@@ -551,3 +551,46 @@ Actual checks: 49 runtime audio assets decoded successfully with FFmpeg; narrati
 Scoped 1x Studio playback covered backend query, recap, implementation prompt, Intro and Thanks. Before the fix, Intro contained two simultaneous intro-narration.mp3 mounts at the same source time. After the fix, every sampled interval had one active narrator at rate 1, readyState 4 and no media errors; Intro effect gain was 0.18 under voice and travel gain 0.045. One transient recap media-clock residual reached 115ms; focused recheck ranged 1.2-98.1ms, consistent with preview sampling jitter rather than an authored cue offset. No direct listening or independent ASR was performed. No full-video playback/visual audit or final MP4 review is claimed.
 
 npm run check passed TypeScript, 107 JS/TS tests and 14 Python tests (121 total), including the new closing ownership regression. Non-exporting Remotion bundle succeeded at out/qf3-render-ready-bundle. Numeric/source/playback evidence is in out/qf3-readiness-check.json. Updated the existing CG prompt and its out/ handoff mirror. Actual owner command: npx remotion render src/index.tsx qf3 out/qf3.mp4. This command was provided only, not executed. No composition/media render/export, staging, commit/push, merge, upload or publication. Owner retains final auditory/artistic approval; technical checks found no remaining render blocker. git diff --check passed.
+
+
+## Editable Remotion thumbnail - 22 December 2026
+
+Workspace E:/Media/quickflow-engine-new, branch qf3. ENGINE: shared ThumbnailCanvas/ThumbnailArrow reuse canonical metallic typography, brand tokens, semantic artwork, static stage and port-derived routes; thumbnailDesign reserves heading/content/duration-overlay areas. thumbnailSpec registers 3840x2160 Stills over a 1920x1080 design space. AGENTS/creative/engineering/Visual DNA now make editable qfN-thumbnail authoring the production default; preserve existing THUMBNAIL_SPEC/prompt compatibility, with owner-controlled image export and no external image generator required. No video schema or generator framework added.
+
+EPISODE: src/qf3/Thumbnail.tsx supplies editable headline MCP CONNECTS AI TO TOOLS (owner clarity revision: name MCP and its connecting role rather than a generic AI slogan) and the application -> MCP tool runtime -> hotel subject with request/return arrows. Registered one separate qf3-thumbnail Still, preview http://localhost:3000/qf3-thumbnail. Existing qf3 video ID/composition, sources, audio, timing, subtitles and rendered MP4 are unchanged; no older episode source modified.
+
+Verification: npm run check passed TypeScript, 108 JS/TS tests and 14 Python tests (122 total). Tests verify distinct Still registration/editable headline, canonical metallic renderer, finite routes, content bounds and clear duration-overlay region; existing generic consumer confirms shared canvas independence from qf3. Live Studio DOM confirmed /qf3-thumbnail, headline, three semantic actors, four arrows, Props control, no audio, no error element and finite transforms. Inspected canonical-thumbnail.jpg as the existing design reference only; no thumbnail screenshot/visual QA loop or generated image inspection. Owner reviews appearance. No PNG/JPEG/video render/export, staging, commit/push, merge, upload or publication. git diff --check passed.
+
+
+## Thumbnail hierarchy and focal composition - 22 December 2026
+
+Workspace E:/Media/quickflow-engine-new, branch qf3. ENGINE: thumbnailDesign now reserves a larger illustration area below a tighter headline region, adds focal cyan/violet lighting and stronger static arrow/head geometry. ThumbnailCanvas accepts an optional authored focus point; existing semantic artwork and canonical typography remain the sole renderers. Visual DNA records hero/support hierarchy instead of scaling a flat video diagram into a thumbnail; no fixed actor count or topic-specific default geometry.
+
+EPISODE: qf3 uses a dominant 550x450 MCP tool runtime, a 410x330 application lower left and 360x360 hotel records higher right, retaining actual port-derived request/results. Locked title and HOW MCP ACTUALLY WORKS text remain intact. Updated the working thumbnail creative specification/output mirror. Existing video/narration/timing/subtitles and MP4 were not modified by this refinement; prior packaging changes preserved.
+
+Verification: npm run check passed TypeScript, 108 JS/TS and 14 Python tests (122 total). After final episode pose adjustment, the affected thumbnail regression passed again, including bounded artwork, duration-overlay clearance, exact headline and finite routes. Live Studio DOM confirmed a larger hero footprint, focal lighting, 8px arrow strokes, headline clear of all actors, finite transforms, no audio and no inspected error element. No screenshots, visual QA loop or artistic PASS claimed; owner reviews the Still. No media render/export, staging, commit/push, upload or publication. git diff --check passed.
+
+
+### Topic-wide thumbnail illustration — 23 December 2026
+
+Workspace E:/Media/quickflow-engine-new, branch qf3. ENGINE: optional reusable ThumbnailSymbol artwork separates publishing metaphors from diagram actors; existing thumbnail guidance now permits topic-wide illustration without requiring video blocks. EPISODE: replaced the hotel/runtime diagram with AI, linking motif and generic tools/files/data cards. Locked headline unchanged; video, audio and timing untouched. npm run check passed TypeScript, 108 JS/TS tests and 14 Python tests. Studio DOM confirmed the new concept, four symbols, three cards, no audio and no invalid numeric geometry. Owner appearance approval remains pending; no image/video export, commit or push.
+
+
+### Solid publishing objects — 23 December 2026
+
+ENGINE: ThumbnailSymbol now uses filled 2.5D faces, extrusion, highlights and contact shadows for recognizable publishing objects. EPISODE: qf3 uses a larger cyan AI hero and separated gold browser, violet document and mint data objects, removing outline UI containers and secondary labels. Headline and video unchanged. TypeScript plus 108 JS/TS and 14 Python tests passed. Owner judges appearance/CTR suitability; no export or Git operation.
+
+
+### Reference-inspired isometric thumbnail — 23 December 2026
+
+Workspace E:/Media/quickflow-engine-new, branch qf3. ENGINE: reusable ThumbnailPlinth adds layered isometric surfaces, edge lighting and contact shadows without changing video diagram primitives. EPISODE: glass-blue AI center with three supporting topic-wide tool/data groups, following owner reference material direction while retaining locked headline. Existing Still updated in place. TypeScript, 108 JS/TS and 14 Python tests passed; no visual PASS claimed, media export, commit or push.
+
+
+### Owner-operated CG thumbnail generation — 23 December 2026
+
+Instruction/delivery-only update on qf3 in E:/Media/quickflow-engine-new. Required thumbnail deliverable is now a complete copy-ready CG generation prompt, saved to out/qfN-Thumbnail-Prompt.md and shared verbatim at final production delivery. Remotion thumbnail construction/registration/URL are no longer required. Updated current qf3 prompt and working creative spec for external generation; existing Still, shared components and video source preserved. Reviewed rules diff and checked whitespace; no production tests needed for this docs-only revision. No generation, render/export, commit or push.
+
+
+### Canonical thumbnail master prompt — 23 December 2026
+
+Instruction/delivery-only update in E:/Media/quickflow-engine-new, branch qf3. Added the owner-supplied master as docs/THUMBNAIL_MASTER_PROMPT.md; root rules, creative/engineering playbooks and Visual DNA reference this single authority. Current owner reference is canonical-thumbnail.png; preserve owner replacement/old reference files. Adapt style per topic rather than freezing MCP composition. Expanded qf3 prompt with approved headline and factual context, preserving existing thumbnail/video code. Rules/placeholder/reference checks only; no production rebuild, generation, export or Git operation.

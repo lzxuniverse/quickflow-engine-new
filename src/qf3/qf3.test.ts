@@ -1,5 +1,6 @@
 import {assignActorColors} from '../style2/actor-colors';
-import {fitDiagramView,containsBounds} from '../style2/layout';
+import {fitDiagramView,containsBounds,nodeArtworkBounds,overlaps} from '../style2/layout';
+import {thumbnailDesign,thumbnailSpec} from '../style2';
 import {templatesFor,implementationPromptViews} from './template-plan';
 import {actorReferenceContext,visualAnchorPlacementFor,visualAnchorRowLayout,resolveVisualAnchors} from '../style2/visualAnchors';
 import React from 'react';
@@ -10,6 +11,7 @@ import {artworkAttachmentAt,packetCaptionAt,routeCrossesBounds} from '../style2/
 import {activationAmountAt} from '../style2/activity';
 import {framingFor} from './framing';
 import {ArchitectureStage} from './Qf3';
+import {Qf3Thumbnail,qf3ThumbnailDefaults,thumbnailCards} from './Thumbnail';
 import {StageTimingProvider} from '../style2/staging';
 import {cardLineWidth,promptComposerLayout} from '../style2/presentation';
 import {test} from 'node:test';
@@ -25,6 +27,30 @@ import {bookingExample} from '../examples';
 import examples from '../../config/examples.json';
 import implementationPrompts from './implementation-prompts.json';
 import {ImplementationChapter,implementationPolicy,assertImplementationPrompts,roadmapLayout} from '../style2';
+
+test('qf3 thumbnail is a separate editable Still using shared DNA without video/audio changes',()=>{
+ const registry=readFileSync('src/index.tsx','utf8');
+ assert.equal((registry.match(/<Still id="qf3-thumbnail"/g)??[]).length,1);
+ assert.equal((registry.match(/id="qf3"/g)??[]).length,1);
+ assert.equal(thumbnailSpec.width/thumbnailSpec.height,16/9);
+ const html=renderToStaticMarkup(React.createElement(Qf3Thumbnail,qf3ThumbnailDefaults));
+ assert.match(html,/data-thumbnail="quickflow"/);
+ assert.match(html,/data-treatment="metallic"/);
+ assert.match(html,/aria-label="HOW MCP ACTUALLY WORKS"/);
+ assert.equal((html.match(/data-thumbnail-arrow=/g)??[]).length,3);
+ assert.match(html,/data-thumbnail-concept="ai-tool-access"/);
+ assert.equal((html.match(/data-thumbnail-plinth="isometric"/g)??[]).length,4);
+ for(const kind of ['ai','browser','document','data'])assert.match(html,new RegExp(`data-thumbnail-symbol="${kind}"`));
+ assert.doesNotMatch(html,/<audio|data-channel-decoration|<g[^>]*data-video-roadmap|NaN|Infinity|thumbnail-hotel/);
+ assert.equal((html.match(/data-thumbnail-material="solid-2.5d"/g)??[]).length,4);
+ for(const card of thumbnailCards){
+  const bounds={x:card.x-3,y:card.y-3,width:card.width+15,height:card.height+18};
+  assert.ok(containsBounds(thumbnailDesign.content,bounds));
+  assert.ok(!overlaps(bounds,thumbnailDesign.durationSafeArea));
+ }
+ const revised=renderToStaticMarkup(React.createElement(Qf3Thumbnail,{headline:'AI CALLS REAL TOOLS'}));
+ assert.match(revised,/aria-label="AI CALLS REAL TOOLS"/,'headline is editable through Still props');
+});
 
 test('qf3 has one complete measured implementation chapter with exactly three identical copy-ready variants',()=>{
  const chapter=timeline.chapters.find(c=>c.chapterId===implementationPolicy.chapterId)!;
