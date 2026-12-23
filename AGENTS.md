@@ -227,6 +227,8 @@ Future videos inherit Style 2 and the fixed English narrator without inheriting 
 
 For subtitle build/update/delivery tasks, CX/AG automatically supplies the full language set in [config/captions.json](config/captions.json), following the canonical [multilingual subtitle policy](docs/VISUAL_DNA.md#default-multilingual-subtitle-package). Keep English as the source; reuse unchanged translations and copy timing changes without retranslating. Use one lightweight SRT structure/timestamp check, with no video QA, ASR, back-translation or review loop. Do not trigger subtitle work for unrelated video edits. Owner overrides take precedence.
 
+Whenever CX/AG lists or delivers `.srt` subtitle files for YouTube upload (in deliverables or in chat), it MUST show each `.srt` file paired with its corresponding localized YouTube **Title** (≤ 100 chars, no `<` or `>`) and **Description** (≤ 5000 chars, no `<` or `>`), stored in `docs/<episode>/youtube-translations.json` and validated with `scripts/captions.py`.
+
 Every narrated production video must include the shared [Vietnamese Studio review panel](docs/VISUAL_DNA.md#vietnamese-studio-preview) during production: default CC on, Vietnamese selected, normal 1x playback, with owner controls. These defaults come from `config/captions.json`, not episode-specific settings. CX/AG maintains the review translation as the script/timing changes, reusing unaffected passages. The panel must remain outside the composition DOM and disabled in all rendering contexts. Preparing this reading aid does not trigger video QA, audio analysis or the full publication-language package.
 
 

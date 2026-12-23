@@ -90,7 +90,7 @@ def assemble_and_deliver(root,episode,config,roadmap,staging):
         summary='Explore one read-only Room 101 check through MCP, then copy a complete TypeScript, Python or Go prompt to build the workflow with an AI coding agent. Local sample data; no real booking.'
         text=re.sub(r'(## Description\n\n).*?(\n\n### Chapters)',lambda m:m[1]+summary+m[2],text,flags=re.S)
         text=re.sub(r'\n### Build It With AI\n.*?(?=\n## |\Z)','',text,flags=re.S)
-        insertion='\n### Build It With AI\n\nPause the video for a complete prompt, or copy one version below.\n\n'+'\n\n'.join('**'+v['language']+'**\n\n'+v['prompt'] for v in config['variants'])+'\n'
+        insertion='\n### Build It With AI\n\nChoose your language and copy the full prompt below into your AI coding agent. You can also pause the video and share a screenshot.\n\n'+'\n\n'.join('**'+v['language']+'**\n\n'+v['prompt'] for v in config['variants'])+'\n'
         text=text.replace('\n## Keywords',insertion+'\n## Keywords',1)
         stamp=lambda frame:f'{frame//candidate["fps"]//60:02}:{frame//candidate["fps"]%60:02}'
         listing='\n'.join(f'- {stamp(frame)} {title}' for frame,title in publication_chapters(candidate))

@@ -617,9 +617,13 @@ test('complete configured multilingual SRT package, review captions, and out/ pu
   const enBlocks = enSrt.trim().split(/\r?\n\r?\n/);
   assert.ok(enBlocks.length > 0);
 
+  const ytTranslations = JSON.parse(readFileSync(new URL('../../docs/qf3/youtube-translations.json', import.meta.url), 'utf8')) as Record<string, {title: string; description: string}>;
   for (const lang of captionConfig.deliveryLanguages) {
     const p = new URL(`../../docs/qf3/qf3.${lang}.srt`, import.meta.url);
     assert.ok(existsSync(p), `Missing subtitle file for ${lang}`);
+    const entry = ytTranslations[lang];
+    assert.ok(entry && entry.title.trim().length > 0 && entry.title.length <= 100 && !/[<>]/.test(entry.title), `Invalid YouTube title for ${lang}`);
+    assert.ok(entry && entry.description.trim().length > 0 && entry.description.length <= 5000 && !/[<>]/.test(entry.description), `Invalid YouTube description for ${lang}`);
     const blocks = readFileSync(p, 'utf8').trim().split(/\r?\n\r?\n/);
     assert.equal(blocks.length, enBlocks.length);
     for (let i = 0; i < blocks.length; i++) {
