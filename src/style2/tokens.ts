@@ -127,8 +127,9 @@ export const endScreenDefaults={slotFill:'#0B172B',slotStroke:'none'} as const;
 
 /** Thumbnail-only framing; video headers, timing and branding remain independent. */
 export const thumbnailDesign={
- heading:{x:70,y:70,width:1780,height:350,size:180},
- content:{x:80,y:460,width:1760,height:470},
+ heading:{x:60,y:50,width:1800,height:290,size:170},
+ content:{x:80,y:360,width:1760,height:640},
  durationSafeArea:{x:1640,y:940,width:280,height:140},
- light:'#163A62',request:'#22D3EE',result:'#A78BFA',
+ focus:{x:960,y:700},light:'#214E85',request:'#22D3EE',result:'#A78BFA',
+ arrow:{width:8,haloWidth:26,haloOpacity:.16,head:32},
 } as const;

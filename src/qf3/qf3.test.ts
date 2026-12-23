@@ -36,7 +36,7 @@ test('qf3 thumbnail is a separate editable Still using shared DNA without video/
  const html=renderToStaticMarkup(React.createElement(Qf3Thumbnail,qf3ThumbnailDefaults));
  assert.match(html,/data-thumbnail="quickflow"/);
  assert.match(html,/data-treatment="metallic"/);
- assert.match(html,/aria-label="MCP CONNECTS AI TO TOOLS"/);
+ assert.match(html,/aria-label="HOW MCP ACTUALLY WORKS"/);
  assert.equal((html.match(/data-thumbnail-arrow=/g)??[]).length,4);
  for(const actor of thumbnailActors)assert.equal((html.match(new RegExp(`data-testid="${actor.id}"`,'g'))??[]).length,1);
  assert.doesNotMatch(html,/<audio|data-channel-decoration|<text[^>]*data-chapter-counter|<g[^>]*data-video-roadmap|NaN|Infinity/);

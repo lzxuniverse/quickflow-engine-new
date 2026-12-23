@@ -4,7 +4,7 @@
 You are CG, independently testing this QuickFlow video in live Remotion Studio using browser debugging. Inspect and report; do not edit production source.
 
 TARGET
-Production: qf3 — How MCP Lets AI Use Real Tools
+Production: qf3 — How Model Context Protocol (MCP) Actually Works
 Workspace: E:\Media\quickflow-engine-new | branch: qf3 | composition: qf3
 Studio: http://localhost:3000/qf3
 1920×1080 | 30 FPS | 27,721 frames | 924.033 seconds (15:24.01).

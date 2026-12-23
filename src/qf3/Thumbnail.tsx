@@ -2,13 +2,13 @@ import React from 'react';
 import {ThumbnailCanvas,ThumbnailArrow,IsoNode,DiagramActorColors,platformSideAnchor,attachedElbowRoute} from '../style2';
 
 export type Qf3ThumbnailProps={headline:string};
-export const qf3ThumbnailDefaults:Qf3ThumbnailProps={headline:'MCP CONNECTS AI TO TOOLS'};
+export const qf3ThumbnailDefaults:Qf3ThumbnailProps={headline:'HOW MCP ACTUALLY WORKS'};
 
 /** Topic adapter: application -> MCP tool runtime -> hotel records, never a direct model/database link. */
 export const thumbnailActors=[
- {id:'thumbnail-app',actor:'client',x:140,y:600,width:300,height:270},
- {id:'thumbnail-tool',actor:'mcp-server',x:790,y:560,width:320,height:310},
- {id:'thumbnail-hotel',actor:'booking-system',x:1460,y:590,width:300,height:280},
+ {id:'thumbnail-app',actor:'client',x:105,y:590,width:410,height:330},
+ {id:'thumbnail-tool',actor:'mcp-server',x:660,y:440,width:550,height:450},
+ {id:'thumbnail-hotel',actor:'booking-system',x:1430,y:430,width:360,height:360},
 ] as const;
 const nodes=thumbnailActors.map(actor=>({...actor,ports:([
  {id:'request-in',side:'left',direction:'in',lane:-18},
