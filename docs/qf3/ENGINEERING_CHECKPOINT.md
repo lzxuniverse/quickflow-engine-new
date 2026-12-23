@@ -569,3 +569,28 @@ Workspace E:/Media/quickflow-engine-new, branch qf3. ENGINE: thumbnailDesign now
 EPISODE: qf3 uses a dominant 550x450 MCP tool runtime, a 410x330 application lower left and 360x360 hotel records higher right, retaining actual port-derived request/results. Locked title and HOW MCP ACTUALLY WORKS text remain intact. Updated the working thumbnail creative specification/output mirror. Existing video/narration/timing/subtitles and MP4 were not modified by this refinement; prior packaging changes preserved.
 
 Verification: npm run check passed TypeScript, 108 JS/TS and 14 Python tests (122 total). After final episode pose adjustment, the affected thumbnail regression passed again, including bounded artwork, duration-overlay clearance, exact headline and finite routes. Live Studio DOM confirmed a larger hero footprint, focal lighting, 8px arrow strokes, headline clear of all actors, finite transforms, no audio and no inspected error element. No screenshots, visual QA loop or artistic PASS claimed; owner reviews the Still. No media render/export, staging, commit/push, upload or publication. git diff --check passed.
+
+
+### Topic-wide thumbnail illustration — 23 December 2026
+
+Workspace E:/Media/quickflow-engine-new, branch qf3. ENGINE: optional reusable ThumbnailSymbol artwork separates publishing metaphors from diagram actors; existing thumbnail guidance now permits topic-wide illustration without requiring video blocks. EPISODE: replaced the hotel/runtime diagram with AI, linking motif and generic tools/files/data cards. Locked headline unchanged; video, audio and timing untouched. npm run check passed TypeScript, 108 JS/TS tests and 14 Python tests. Studio DOM confirmed the new concept, four symbols, three cards, no audio and no invalid numeric geometry. Owner appearance approval remains pending; no image/video export, commit or push.
+
+
+### Solid publishing objects — 23 December 2026
+
+ENGINE: ThumbnailSymbol now uses filled 2.5D faces, extrusion, highlights and contact shadows for recognizable publishing objects. EPISODE: qf3 uses a larger cyan AI hero and separated gold browser, violet document and mint data objects, removing outline UI containers and secondary labels. Headline and video unchanged. TypeScript plus 108 JS/TS and 14 Python tests passed. Owner judges appearance/CTR suitability; no export or Git operation.
+
+
+### Reference-inspired isometric thumbnail — 23 December 2026
+
+Workspace E:/Media/quickflow-engine-new, branch qf3. ENGINE: reusable ThumbnailPlinth adds layered isometric surfaces, edge lighting and contact shadows without changing video diagram primitives. EPISODE: glass-blue AI center with three supporting topic-wide tool/data groups, following owner reference material direction while retaining locked headline. Existing Still updated in place. TypeScript, 108 JS/TS and 14 Python tests passed; no visual PASS claimed, media export, commit or push.
+
+
+### Owner-operated CG thumbnail generation — 23 December 2026
+
+Instruction/delivery-only update on qf3 in E:/Media/quickflow-engine-new. Required thumbnail deliverable is now a complete copy-ready CG generation prompt, saved to out/qfN-Thumbnail-Prompt.md and shared verbatim at final production delivery. Remotion thumbnail construction/registration/URL are no longer required. Updated current qf3 prompt and working creative spec for external generation; existing Still, shared components and video source preserved. Reviewed rules diff and checked whitespace; no production tests needed for this docs-only revision. No generation, render/export, commit or push.
+
+
+### Canonical thumbnail master prompt — 23 December 2026
+
+Instruction/delivery-only update in E:/Media/quickflow-engine-new, branch qf3. Added the owner-supplied master as docs/THUMBNAIL_MASTER_PROMPT.md; root rules, creative/engineering playbooks and Visual DNA reference this single authority. Current owner reference is canonical-thumbnail.png; preserve owner replacement/old reference files. Adapt style per topic rather than freezing MCP composition. Expanded qf3 prompt with approved headline and factual context, preserving existing thumbnail/video code. Rules/placeholder/reference checks only; no production rebuild, generation, export or Git operation.

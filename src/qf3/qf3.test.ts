@@ -11,7 +11,7 @@ import {artworkAttachmentAt,packetCaptionAt,routeCrossesBounds} from '../style2/
 import {activationAmountAt} from '../style2/activity';
 import {framingFor} from './framing';
 import {ArchitectureStage} from './Qf3';
-import {Qf3Thumbnail,qf3ThumbnailDefaults,thumbnailActors,thumbnailRoutes} from './Thumbnail';
+import {Qf3Thumbnail,qf3ThumbnailDefaults,thumbnailCards} from './Thumbnail';
 import {StageTimingProvider} from '../style2/staging';
 import {cardLineWidth,promptComposerLayout} from '../style2/presentation';
 import {test} from 'node:test';
@@ -37,15 +37,17 @@ test('qf3 thumbnail is a separate editable Still using shared DNA without video/
  assert.match(html,/data-thumbnail="quickflow"/);
  assert.match(html,/data-treatment="metallic"/);
  assert.match(html,/aria-label="HOW MCP ACTUALLY WORKS"/);
- assert.equal((html.match(/data-thumbnail-arrow=/g)??[]).length,4);
- for(const actor of thumbnailActors)assert.equal((html.match(new RegExp(`data-testid="${actor.id}"`,'g'))??[]).length,1);
- assert.doesNotMatch(html,/<audio|data-channel-decoration|<text[^>]*data-chapter-counter|<g[^>]*data-video-roadmap|NaN|Infinity/);
- for(const actor of thumbnailActors){
-  const bounds=nodeArtworkBounds({...actor,treatment:actor.actor==='mcp-server'?'hero':'compact'});
+ assert.equal((html.match(/data-thumbnail-arrow=/g)??[]).length,3);
+ assert.match(html,/data-thumbnail-concept="ai-tool-access"/);
+ assert.equal((html.match(/data-thumbnail-plinth="isometric"/g)??[]).length,4);
+ for(const kind of ['ai','browser','document','data'])assert.match(html,new RegExp(`data-thumbnail-symbol="${kind}"`));
+ assert.doesNotMatch(html,/<audio|data-channel-decoration|<g[^>]*data-video-roadmap|NaN|Infinity|thumbnail-hotel/);
+ assert.equal((html.match(/data-thumbnail-material="solid-2.5d"/g)??[]).length,4);
+ for(const card of thumbnailCards){
+  const bounds={x:card.x-3,y:card.y-3,width:card.width+15,height:card.height+18};
   assert.ok(containsBounds(thumbnailDesign.content,bounds));
   assert.ok(!overlaps(bounds,thumbnailDesign.durationSafeArea));
  }
- assert.ok(thumbnailRoutes.every(route=>route.points.every(point=>Number.isFinite(point.x)&&Number.isFinite(point.y))));
  const revised=renderToStaticMarkup(React.createElement(Qf3Thumbnail,{headline:'AI CALLS REAL TOOLS'}));
  assert.match(revised,/aria-label="AI CALLS REAL TOOLS"/,'headline is editable through Still props');
 });

@@ -1,33 +1,50 @@
-import React from 'react';
-import {ThumbnailCanvas,ThumbnailArrow,IsoNode,DiagramActorColors,platformSideAnchor,attachedElbowRoute} from '../style2';
+import React,{useId} from 'react';
+import {ThumbnailCanvas,ThumbnailSymbol,ThumbnailArrow,ThumbnailPlinth} from '../style2';
 
 export type Qf3ThumbnailProps={headline:string};
 export const qf3ThumbnailDefaults:Qf3ThumbnailProps={headline:'HOW MCP ACTUALLY WORKS'};
 
-/** Topic adapter: application -> MCP tool runtime -> hotel records, never a direct model/database link. */
-export const thumbnailActors=[
- {id:'thumbnail-app',actor:'client',x:105,y:590,width:410,height:330},
- {id:'thumbnail-tool',actor:'mcp-server',x:660,y:440,width:550,height:450},
- {id:'thumbnail-hotel',actor:'booking-system',x:1430,y:430,width:360,height:360},
+// Editorial tool/data metaphors, not a literal MCP deployment or a narrow hotel case.
+export const thumbnailCards=[
+ {kind:'browser',x:130,y:465,width:460,height:350,color:'#8C80FF'},
+ {kind:'document',x:1310,y:390,width:460,height:340,color:'#B6ED66'},
+ {kind:'data',x:1230,y:730,width:360,height:250,color:'#36E2C2'},
 ] as const;
-const nodes=thumbnailActors.map(actor=>({...actor,ports:([
- {id:'request-in',side:'left',direction:'in',lane:-18},
- {id:'request-out',side:'right',direction:'out',lane:-18},
- {id:'result-in',side:'right',direction:'in',lane:18},
- {id:'result-out',side:'left',direction:'out',lane:18},
-] as const).map(port=>{const anchor=platformSideAnchor(actor.width,actor.height,port.side);return {...port,...anchor,y:anchor.y+port.lane};})}));
-export const thumbnailRoutes=nodes.slice(0,-1).flatMap((source,index)=>{
- const destination=nodes[index+1];
- return [
-  {id:`request-${index}`,kind:'request' as const,points:attachedElbowRoute({node:source,port:'request-out'},{node:destination,port:'request-in'})},
-  {id:`result-${index}`,kind:'result' as const,points:attachedElbowRoute({node:destination,port:'result-out'},{node:source,port:'result-in'})},
- ];
-});
 
-export const Qf3Thumbnail:React.FC<Qf3ThumbnailProps>=({headline})=><ThumbnailCanvas headline={headline}>
- <DiagramActorColors actors={thumbnailActors}>
-  {thumbnailRoutes.map(route=><ThumbnailArrow key={route.id} points={route.points} kind={route.kind}/>)}
-  {nodes.map(node=><IsoNode key={node.id} {...node} actorKey={node.actor} role={node.actor==='client'?'client':'server'}
-   label="" treatment={node.actor==='mcp-server'?'hero':'compact'} attention={1} activeSince={0} showPorts={false}/>)}
- </DiagramActorColors>
-</ThumbnailCanvas>;
+export const Qf3Thumbnail:React.FC<Qf3ThumbnailProps>=({headline})=>{
+ const id=`qf3-thumb-${useId().replace(/[^a-zA-Z0-9_-]/g,'')}`;
+ return <ThumbnailCanvas headline={headline} focus={{x:940,y:710}}>
+  <defs>
+   <linearGradient id={`${id}-glass`} x2=".8" y2="1"><stop stopColor="#C2FAFF"/><stop offset=".4" stopColor="#50C9FF"/><stop offset="1" stopColor="#3565EF"/></linearGradient>
+  </defs>
+  <g data-thumbnail-concept="ai-tool-access">
+   <g fill="none" stroke="#42BFFF" opacity=".28">
+    <ellipse cx="940" cy="790" rx="355" ry="165" strokeWidth="2"/>
+    <ellipse cx="940" cy="790" rx="395" ry="190" strokeDasharray="5 12"/>
+   </g>
+   {thumbnailCards.map((card,index)=>{
+    const x=card.x+card.width/2,y=card.y+card.height/2;
+    return <g key={card.kind}>
+     <ThumbnailArrow points={[{x:940+(index===0?-225:230),y:760},{x:index===0?620:1240,y:760},{x,y:y+50}]} kind="request"/>
+     <g data-thumbnail-card={card.kind} transform={`translate(${x} ${y+10}) scale(${index===2?.76:1})`}>
+      <ThumbnailPlinth color={card.color}>
+       <g transform={`translate(0 -75) matrix(1 .22 -.45 .72 0 0) scale(${card.kind==='document'?1.1:1.15})`}><ThumbnailSymbol kind={card.kind} color={card.color}/></g>
+      </ThumbnailPlinth>
+     </g>
+    </g>;
+   })}
+   <g transform="translate(940 720) scale(1.3)">
+    <ThumbnailPlinth color="#238DFF">
+     <g data-thumbnail-hero="glass-ai">
+      <path d="M-125 -102L0 -158L139 -101V-38L8 23L-125 -36Z" fill="#1761D8" stroke="#73DEFF" strokeWidth="2"/>
+      <path d="M-125 -102L8 -44V23L-125 -36Z" fill="#2586F3" opacity=".75"/>
+      <path d="M8 -44L139 -101V-38L8 23Z" fill="#2448C8"/>
+      <path d="M-125 -102L0 -158L139 -101L8 -44Z" fill={`url(#${id}-glass)`} stroke="#C2FAFF" strokeWidth="3"/>
+      <path d="M-120 -30L8 28L139 -32" fill="none" stroke="#43DFFF" strokeWidth="5"/>
+      <g transform="translate(3 -100) matrix(.65 .28 -.65 .28 0 0)"><ThumbnailSymbol kind="ai" color="#9FF8FF"/></g>
+     </g>
+    </ThumbnailPlinth>
+   </g>
+  </g>
+ </ThumbnailCanvas>;
+};

@@ -1,5 +1,5 @@
 /** Normal entry point for new QuickFlow scenes. No episode dependencies. */
-export {ThumbnailCanvas,ThumbnailArrow,thumbnailSpec} from './Thumbnail';
+export {ThumbnailCanvas,ThumbnailArrow,ThumbnailSymbol,ThumbnailPlinth,thumbnailSpec} from './Thumbnail';
 export {thumbnailDesign} from './tokens';
 export {SceneCanvas,isChannelBrandVisible} from './scene';
 export {IsoNode,NodeLabel,Port,Packet,Connector,RoutePulse,OutcomeBadge,SystemBoundary,ComparisonPanel,SignatureMarks} from '../diagram';

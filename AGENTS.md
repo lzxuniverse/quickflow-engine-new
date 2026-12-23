@@ -201,15 +201,15 @@ AG (Antigravity) and CX (CodeX) must never initiate rendering or exporting on th
 
 Standalone voiceover asset generation is allowed when requested. This does not authorize exporting a Remotion composition as audio or any other media. Never connect generation or export to Studio startup or routine checks.
 
-## Editable Remotion thumbnails — latest owner rule
+## Thumbnail prompt handoff — latest owner rule
 
-For each new production, the Current Engineering Owner also authors exactly one separate Remotion `Still` with ID `qfN-thumbnail`, previewable at `http://localhost:3000/qfN-thumbnail`; the video stays at `/qfN`. This is an independent publishing artwork surface, not a second video or QA variant, and never enters narration, chapters or video timing. Reuse shared ThumbnailCanvas/ThumbnailArrow, canonical typography and existing semantic artwork through src/style2/index.ts. Keep headline, subject actors and topology in the episode; provide editable Still props and keep the source in Git. Use the canonical thumbnail DNA in CREATIVE_PLAYBOOK.md and VISUAL_DNA.md.
+For every completed video, the Current Engineering Owner delivers one complete copy-ready English prompt for the owner to paste into CG (ChatGPT) to generate the thumbnail. Populate the single canonical [Thumbnail Master Prompt](docs/THUMBNAIL_MASTER_PROMPT.md) with the final video topic, exact approved Thumbnail Text and optional concise factual context. Use public/images/canonical-thumbnail.png as the current reference image and tell the owner to attach it to CG. Reuse existing assets/THUMBNAIL_SPEC.md for valid episode context; the current master supersedes older conflicting thumbnail style. Standardize visual identity, not the MCP objects, platform selection or composition. Save the final prompt to the existing out/qfN-Thumbnail-Prompt.md and include the exact same prompt in one copyable text block in the delivery message. If packaging text is not approved, identify it as proposed rather than silently finalizing it.
 
-Remotion authoring/Studio preview replaces the former prompt-only/image-generation handoff as the default. Preserve assets/THUMBNAIL_SPEC.md and the publishing prompt as creative direction/legacy compatibility; do not require an external image generator. Owner retains visual approval. Do not automatically render/export the Still, call image-generation tools or put generated image files in Git. Final exports stay in ignored out/ and require explicit owner authorization, just like other composition exports. Existing videos are not migrated unless assigned.
+The thumbnail prompt is the required deliverable; building a Remotion thumbnail, registering a qfN-thumbnail Still or delivering a thumbnail Studio page is not required. Do not automatically build thumbnails or invoke image generation. The owner generates the image with CG and retains final approval. Preserve existing thumbnail compositions and shared components; revise or remove them only when explicitly requested. No new generator, validator, production stage or subsystem is needed. Follow the existing P06 handoff in docs/ENGINEERING_PLAYBOOK.md and thumbnail visual direction in docs/VISUAL_DNA.md. Video rendering/export restrictions remain unchanged.
 
 ## One active composition per video
 
-- Every video has exactly one active Remotion video composition with a stable ID. Its separate `qfN-thumbnail` Still is permitted by the thumbnail rule above and is not a duplicate video.
+- Every video has exactly one active Remotion video composition with a stable ID. An existing or explicitly requested separate thumbnail Still is not a duplicate video; it is not a required production deliverable.
 - Apply visual, timing, audio, caption and QA fixes directly to that composition.
 - Never create duplicate compositions for revisions, audio variants or QA. Use Git history to review or recover previous versions.
 - QA targets the active composition and the affected scene or time range.
