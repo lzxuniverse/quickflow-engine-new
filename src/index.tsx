@@ -10,6 +10,8 @@ import {qf2Spec} from './qf2/model';
 import {Qf3} from './qf3/Qf3';
 import {qf3Spec} from './qf3/model';
 import {Qf3Thumbnail,qf3ThumbnailDefaults} from './qf3/Thumbnail';
+import {Qf4} from './qf4/Qf4';
+import {qf4Spec} from './qf4/model';
 import {thumbnailSpec} from './style2';
 
 const Root = () => <>
@@ -18,6 +20,7 @@ const Root = () => <>
   <Composition id="OutroThanks" width={1920} height={1080} fps={30} durationInFrames={outroConfig.durationInFrames} component={OutroThanksComposition}/>
   <Composition {...qf2Spec} id="qf2" component={Qf2}/>
   <Composition {...qf3Spec} id="qf3" component={Qf3}/>
+  <Composition {...qf4Spec} id="qf4" component={Qf4}/>
   <Still id="qf3-thumbnail" component={Qf3Thumbnail} {...thumbnailSpec} defaultProps={qf3ThumbnailDefaults}/>
 </>;
 registerRoot(Root);

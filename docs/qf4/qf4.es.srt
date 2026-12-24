@@ -1,0 +1,895 @@
+1
+00:00:00,500 --> 00:00:02,867
+Una aplicación de IA ya puede llamar a una API.
+
+2
+00:00:03,733 --> 00:00:06,100
+Entonces, ¿por qué añadir otra capa llamada MCP?
+
+3
+00:00:06,933 --> 00:00:09,833
+Comparemos ambas rutas y veamos cuándo tiene sentido cada una.
+
+4
+00:00:11,700 --> 00:00:14,200
+Ambas rutas pueden llegar al mismo sistema del hotel.
+
+5
+00:00:15,067 --> 00:00:18,700
+Estamos comparando dos diseños de integración y el diseño MCP puede
+
+6
+00:00:18,700 --> 00:00:20,633
+Todavía uso la misma API detrás de esto.
+
+7
+00:00:21,500 --> 00:00:25,067
+Estamos comparando dos diseños de integración y el diseño MCP puede
+
+8
+00:00:25,067 --> 00:00:27,000
+Todavía uso la misma API detrás de esto.
+
+9
+00:00:27,867 --> 00:00:31,300
+MCP da a las apps de IA una forma común de descubrir y usar herramientas.
+
+10
+00:00:32,167 --> 00:00:34,067
+La API sigue haciendo su trabajo.
+
+11
+00:00:34,933 --> 00:00:37,833
+La diferencia es cómo la app aprende qué puede pedir y
+
+12
+00:00:37,833 --> 00:00:39,667
+cuánto trabajo de conexión puede reutilizarse.
+
+13
+00:00:40,500 --> 00:00:44,067
+Imagina a un huésped preguntando si la habitación 402 está libre el 10 de junio.
+
+14
+00:00:44,900 --> 00:00:48,300
+Todos los datos de este video son ficticios para seguir el
+
+15
+00:00:48,300 --> 00:00:50,767
+mecanismo sin depender de un hotel real.
+
+16
+00:00:52,633 --> 00:00:56,633
+Sigamos una consulta de habitación por una API directa y un servidor MCP.
+
+17
+00:00:57,500 --> 00:01:01,067
+Veremos dónde se multiplican las conexiones, qué resuelve MCP
+
+18
+00:01:01,200 --> 00:01:02,700
+y cuándo conviene cada ruta.
+
+19
+00:01:03,567 --> 00:01:06,800
+Después compartiremos tres prompts para construirlo con un agente de código.
+
+20
+00:01:11,200 --> 00:01:14,133
+Empieza con un hotel que ya tiene un sistema de reservas.
+
+21
+00:01:15,000 --> 00:01:19,133
+Lleva el control de habitaciones y expone una puerta para hacer consultas.
+
+22
+00:01:19,967 --> 00:01:23,700
+Esa puerta es una interfaz de programación de aplicaciones o API.
+
+23
+00:01:24,533 --> 00:01:27,800
+Un desarrollador lee la descripción del hotel y aprende qué
+
+24
+00:01:27,800 --> 00:01:29,100
+operación consulta una habitación.
+
+25
+00:01:29,967 --> 00:01:33,333
+En nuestro ejemplo, la operación necesita número de habitación y fecha.
+
+26
+00:01:34,167 --> 00:01:37,367
+El desarrollador crea un pequeño adaptador dentro de la app de IA.
+
+27
+00:01:38,200 --> 00:01:41,467
+Cuando el huésped pregunta por la habitación 402, la app extrae
+
+28
+00:01:41,467 --> 00:01:42,500
+el número de habitación y la fecha.
+
+29
+00:01:43,333 --> 00:01:46,867
+El adaptador convierte esos valores en la petición exacta que
+
+30
+00:01:46,867 --> 00:01:47,900
+el hotel espera.
+
+31
+00:01:48,733 --> 00:01:52,067
+El modelo puede proponer una operación con argumentos estructurados.
+
+32
+00:01:52,900 --> 00:01:57,167
+La aplicación verifica esa propuesta y el adaptador ejecuta la solicitud de API.
+
+33
+00:01:58,000 --> 00:02:01,333
+El modelo puede proponer una operación con argumentos estructurados.
+
+34
+00:02:02,167 --> 00:02:06,467
+La aplicación verifica esa propuesta y el adaptador ejecuta la solicitud de API.
+
+35
+00:02:07,300 --> 00:02:09,833
+El modelo no necesita inventar una dirección web.
+
+36
+00:02:10,700 --> 00:02:13,733
+El sistema del hotel consulta la habitación y devuelve un resultado.
+
+37
+00:02:14,567 --> 00:02:17,967
+El adaptador lee la respuesta y entrega a la app un valor útil.
+
+38
+00:02:18,800 --> 00:02:22,633
+La app explica que la habitación está libre, sin hacer una reserva.
+
+39
+00:02:24,533 --> 00:02:26,800
+Es un diseño perfectamente razonable.
+
+40
+00:02:27,667 --> 00:02:30,733
+Si la app solo consulta habitaciones, el adaptador puede ser pequeño.
+
+41
+00:02:31,600 --> 00:02:34,667
+El equipo controla exactamente qué operación se permite y
+
+42
+00:02:34,667 --> 00:02:35,700
+qué campos se devuelven.
+
+43
+00:02:36,567 --> 00:02:39,233
+No hace falta exponer todas las funciones del hotel.
+
+44
+00:02:40,067 --> 00:02:43,300
+El equipo también puede usar una descripción de API legible por máquina.
+
+45
+00:02:44,167 --> 00:02:47,467
+Un estándar llamado OpenAPI describe operaciones web y sus
+
+46
+00:02:47,467 --> 00:02:49,733
+entradas en un formato que el software entiende.
+
+47
+00:02:50,567 --> 00:02:54,933
+Una app de IA también puede usar eso para crear o descubrir operaciones.
+
+48
+00:02:55,767 --> 00:02:59,867
+Así que la diferencia no es que las APIs sean para humanos y MCP para máquinas.
+
+49
+00:03:00,733 --> 00:03:02,800
+Ambos pueden servir al software y a la IA.
+
+50
+00:03:03,633 --> 00:03:06,767
+La verdadera cuestión es cuánto trabajo debe repetir cada app para
+
+51
+00:03:06,767 --> 00:03:09,333
+entender y usar una colección creciente de servicios.
+
+52
+00:03:11,233 --> 00:03:14,700
+Ahora imagina que el hotel añade un asistente de viajes y uno de
+
+53
+00:03:14,700 --> 00:03:17,000
+soporte al cliente junto a la app de chat original.
+
+54
+00:03:17,833 --> 00:03:21,200
+Cada uno necesita datos de habitaciones, precios y políticas del hotel.
+
+55
+00:03:22,033 --> 00:03:25,700
+Tenemos tres apps y tres servicios, y cada app necesita cada servicio.
+
+56
+00:03:26,567 --> 00:03:30,167
+Si cada app crea su propio adaptador por servicio, la primera app
+
+57
+00:03:30,167 --> 00:03:31,333
+necesita tres adaptadores.
+
+58
+00:03:32,167 --> 00:03:34,133
+La segunda app necesita otros tres.
+
+59
+00:03:34,967 --> 00:03:36,767
+La tercera app necesita otros tres.
+
+60
+00:03:37,600 --> 00:03:41,167
+Cuenta las piezas separadas de código de integración, no los mensajes
+
+61
+00:03:41,167 --> 00:03:42,233
+que viajan entre ellas.
+
+62
+00:03:43,067 --> 00:03:45,933
+Supón que el servicio de precios cambia el nombre de un campo.
+
+63
+00:03:46,767 --> 00:03:49,533
+Cada adaptador de precios independiente puede requerir actualización.
+
+64
+00:03:50,367 --> 00:03:53,567
+Los equipos deben coordinar despliegues y cada app aún debe
+
+65
+00:03:53,567 --> 00:03:55,567
+manejar errores y permisos correctamente.
+
+66
+00:03:56,433 --> 00:03:59,200
+El hotel en sí no se ha vuelto más complejo.
+
+67
+00:04:00,067 --> 00:04:01,633
+El trabajo de integración sí.
+
+68
+00:04:02,500 --> 00:04:04,833
+Este es un ejemplo deliberadamente simple.
+
+69
+00:04:05,700 --> 00:04:09,000
+Los equipos reales pueden compartir bibliotecas, generar clientes desde
+
+70
+00:04:09,000 --> 00:04:11,733
+descripciones de API o usar una plataforma de integración.
+
+71
+00:04:12,567 --> 00:04:15,667
+Nueve no es un costo inevitable de usar APIs.
+
+72
+00:04:16,533 --> 00:04:19,500
+Es el costo del diseño concreto que acabamos de dibujar.
+
+73
+00:04:21,367 --> 00:04:24,433
+En lugar de enseñar a cada app los detalles de cada servicio del hotel,
+
+74
+00:04:24,667 --> 00:04:28,000
+imagina darles una forma compartida de preguntar qué herramientas hay.
+
+75
+00:04:28,833 --> 00:04:32,467
+Ese es el papel del Model Context Protocol, o MCP.
+
+76
+00:04:33,333 --> 00:04:36,633
+Es un estándar para intercambiar contexto y capacidades.
+
+77
+00:04:37,467 --> 00:04:41,633
+Aquí nos centramos en las herramientas; MCP también admite recursos e indicaciones.
+
+78
+00:04:42,467 --> 00:04:46,700
+Aquí nos centramos en las herramientas; MCP también admite recursos e indicaciones.
+
+79
+00:04:47,500 --> 00:04:50,733
+La app de IA contiene un conector llamado cliente MCP.
+
+80
+00:04:51,600 --> 00:04:56,133
+Se comunica con un servidor MCP, un programa que expone capacidades.
+
+81
+00:04:57,000 --> 00:05:00,667
+En este ejemplo, el servidor contiene el adaptador propio del hotel.
+
+82
+00:05:01,500 --> 00:05:04,467
+Sigue sabiendo cómo llamar a la API existente del hotel.
+
+83
+00:05:05,300 --> 00:05:08,867
+El código específico del servicio permanece, pero las aplicaciones compatibles pueden reutilizarse
+
+84
+00:05:08,867 --> 00:05:11,000
+una interfaz común de descubrimiento y llamada.
+
+85
+00:05:11,867 --> 00:05:14,833
+El hotel no tiene que desechar su sistema de reservas.
+
+86
+00:05:15,667 --> 00:05:19,033
+El nuevo servidor traduce una petición común de herramienta a la petición
+
+87
+00:05:19,033 --> 00:05:21,233
+que la vieja API del hotel entiende.
+
+88
+00:05:22,100 --> 00:05:25,900
+Otros servidores MCP pueden usar una base de datos o código local.
+
+89
+00:05:26,733 --> 00:05:29,867
+Envolver una API es un diseño posible, no un requisito.
+
+90
+00:05:31,767 --> 00:05:34,933
+Antes de elegir una herramienta, la app debe saber qué puede usar.
+
+91
+00:05:35,767 --> 00:05:38,767
+Nuestra aplicación ya está configurada para conectarse a este servidor.
+
+92
+00:05:39,600 --> 00:05:43,067
+El descubrimiento de herramientas le pregunta al servidor conectado qué ofrece; lo hace
+
+93
+00:05:43,067 --> 00:05:45,667
+No busque en Internet todos los servidores MCP.
+
+94
+00:05:46,533 --> 00:05:49,500
+Nuestra aplicación ya está configurada para conectarse a este servidor.
+
+95
+00:05:50,367 --> 00:05:53,833
+El descubrimiento de herramientas le pregunta al servidor conectado qué ofrece; lo hace
+
+96
+00:05:53,833 --> 00:05:56,400
+No busque en Internet todos los servidores MCP.
+
+97
+00:05:57,267 --> 00:06:00,167
+Su cliente pregunta al servidor por las herramientas disponibles.
+
+98
+00:06:01,033 --> 00:06:03,367
+La operación estándar se llama tools/list.
+
+99
+00:06:04,233 --> 00:06:07,367
+El servidor devuelve una descripción de cada herramienta y
+
+100
+00:06:07,367 --> 00:06:08,467
+las entradas que espera.
+
+101
+00:06:09,300 --> 00:06:12,633
+Nuestra herramienta ficticia describe su propósito y requiere
+
+102
+00:06:12,633 --> 00:06:13,933
+un número de habitación y una fecha.
+
+103
+00:06:14,800 --> 00:06:17,333
+Esa descripción no es el dato de la habitación en sí.
+
+104
+00:06:18,200 --> 00:06:20,367
+Le indica a la app cómo solicitar los datos.
+
+105
+00:06:21,200 --> 00:06:24,733
+La app puede mostrar esta herramienta al modelo al decidir cómo responder.
+
+106
+00:06:25,567 --> 00:06:29,433
+El modelo propone la herramienta con la habitación 402 y el 10 de junio.
+
+107
+00:06:30,300 --> 00:06:33,200
+La app controla si esa acción propuesta está permitida.
+
+108
+00:06:34,067 --> 00:06:37,033
+Su cliente envía la llamada estándar al servidor con
+
+109
+00:06:37,033 --> 00:06:38,467
+el nombre y los argumentos elegidos.
+
+110
+00:06:39,333 --> 00:06:43,100
+El servidor traduce los argumentos en la petición a la API del hotel.
+
+111
+00:06:43,967 --> 00:06:47,033
+El hotel devuelve el mismo resultado de habitación libre que antes.
+
+112
+00:06:47,900 --> 00:06:51,267
+El servidor empaqueta ese resultado y la app lo usa
+
+113
+00:06:51,267 --> 00:06:52,400
+para redactar una respuesta.
+
+114
+00:06:53,267 --> 00:06:54,800
+La habitación no ha sido reservada.
+
+115
+00:06:56,667 --> 00:06:59,100
+Volvamos a nuestras tres apps y tres servicios.
+
+116
+00:06:59,933 --> 00:07:03,433
+Supón que cada app soporta las mismas capacidades MCP y
+
+117
+00:07:03,433 --> 00:07:06,200
+cada servicio expone una interfaz de herramientas compatible.
+
+118
+00:07:07,067 --> 00:07:10,067
+Podemos construir la integración de cliente común una vez por app y
+
+119
+00:07:10,067 --> 00:07:12,400
+el adaptador de servicio una vez por servicio.
+
+120
+00:07:13,233 --> 00:07:16,700
+Eso da tres integraciones de cliente más tres adaptadores de servicio.
+
+121
+00:07:17,567 --> 00:07:21,600
+Seis piezas de implementación en lugar de nueve en este modelo de conteo simplificado.
+
+122
+00:07:22,433 --> 00:07:26,067
+Estas son categorías de trabajo de integración reutilizable, no obligatorias.
+
+123
+00:07:26,067 --> 00:07:28,533
+número de instancias de cliente o servidores implementados.
+
+124
+00:07:29,400 --> 00:07:32,767
+Cada app aún puede conectarse a cada servidor, así que las conexiones
+
+125
+00:07:32,767 --> 00:07:34,867
+de red no son necesariamente seis.
+
+126
+00:07:35,700 --> 00:07:38,167
+Estamos contando trabajo de integración reutilizable.
+
+127
+00:07:39,000 --> 00:07:42,200
+La prueba práctica es si el servidor puede mantener el contrato de la herramienta.
+
+128
+00:07:42,200 --> 00:07:44,400
+estable cuando cambia la API subyacente.
+
+129
+00:07:45,267 --> 00:07:48,500
+La prueba práctica es si el servidor puede mantener el contrato de la herramienta.
+
+130
+00:07:48,500 --> 00:07:50,733
+estable cuando cambia la API subyacente.
+
+131
+00:07:51,567 --> 00:07:55,100
+Si la API de precios cambia, el adaptador del servidor puede absorber
+
+132
+00:07:55,100 --> 00:07:57,467
+el cambio manteniendo estable el contrato de la herramienta.
+
+133
+00:07:58,333 --> 00:08:00,067
+Las apps podrían no necesitar cambios.
+
+134
+00:08:00,900 --> 00:08:04,000
+Pero si cambia el significado o una app necesita algo especial,
+
+135
+00:08:04,000 --> 00:08:06,633
+aún puede requerirse trabajo adicional.
+
+136
+00:08:07,467 --> 00:08:11,267
+La ventaja crece cuando muchas apps compatibles reutilizan herramientas.
+
+137
+00:08:12,133 --> 00:08:15,200
+Se reduce cuando cada app tiene necesidades distintas, permisos
+
+138
+00:08:15,200 --> 00:08:18,733
+diferentes o los equipos ya comparten una biblioteca sólida.
+
+139
+00:08:19,600 --> 00:08:23,533
+La aritmética es un modelo mental, no una promesa de ahorro.
+
+140
+00:08:25,433 --> 00:08:27,167
+Considera un cambio concreto.
+
+141
+00:08:28,033 --> 00:08:31,133
+El servicio de precios devolvía dólares, pero una nueva versión
+
+142
+00:08:31,133 --> 00:08:33,000
+devuelve el monto en centavos.
+
+143
+00:08:33,867 --> 00:08:37,133
+Si el adaptador del servidor convierte bien el valor y mantiene
+
+144
+00:08:37,133 --> 00:08:41,467
+su resultado público en dólares, las tres apps siguen igual.
+
+145
+00:08:42,300 --> 00:08:45,867
+Si el adaptador olvida convertir el valor, todas las apps pueden
+
+146
+00:08:45,867 --> 00:08:46,767
+recibir el precio incorrecto.
+
+147
+00:08:47,600 --> 00:08:52,100
+Reutilizar reduce trabajo duplicado, pero concentra responsabilidad.
+
+148
+00:08:52,933 --> 00:08:56,067
+Un adaptador compartido necesita pruebas del significado del resultado,
+
+149
+00:08:56,300 --> 00:08:58,067
+no solo de que llegó un mensaje.
+
+150
+00:08:58,900 --> 00:09:01,633
+Ahora supón que el hotel añade una herramienta de cancelación.
+
+151
+00:09:02,467 --> 00:09:05,600
+Una app compatible puede descubrirla al actualizar la lista,
+
+152
+00:09:05,600 --> 00:09:09,300
+pero descubrir no otorga permiso para cancelar una reserva.
+
+153
+00:09:10,133 --> 00:09:13,467
+La app y el servidor aún deben decidir quién puede realizar esa acción.
+
+154
+00:09:15,367 --> 00:09:18,633
+Imagina que la API del hotel no está disponible temporalmente.
+
+155
+00:09:19,467 --> 00:09:23,000
+El servidor MCP puede reportar un error de ejecución y
+
+156
+00:09:23,000 --> 00:09:25,133
+la app explicar que no pudo comprobar la habitación.
+
+157
+00:09:26,000 --> 00:09:28,933
+El protocolo común no ha reparado el sistema del hotel.
+
+158
+00:09:29,800 --> 00:09:33,333
+Una consulta fallida no debe convertirse en un sí confiado.
+
+159
+00:09:34,200 --> 00:09:38,200
+Ahora imagina que la app pide una habitación que el usuario no puede ver.
+
+160
+00:09:39,067 --> 00:09:42,567
+El servidor debe aplicar controles de acceso y validar la petición.
+
+161
+00:09:43,400 --> 00:09:46,633
+La app también debe hacer visibles al usuario las acciones sensibles.
+
+162
+00:09:47,500 --> 00:09:50,767
+Un protocolo común no sustituye las comprobaciones de permisos.
+
+163
+00:09:51,633 --> 00:09:55,133
+Incluso un resultado exitoso solo dice lo que devolvió la fuente.
+
+164
+00:09:56,000 --> 00:09:58,400
+La fuente podría contener información desactualizada.
+
+165
+00:09:59,267 --> 00:10:02,300
+Otro huésped podría reservar esa habitación libre un instante después.
+
+166
+00:10:03,167 --> 00:10:06,533
+Comprobar y reservar son operaciones distintas, y una reserva
+
+167
+00:10:06,533 --> 00:10:07,967
+necesitaría sus propias salvaguardas.
+
+168
+00:10:08,800 --> 00:10:10,867
+También existe un costo operativo.
+
+169
+00:10:11,733 --> 00:10:15,433
+El servidor es otro componente que mantener, asegurar y monitorear.
+
+170
+00:10:16,267 --> 00:10:20,267
+Puede añadir procesamiento o red según el despliegue.
+
+171
+00:10:21,133 --> 00:10:25,367
+No podemos decir cuánto más lento o rápido es sin medir el sistema real.
+
+172
+00:10:27,267 --> 00:10:30,567
+Para una app interna que llama a una API estable, un adaptador
+
+173
+00:10:30,567 --> 00:10:32,333
+directo puede ser la opción más simple.
+
+174
+00:10:33,200 --> 00:10:36,500
+Si el equipo conoce la operación, controla la app y rara vez
+
+175
+00:10:36,500 --> 00:10:39,667
+cambia la integración, añadir un protocolo quizá no resuelva
+
+176
+00:10:39,667 --> 00:10:40,700
+un problema real.
+
+177
+00:10:41,567 --> 00:10:45,133
+Para varias apps de IA que necesitan herramientas compartidas,
+
+178
+00:10:45,133 --> 00:10:46,600
+MCP resulta más atractivo.
+
+179
+00:10:47,467 --> 00:10:50,700
+Una interfaz estándar ayuda a separar la integración de la app
+
+180
+00:10:50,700 --> 00:10:52,800
+de la implementación del servicio.
+
+181
+00:10:53,667 --> 00:10:57,667
+El valor es mayor cuando las herramientas se reutilizan entre apps.
+
+182
+00:10:58,533 --> 00:11:02,000
+Compruebe si las aplicaciones de destino ya son compatibles con MCP, si
+
+183
+00:11:02,000 --> 00:11:05,233
+pueden compartir el mismo contrato de herramienta y quién operará el servidor.
+
+184
+00:11:06,100 --> 00:11:08,367
+El recuento de aplicaciones por sí solo no decide la respuesta.
+
+185
+00:11:09,233 --> 00:11:12,700
+Compruebe si las aplicaciones de destino ya son compatibles con MCP, si
+
+186
+00:11:12,700 --> 00:11:15,967
+pueden compartir el mismo contrato de herramienta y quién operará el servidor.
+
+187
+00:11:16,800 --> 00:11:19,100
+El recuento de aplicaciones por sí solo no decide la respuesta.
+
+188
+00:11:19,933 --> 00:11:22,633
+También puedes usar ambos enfoques en un mismo producto.
+
+189
+00:11:23,500 --> 00:11:26,767
+Una operación interna fija puede mantener su adaptador directo,
+
+190
+00:11:26,933 --> 00:11:29,600
+mientras las herramientas reutilizables se exponen por MCP.
+
+191
+00:11:29,767 --> 00:11:33,000
+Empieza por los requisitos, no por la popularidad del protocolo.
+
+192
+00:11:33,867 --> 00:11:36,400
+Ambos enfoques no son mutuamente excluyentes.
+
+193
+00:11:38,300 --> 00:11:42,433
+Si estás creando una app de IA, puedes probar esta decisión en tu proyecto.
+
+194
+00:11:43,300 --> 00:11:46,433
+El prompt de la descripción pide a tu asistente de código
+
+195
+00:11:46,433 --> 00:11:50,000
+inspeccionar tu API actual, comparar ambos diseños
+
+196
+00:11:50,000 --> 00:11:54,100
+y crear un ejemplo de solo lectura solo si MCP se justifica.
+
+197
+00:11:54,933 --> 00:11:58,567
+Usa un entorno de pruebas y compara la misma petición por ambas rutas.
+
+198
+00:11:59,400 --> 00:12:02,933
+Revisa resultados, permisos y fallos antes de decidir
+
+199
+00:12:02,933 --> 00:12:04,033
+qué diseño conservar.
+
+200
+00:12:04,900 --> 00:12:07,300
+El objetivo no es añadir MCP en todas partes.
+
+201
+00:12:08,167 --> 00:12:10,533
+Es elegir la conexión que encaja con el trabajo.
+
+202
+00:12:12,400 --> 00:12:14,933
+Nuestro huésped preguntó si la habitación 402 estaba libre.
+
+203
+00:12:15,800 --> 00:12:18,800
+Ambos diseños pudieron responder usando el mismo sistema del hotel.
+
+204
+00:12:19,633 --> 00:12:22,700
+El adaptador directo conocía la operación de antemano.
+
+205
+00:12:23,533 --> 00:12:26,900
+La ruta MCP ofreció una forma estándar de descubrir y llamar
+
+206
+00:12:26,900 --> 00:12:28,567
+una herramienta sobre esa misma API.
+
+207
+00:12:29,433 --> 00:12:31,033
+Entonces, ¿qué añade MCP?
+
+208
+00:12:31,900 --> 00:12:34,200
+Las APIs exponen lo que los sistemas pueden hacer.
+
+209
+00:12:35,033 --> 00:12:39,833
+MCP facilita compartir esas capacidades con apps de IA compatibles.
+
+210
+00:12:40,700 --> 00:12:43,500
+Una integración API directa puede que ya sea suficiente.
+
+211
+00:12:44,367 --> 00:12:48,300
+Agregue MCP cuando las aplicaciones compatibles se beneficien de una interfaz de herramienta compartida.
+
+212
+00:12:49,167 --> 00:12:52,367
+Entender esa diferencia es más útil que elegir un ganador.
+
+213
+00:12:54,300 --> 00:12:56,800
+Comparemos ambas rutas de integración en código.
+
+214
+00:12:57,667 --> 00:12:59,867
+Elige TypeScript para el ecosistema Node.
+
+215
+00:13:00,733 --> 00:13:04,133
+Pausa y copia este prompt completo en tu agente de programación.
+
+216
+00:13:08,500 --> 00:13:10,333
+Para Python, usa esta versión.
+
+217
+00:13:11,167 --> 00:13:14,667
+Pide al agente inspeccionar tu API y comparar ambos diseños.
+
+218
+00:13:15,500 --> 00:13:18,600
+Las pruebas usan datos simulados, no credenciales reales.
+
+219
+00:13:22,967 --> 00:13:24,200
+Aquí tienes la versión en Go.
+
+220
+00:13:25,067 --> 00:13:28,733
+Cada prompt verifica descubrimiento, permisos y fallos.
+
+221
+00:13:29,567 --> 00:13:32,633
+Elige un lenguaje y deja que el agente pruebe ambas rutas.
+
+222
+00:13:37,000 --> 00:13:41,000
+QuickFlow hace la tecnología más fácil de entender con flujos visuales.
+
+223
+00:13:46,600 --> 00:13:47,700
+Gracias por ver el video.
+
+224
+00:13:48,533 --> 00:13:50,267
+Suscríbete para más contenido de QuickFlow.

@@ -1,6 +1,6 @@
 import examples from '../../config/examples.json';
 
-/** Editorial defaults for fictional booking examples, never a rewrite of real data. */
+/** Opt-in legacy fixture for existing consumers; the current INPUT owns new-video content. */
 export const bookingExample=Object.freeze({
   entity:examples.hotelRoom.entity,
   roomNumber:examples.hotelRoom.number,

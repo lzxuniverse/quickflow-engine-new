@@ -1,0 +1,266 @@
+{
+  "segments": [
+    {
+      "id": "video-roadmap",
+      "text": "Let's follow one room check through a direct A P I and an M C P server. We'll see where connections multiply, what M C P actually solves, and when each path fits best. Then we'll share three prompts to build it with an A I coding agent.",
+      "startFrame": 0,
+      "windowFrames": 900,
+      "asset": "audio/qf4/video-roadmap.mp3",
+      "voice": "en-US-GuyNeural",
+      "rate": "+0%",
+      "inputSettings": {
+        "provider": "edge-tts",
+        "englishVoice": "en-US-GuyNeural",
+        "locale": "en-US",
+        "rate": "+0%",
+        "volume": "+0%",
+        "pitch": "+0Hz",
+        "captions": false
+      },
+      "audioDurationSeconds": 15.144,
+      "sha256": "3e674569e8285075fced7a634fdd914b7d206f6b4cb7dc91f80862e9974eb07b",
+      "words": [
+        {
+          "text": "Let's",
+          "startSeconds": 0.1,
+          "endSeconds": 0.35
+        },
+        {
+          "text": "follow",
+          "startSeconds": 0.3625,
+          "endSeconds": 0.6125
+        },
+        {
+          "text": "one",
+          "startSeconds": 0.6375,
+          "endSeconds": 0.8624999999999999
+        },
+        {
+          "text": "room",
+          "startSeconds": 0.8875,
+          "endSeconds": 1.075
+        },
+        {
+          "text": "check",
+          "startSeconds": 1.0875,
+          "endSeconds": 1.3375
+        },
+        {
+          "text": "through",
+          "startSeconds": 1.3625,
+          "endSeconds": 1.5625
+        },
+        {
+          "text": "a",
+          "startSeconds": 1.5875,
+          "endSeconds": 1.65
+        },
+        {
+          "text": "direct",
+          "startSeconds": 1.675,
+          "endSeconds": 2.0375
+        },
+        {
+          "text": "A",
+          "startSeconds": 2.0625,
+          "endSeconds": 2.1375
+        },
+        {
+          "text": "P",
+          "startSeconds": 2.1625,
+          "endSeconds": 2.4
+        },
+        {
+          "text": "I",
+          "startSeconds": 2.425,
+          "endSeconds": 2.675
+        },
+        {
+          "text": "and",
+          "startSeconds": 2.6875,
+          "endSeconds": 2.8375
+        },
+        {
+          "text": "an",
+          "startSeconds": 2.8625,
+          "endSeconds": 2.9625
+        },
+        {
+          "text": "M",
+          "startSeconds": 2.9875,
+          "endSeconds": 3.1374999999999997
+        },
+        {
+          "text": "C",
+          "startSeconds": 3.1625,
+          "endSeconds": 3.375
+        },
+        {
+          "text": "P",
+          "startSeconds": 3.4,
+          "endSeconds": 3.5875
+        },
+        {
+          "text": "server",
+          "startSeconds": 3.6125,
+          "endSeconds": 4.0874999999999995
+        },
+        {
+          "text": "We'll",
+          "startSeconds": 4.975,
+          "endSeconds": 5.1625
+        },
+        {
+          "text": "see",
+          "startSeconds": 5.1875,
+          "endSeconds": 5.3125
+        },
+        {
+          "text": "where",
+          "startSeconds": 5.3375,
+          "endSeconds": 5.5125
+        },
+        {
+          "text": "connections",
+          "startSeconds": 5.5375,
+          "endSeconds": 6.0375
+        },
+        {
+          "text": "multiply",
+          "startSeconds": 6.0625,
+          "endSeconds": 6.625
+        },
+        {
+          "text": "what",
+          "startSeconds": 6.875,
+          "endSeconds": 7.025
+        },
+        {
+          "text": "M",
+          "startSeconds": 7.05,
+          "endSeconds": 7.175
+        },
+        {
+          "text": "C",
+          "startSeconds": 7.2,
+          "endSeconds": 7.3875
+        },
+        {
+          "text": "P",
+          "startSeconds": 7.4125,
+          "endSeconds": 7.6
+        },
+        {
+          "text": "actually",
+          "startSeconds": 7.625,
+          "endSeconds": 8.05
+        },
+        {
+          "text": "solves",
+          "startSeconds": 8.075,
+          "endSeconds": 8.5125
+        },
+        {
+          "text": "and",
+          "startSeconds": 8.6875,
+          "endSeconds": 8.8375
+        },
+        {
+          "text": "when",
+          "startSeconds": 8.8625,
+          "endSeconds": 9.0
+        },
+        {
+          "text": "each",
+          "startSeconds": 9.025,
+          "endSeconds": 9.1625
+        },
+        {
+          "text": "path",
+          "startSeconds": 9.1875,
+          "endSeconds": 9.45
+        },
+        {
+          "text": "fits",
+          "startSeconds": 9.475,
+          "endSeconds": 9.7
+        },
+        {
+          "text": "best",
+          "startSeconds": 9.725,
+          "endSeconds": 10.15
+        },
+        {
+          "text": "Then",
+          "startSeconds": 11.0375,
+          "endSeconds": 11.2625
+        },
+        {
+          "text": "we'll",
+          "startSeconds": 11.2875,
+          "endSeconds": 11.424999999999999
+        },
+        {
+          "text": "share",
+          "startSeconds": 11.45,
+          "endSeconds": 11.674999999999999
+        },
+        {
+          "text": "three",
+          "startSeconds": 11.7,
+          "endSeconds": 11.9375
+        },
+        {
+          "text": "prompts",
+          "startSeconds": 11.95,
+          "endSeconds": 12.35
+        },
+        {
+          "text": "to",
+          "startSeconds": 12.375,
+          "endSeconds": 12.4875
+        },
+        {
+          "text": "build",
+          "startSeconds": 12.5125,
+          "endSeconds": 12.75
+        },
+        {
+          "text": "it",
+          "startSeconds": 12.775,
+          "endSeconds": 12.875
+        },
+        {
+          "text": "with",
+          "startSeconds": 12.9,
+          "endSeconds": 13.0375
+        },
+        {
+          "text": "an",
+          "startSeconds": 13.0625,
+          "endSeconds": 13.15
+        },
+        {
+          "text": "A",
+          "startSeconds": 13.175,
+          "endSeconds": 13.3
+        },
+        {
+          "text": "I",
+          "startSeconds": 13.325,
+          "endSeconds": 13.424999999999999
+        },
+        {
+          "text": "coding",
+          "startSeconds": 13.45,
+          "endSeconds": 13.825
+        },
+        {
+          "text": "agent",
+          "startSeconds": 13.85,
+          "endSeconds": 14.2625
+        }
+      ]
+    }
+  ]
+}

@@ -35,7 +35,7 @@ def deliver_roadmap(root, episode, old, manifest, config):
         for spoken, written in display.items():
             text = text.replace(spoken, written)
         cleaned.append({**cue, 'text': text})
-    english = srt_text(cleaned, fps, manifest['durationInFrames'])
+    english = srt_text(cleaned, fps, manifest['durationInFrames'], display_map=display)
     new_blocks = _blocks(english)
     old_blocks = _blocks((folder / f'{episode}.en.srt').read_text(encoding='utf-8'))
     old_roadmap = next((s for s in old['segments'] if s['kind'] == 'ROADMAP'), None)

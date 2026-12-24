@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "1.0",
+  "productionId": "qf4",
+  "topic": "MCP vs API",
+  "title": "MCP vs API: Why Do We Need Both?",
+  "contentPillar": "AI & Agent Architectures",
+  "language": "en",
+  "estimatedDurationSeconds": 823.8,
+  "spokenWordCount": 1959,
+  "chapters": [
+    "chapters/CH00.json",
+    "chapters/CH01.json",
+    "chapters/CH02.json",
+    "chapters/CH03.json",
+    "chapters/CH04.json",
+    "chapters/CH05.json",
+    "chapters/CH06.json",
+    "chapters/CH07.json",
+    "chapters/CH08.json"
+  ],
+  "implementationPromptApplicability": "APPLICABLE",
+  "assets": [
+    {
+      "path": "assets/THUMBNAIL_SPEC.md",
+      "purpose": "CEO thumbnail generation prompt",
+      "status": "READY"
+    }
+  ],
+  "missingAssets": [],
+  "sourceReferences": [
+    "https://modelcontextprotocol.io/specification/2026-07-28",
+    "https://modelcontextprotocol.io/specification/2026-07-28/server/tools",
+    "https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture",
+    "https://spec.openapis.org/oas/v3.2.1.html",
+    "https://modelcontextprotocol.io/docs/2026-07-28/learn/versioning"
+  ],
+  "editorialQaStatus": "PASS",
+  "outstandingTechnicalRequirements": [
+    "P04 measured narration and timeline",
+    "P05 shared engine implementation",
+    "P06 delivery and owner render"
+  ],
+  "packageStatus": "READY",
+  "rulesVersion": "1.0"
+}

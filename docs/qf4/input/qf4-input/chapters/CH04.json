@@ -1,0 +1,199 @@
+{
+  "chapterId": "CH04",
+  "title": "Nine Adapters or Six?",
+  "kind": "MAIN",
+  "scenes": [
+    {
+      "sceneId": "CH04-S01",
+      "purpose": "Before and after comparison",
+      "narrationText": "Return to our three apps and three services. Assume every app supports the same MCP capabilities, and every service exposes a compatible tool interface. We can build the common client integration once per app and the service specific adapter once per service. That gives us three client integrations plus three service adapters. Six implementation pieces instead of nine in this simplified counting model. These are categories of reusable integration work, not a required number of client instances or deployed servers. Each app may still connect to each server, so the number of network connections is not necessarily six. We are counting reusable integration work. The practical test is whether the server can keep the tool contract stable when the underlying A P I changes. The practical test is whether the server can keep the tool contract stable when the underlying API changes. If the hotel price API changes, the server adapter can absorb the change while keeping the tool contract stable. The apps may not need a change. But if the meaning of the tool changes, or an app needs a special feature, additional work may still be necessary. The advantage grows when many compatible apps reuse the same tools. It shrinks when each app has very different needs, when permissions differ, or when teams already share a strong integration library. The arithmetic is a mental model, not a promise of engineering savings.",
+      "ttsText": "Return to our three apps and three services. Assume every app supports the same M C P capabilities, and every service exposes a compatible tool interface. We can build the common client integration once per app and the service specific adapter once per service. That gives us three client integrations plus three service adapters. Six implementation pieces instead of nine in this simplified counting model. These are categories of reusable integration work, not a required number of client instances or deployed servers. Each app may still connect to each server, so the number of network connections is not necessarily six. We are counting reusable integration work. The practical test is whether the server can keep the tool contract stable when the underlying A P I changes. The practical test is whether the server can keep the tool contract stable when the underlying API changes. If the hotel price A P I changes, the server adapter can absorb the change while keeping the tool contract stable. The apps may not need a change. But if the meaning of the tool changes, or an app needs a special feature, additional work may still be necessary. The advantage grows when many compatible apps reuse the same tools. It shrinks when each app has very different needs, when permissions differ, or when teams already share a strong integration library. The arithmetic is a mental model, not a promise of engineering savings.",
+      "onScreenText": [
+        "Three Apps",
+        "Three Services",
+        "Integration Map",
+        "MCP Server",
+        "MCP Client",
+        "Shared interface",
+        "3 + 3 = 6",
+        "Change in one adapter",
+        "Reuse depends on compatibility"
+      ],
+      "visualAnchors": [
+        "Shared interface",
+        "3 + 3 = 6",
+        "Change in one adapter",
+        "Reuse depends on compatibility"
+      ],
+      "visualMode": "A",
+      "preferredComponents": [
+        "IsoPlinth",
+        "directional connectors",
+        "state cards"
+      ],
+      "actors": [
+        {
+          "id": "apps",
+          "description": "Three Apps — chat, support, travel; distinct chat/window silhouettes"
+        },
+        {
+          "id": "services",
+          "description": "Three Services — rooms, prices, policies; bed, price tag, document"
+        },
+        {
+          "id": "matrix",
+          "description": "Integration Map — countable links or adapter tiles"
+        },
+        {
+          "id": "server",
+          "description": "MCP Server — layered violet service module"
+        },
+        {
+          "id": "client",
+          "description": "MCP Client — violet connector inside AI App boundary"
+        }
+      ],
+      "layout": "Two successive matched layouts: pairwise adapters then three client-side integrations and three server-side adapters; separate physical links from code count. Reserve upper headline and lower progress safe zones; cyan request, violet response, labeled red error.",
+      "initialState": "Show named actors in layout; all transient cards, active links and outcomes hidden until their cue.",
+      "motionCues": [
+        {
+          "triggerPhrase": "Return to our three apps and three services. Assume every app supports the same M C P capabilities, and every service exposes a compatible tool interface. We can build the common client integration once per app and the service specific adapter once per service.",
+          "occurrence": 1,
+          "action": "reveal or update",
+          "source": "apps",
+          "target": "server",
+          "details": "Replace nine adapter tiles with three client tiles and three service tiles Show exact anchor: Shared interface. Hold until next beat; remove previous transient anchor."
+        },
+        {
+          "triggerPhrase": "That gives us three client integrations plus three service adapters. Six implementation pieces instead of nine in this simplified counting model. These are categories of reusable integration work, not a required number of client instances or deployed servers. Each app may still connect to each server, so the number of network connections is not necessarily six. We are counting reusable integration work. The practical test is whether the server can keep the tool contract stable when the underlying A P I changes. The practical test is whether the server can keep the tool contract stable when the underlying API changes.",
+          "occurrence": 1,
+          "action": "reveal or update",
+          "source": "matrix",
+          "target": "services",
+          "details": "Show 9 versus 6 count and separate dotted network overlay labeled connections not counted Show exact anchor: 3 + 3 = 6. Hold until next beat; remove previous transient anchor."
+        },
+        {
+          "triggerPhrase": "If the hotel price A P I changes, the server adapter can absorb the change while keeping the tool contract stable. The apps may not need a change. But if the meaning of the tool changes, or an app needs a special feature, additional work may still be necessary.",
+          "occurrence": 1,
+          "action": "reveal or update",
+          "source": "services",
+          "target": "server",
+          "details": "Highlight price adapter only, then show optional contract change propagating Show exact anchor: Change in one adapter. Hold until next beat; remove previous transient anchor."
+        },
+        {
+          "triggerPhrase": "The advantage grows when many compatible apps reuse the same tools. It shrinks when each app has very different needs, when permissions differ, or when teams already share a strong integration library. The arithmetic is a mental model, not a promise of engineering savings.",
+          "occurrence": 1,
+          "action": "reveal or update",
+          "source": "matrix",
+          "target": "apps",
+          "details": "Show conditional compatibility gate and no guaranteed savings label Show exact anchor: Reuse depends on compatibility. Hold until next beat; remove previous transient anchor."
+        }
+      ],
+      "camera": "Stable framing; emphasize active actor without moving endpoints.",
+      "transition": "Retain recurring actor identity and replace only changed topology or cards; simple dissolve.",
+      "assetPaths": [],
+      "claimIds": [
+        "C1",
+        "C5",
+        "C8"
+      ],
+      "acceptanceCriteria": [
+        "Replace nine adapter tiles with three client tiles and three service tiles",
+        "Show 9 versus 6 count and separate dotted network overlay labeled connections not counted",
+        "Highlight price adapter only, then show optional contract change propagating",
+        "Show conditional compatibility gate and no guaranteed savings label"
+      ]
+    },
+    {
+      "sceneId": "CH04-S02",
+      "purpose": "Concrete compatibility boundary",
+      "narrationText": "Consider a specific change. The price service used to return an amount in dollars, but a new version returns an amount in cents. If the server adapter converts the new value correctly and keeps its public tool result in dollars, all three apps can keep using the same contract. If the adapter forgets to convert the value, every app may receive the wrong price. Reuse reduces duplicated work, but it also concentrates responsibility. A shared adapter needs tests that check the meaning of its results, not just whether a message arrived. Now suppose the hotel adds a cancellation tool. A compatible app can discover the new tool when it refreshes the list, but discovery alone does not grant permission to cancel a booking. The app and server still need to decide who may perform that action.",
+      "ttsText": "Consider a specific change. The price service used to return an amount in dollars, but a new version returns an amount in cents. If the server adapter converts the new value correctly and keeps its public tool result in dollars, all three apps can keep using the same contract. If the adapter forgets to convert the value, every app may receive the wrong price. Reuse reduces duplicated work, but it also concentrates responsibility. A shared adapter needs tests that check the meaning of its results, not just whether a message arrived. Now suppose the hotel adds a cancellation tool. A compatible app can discover the new tool when it refreshes the list, but discovery alone does not grant permission to cancel a booking. The app and server still need to decide who may perform that action.",
+      "onScreenText": [
+        "Three Apps",
+        "MCP Server",
+        "Hotel API",
+        "Tool List",
+        "Result",
+        "10000 cents → 100 dollars",
+        "Shared failure risk",
+        "Discover ≠ authorize"
+      ],
+      "visualAnchors": [
+        "10000 cents → 100 dollars",
+        "Shared failure risk",
+        "Discover ≠ authorize"
+      ],
+      "visualMode": "A",
+      "preferredComponents": [
+        "IsoPlinth",
+        "directional connectors",
+        "state cards"
+      ],
+      "actors": [
+        {
+          "id": "apps",
+          "description": "Three Apps — chat, support, travel; distinct chat/window silhouettes"
+        },
+        {
+          "id": "server",
+          "description": "MCP Server — layered violet service module"
+        },
+        {
+          "id": "api",
+          "description": "Hotel API — service gateway, cyan"
+        },
+        {
+          "id": "catalog",
+          "description": "Tool List — stacked cards, violet"
+        },
+        {
+          "id": "result",
+          "description": "Result — compact data card, teal success or red error"
+        }
+      ],
+      "layout": "Three apps left, shared server center, price API right; tool contract card above server. Reserve upper headline and lower progress safe zones; cyan request, violet response, labeled red error.",
+      "initialState": "Show named actors in layout; all transient cards, active links and outcomes hidden until their cue.",
+      "motionCues": [
+        {
+          "triggerPhrase": "Consider a specific change. The price service used to return an amount in dollars, but a new version returns an amount in cents. If the server adapter converts the new value correctly and keeps its public tool result in dollars, all three apps can keep using the same contract.",
+          "occurrence": 1,
+          "action": "reveal or update",
+          "source": "api",
+          "target": "server",
+          "details": "Show fictional numeric conversion at server; return 100 dollars to all three apps Show exact anchor: 10000 cents → 100 dollars. Hold until next beat; remove previous transient anchor."
+        },
+        {
+          "triggerPhrase": "If the adapter forgets to convert the value, every app may receive the wrong price. Reuse reduces duplicated work, but it also concentrates responsibility. A shared adapter needs tests that check the meaning of its results, not just whether a message arrived.",
+          "occurrence": 1,
+          "action": "reveal or update",
+          "source": "server",
+          "target": "apps",
+          "details": "Show incorrect 10000 dollars result in red across all apps Show exact anchor: Shared failure risk. Hold until next beat; remove previous transient anchor."
+        },
+        {
+          "triggerPhrase": "Now suppose the hotel adds a cancellation tool. A compatible app can discover the new tool when it refreshes the list, but discovery alone does not grant permission to cancel a booking. The app and server still need to decide who may perform that action.",
+          "occurrence": 1,
+          "action": "reveal or update",
+          "source": "catalog",
+          "target": "apps",
+          "details": "Reveal cancellation card as unavailable until authorized; do not execute Show exact anchor: Discover ≠ authorize. Hold until next beat; remove previous transient anchor."
+        }
+      ],
+      "camera": "Stable framing; emphasize active actor without moving endpoints.",
+      "transition": "Retain recurring actor identity and replace only changed topology or cards; simple dissolve.",
+      "assetPaths": [],
+      "claimIds": [
+        "C3",
+        "C5",
+        "C6",
+        "C7"
+      ],
+      "acceptanceCriteria": [
+        "Show fictional numeric conversion at server; return 100 dollars to all three apps",
+        "Show incorrect 10000 dollars result in red across all apps",
+        "Reveal cancellation card as unavailable until authorized; do not execute"
+      ]
+    }
+  ]
+}

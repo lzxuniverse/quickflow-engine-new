@@ -87,8 +87,7 @@ def assemble_and_deliver(root,episode,config,roadmap,staging):
     publication=None
     if package.exists():
         text=package.read_text(encoding='utf-8').replace('**Implementation Prompt:** NOT APPLICABLE','**Implementation Prompt:** Three complete language variants; Build It With AI chapter')
-        summary='Explore one read-only Room 101 check through MCP, then copy a complete TypeScript, Python or Go prompt to build the workflow with an AI coding agent. Local sample data; no real booking.'
-        text=re.sub(r'(## Description\n\n).*?(\n\n### Chapters)',lambda m:m[1]+summary+m[2],text,flags=re.S)
+        # Preserve the video's authored description; chapter insertion adds no domain copy.
         text=re.sub(r'\n### Build It With AI\n.*?(?=\n## |\Z)','',text,flags=re.S)
         insertion='\n### Build It With AI\n\nChoose your language and copy the full prompt below into your AI coding agent. You can also pause the video and share a screenshot.\n\n'+'\n\n'.join('**'+v['language']+'**\n\n'+v['prompt'] for v in config['variants'])+'\n'
         text=text.replace('\n## Keywords',insertion+'\n## Keywords',1)

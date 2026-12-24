@@ -35,9 +35,10 @@ export const attachedRoute=(from:PortEndpoint,to:PortEndpoint,via:readonly Point
   return points;
 };
 /** A single orthogonal lane between actual ports; no independent endpoint coordinates. */
-export const attachedElbowRoute=(from:PortEndpoint,to:PortEndpoint):readonly Point[]=>{
+export const attachedElbowRoute=(from:PortEndpoint,to:PortEndpoint,elbowX?:number):readonly Point[]=>{
  const a=portPoint(from.node,from.port),b=portPoint(to.node,to.port);
- const via=a.x===b.x||a.y===b.y?[]:[{x:(a.x+b.x)/2,y:a.y},{x:(a.x+b.x)/2,y:b.y}];
+ const x=elbowX??(a.x+b.x)/2;
+ const via=a.x===b.x||a.y===b.y?[]:[{x,y:a.y},{x,y:b.y}];
  return attachedRoute(from,to,via);
 };
 export type EdgeLabelSpec={text:string;segment?:number;position?:number;side?:'above'|'below';offset?:number};

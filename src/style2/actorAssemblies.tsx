@@ -5,7 +5,7 @@ import {resolveActorAccent} from './actors';
 
 /** Shared semantic assemblies. Shared solids use one camera and semantic actor accents. */
 const Assembly:React.FC<{w:number;h:number;children:React.ReactNode}>=({w,h,children})=>{
- const s=Math.min(w/360,h/280);
+ const s=Math.min(w/410,h/310);
  return <g transform={`scale(${200/w} ${220/h})`}><g transform={`translate(${w/2} ${h*.64}) scale(${s})`}>{children}</g></g>;
 };
 const AiModelArtworkView:React.FC<{w?:number;h?:number;accent?:string}>=({w=360,h=280,accent:assignedAccent})=>{

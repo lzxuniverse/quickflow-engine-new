@@ -1,0 +1,98 @@
+{
+  "chapterId": "CH02",
+  "title": "Where Connections Multiply",
+  "kind": "MAIN",
+  "scenes": [
+    {
+      "sceneId": "CH02-S01",
+      "purpose": "Pairwise integration model",
+      "narrationText": "Now imagine the hotel adds a travel assistant and a customer support assistant alongside the original chat app. Each needs room information, prices and hotel policies. We have three apps and three services, and every app needs every service. If each app builds its own adapter for every service, the first app needs three adapters. The second app needs another three. The third app needs another three. Count the separate pieces of integration code, not the messages that travel across them. Suppose the price service changes the name of a field. Each independent price adapter may need an update. The teams must coordinate their releases, and each app must still handle errors and permissions correctly. The hotel itself has not become more complicated. The integration work has. This is a deliberately simple example. Real teams can share libraries, generate clients from API descriptions or use an existing integration platform. Nine is not an unavoidable cost of using APIs. It is the cost of the particular design we just drew.",
+      "ttsText": "Now imagine the hotel adds a travel assistant and a customer support assistant alongside the original chat app. Each needs room information, prices and hotel policies. We have three apps and three services, and every app needs every service. If each app builds its own adapter for every service, the first app needs three adapters. The second app needs another three. The third app needs another three. Count the separate pieces of integration code, not the messages that travel across them. Suppose the price service changes the name of a field. Each independent price adapter may need an update. The teams must coordinate their releases, and each app must still handle errors and permissions correctly. The hotel itself has not become more complicated. The integration work has. This is a deliberately simple example. Real teams can share libraries, generate clients from A P I descriptions or use an existing integration platform. Nine is not an unavoidable cost of using A P Is. It is the cost of the particular design we just drew.",
+      "onScreenText": [
+        "Three Apps",
+        "Three Services",
+        "Integration Map",
+        "3 apps × 3 services",
+        "9 custom adapters",
+        "Repeated maintenance",
+        "Illustrative model"
+      ],
+      "visualAnchors": [
+        "3 apps × 3 services",
+        "9 custom adapters",
+        "Repeated maintenance",
+        "Illustrative model"
+      ],
+      "visualMode": "A",
+      "preferredComponents": [
+        "IsoPlinth",
+        "directional connectors",
+        "state cards"
+      ],
+      "actors": [
+        {
+          "id": "apps",
+          "description": "Three Apps — chat, support, travel; distinct chat/window silhouettes"
+        },
+        {
+          "id": "services",
+          "description": "Three Services — rooms, prices, policies; bed, price tag, document"
+        },
+        {
+          "id": "matrix",
+          "description": "Integration Map — countable links or adapter tiles"
+        }
+      ],
+      "layout": "Three apps in left column, three services in right column; countable adapter tiles in center. Reserve upper headline and lower progress safe zones; cyan request, violet response, labeled red error.",
+      "initialState": "Show named actors in layout; all transient cards, active links and outcomes hidden until their cue.",
+      "motionCues": [
+        {
+          "triggerPhrase": "Now imagine the hotel adds a travel assistant and a customer support assistant alongside the original chat app. Each needs room information, prices and hotel policies. We have three apps and three services, and every app needs every service.",
+          "occurrence": 1,
+          "action": "reveal or update",
+          "source": "apps",
+          "target": "services",
+          "details": "Reveal three distinct apps and three services Show exact anchor: 3 apps × 3 services. Hold until next beat; remove previous transient anchor."
+        },
+        {
+          "triggerPhrase": "If each app builds its own adapter for every service, the first app needs three adapters. The second app needs another three. The third app needs another three. Count the separate pieces of integration code, not the messages that travel across them.",
+          "occurrence": 1,
+          "action": "reveal or update",
+          "source": "apps",
+          "target": "matrix",
+          "details": "Reveal three groups of three adapter tiles, count 3 then 6 then 9 Show exact anchor: 9 custom adapters. Hold until next beat; remove previous transient anchor."
+        },
+        {
+          "triggerPhrase": "Suppose the price service changes the name of a field. Each independent price adapter may need an update. The teams must coordinate their releases, and each app must still handle errors and permissions correctly. The hotel itself has not become more complicated. The integration work has.",
+          "occurrence": 1,
+          "action": "reveal or update",
+          "source": "services",
+          "target": "matrix",
+          "details": "Highlight exactly three price adapter tiles in amber Show exact anchor: Repeated maintenance. Hold until next beat; remove previous transient anchor."
+        },
+        {
+          "triggerPhrase": "This is a deliberately simple example. Real teams can share libraries, generate clients from A P I descriptions or use an existing integration platform. Nine is not an unavoidable cost of using A P Is. It is the cost of the particular design we just drew.",
+          "occurrence": 1,
+          "action": "reveal or update",
+          "source": "matrix",
+          "target": "apps",
+          "details": "Show shared library alternative as inset, keep nine labeled hypothetical Show exact anchor: Illustrative model. Hold until next beat; remove previous transient anchor."
+        }
+      ],
+      "camera": "Stable framing; emphasize active actor without moving endpoints.",
+      "transition": "Retain recurring actor identity and replace only changed topology or cards; simple dissolve.",
+      "assetPaths": [],
+      "claimIds": [
+        "C2",
+        "C5",
+        "C7"
+      ],
+      "acceptanceCriteria": [
+        "Reveal three distinct apps and three services",
+        "Reveal three groups of three adapter tiles, count 3 then 6 then 9",
+        "Highlight exactly three price adapter tiles in amber",
+        "Show shared library alternative as inset, keep nine labeled hypothetical"
+      ]
+    }
+  ]
+}

@@ -1,10 +1,12 @@
-# Canonical fictional example data
+# Example data ownership
 
-The owner-selected booking example is **Room 101**. This is an editorial continuity choice, not a statistical claim about worldwide room numbering or memorability. Apply it to fictional hotel/booking-system examples in future productions and the current revised video; do not migrate older videos or rewrite real external room identifiers.
+**Room 101** in [config/examples.json](../config/examples.json) is a historical/legacy example fixture used by `qf3` and existing unit tests. It is **not** a mandatory domain or illustrative-value requirement for new productions: each new video uses the domain, scenarios, actors, and illustrative values supplied in its own `INPUT.zip`. Never migrate older videos or override a new `INPUT.zip`'s creative values with this fixture.
 
-The single source of truth is [config/examples.json](../config/examples.json). TypeScript consumers import the readonly `bookingExample` from `src/examples`; Python production tools read the same file through `example_config`. Keep this domain data outside diagram, typography and motion renderers.
+The current INPUT.zip and chapter JSON own the video's illustrative values, labels, payloads and spoken forms. Keep them consistent within that video. A domain may be reused or changed independently of previous videos; neither is required. Never infer values or creative decisions from production IDs, series membership or historical packages. Preserve intentional continuity only when explicitly supplied in the current package. Keep domain data outside diagram, typography and motion renderers.
 
-| Role | Canonical form |
+[config/examples.json](../config/examples.json) remains the source for the legacy fixture only. Existing explicit TypeScript consumers import `bookingExample` from `src/examples`; Python consumers read it through `example_config`. Preserve those APIs and values for compatibility; new productions do not need to consume or change them.
+
+| Role | Legacy fixture form |
 | --- | --- |
 | Entity | Hotel Room |
 | Room identifier | string `"101"` |
@@ -13,7 +15,7 @@ The single source of truth is [config/examples.json](../config/examples.json). T
 | Payload | `"room_number": "101"` |
 | Alphanumeric illustration | 101A, spoken `one oh one A` |
 
-Derive labels and payload values from the shared configuration. Creative chapter JSON and its readable script mirror must agree with it before narration generation, including trigger phrases. Do not add an episode-specific canonical room setting or silently change real data. Domain-specific dates, availability outcomes and transaction IDs remain episode content.
+Derive labels and payload values from the current video's creative data. Its chapter JSON and readable script mirror must agree with each other before narration generation, including trigger phrases; they do not need to match the legacy fixture. Room identifiers, dates, availability outcomes and transaction IDs are video-specific. Never silently change real external data or migrate existing videos to demonstrate instruction compliance.
 
 ## Revising a narrated example
 
