@@ -68,7 +68,7 @@ For example, improving default anchor behavior in a shared diagram component is 
 
 ### Engine inheritance for the next production
 
-Use the [existing engineering reuse map](docs/ENGINEERING_PLAYBOOK.md#reuse-approved-engine-behavior) and public `src/style2/index.ts` API. **Shift-left quality: Fix once. Prevent recurrence. Reuse everywhere applicable.**
+Use the [existing engineering reuse map](docs/ENGINEERING_PLAYBOOK.md#reuse-approved-engine-behavior) and public `src/style2/index.ts` API. **Shift-left quality: Fix once. Prevent recurrence. Reuse everywhere applicable.** Every new episode composition and test suite MUST consume `diagramViewportDefaults`, `expandDiagramColumns`, `resolveSceneLinks`, and `assertDiagramClearance` (including `SystemBoundary` bounds via `visualAnchorHeaderMetrics`) from `src/style2/index.ts`.
 
 - For every confirmed defect, the Current Engineering Owner identifies whether the root cause is episode-specific or reusable at ENGINE level before choosing the fix. Do not wait for the same systemic defect to recur.
 - Correct reusable causes in the appropriate existing shared component, utility, configuration or production mechanism; the current episode must consume that same implementation. Where technically practical, prevent recurrence with existing types, assertions, validators or a small representative regression in the existing tests. Prefer preventing invalid states or rejecting invalid input over relying on repeated human review.
