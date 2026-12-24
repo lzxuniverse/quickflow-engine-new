@@ -19,6 +19,7 @@ import {
   EngineTypography,
   activationAmountAt,
   activityAt,
+  diagramViewportDefaults,
   palette as C,
   receiveForPort,
   resolveSceneLinks,
@@ -393,7 +394,7 @@ export const ArchitectureStage: React.FC<{spec: SceneVisualSpec; timing: Qf4Segm
         <g data-region="qf4-takeaway">
           <TakeawayCard
             x={440}
-            y={845}
+            y={diagramViewportDefaults.takeawayY}
             width={1040}
             title={currentCard.title}
             summary={currentCard.lines[0]}

@@ -1,6 +1,7 @@
 import timeline from './timeline.generated.json';
 import introductions from './activation.generated.json';
 import {attachedElbowRoute, type RoutePort} from '../style2/routing';
+import {diagramViewportDefaults} from '../style2/tokens';
 import type {Point} from '../style2/tokens';
 import {platformSideAnchor} from '../style2/IsoPlatform';
 import {reveal, roundedRoute} from '../style2/motion';
@@ -85,8 +86,8 @@ const box = (x: number, y: number, w = 260, h = 230): NodeBox => ({
 
 export type DiagramNodes = Record<ActorId, NodeBox>;
 
-export const QF4_VIEWPORT = {x: 40, y: 205, width: 1840, height: 590} as const;
-export const QF4_MAX_SCALE = 0.72;
+export const QF4_VIEWPORT = diagramViewportDefaults.viewport;
+export const QF4_MAX_SCALE = diagramViewportDefaults.maxScale;
 
 const positionsForMode = (mode: SceneVisualSpec['layoutMode']): Record<ActorId, {x: number; y: number}> => {
   switch (mode) {
