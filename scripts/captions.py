@@ -46,7 +46,7 @@ def captions(words, offset, narration):
         current["to"] = min(current["to"], following["from"])
     return result
 
-def srt_text(cues, fps, duration_in_frames):
+def srt_text(cues, fps, duration_in_frames, display_map=None):
     if fps <= 0:
         raise ValueError("Caption FPS must be positive")
     def stamp(frame):
@@ -71,7 +71,11 @@ def srt_text(cues, fps, duration_in_frames):
     for index, cue in enumerate(phrases, 1):
         if not previous_end <= cue["from"] < cue["to"] <= duration_in_frames:
             raise ValueError(f"Invalid or overlapping caption cue {index}")
-        lines = textwrap.wrap(cue["text"], width=42, break_long_words=False, break_on_hyphens=False)
+        display_text = cue["text"]
+        # Resolve spoken spelling after short tails have joined their owner cue.
+        for spoken, written in (display_map or {}).items():
+            display_text = display_text.replace(spoken, written)
+        lines = textwrap.wrap(display_text, width=42, break_long_words=False, break_on_hyphens=False)
         if len(lines) > 2 or any(len(line) > 42 for line in lines):
             raise ValueError(f"Caption cue {index} needs a more readable phrase break")
         blocks.append(f'{index}\n{stamp(cue["from"])} --> {stamp(cue["to"])}\n'+ "\n".join(lines))

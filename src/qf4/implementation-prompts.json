@@ -1,0 +1,132 @@
+{
+  "chapterId": "build-it-with-ai",
+  "title": "Build It With AI",
+  "outcome": "Compare both paths in a working local demo",
+  "selectionRationale": "Three widely used, topic-appropriate languages with official MCP SDKs; not a claim that these are the global top three.",
+  "sources": [
+    "https://modelcontextprotocol.io/docs/sdk",
+    "https://spec.openapis.org/oas/v3.2.1.html"
+  ],
+  "variants": [
+    {
+      "sceneId": "build-it-with-ai.typescript",
+      "language": "TypeScript / Node.js",
+      "sdk": "https://github.com/modelcontextprotocol/typescript-sdk",
+      "sentences": [
+        "Let's compare both integration paths in code.",
+        "Choose TypeScript for the Node ecosystem.",
+        "Pause to copy this complete prompt into your AI coding agent."
+      ],
+      "translations": {
+        "vi": [
+          "Hãy so sánh cả hai hướng tích hợp bằng mã nguồn.",
+          "Chọn TypeScript cho hệ sinh thái Node.",
+          "Hãy tạm dừng để chép prompt đầy đủ này vào AI coding agent."
+        ],
+        "es": [
+          "Comparemos ambas rutas de integración en código.",
+          "Elige TypeScript para el ecosistema Node.",
+          "Pausa y copia este prompt completo en tu agente de programación."
+        ],
+        "fr": [
+          "Comparons les deux voies d'intégration en code.",
+          "Choisissez TypeScript pour l'écosystème Node.",
+          "Mettez en pause pour copier ce prompt dans votre agent de code."
+        ],
+        "de": [
+          "Vergleichen wir beide Integrationswege im Code.",
+          "Wähle TypeScript für das Node-Ökosystem.",
+          "Pausiere und kopiere den ganzen Prompt in deinen Coding-Agenten."
+        ],
+        "pt-BR": [
+          "Vamos comparar os dois caminhos de integração em código.",
+          "Escolha TypeScript para o ecossistema Node.",
+          "Pause e copie este prompt completo para seu agente de código."
+        ]
+      },
+      "prompt": "Compare direct API vs MCP in TypeScript on Node.js using npm scripts. Inspect the existing AI app, read-only room lookup, inputs, auth, permissions, errors and consumers first. Retain the direct path if reuse does not justify MCP. Otherwise build a minimal read-only MCP server adapter and host/client using the current stable official TypeScript MCP SDK; verify protocol revision and supported metadata from official docs. Expose only a read-only tool with explicit name, description and validated schema. Keep credentials server-side; enforce least privilege, per-request auth, result validation, log redaction, timeouts and rate limits. Use mock/sandbox data only; never access live credentials or write/book. Test discovery, valid call, invalid arguments, denied access, unavailable upstream, stale data, changed response units, equivalent direct/MCP results and overhead. Document assumptions, compatibility and rollback for human review. SDK: https://github.com/modelcontextprotocol/typescript-sdk",
+      "title": "Compare direct API vs MCP",
+      "ttsText": "Let's compare both integration paths in code. Choose TypeScript for the Node ecosystem. Pause to copy this complete prompt into your AI coding agent."
+    },
+    {
+      "sceneId": "build-it-with-ai.python",
+      "language": "Python",
+      "sdk": "https://github.com/modelcontextprotocol/python-sdk",
+      "sentences": [
+        "For Python, use this version.",
+        "Ask the agent to inspect your API and compare both designs.",
+        "The test suite uses mock data, not live credentials."
+      ],
+      "translations": {
+        "vi": [
+          "Với Python, hãy dùng phiên bản này.",
+          "Yêu cầu agent kiểm tra API và so sánh cả hai thiết kế.",
+          "Bộ kiểm thử dùng dữ liệu giả lập, không dùng thông tin xác thực thật."
+        ],
+        "es": [
+          "Para Python, usa esta versión.",
+          "Pide al agente inspeccionar tu API y comparar ambos diseños.",
+          "Las pruebas usan datos simulados, no credenciales reales."
+        ],
+        "fr": [
+          "Pour Python, utilisez cette version.",
+          "Demandez à l'agent d'inspecter votre API et de comparer les deux approches.",
+          "Les tests utilisent des données simulées, sans identifiants réels."
+        ],
+        "de": [
+          "Für Python nutze diese Variante.",
+          "Lass den Agenten deine API prüfen und beide Ansätze vergleichen.",
+          "Die Tests nutzen Mockdaten, keine echten Zugangsdaten."
+        ],
+        "pt-BR": [
+          "Para Python, use esta versão.",
+          "Peça ao agente para inspecionar sua API e comparar os dois designs.",
+          "Os testes usam dados simulados, não credenciais reais."
+        ]
+      },
+      "prompt": "Compare direct API vs MCP in Python using the existing Python tooling. Inspect the existing AI app, read-only room lookup, inputs, auth, permissions, errors and consumers first. Retain the direct path if reuse does not justify MCP. Otherwise build a minimal read-only MCP server adapter and host/client using the current stable official Python MCP SDK; verify protocol revision and supported metadata from official docs. Expose only a read-only tool with explicit name, description and validated schema. Keep credentials server-side; enforce least privilege, per-request auth, result validation, log redaction, timeouts and rate limits. Use mock/sandbox data only; never access live credentials or write/book. Test discovery, valid call, invalid arguments, denied access, unavailable upstream, stale data, changed response units, equivalent direct/MCP results and overhead. Document assumptions, compatibility and rollback for human review. SDK: https://github.com/modelcontextprotocol/python-sdk",
+      "title": "Compare direct API vs MCP",
+      "ttsText": "For Python, use this version. Ask the agent to inspect your API and compare both designs. The test suite uses mock data, not live credentials."
+    },
+    {
+      "sceneId": "build-it-with-ai.go",
+      "language": "Go",
+      "sdk": "https://github.com/modelcontextprotocol/go-sdk",
+      "sentences": [
+        "Here is the Go version.",
+        "Each prompt checks discovery, permissions, and failure behavior.",
+        "Pick one language, then let the agent test both paths."
+      ],
+      "translations": {
+        "vi": [
+          "Đây là phiên bản Go.",
+          "Mỗi prompt đều kiểm tra khám phá công cụ, quyền hạn và hành vi lỗi.",
+          "Chọn một ngôn ngữ rồi để agent kiểm thử cả hai hướng."
+        ],
+        "es": [
+          "Aquí tienes la versión en Go.",
+          "Cada prompt verifica descubrimiento, permisos y fallos.",
+          "Elige un lenguaje y deja que el agente pruebe ambas rutas."
+        ],
+        "fr": [
+          "Voici la version Go.",
+          "Chaque prompt vérifie la découverte, les permissions et les pannes.",
+          "Choisissez un langage puis laissez l'agent tester les deux voies."
+        ],
+        "de": [
+          "Hier ist die Go-Variante.",
+          "Jeder Prompt prüft Erkennung, Berechtigungen und Fehlerverhalten.",
+          "Wähle eine Sprache und lass den Agenten beide Wege testen."
+        ],
+        "pt-BR": [
+          "Aqui está a versão em Go.",
+          "Cada prompt verifica descoberta, permissões e comportamento de falha.",
+          "Escolha uma linguagem e deixe o agente testar os dois caminhos."
+        ]
+      },
+      "prompt": "Compare direct API vs MCP in Go using a Go module and standard Go tests. Inspect the existing AI app, read-only room lookup, inputs, auth, permissions, errors and consumers first. Retain the direct path if reuse does not justify MCP. Otherwise build a minimal read-only MCP server adapter and host/client using the current stable official Go MCP SDK; verify protocol revision and supported metadata from official docs. Expose only a read-only tool with explicit name, description and validated schema. Keep credentials server-side; enforce least privilege, per-request auth, result validation, log redaction, timeouts and rate limits. Use mock/sandbox data only; never access live credentials or write/book. Test discovery, valid call, invalid arguments, denied access, unavailable upstream, stale data, changed response units, equivalent direct/MCP results and overhead. Document assumptions, compatibility and rollback for human review. SDK: https://github.com/modelcontextprotocol/go-sdk",
+      "title": "Compare direct API vs MCP",
+      "ttsText": "Here is the Go version. Each prompt checks discovery, permissions, and failure behavior. Pick one language, then let the agent test both paths."
+    }
+  ]
+}

@@ -9,6 +9,16 @@ import captions
 
 
 class YouTubeTranslationsTest(unittest.TestCase):
+    def test_display_spelling_resolves_acronym_split_across_joined_cues(self):
+        cues = [
+            {"from": 0, "to": 30, "text": "The adapter executes the A P"},
+            {"from": 30, "to": 40, "text": "I request."},
+        ]
+        result = captions.srt_text(cues, 30, 60, display_map={"A P I": "API"})
+        self.assertIn("The adapter executes the API request.", result)
+        self.assertIn("00:00:00,000 --> 00:00:01,333", result)
+        self.assertNotIn("A P I", result)
+
     def test_pairs_all_configured_languages_with_srt_title_and_description(self):
         config = json.loads((pathlib.Path(__file__).resolve().parents[1] / "config" / "captions.json").read_text(encoding="utf-8"))
         languages = config["deliveryLanguages"]

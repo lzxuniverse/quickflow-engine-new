@@ -1,0 +1,43 @@
+{
+  "hookChapterId": "CH00",
+  "openingLabel": "The Starting Question",
+  "narration": "Let's follow one room check through a direct API and an MCP server. We'll see where connections multiply, what MCP actually solves, and when each path fits best. Then we'll share three prompts to build it with an AI coding agent.",
+  "ttsText": "Let's follow one room check through a direct A P I and an M C P server. We'll see where connections multiply, what M C P actually solves, and when each path fits best. Then we'll share three prompts to build it with an A I coding agent.",
+  "outcomes": {
+    "CH01": "How a direct API adapter builds a request",
+    "CH02": "Why pairwise app-to-service adapters multiply",
+    "CH03": "How MCP standardizes tool discovery and calls",
+    "CH04": "What nine versus six adapters really counts",
+    "CH05": "Why permissions, errors, and stale data remain",
+    "CH06": "When to use direct APIs, MCP, or both",
+    "CH07": "How both paths answer the same question",
+    "build-it-with-ai": "Compare both paths in a working local demo"
+  },
+  "captionTranslations": {
+    "vi": [
+      "Hãy theo một lượt kiểm tra phòng qua API trực tiếp và máy chủ MCP.",
+      "Ta sẽ thấy chỗ kết nối nhân lên, điều MCP giải quyết, và khi nào mỗi hướng phù hợp.",
+      "Sau đó, ta sẽ chia sẻ ba prompt để AI coding agent triển khai."
+    ],
+    "es": [
+      "Sigamos una consulta de habitación por una API directa y un servidor MCP.",
+      "Veremos dónde se multiplican las conexiones, qué resuelve MCP y cuándo conviene cada ruta.",
+      "Después compartiremos tres prompts para un agente de programación."
+    ],
+    "fr": [
+      "Suivons une vérification de chambre via une API directe et un serveur MCP.",
+      "Voyons où les connexions se multiplient, ce que MCP résout et quand chaque voie convient.",
+      "Puis nous partagerons trois prompts pour un agent de code."
+    ],
+    "de": [
+      "Folgen wir einer Zimmerprüfung über eine direkte API und einen MCP-Server.",
+      "Wir sehen, wo Verbindungen wachsen, was MCP löst und wann welcher Weg passt.",
+      "Danach teilen wir drei Prompts für einen Coding-Agenten."
+    ],
+    "pt-BR": [
+      "Vamos seguir uma consulta de quarto por uma API direta e um servidor MCP.",
+      "Veremos onde as conexões se multiplicam, o que o MCP resolve e quando cada caminho se encaixa.",
+      "Depois, compartilharemos três prompts para um agente de código."
+    ]
+  }
+}

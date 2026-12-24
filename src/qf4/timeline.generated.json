@@ -1,0 +1,2121 @@
+{
+  "id": "qf4",
+  "title": "MCP vs API: Why Do We Need Both?",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "durationInFrames": 25219,
+  "voice": "en-US-GuyNeural",
+  "chapters": [
+    {
+      "chapterId": "CH00",
+      "title": "The Starting Question",
+      "kind": "PROLOGUE",
+      "from": 0
+    },
+    {
+      "chapterId": "CH01",
+      "title": "How a Direct API Works",
+      "kind": "MAIN",
+      "from": 2121
+    },
+    {
+      "chapterId": "CH02",
+      "title": "Where Connections Multiply",
+      "kind": "MAIN",
+      "from": 5722
+    },
+    {
+      "chapterId": "CH03",
+      "title": "What MCP Changes",
+      "kind": "MAIN",
+      "from": 7826
+    },
+    {
+      "chapterId": "CH04",
+      "title": "Nine Adapters or Six?",
+      "kind": "MAIN",
+      "from": 12485
+    },
+    {
+      "chapterId": "CH05",
+      "title": "What MCP Cannot Fix",
+      "kind": "MAIN",
+      "from": 16646
+    },
+    {
+      "chapterId": "CH06",
+      "title": "When Should You Use MCP?",
+      "kind": "MAIN",
+      "from": 18803
+    },
+    {
+      "chapterId": "CH07",
+      "title": "The Answer",
+      "kind": "EPILOGUE",
+      "from": 21957
+    },
+    {
+      "chapterId": "build-it-with-ai",
+      "title": "Build It With AI",
+      "kind": "MAIN",
+      "from": 23214
+    },
+    {
+      "chapterId": "quickflowintro",
+      "title": "QuickFlow Intro",
+      "kind": "QUICKFLOW_INTRO",
+      "from": 24495
+    },
+    {
+      "chapterId": "thanks-for-watching",
+      "title": "Thanks for Watching",
+      "kind": "OUTRO_THANKS",
+      "from": 24795
+    },
+    {
+      "chapterId": "CH08",
+      "title": "End Screen",
+      "kind": "END_SCREEN",
+      "from": 24949
+    }
+  ],
+  "segments": [
+    {
+      "id": "CH00-S01",
+      "chapter": 0,
+      "chapterId": "CH00",
+      "kind": "PROLOGUE",
+      "from": 0,
+      "durationInFrames": 336,
+      "audioFrom": 12,
+      "audioDurationSeconds": 10.296,
+      "asset": "audio/qf4/CH00-S01.mp3",
+      "sha256": "ff51072718f67d5bad692364a45e7d608def96ee5382207207749476d57a1684",
+      "cues": [
+        {
+          "index": 0,
+          "action": "reveal or update",
+          "source": "host",
+          "target": "api",
+          "startFrame": 15,
+          "endFrame": 86,
+          "details": "From frame zero animate direct request between recognizable chat and service; no logo intro Show exact anchor: Direct connection. Hold until next beat; remove previous transient anchor."
+        },
+        {
+          "index": 1,
+          "action": "reveal or update",
+          "source": "host",
+          "target": "server",
+          "startFrame": 112,
+          "endFrame": 183,
+          "details": "Reveal central server as alternative, not a replacement Show exact anchor: Why another layer?. Hold until next beat; remove previous transient anchor."
+        },
+        {
+          "index": 2,
+          "action": "reveal or update",
+          "source": "server",
+          "target": "api",
+          "startFrame": 209,
+          "endFrame": 295,
+          "details": "Reveal two distinct routes with same endpoint Show exact anchor: Two paths. Hold until next beat; remove previous transient anchor."
+        }
+      ]
+    },
+    {
+      "id": "CH00-S02",
+      "chapter": 0,
+      "chapterId": "CH00",
+      "kind": "PROLOGUE",
+      "from": 336,
+      "durationInFrames": 1228,
+      "audioFrom": 348,
+      "audioDurationSeconds": 40.032,
+      "asset": "audio/qf4/CH00-S02.mp3",
+      "sha256": "7b74ba4af5fdf8566791f67555f2d328afa0ee67bb3019c34b7b6a3e2981e689",
+      "cues": [
+        {
+          "index": 0,
+          "action": "reveal or update",
+          "source": "host",
+          "target": "hotel",
+          "startFrame": 15,
+          "endFrame": 603,
+          "details": "Show shared endpoint and both paths Show exact anchor: Same hotel. Hold until next beat; remove previous transient anchor."
+        },
+        {
+          "index": 1,
+          "action": "reveal or update",
+          "source": "server",
+          "target": "api",
+          "startFrame": 630,
+          "endFrame": 854,
+          "details": "Highlight adapter versus standardized interface Show exact anchor: Different connection work. Hold until next beat; remove previous transient anchor."
+        },
+        {
+          "index": 2,
+          "action": "reveal or update",
+          "source": "host",
+          "target": "hotel",
+          "startFrame": 879,
+          "endFrame": 1187,
+          "details": "Show fictional request card and persistent example label Show exact anchor: Room 402 • June 10. Hold until next beat; remove previous transient anchor."
+        }
+      ]
+    },
+    {
+      "id": "video-roadmap",
+      "chapter": 0,
+      "chapterId": "CH00",
+      "kind": "ROADMAP",
+      "durationInFrames": 557,
+      "audioFrom": 1576,
+      "audioDurationSeconds": 15.144,
+      "asset": "audio/qf4/video-roadmap.mp3",
+      "sha256": "3e674569e8285075fced7a634fdd914b7d206f6b4cb7dc91f80862e9974eb07b",
+      "cues": [],
+      "from": 1564
+    },
+    {
+      "id": "CH01-S01",
+      "chapter": 1,
+      "chapterId": "CH01",
+      "kind": "MAIN",
+      "from": 2121,
+      "durationInFrames": 2200,
+      "audioFrom": 2133,
+      "audioDurationSeconds": 72.408,
+      "asset": "audio/qf4/CH01-S01.mp3",
+      "sha256": "30bc8aebbb165585393dd8722d1d669e67604702747286920243d162b8b538b1",
+      "cues": [
+        {
+          "index": 0,
+          "action": "reveal or update",
+          "source": "api",
+          "target": "hotel",
+          "startFrame": 15,
+          "endFrame": 390,
+          "details": "Reveal service boundary and doorway to hotel Show exact anchor: Application programming interface. Hold until next beat; remove previous transient anchor."
+        },
+        {
+          "index": 1,
+          "action": "reveal or update",
+          "source": "host",
+          "target": "adapter",
+          "startFrame": 416,
+          "endFrame": 800,
+          "details": "Show operation card then adapter receiving two fields Show exact anchor: Room + date. Hold until next beat; remove previous transient anchor."
+        },
+        {
+          "index": 2,
+          "action": "reveal or update",
+          "source": "adapter",
+          "target": "api",
+          "startFrame": 826,
+          "endFrame": 1774,
+          "details": "Move room and date packet through adapter to API Show exact anchor: Build request. Hold until next beat; remove previous transient anchor."
+        },
+        {
+          "index": 3,
+          "action": "reveal or update",
+          "source": "hotel",
+          "target": "host",
+          "startFrame": 1800,
+          "endFrame": 2158,
+          "details": "Return violet packet with free status; show no booking action Show exact anchor: Free • not booked. Hold until next beat; remove previous transient anchor."
+        }
+      ]
+    },
+    {
+      "id": "CH01-S02",
+      "chapter": 1,
+      "chapterId": "CH01",
+      "kind": "MAIN",
+      "from": 4321,
+      "durationInFrames": 1401,
+      "audioFrom": 4333,
+      "audioDurationSeconds": 45.768,
+      "asset": "audio/qf4/CH01-S02.mp3",
+      "sha256": "4088f59d9cf2497175e99e9bbee29f3062ba00d8bc88c439430ebdcafd648df4",
+      "cues": [
+        {
+          "index": 0,
+          "action": "reveal or update",
+          "source": "host",
+          "target": "adapter",
+          "startFrame": 15,
+          "endFrame": 456,
+          "details": "Isolate single read-only adapter Show exact anchor: One fixed operation. Hold until next beat; remove previous transient anchor."
+        },
+        {
+          "index": 1,
+          "action": "reveal or update",
+          "source": "api",
+          "target": "adapter",
+          "startFrame": 482,
+          "endFrame": 927,
+          "details": "Show machine-readable operation card feeding adapter Show exact anchor: OpenAPI description. Hold until next beat; remove previous transient anchor."
+        },
+        {
+          "index": 2,
+          "action": "reveal or update",
+          "source": "adapter",
+          "target": "host",
+          "startFrame": 953,
+          "endFrame": 1359,
+          "details": "Keep direct path intact and reveal repeated adapter silhouettes Show exact anchor: Reuse is the question. Hold until next beat; remove previous transient anchor."
+        }
+      ]
+    },
+    {
+      "id": "CH02-S01",
+      "chapter": 2,
+      "chapterId": "CH02",
+      "kind": "MAIN",
+      "from": 5722,
+      "durationInFrames": 2104,
+      "audioFrom": 5734,
+      "audioDurationSeconds": 69.216,
+      "asset": "audio/qf4/CH02-S01.mp3",
+      "sha256": "695804f555fcf9f14f7221db903f875861d1da7c4bd22c0a830ba60649dc115a",
+      "cues": [
+        {
+          "index": 0,
+          "action": "reveal or update",
+          "source": "apps",
+          "target": "services",
+          "startFrame": 15,
+          "endFrame": 449,
+          "details": "Reveal three distinct apps and three services Show exact anchor: 3 apps × 3 services. Hold until next beat; remove previous transient anchor."
+        },
+        {
+          "index": 1,
+          "action": "reveal or update",
+          "source": "apps",
+          "target": "matrix",
+          "startFrame": 476,
+          "endFrame": 945,
+          "details": "Reveal three groups of three adapter tiles, count 3 then 6 then 9 Show exact anchor: 9 custom adapters. Hold until next beat; remove previous transient anchor."
+        },
+        {
+          "index": 2,
+          "action": "reveal or update",
+          "source": "services",
+          "target": "matrix",
+          "startFrame": 971,
+          "endFrame": 1527,
+          "details": "Highlight exactly three price adapter tiles in amber Show exact anchor: Repeated maintenance. Hold until next beat; remove previous transient anchor."
+        },
+        {
+          "index": 3,
+          "action": "reveal or update",
+          "source": "matrix",
+          "target": "apps",
+          "startFrame": 1554,
+          "endFrame": 2063,
+          "details": "Show shared library alternative as inset, keep nine labeled hypothetical Show exact anchor: Illustrative model. Hold until next beat; remove previous transient anchor."
+        }
+      ]
+    },
+    {
+      "id": "CH03-S01",
+      "chapter": 3,
+      "chapterId": "CH03",
+      "kind": "MAIN",
+      "from": 7826,
+      "durationInFrames": 2112,
+      "audioFrom": 7838,
+      "audioDurationSeconds": 69.48,
+      "asset": "audio/qf4/CH03-S01.mp3",
+      "sha256": "9c4f20c3e2f690a63355f0e933901e89a19e3fdaec5fcb1529f51014faf01436",
+      "cues": [
+        {
+          "index": 0,
+          "action": "reveal or update",
+          "source": "host",
+          "target": "client",
+          "startFrame": 15,
+          "endFrame": 775,
+          "details": "Reveal MCP client inside app boundary Show exact anchor: Model Context Protocol. Hold until next beat; remove previous transient anchor."
+        },
+        {
+          "index": 1,
+          "action": "reveal or update",
+          "source": "client",
+          "target": "server",
+          "startFrame": 800,
+          "endFrame": 1504,
+          "details": "Reveal server and distinct downstream API link Show exact anchor: Client → Server → API. Hold until next beat; remove previous transient anchor."
+        },
+        {
+          "index": 2,
+          "action": "reveal or update",
+          "source": "server",
+          "target": "api",
+          "startFrame": 1530,
+          "endFrame": 2070,
+          "details": "Highlight unchanged hotel API and show alternative local-code inset Show exact anchor: Keep the existing API. Hold until next beat; remove previous transient anchor."
+        }
+      ]
+    },
+    {
+      "id": "CH03-S02",
+      "chapter": 3,
+      "chapterId": "CH03",
+      "kind": "MAIN",
+      "from": 9938,
+      "durationInFrames": 2547,
+      "audioFrom": 9950,
+      "audioDurationSeconds": 84.0,
+      "asset": "audio/qf4/CH03-S02.mp3",
+      "sha256": "9b612341e7e837912a2121dd7b58e186d6f0c46dd9c5db6e9e42bf68d520f878",
+      "cues": [
+        {
+          "index": 0,
+          "action": "reveal or update",
+          "source": "client",
+          "target": "server",
+          "startFrame": 15,
+          "endFrame": 1116,
+          "details": "Send discovery packet, return catalog to client Show exact anchor: tools/list. Hold until next beat; remove previous transient anchor."
+        },
+        {
+          "index": 1,
+          "action": "reveal or update",
+          "source": "catalog",
+          "target": "host",
+          "startFrame": 1142,
+          "endFrame": 1604,
+          "details": "Expand one catalog card; distinguish description from data Show exact anchor: Tool description + inputs. Hold until next beat; remove previous transient anchor."
+        },
+        {
+          "index": 2,
+          "action": "reveal or update",
+          "source": "client",
+          "target": "server",
+          "startFrame": 1630,
+          "endFrame": 2016,
+          "details": "Show approved read-only call with exact example fields Show exact anchor: tools/call. Hold until next beat; remove previous transient anchor."
+        },
+        {
+          "index": 3,
+          "action": "reveal or update",
+          "source": "server",
+          "target": "api",
+          "startFrame": 2042,
+          "endFrame": 2506,
+          "details": "Animate request to hotel via API then violet result back through server and client; reveal result card Show exact anchor: Free • not booked. Hold until next beat; remove previous transient anchor."
+        }
+      ]
+    },
+    {
+      "id": "CH04-S01",
+      "chapter": 4,
+      "chapterId": "CH04",
+      "kind": "MAIN",
+      "from": 12485,
+      "durationInFrames": 2663,
+      "audioFrom": 12497,
+      "audioDurationSeconds": 87.84,
+      "asset": "audio/qf4/CH04-S01.mp3",
+      "sha256": "591bd261ae7f0c7a39c64de3c307361250648780b4075879fbc806849bd67e5c",
+      "cues": [
+        {
+          "index": 0,
+          "action": "reveal or update",
+          "source": "apps",
+          "target": "server",
+          "startFrame": 15,
+          "endFrame": 487,
+          "details": "Replace nine adapter tiles with three client tiles and three service tiles Show exact anchor: Shared interface. Hold until next beat; remove previous transient anchor."
+        },
+        {
+          "index": 1,
+          "action": "reveal or update",
+          "source": "matrix",
+          "target": "services",
+          "startFrame": 513,
+          "endFrame": 1637,
+          "details": "Show 9 versus 6 count and separate dotted network overlay labeled connections not counted Show exact anchor: 3 + 3 = 6. Hold until next beat; remove previous transient anchor."
+        },
+        {
+          "index": 2,
+          "action": "reveal or update",
+          "source": "services",
+          "target": "server",
+          "startFrame": 1663,
+          "endFrame": 2114,
+          "details": "Highlight price adapter only, then show optional contract change propagating Show exact anchor: Change in one adapter. Hold until next beat; remove previous transient anchor."
+        },
+        {
+          "index": 3,
+          "action": "reveal or update",
+          "source": "matrix",
+          "target": "apps",
+          "startFrame": 2140,
+          "endFrame": 2621,
+          "details": "Show conditional compatibility gate and no guaranteed savings label Show exact anchor: Reuse depends on compatibility. Hold until next beat; remove previous transient anchor."
+        }
+      ]
+    },
+    {
+      "id": "CH04-S02",
+      "chapter": 4,
+      "chapterId": "CH04",
+      "kind": "MAIN",
+      "from": 15148,
+      "durationInFrames": 1498,
+      "audioFrom": 15160,
+      "audioDurationSeconds": 49.008,
+      "asset": "audio/qf4/CH04-S02.mp3",
+      "sha256": "db42f64f4bbbbac7be1c0a7159f5de2127e2b69b4076978db396cbd01a778704",
+      "cues": [
+        {
+          "index": 0,
+          "action": "reveal or update",
+          "source": "api",
+          "target": "server",
+          "startFrame": 15,
+          "endFrame": 496,
+          "details": "Show fictional numeric conversion at server; return 100 dollars to all three apps Show exact anchor: 10000 cents → 100 dollars. Hold until next beat; remove previous transient anchor."
+        },
+        {
+          "index": 1,
+          "action": "reveal or update",
+          "source": "server",
+          "target": "apps",
+          "startFrame": 522,
+          "endFrame": 994,
+          "details": "Show incorrect 10000 dollars result in red across all apps Show exact anchor: Shared failure risk. Hold until next beat; remove previous transient anchor."
+        },
+        {
+          "index": 2,
+          "action": "reveal or update",
+          "source": "catalog",
+          "target": "apps",
+          "startFrame": 1020,
+          "endFrame": 1456,
+          "details": "Reveal cancellation card as unavailable until authorized; do not execute Show exact anchor: Discover ≠ authorize. Hold until next beat; remove previous transient anchor."
+        }
+      ]
+    },
+    {
+      "id": "CH05-S01",
+      "chapter": 5,
+      "chapterId": "CH05",
+      "kind": "MAIN",
+      "from": 16646,
+      "durationInFrames": 2157,
+      "audioFrom": 16658,
+      "audioDurationSeconds": 70.968,
+      "asset": "audio/qf4/CH05-S01.mp3",
+      "sha256": "54c29675965e1dd66beff9ac9d9c6708f65b327106563781eb8853d31202e2a8",
+      "cues": [
+        {
+          "index": 0,
+          "action": "reveal or update",
+          "source": "api",
+          "target": "server",
+          "startFrame": 15,
+          "endFrame": 554,
+          "details": "Stop downstream request at API; return red error through client; no free badge Show exact anchor: Check failed. Hold until next beat; remove previous transient anchor."
+        },
+        {
+          "index": 1,
+          "action": "reveal or update",
+          "source": "gate",
+          "target": "server",
+          "startFrame": 580,
+          "endFrame": 1077,
+          "details": "Block unauthorized request before hotel; show red denial Show exact anchor: Access denied. Hold until next beat; remove previous transient anchor."
+        },
+        {
+          "index": 2,
+          "action": "reveal or update",
+          "source": "result",
+          "target": "hotel",
+          "startFrame": 1103,
+          "endFrame": 1593,
+          "details": "Show free result then separate later occupied state; never animate reservation by AI Show exact anchor: Data is not a guarantee. Hold until next beat; remove previous transient anchor."
+        },
+        {
+          "index": 3,
+          "action": "reveal or update",
+          "source": "server",
+          "target": "api",
+          "startFrame": 1618,
+          "endFrame": 2115,
+          "details": "Highlight server as extra boundary; no fabricated latency figures Show exact anchor: Another component. Hold until next beat; remove previous transient anchor."
+        }
+      ]
+    },
+    {
+      "id": "CH06-S01",
+      "chapter": 6,
+      "chapterId": "CH06",
+      "kind": "MAIN",
+      "from": 18803,
+      "durationInFrames": 2131,
+      "audioFrom": 18815,
+      "audioDurationSeconds": 70.128,
+      "asset": "audio/qf4/CH06-S01.mp3",
+      "sha256": "fa553a7861e32bed8683d524729981d31697d4e5c80ab964abce5fa8f4cd5d24",
+      "cues": [
+        {
+          "index": 0,
+          "action": "reveal or update",
+          "source": "choice",
+          "target": "adapter",
+          "startFrame": 15,
+          "endFrame": 418,
+          "details": "Emphasize short direct lane Show exact anchor: One app: direct may fit. Hold until next beat; remove previous transient anchor."
+        },
+        {
+          "index": 1,
+          "action": "reveal or update",
+          "source": "choice",
+          "target": "server",
+          "startFrame": 444,
+          "endFrame": 1570,
+          "details": "Emphasize shared MCP lane Show exact anchor: Many apps: consider MCP. Hold until next beat; remove previous transient anchor."
+        },
+        {
+          "index": 2,
+          "action": "reveal or update",
+          "source": "host",
+          "target": "api",
+          "startFrame": 1596,
+          "endFrame": 2089,
+          "details": "Show both paths side by side, not a replacement animation Show exact anchor: Both can coexist. Hold until next beat; remove previous transient anchor."
+        }
+      ]
+    },
+    {
+      "id": "CH06-S02",
+      "chapter": 6,
+      "chapterId": "CH06",
+      "kind": "MAIN",
+      "from": 20934,
+      "durationInFrames": 1023,
+      "audioFrom": 20946,
+      "audioDurationSeconds": 33.192,
+      "asset": "audio/qf4/CH06-S02.mp3",
+      "sha256": "f0bb5fd8256959b4a775fb2d4172c57814d8e37ca87bfa49f9d8b6b13b65fe03",
+      "cues": [
+        {
+          "index": 0,
+          "action": "reveal or update",
+          "source": "choice",
+          "target": "host",
+          "startFrame": 15,
+          "endFrame": 489,
+          "details": "Reveal complete prompt composer with readable sections, no code wall Show exact anchor: Build it with AI. Hold until next beat; remove previous transient anchor."
+        },
+        {
+          "index": 1,
+          "action": "reveal or update",
+          "source": "host",
+          "target": "server",
+          "startFrame": 515,
+          "endFrame": 982,
+          "details": "Show two test paths and human decision card Show exact anchor: Compare before adopting. Hold until next beat; remove previous transient anchor."
+        }
+      ]
+    },
+    {
+      "id": "CH07-S01",
+      "chapter": 7,
+      "chapterId": "CH07",
+      "kind": "EPILOGUE",
+      "from": 21957,
+      "durationInFrames": 1257,
+      "audioFrom": 21969,
+      "audioDurationSeconds": 40.968,
+      "asset": "audio/qf4/CH07-S01.mp3",
+      "sha256": "c9c2730484157452794a83a088135a5892e7868d28ed36c0cc14de57c23a576f",
+      "cues": [
+        {
+          "index": 0,
+          "action": "reveal or update",
+          "source": "host",
+          "target": "hotel",
+          "startFrame": 15,
+          "endFrame": 500,
+          "details": "Reveal identical fictional free result on both lanes Show exact anchor: Same answer, different path. Hold until next beat; remove previous transient anchor."
+        },
+        {
+          "index": 1,
+          "action": "reveal or update",
+          "source": "server",
+          "target": "api",
+          "startFrame": 527,
+          "endFrame": 1214,
+          "details": "Hold both routes with equal visual weight; resolve opening question Show exact anchor: Choose the right interface. Hold until next beat; remove previous transient anchor."
+        }
+      ]
+    },
+    {
+      "id": "build-it-with-ai.typescript",
+      "chapter": 8,
+      "chapterId": "build-it-with-ai",
+      "kind": "MAIN",
+      "from": 23214,
+      "durationInFrames": 426,
+      "audioFrom": 23226,
+      "audioDurationSeconds": 10.8,
+      "asset": "audio/qf4/build-it-with-ai.typescript.mp3",
+      "sha256": "5d11fb8b1525802e9ee8d03f3d70211a64b280233705cf4ef57cc445a6adcdee",
+      "cues": []
+    },
+    {
+      "id": "build-it-with-ai.python",
+      "chapter": 8,
+      "chapterId": "build-it-with-ai",
+      "kind": "MAIN",
+      "from": 23640,
+      "durationInFrames": 434,
+      "audioFrom": 23652,
+      "audioDurationSeconds": 11.064,
+      "asset": "audio/qf4/build-it-with-ai.python.mp3",
+      "sha256": "5d0b9c7bbce50c7503689e391169b859393c03e406c063b2a5c571ec5de0effb",
+      "cues": []
+    },
+    {
+      "id": "build-it-with-ai.go",
+      "chapter": 8,
+      "chapterId": "build-it-with-ai",
+      "kind": "MAIN",
+      "from": 24074,
+      "durationInFrames": 421,
+      "audioFrom": 24086,
+      "audioDurationSeconds": 10.608,
+      "asset": "audio/qf4/build-it-with-ai.go.mp3",
+      "sha256": "b627cb2d5aed8c6240c08b3df1226d023a58e12836ca22e2c31ae7bc669d5c92",
+      "cues": []
+    },
+    {
+      "id": "quickflowintro",
+      "chapter": 9,
+      "chapterId": "quickflowintro",
+      "kind": "QUICKFLOW_INTRO",
+      "from": 24495,
+      "durationInFrames": 300,
+      "audioFrom": 24507,
+      "audioDurationSeconds": 4.968,
+      "asset": "audio/engine/intro-narration.mp3",
+      "sha256": "a05362dd7634a0d6d824d94add0f89bc4b42224a8e5e238a86bb798399d3f8cb",
+      "cues": []
+    },
+    {
+      "id": "thanks-for-watching",
+      "chapter": 10,
+      "chapterId": "thanks-for-watching",
+      "kind": "OUTRO_THANKS",
+      "from": 24795,
+      "durationInFrames": 154,
+      "audioFrom": 24795,
+      "audioDurationSeconds": 4.632,
+      "asset": "audio/engine/outro-thanks.mp3",
+      "sha256": "6152e8f31e29b268629b936d9535659e4d884e7b2778042d39cedf70d408e7dd",
+      "cues": []
+    },
+    {
+      "id": "CH08-S01",
+      "chapter": 11,
+      "chapterId": "CH08",
+      "kind": "END_SCREEN",
+      "from": 24949,
+      "durationInFrames": 270,
+      "audioFrom": null,
+      "audioDurationSeconds": 0.0,
+      "asset": null,
+      "sha256": null,
+      "cues": [
+        {
+          "index": 0,
+          "action": "hold",
+          "source": null,
+          "target": null,
+          "startFrame": 0,
+          "endFrame": 270,
+          "details": "Hold for 9 seconds; existing engine end screen behavior."
+        }
+      ]
+    }
+  ],
+  "captions": [
+    {
+      "from": 15,
+      "to": 86,
+      "text": "An AI app can already call an A P I."
+    },
+    {
+      "from": 112,
+      "to": 183,
+      "text": "So why add another layer called M C P?"
+    },
+    {
+      "from": 208,
+      "to": 295,
+      "text": "Let us compare both paths and see when each makes sense."
+    },
+    {
+      "from": 351,
+      "to": 426,
+      "text": "Both paths can reach the same hotel system."
+    },
+    {
+      "from": 452,
+      "to": 561,
+      "text": "We are comparing two integration designs, and the M C P design can"
+    },
+    {
+      "from": 561,
+      "to": 619,
+      "text": "still use the same A P I behind it."
+    },
+    {
+      "from": 645,
+      "to": 752,
+      "text": "We are comparing two integration designs, and the MCP design can"
+    },
+    {
+      "from": 752,
+      "to": 810,
+      "text": "still use the same API behind it."
+    },
+    {
+      "from": 836,
+      "to": 939,
+      "text": "M C P gives AI apps a common way to discover and use tools."
+    },
+    {
+      "from": 965,
+      "to": 1022,
+      "text": "The A P I still does its job."
+    },
+    {
+      "from": 1048,
+      "to": 1135,
+      "text": "The difference is how the app learns what it can ask for, and how"
+    },
+    {
+      "from": 1135,
+      "to": 1190,
+      "text": "much connection work can be reused."
+    },
+    {
+      "from": 1215,
+      "to": 1322,
+      "text": "Imagine a guest asking whether room four oh two is free on June ten."
+    },
+    {
+      "from": 1347,
+      "to": 1449,
+      "text": "All the room data in this video is fictional, so we can follow the"
+    },
+    {
+      "from": 1449,
+      "to": 1523,
+      "text": "mechanism without depending on a real hotel."
+    },
+    {
+      "from": 1579,
+      "to": 1684,
+      "text": "Let's follow one room check through a direct A P I and an M C P"
+    },
+    {
+      "from": 1684,
+      "to": 1699,
+      "text": "server."
+    },
+    {
+      "from": 1725,
+      "to": 1832,
+      "text": "We'll see where connections multiply, what M C P actually solves,"
+    },
+    {
+      "from": 1836,
+      "to": 1881,
+      "text": "and when each path fits best."
+    },
+    {
+      "from": 1907,
+      "to": 2004,
+      "text": "Then we'll share three prompts to build it with an A I coding agent."
+    },
+    {
+      "from": 2136,
+      "to": 2224,
+      "text": "Start with a hotel that already has a booking system."
+    },
+    {
+      "from": 2250,
+      "to": 2354,
+      "text": "It keeps track of rooms and exposes a way for other software to ask"
+    },
+    {
+      "from": 2354,
+      "to": 2374,
+      "text": "questions."
+    },
+    {
+      "from": 2399,
+      "to": 2502,
+      "text": "That doorway is an application programming interface, or A P"
+    },
+    {
+      "from": 2502,
+      "to": 2511,
+      "text": "I."
+    },
+    {
+      "from": 2536,
+      "to": 2634,
+      "text": "A developer reads the hotel interface description and learns which"
+    },
+    {
+      "from": 2634,
+      "to": 2673,
+      "text": "operation checks a room."
+    },
+    {
+      "from": 2699,
+      "to": 2800,
+      "text": "In our example, the operation needs a room number and a date."
+    },
+    {
+      "from": 2825,
+      "to": 2921,
+      "text": "The developer builds a small adapter inside the AI app."
+    },
+    {
+      "from": 2946,
+      "to": 3044,
+      "text": "When the guest asks about room four oh two, the app extracts the"
+    },
+    {
+      "from": 3044,
+      "to": 3075,
+      "text": "room number and date."
+    },
+    {
+      "from": 3100,
+      "to": 3206,
+      "text": "The adapter turns those values into the particular request that this"
+    },
+    {
+      "from": 3206,
+      "to": 3237,
+      "text": "hotel expects."
+    },
+    {
+      "from": 3262,
+      "to": 3362,
+      "text": "The model can propose an operation with structured arguments."
+    },
+    {
+      "from": 3387,
+      "to": 3480,
+      "text": "The app checks that proposal, and the adapter executes the"
+    },
+    {
+      "from": 3480,
+      "to": 3515,
+      "text": "API request."
+    },
+    {
+      "from": 3540,
+      "to": 3640,
+      "text": "The model can propose an operation with structured arguments."
+    },
+    {
+      "from": 3665,
+      "to": 3770,
+      "text": "The app checks that proposal, and the adapter executes the A P"
+    },
+    {
+      "from": 3770,
+      "to": 3794,
+      "text": "I request."
+    },
+    {
+      "from": 3819,
+      "to": 3895,
+      "text": "The model does not need to invent a web address."
+    },
+    {
+      "from": 3921,
+      "to": 4012,
+      "text": "The hotel system looks up the room and returns a result."
+    },
+    {
+      "from": 4037,
+      "to": 4139,
+      "text": "The adapter reads the response and gives the app a useful value."
+    },
+    {
+      "from": 4164,
+      "to": 4256,
+      "text": "The app can then explain that the room is free, without making a"
+    },
+    {
+      "from": 4256,
+      "to": 4279,
+      "text": "reservation."
+    },
+    {
+      "from": 4336,
+      "to": 4404,
+      "text": "This is a perfectly reasonable design."
+    },
+    {
+      "from": 4430,
+      "to": 4522,
+      "text": "If the app only checks rooms, the adapter can be small."
+    },
+    {
+      "from": 4548,
+      "to": 4640,
+      "text": "The team controls exactly which operation is allowed and which"
+    },
+    {
+      "from": 4640,
+      "to": 4671,
+      "text": "fields are returned."
+    },
+    {
+      "from": 4697,
+      "to": 4777,
+      "text": "There is no need to expose every hotel function."
+    },
+    {
+      "from": 4802,
+      "to": 4899,
+      "text": "The team can also use a machine readable A P I description."
+    },
+    {
+      "from": 4925,
+      "to": 5024,
+      "text": "A standard called OpenA P I describes web operations and their"
+    },
+    {
+      "from": 5024,
+      "to": 5092,
+      "text": "inputs in a form software can understand."
+    },
+    {
+      "from": 5117,
+      "to": 5218,
+      "text": "An AI app can use that information to build or discover callable"
+    },
+    {
+      "from": 5218,
+      "to": 5248,
+      "text": "operations too."
+    },
+    {
+      "from": 5273,
+      "to": 5378,
+      "text": "So the difference is not that A P Is are for humans and M C P is for"
+    },
+    {
+      "from": 5378,
+      "to": 5396,
+      "text": "machines."
+    },
+    {
+      "from": 5422,
+      "to": 5484,
+      "text": "Both can serve software and AI."
+    },
+    {
+      "from": 5509,
+      "to": 5603,
+      "text": "The real question is how much work each application must repeat to"
+    },
+    {
+      "from": 5603,
+      "to": 5680,
+      "text": "understand and use a growing collection of services."
+    },
+    {
+      "from": 5737,
+      "to": 5841,
+      "text": "Now imagine the hotel adds a travel assistant and a customer support"
+    },
+    {
+      "from": 5841,
+      "to": 5910,
+      "text": "assistant alongside the original chat app."
+    },
+    {
+      "from": 5935,
+      "to": 6036,
+      "text": "Each needs room information, prices and hotel policies."
+    },
+    {
+      "from": 6061,
+      "to": 6155,
+      "text": "We have three apps and three services, and every app needs every"
+    },
+    {
+      "from": 6155,
+      "to": 6171,
+      "text": "service."
+    },
+    {
+      "from": 6197,
+      "to": 6305,
+      "text": "If each app builds its own adapter for every service, the first app"
+    },
+    {
+      "from": 6305,
+      "to": 6340,
+      "text": "needs three adapters."
+    },
+    {
+      "from": 6365,
+      "to": 6424,
+      "text": "The second app needs another three."
+    },
+    {
+      "from": 6449,
+      "to": 6503,
+      "text": "The third app needs another three."
+    },
+    {
+      "from": 6528,
+      "to": 6635,
+      "text": "Count the separate pieces of integration code, not the messages that"
+    },
+    {
+      "from": 6635,
+      "to": 6667,
+      "text": "travel across them."
+    },
+    {
+      "from": 6692,
+      "to": 6778,
+      "text": "Suppose the price service changes the name of a field."
+    },
+    {
+      "from": 6803,
+      "to": 6886,
+      "text": "Each independent price adapter may need an update."
+    },
+    {
+      "from": 6911,
+      "to": 7007,
+      "text": "The teams must coordinate their releases, and each app must still"
+    },
+    {
+      "from": 7007,
+      "to": 7067,
+      "text": "handle errors and permissions correctly."
+    },
+    {
+      "from": 7093,
+      "to": 7176,
+      "text": "The hotel itself has not become more complicated."
+    },
+    {
+      "from": 7202,
+      "to": 7249,
+      "text": "The integration work has."
+    },
+    {
+      "from": 7275,
+      "to": 7345,
+      "text": "This is a deliberately simple example."
+    },
+    {
+      "from": 7371,
+      "to": 7470,
+      "text": "Real teams can share libraries, generate clients from A P I"
+    },
+    {
+      "from": 7470,
+      "to": 7552,
+      "text": "descriptions or use an existing integration platform."
+    },
+    {
+      "from": 7577,
+      "to": 7670,
+      "text": "Nine is not an unavoidable cost of using A P Is."
+    },
+    {
+      "from": 7696,
+      "to": 7785,
+      "text": "It is the cost of the particular design we just drew."
+    },
+    {
+      "from": 7841,
+      "to": 7933,
+      "text": "Instead of teaching each app the details of every hotel service,"
+    },
+    {
+      "from": 7940,
+      "to": 8022,
+      "text": "imagine giving the apps a shared way to ask what tools are"
+    },
+    {
+      "from": 8022,
+      "to": 8040,
+      "text": "available."
+    },
+    {
+      "from": 8065,
+      "to": 8174,
+      "text": "This is the role of the Model Context Protocol, or M C P."
+    },
+    {
+      "from": 8200,
+      "to": 8299,
+      "text": "It is a standard for exchanging context and capabilities."
+    },
+    {
+      "from": 8324,
+      "to": 8430,
+      "text": "Here we focus on tools; M C P also supports resources"
+    },
+    {
+      "from": 8430,
+      "to": 8449,
+      "text": "and prompts."
+    },
+    {
+      "from": 8474,
+      "to": 8581,
+      "text": "Here we focus on tools; MCP also supports resources"
+    },
+    {
+      "from": 8581,
+      "to": 8601,
+      "text": "and prompts."
+    },
+    {
+      "from": 8625,
+      "to": 8722,
+      "text": "The AI app contains a connector called an M C P client."
+    },
+    {
+      "from": 8748,
+      "to": 8841,
+      "text": "It communicates with an M C P server, a program that"
+    },
+    {
+      "from": 8841,
+      "to": 8884,
+      "text": "exposes capabilities."
+    },
+    {
+      "from": 8910,
+      "to": 9003,
+      "text": "In this example the server contains the hotel specific"
+    },
+    {
+      "from": 9003,
+      "to": 9020,
+      "text": "adapter."
+    },
+    {
+      "from": 9045,
+      "to": 9134,
+      "text": "It still knows how to call the existing hotel A P I."
+    },
+    {
+      "from": 9159,
+      "to": 9266,
+      "text": "The service specific code remains, but compatible apps can reuse"
+    },
+    {
+      "from": 9266,
+      "to": 9330,
+      "text": "a common discovery and calling interface."
+    },
+    {
+      "from": 9356,
+      "to": 9445,
+      "text": "The hotel does not have to throw away its booking system."
+    },
+    {
+      "from": 9470,
+      "to": 9571,
+      "text": "The new server can translate a common tool request into the request"
+    },
+    {
+      "from": 9571,
+      "to": 9637,
+      "text": "that the old hotel A P I understands."
+    },
+    {
+      "from": 9663,
+      "to": 9760,
+      "text": "Other M C P servers might use a database or local code"
+    },
+    {
+      "from": 9760,
+      "to": 9777,
+      "text": "instead."
+    },
+    {
+      "from": 9802,
+      "to": 9896,
+      "text": "An A P I wrapper is one design, not a requirement."
+    },
+    {
+      "from": 9953,
+      "to": 10048,
+      "text": "Before choosing a tool, the app needs to know what it can use."
+    },
+    {
+      "from": 10073,
+      "to": 10163,
+      "text": "Our app is already configured to connect to this server."
+    },
+    {
+      "from": 10188,
+      "to": 10292,
+      "text": "Tool discovery asks that connected server what it offers; it does"
+    },
+    {
+      "from": 10292,
+      "to": 10370,
+      "text": "not search the Internet for every M C P server."
+    },
+    {
+      "from": 10396,
+      "to": 10485,
+      "text": "Our app is already configured to connect to this server."
+    },
+    {
+      "from": 10511,
+      "to": 10615,
+      "text": "Tool discovery asks that connected server what it offers; it does"
+    },
+    {
+      "from": 10615,
+      "to": 10692,
+      "text": "not search the Internet for every MCP server."
+    },
+    {
+      "from": 10718,
+      "to": 10805,
+      "text": "Its client asks the server for the available tools."
+    },
+    {
+      "from": 10831,
+      "to": 10901,
+      "text": "The standard operation is called tools list."
+    },
+    {
+      "from": 10927,
+      "to": 11021,
+      "text": "The server returns a description of each available tool and the"
+    },
+    {
+      "from": 11021,
+      "to": 11054,
+      "text": "inputs it expects."
+    },
+    {
+      "from": 11079,
+      "to": 11179,
+      "text": "Our fictional room checking tool describes its purpose and requires"
+    },
+    {
+      "from": 11179,
+      "to": 11218,
+      "text": "a room number and a date."
+    },
+    {
+      "from": 11244,
+      "to": 11320,
+      "text": "That description is not the room data itself."
+    },
+    {
+      "from": 11346,
+      "to": 11411,
+      "text": "It tells the app how to request the data."
+    },
+    {
+      "from": 11436,
+      "to": 11527,
+      "text": "The app can present this tool to its model when deciding how to"
+    },
+    {
+      "from": 11527,
+      "to": 11542,
+      "text": "answer."
+    },
+    {
+      "from": 11567,
+      "to": 11663,
+      "text": "The model proposes the room checking tool with room four oh two and"
+    },
+    {
+      "from": 11663,
+      "to": 11683,
+      "text": "June ten."
+    },
+    {
+      "from": 11709,
+      "to": 11796,
+      "text": "The app controls whether that proposed action is allowed."
+    },
+    {
+      "from": 11822,
+      "to": 11911,
+      "text": "Its client sends the standard tool call to the server with the"
+    },
+    {
+      "from": 11911,
+      "to": 11954,
+      "text": "chosen name and arguments."
+    },
+    {
+      "from": 11980,
+      "to": 12075,
+      "text": "The server translates the arguments into the hotel A P I"
+    },
+    {
+      "from": 12075,
+      "to": 12093,
+      "text": "request."
+    },
+    {
+      "from": 12119,
+      "to": 12211,
+      "text": "The hotel returns the same free room result as before."
+    },
+    {
+      "from": 12237,
+      "to": 12338,
+      "text": "The server packages that result for the client, and the app uses it"
+    },
+    {
+      "from": 12338,
+      "to": 12372,
+      "text": "to compose an answer."
+    },
+    {
+      "from": 12398,
+      "to": 12444,
+      "text": "The room has not been booked."
+    },
+    {
+      "from": 12500,
+      "to": 12573,
+      "text": "Return to our three apps and three services."
+    },
+    {
+      "from": 12598,
+      "to": 12703,
+      "text": "Assume every app supports the same M C P capabilities, and"
+    },
+    {
+      "from": 12703,
+      "to": 12786,
+      "text": "every service exposes a compatible tool interface."
+    },
+    {
+      "from": 12812,
+      "to": 12902,
+      "text": "We can build the common client integration once per app and the"
+    },
+    {
+      "from": 12902,
+      "to": 12972,
+      "text": "service specific adapter once per service."
+    },
+    {
+      "from": 12997,
+      "to": 13101,
+      "text": "That gives us three client integrations plus three service adapters."
+    },
+    {
+      "from": 13127,
+      "to": 13224,
+      "text": "Six implementation pieces instead of nine in this simplified"
+    },
+    {
+      "from": 13224,
+      "to": 13248,
+      "text": "counting model."
+    },
+    {
+      "from": 13273,
+      "to": 13382,
+      "text": "These are categories of reusable integration work, not a required"
+    },
+    {
+      "from": 13382,
+      "to": 13456,
+      "text": "number of client instances or deployed servers."
+    },
+    {
+      "from": 13482,
+      "to": 13583,
+      "text": "Each app may still connect to each server, so the number of network"
+    },
+    {
+      "from": 13583,
+      "to": 13646,
+      "text": "connections is not necessarily six."
+    },
+    {
+      "from": 13671,
+      "to": 13745,
+      "text": "We are counting reusable integration work."
+    },
+    {
+      "from": 13770,
+      "to": 13866,
+      "text": "The practical test is whether the server can keep the tool contract"
+    },
+    {
+      "from": 13866,
+      "to": 13932,
+      "text": "stable when the underlying A P I changes."
+    },
+    {
+      "from": 13958,
+      "to": 14055,
+      "text": "The practical test is whether the server can keep the tool contract"
+    },
+    {
+      "from": 14055,
+      "to": 14122,
+      "text": "stable when the underlying API changes."
+    },
+    {
+      "from": 14147,
+      "to": 14253,
+      "text": "If the hotel price A P I changes, the server adapter can absorb"
+    },
+    {
+      "from": 14253,
+      "to": 14324,
+      "text": "the change while keeping the tool contract stable."
+    },
+    {
+      "from": 14350,
+      "to": 14402,
+      "text": "The apps may not need a change."
+    },
+    {
+      "from": 14427,
+      "to": 14520,
+      "text": "But if the meaning of the tool changes, or an app needs a special"
+    },
+    {
+      "from": 14520,
+      "to": 14599,
+      "text": "feature, additional work may still be necessary."
+    },
+    {
+      "from": 14624,
+      "to": 14722,
+      "text": "The advantage grows when many compatible apps reuse the same"
+    },
+    {
+      "from": 14722,
+      "to": 14738,
+      "text": "tools."
+    },
+    {
+      "from": 14764,
+      "to": 14856,
+      "text": "It shrinks when each app has very different needs, when permissions"
+    },
+    {
+      "from": 14856,
+      "to": 14962,
+      "text": "differ, or when teams already share a strong integration library."
+    },
+    {
+      "from": 14988,
+      "to": 15088,
+      "text": "The arithmetic is a mental model, not a promise of engineering"
+    },
+    {
+      "from": 15088,
+      "to": 15106,
+      "text": "savings."
+    },
+    {
+      "from": 15163,
+      "to": 15215,
+      "text": "Consider a specific change."
+    },
+    {
+      "from": 15241,
+      "to": 15334,
+      "text": "The price service used to return an amount in dollars, but a new"
+    },
+    {
+      "from": 15334,
+      "to": 15390,
+      "text": "version returns an amount in cents."
+    },
+    {
+      "from": 15416,
+      "to": 15514,
+      "text": "If the server adapter converts the new value correctly and keeps its"
+    },
+    {
+      "from": 15514,
+      "to": 15617,
+      "text": "public tool result in dollars, all three apps can keep using the"
+    },
+    {
+      "from": 15617,
+      "to": 15644,
+      "text": "same contract."
+    },
+    {
+      "from": 15669,
+      "to": 15776,
+      "text": "If the adapter forgets to convert the value, every app may receive"
+    },
+    {
+      "from": 15776,
+      "to": 15803,
+      "text": "the wrong price."
+    },
+    {
+      "from": 15828,
+      "to": 15932,
+      "text": "Reuse reduces duplicated work, but it also concentrates"
+    },
+    {
+      "from": 15932,
+      "to": 15963,
+      "text": "responsibility."
+    },
+    {
+      "from": 15988,
+      "to": 16082,
+      "text": "A shared adapter needs tests that check the meaning of its results,"
+    },
+    {
+      "from": 16089,
+      "to": 16142,
+      "text": "not just whether a message arrived."
+    },
+    {
+      "from": 16167,
+      "to": 16249,
+      "text": "Now suppose the hotel adds a cancellation tool."
+    },
+    {
+      "from": 16274,
+      "to": 16368,
+      "text": "A compatible app can discover the new tool when it refreshes the"
+    },
+    {
+      "from": 16368,
+      "to": 16465,
+      "text": "list, but discovery alone does not grant permission to cancel a"
+    },
+    {
+      "from": 16465,
+      "to": 16479,
+      "text": "booking."
+    },
+    {
+      "from": 16504,
+      "to": 16604,
+      "text": "The app and server still need to decide who may perform that action."
+    },
+    {
+      "from": 16661,
+      "to": 16759,
+      "text": "Imagine the hotel A P I is temporarily unavailable."
+    },
+    {
+      "from": 16784,
+      "to": 16890,
+      "text": "The M C P server can report a tool execution error, and the"
+    },
+    {
+      "from": 16890,
+      "to": 16954,
+      "text": "app can explain that it could not check the room."
+    },
+    {
+      "from": 16980,
+      "to": 17068,
+      "text": "The common protocol has not repaired the hotel system."
+    },
+    {
+      "from": 17094,
+      "to": 17186,
+      "text": "A failed check must not become a confident answer that the room is"
+    },
+    {
+      "from": 17186,
+      "to": 17200,
+      "text": "free."
+    },
+    {
+      "from": 17226,
+      "to": 17329,
+      "text": "Now imagine the app requests a room that the user is not allowed to"
+    },
+    {
+      "from": 17329,
+      "to": 17346,
+      "text": "inspect."
+    },
+    {
+      "from": 17372,
+      "to": 17477,
+      "text": "The server must enforce access controls and validate the request."
+    },
+    {
+      "from": 17502,
+      "to": 17599,
+      "text": "The app should also make sensitive actions visible to the user."
+    },
+    {
+      "from": 17625,
+      "to": 17723,
+      "text": "A common protocol is not a substitute for permission checks."
+    },
+    {
+      "from": 17749,
+      "to": 17854,
+      "text": "Even a successful result only tells us what the source returned."
+    },
+    {
+      "from": 17880,
+      "to": 17952,
+      "text": "The source could contain outdated information."
+    },
+    {
+      "from": 17978,
+      "to": 18069,
+      "text": "A free room might be booked by another guest a moment later."
+    },
+    {
+      "from": 18095,
+      "to": 18196,
+      "text": "Checking and reserving are different operations, and a reservation"
+    },
+    {
+      "from": 18196,
+      "to": 18239,
+      "text": "would need its own safeguards."
+    },
+    {
+      "from": 18264,
+      "to": 18326,
+      "text": "There is also an operational cost."
+    },
+    {
+      "from": 18352,
+      "to": 18445,
+      "text": "The server is another component to maintain, secure and"
+    },
+    {
+      "from": 18445,
+      "to": 18463,
+      "text": "monitor."
+    },
+    {
+      "from": 18488,
+      "to": 18589,
+      "text": "It may introduce additional processing or network work depending on"
+    },
+    {
+      "from": 18589,
+      "to": 18608,
+      "text": "deployment."
+    },
+    {
+      "from": 18634,
+      "to": 18732,
+      "text": "We cannot say how much slower or faster it is without measuring the"
+    },
+    {
+      "from": 18732,
+      "to": 18761,
+      "text": "actual system."
+    },
+    {
+      "from": 18818,
+      "to": 18917,
+      "text": "For one internal app that calls one stable A P I, a direct"
+    },
+    {
+      "from": 18917,
+      "to": 18970,
+      "text": "adapter may be the simplest choice."
+    },
+    {
+      "from": 18996,
+      "to": 19095,
+      "text": "If the team already knows the operation, controls the app and rarely"
+    },
+    {
+      "from": 19095,
+      "to": 19190,
+      "text": "changes the integration, adding a new protocol might not solve a"
+    },
+    {
+      "from": 19190,
+      "to": 19221,
+      "text": "problem worth solving."
+    },
+    {
+      "from": 19247,
+      "to": 19354,
+      "text": "For several AI apps that need a growing set of shared tools, M C"
+    },
+    {
+      "from": 19354,
+      "to": 19398,
+      "text": "P becomes more attractive."
+    },
+    {
+      "from": 19424,
+      "to": 19521,
+      "text": "A standard discovery and calling interface can help separate app"
+    },
+    {
+      "from": 19521,
+      "to": 19584,
+      "text": "integration from service implementation."
+    },
+    {
+      "from": 19610,
+      "to": 19710,
+      "text": "The value is greatest when the tools can actually be reused across"
+    },
+    {
+      "from": 19710,
+      "to": 19730,
+      "text": "those apps."
+    },
+    {
+      "from": 19756,
+      "to": 19860,
+      "text": "Check whether the target apps already support M C P, whether they"
+    },
+    {
+      "from": 19860,
+      "to": 19957,
+      "text": "can share the same tool contract, and who will operate the server."
+    },
+    {
+      "from": 19983,
+      "to": 20051,
+      "text": "App count alone does not decide the answer."
+    },
+    {
+      "from": 20077,
+      "to": 20181,
+      "text": "Check whether the target apps already support MCP, whether they"
+    },
+    {
+      "from": 20181,
+      "to": 20279,
+      "text": "can share the same tool contract, and who will operate the server."
+    },
+    {
+      "from": 20304,
+      "to": 20373,
+      "text": "App count alone does not decide the answer."
+    },
+    {
+      "from": 20398,
+      "to": 20479,
+      "text": "You can also use both approaches in one product."
+    },
+    {
+      "from": 20505,
+      "to": 20603,
+      "text": "A fixed internal operation can keep its direct A P I adapter,"
+    },
+    {
+      "from": 20608,
+      "to": 20688,
+      "text": "while reusable tools are exposed through M C P."
+    },
+    {
+      "from": 20693,
+      "to": 20790,
+      "text": "Start with the requirements, not the popularity of a protocol."
+    },
+    {
+      "from": 20816,
+      "to": 20892,
+      "text": "The two approaches are not mutually exclusive."
+    },
+    {
+      "from": 20949,
+      "to": 21050,
+      "text": "If you are building an AI app, you can test this decision on your"
+    },
+    {
+      "from": 21050,
+      "to": 21073,
+      "text": "own project."
+    },
+    {
+      "from": 21099,
+      "to": 21193,
+      "text": "The implementation prompt in the video description asks your coding"
+    },
+    {
+      "from": 21193,
+      "to": 21300,
+      "text": "assistant to inspect your existing A P I integration, compare both"
+    },
+    {
+      "from": 21300,
+      "to": 21401,
+      "text": "designs and build a small read only example only if M C P is"
+    },
+    {
+      "from": 21401,
+      "to": 21423,
+      "text": "justified."
+    },
+    {
+      "from": 21448,
+      "to": 21541,
+      "text": "Use a test environment and compare the same request through both"
+    },
+    {
+      "from": 21541,
+      "to": 21557,
+      "text": "paths."
+    },
+    {
+      "from": 21582,
+      "to": 21688,
+      "text": "Check the results, permissions and failure behavior before deciding"
+    },
+    {
+      "from": 21688,
+      "to": 21721,
+      "text": "which design to keep."
+    },
+    {
+      "from": 21747,
+      "to": 21819,
+      "text": "The goal is not to add M C P everywhere."
+    },
+    {
+      "from": 21845,
+      "to": 21916,
+      "text": "It is to choose the connection that fits the job."
+    },
+    {
+      "from": 21972,
+      "to": 22048,
+      "text": "Our guest asked whether room four oh two was free."
+    },
+    {
+      "from": 22074,
+      "to": 22164,
+      "text": "Both designs could answer using the same hotel system."
+    },
+    {
+      "from": 22189,
+      "to": 22281,
+      "text": "The direct A P I adapter knew the operation in advance."
+    },
+    {
+      "from": 22306,
+      "to": 22407,
+      "text": "The M C P path offered a standard way to discover and call a tool"
+    },
+    {
+      "from": 22407,
+      "to": 22457,
+      "text": "that could use that same A P I."
+    },
+    {
+      "from": 22483,
+      "to": 22531,
+      "text": "So what does MCP add?"
+    },
+    {
+      "from": 22557,
+      "to": 22626,
+      "text": "A P Is expose what systems can do."
+    },
+    {
+      "from": 22651,
+      "to": 22759,
+      "text": "M C P can make those capabilities easier to share with compatible"
+    },
+    {
+      "from": 22759,
+      "to": 22795,
+      "text": "AI applications."
+    },
+    {
+      "from": 22821,
+      "to": 22905,
+      "text": "A direct API integration may already be enough."
+    },
+    {
+      "from": 22931,
+      "to": 23029,
+      "text": "Add MCP when compatible apps benefit from a shared tool"
+    },
+    {
+      "from": 23029,
+      "to": 23049,
+      "text": "interface."
+    },
+    {
+      "from": 23075,
+      "to": 23171,
+      "text": "Understanding that difference is more useful than choosing a winner."
+    },
+    {
+      "from": 23229,
+      "to": 23304,
+      "text": "Let's compare both integration paths in code."
+    },
+    {
+      "from": 23330,
+      "to": 23396,
+      "text": "Choose TypeScript for the Node ecosystem."
+    },
+    {
+      "from": 23422,
+      "to": 23524,
+      "text": "Pause to copy this complete prompt into your AI coding agent."
+    },
+    {
+      "from": 23655,
+      "to": 23710,
+      "text": "For Python, use this version."
+    },
+    {
+      "from": 23735,
+      "to": 23840,
+      "text": "Ask the agent to inspect your API and compare both designs."
+    },
+    {
+      "from": 23865,
+      "to": 23958,
+      "text": "The test suite uses mock data, not live credentials."
+    },
+    {
+      "from": 24089,
+      "to": 24126,
+      "text": "Here is the Go version."
+    },
+    {
+      "from": 24152,
+      "to": 24262,
+      "text": "Each prompt checks discovery, permissions, and failure behavior."
+    },
+    {
+      "from": 24287,
+      "to": 24379,
+      "text": "Pick one language, then let the agent test both paths."
+    },
+    {
+      "from": 24510,
+      "to": 24610,
+      "text": "QuickFlow makes technology easier to understand through visual"
+    },
+    {
+      "from": 24610,
+      "to": 24630,
+      "text": "workflows."
+    },
+    {
+      "from": 24798,
+      "to": 24831,
+      "text": "Thanks for watching."
+    },
+    {
+      "from": 24856,
+      "to": 24908,
+      "text": "Subscribe for more QuickFlow."
+    }
+  ],
+  "navigation": [
+    {
+      "id": "CH01",
+      "title": "How a Direct API Works",
+      "outcome": "How a direct API adapter builds a request",
+      "from": 2121,
+      "to": 5722
+    },
+    {
+      "id": "CH02",
+      "title": "Where Connections Multiply",
+      "outcome": "Why pairwise app-to-service adapters multiply",
+      "from": 5722,
+      "to": 7826
+    },
+    {
+      "id": "CH03",
+      "title": "What MCP Changes",
+      "outcome": "How MCP standardizes tool discovery and calls",
+      "from": 7826,
+      "to": 12485
+    },
+    {
+      "id": "CH04",
+      "title": "Nine Adapters or Six?",
+      "outcome": "What nine versus six adapters really counts",
+      "from": 12485,
+      "to": 16646
+    },
+    {
+      "id": "CH05",
+      "title": "What MCP Cannot Fix",
+      "outcome": "Why permissions, errors, and stale data remain",
+      "from": 16646,
+      "to": 18803
+    },
+    {
+      "id": "CH06",
+      "title": "When Should You Use MCP?",
+      "outcome": "When to use direct APIs, MCP, or both",
+      "from": 18803,
+      "to": 21957
+    },
+    {
+      "id": "CH07",
+      "title": "The Answer",
+      "outcome": "How both paths answer the same question",
+      "from": 21957,
+      "to": 23214
+    },
+    {
+      "id": "build-it-with-ai",
+      "title": "Build It With AI",
+      "outcome": "Compare both paths in a working local demo",
+      "from": 23214,
+      "to": 24495
+    }
+  ],
+  "roadmap": {
+    "segmentId": "video-roadmap",
+    "durationInFrames": 557,
+    "revealFrames": [
+      12,
+      66,
+      119,
+      172,
+      226,
+      280,
+      333,
+      386
+    ],
+    "from": 1564
+  }
+}

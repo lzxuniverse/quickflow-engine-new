@@ -1,0 +1,169 @@
+{
+  "chapterId": "CH06",
+  "title": "When Should You Use MCP?",
+  "kind": "MAIN",
+  "scenes": [
+    {
+      "sceneId": "CH06-S01",
+      "purpose": "Decision framework",
+      "narrationText": "For one internal app that calls one stable API, a direct adapter may be the simplest choice. If the team already knows the operation, controls the app and rarely changes the integration, adding a new protocol might not solve a problem worth solving. For several AI apps that need a growing set of shared tools, MCP becomes more attractive. A standard discovery and calling interface can help separate app integration from service implementation. The value is greatest when the tools can actually be reused across those apps. Check whether the target apps already support M C P, whether they can share the same tool contract, and who will operate the server. App count alone does not decide the answer. Check whether the target apps already support MCP, whether they can share the same tool contract, and who will operate the server. App count alone does not decide the answer. You can also use both approaches in one product. A fixed internal operation can keep its direct API adapter, while reusable tools are exposed through MCP. Start with the requirements, not the popularity of a protocol. The two approaches are not mutually exclusive.",
+      "ttsText": "For one internal app that calls one stable A P I, a direct adapter may be the simplest choice. If the team already knows the operation, controls the app and rarely changes the integration, adding a new protocol might not solve a problem worth solving. For several AI apps that need a growing set of shared tools, M C P becomes more attractive. A standard discovery and calling interface can help separate app integration from service implementation. The value is greatest when the tools can actually be reused across those apps. Check whether the target apps already support M C P, whether they can share the same tool contract, and who will operate the server. App count alone does not decide the answer. Check whether the target apps already support MCP, whether they can share the same tool contract, and who will operate the server. App count alone does not decide the answer. You can also use both approaches in one product. A fixed internal operation can keep its direct A P I adapter, while reusable tools are exposed through M C P. Start with the requirements, not the popularity of a protocol. The two approaches are not mutually exclusive.",
+      "onScreenText": [
+        "AI App",
+        "Custom Adapter",
+        "Hotel API",
+        "MCP Server",
+        "Decision Card",
+        "One app: direct may fit",
+        "Many apps: consider MCP",
+        "Both can coexist"
+      ],
+      "visualAnchors": [
+        "One app: direct may fit",
+        "Many apps: consider MCP",
+        "Both can coexist"
+      ],
+      "visualMode": "A",
+      "preferredComponents": [
+        "IsoPlinth",
+        "directional connectors",
+        "state cards"
+      ],
+      "actors": [
+        {
+          "id": "host",
+          "description": "AI App — recognizable chat window, violet"
+        },
+        {
+          "id": "adapter",
+          "description": "Custom Adapter — small amber code module"
+        },
+        {
+          "id": "api",
+          "description": "Hotel API — service gateway, cyan"
+        },
+        {
+          "id": "server",
+          "description": "MCP Server — layered violet service module"
+        },
+        {
+          "id": "choice",
+          "description": "Decision Card — two options, neutral"
+        }
+      ],
+      "layout": "Direct and MCP lanes with same API endpoint; decision card below. Reserve upper headline and lower progress safe zones; cyan request, violet response, labeled red error.",
+      "initialState": "Show named actors in layout; all transient cards, active links and outcomes hidden until their cue.",
+      "motionCues": [
+        {
+          "triggerPhrase": "For one internal app that calls one stable A P I, a direct adapter may be the simplest choice. If the team already knows the operation, controls the app and rarely changes the integration, adding a new protocol might not solve a problem worth solving.",
+          "occurrence": 1,
+          "action": "reveal or update",
+          "source": "choice",
+          "target": "adapter",
+          "details": "Emphasize short direct lane Show exact anchor: One app: direct may fit. Hold until next beat; remove previous transient anchor."
+        },
+        {
+          "triggerPhrase": "For several AI apps that need a growing set of shared tools, M C P becomes more attractive. A standard discovery and calling interface can help separate app integration from service implementation. The value is greatest when the tools can actually be reused across those apps. Check whether the target apps already support M C P, whether they can share the same tool contract, and who will operate the server. App count alone does not decide the answer. Check whether the target apps already support MCP, whether they can share the same tool contract, and who will operate the server. App count alone does not decide the answer.",
+          "occurrence": 1,
+          "action": "reveal or update",
+          "source": "choice",
+          "target": "server",
+          "details": "Emphasize shared MCP lane Show exact anchor: Many apps: consider MCP. Hold until next beat; remove previous transient anchor."
+        },
+        {
+          "triggerPhrase": "You can also use both approaches in one product. A fixed internal operation can keep its direct A P I adapter, while reusable tools are exposed through M C P. Start with the requirements, not the popularity of a protocol. The two approaches are not mutually exclusive.",
+          "occurrence": 1,
+          "action": "reveal or update",
+          "source": "host",
+          "target": "api",
+          "details": "Show both paths side by side, not a replacement animation Show exact anchor: Both can coexist. Hold until next beat; remove previous transient anchor."
+        }
+      ],
+      "camera": "Stable framing; emphasize active actor without moving endpoints.",
+      "transition": "Retain recurring actor identity and replace only changed topology or cards; simple dissolve.",
+      "assetPaths": [],
+      "claimIds": [
+        "C1",
+        "C5",
+        "C8"
+      ],
+      "acceptanceCriteria": [
+        "Emphasize short direct lane",
+        "Emphasize shared MCP lane",
+        "Show both paths side by side, not a replacement animation"
+      ]
+    },
+    {
+      "sceneId": "CH06-S02",
+      "purpose": "Implementation prompt scene",
+      "narrationText": "If you are building an AI app, you can test this decision on your own project. The implementation prompt in the video description asks your coding assistant to inspect your existing API integration, compare both designs and build a small read only example only if MCP is justified. Use a test environment and compare the same request through both paths. Check the results, permissions and failure behavior before deciding which design to keep. The goal is not to add MCP everywhere. It is to choose the connection that fits the job.",
+      "ttsText": "If you are building an AI app, you can test this decision on your own project. The implementation prompt in the video description asks your coding assistant to inspect your existing A P I integration, compare both designs and build a small read only example only if M C P is justified. Use a test environment and compare the same request through both paths. Check the results, permissions and failure behavior before deciding which design to keep. The goal is not to add M C P everywhere. It is to choose the connection that fits the job.",
+      "onScreenText": [
+        "Decision Card",
+        "AI App",
+        "MCP Server",
+        "Hotel API",
+        "Build it with AI",
+        "Compare before adopting"
+      ],
+      "visualAnchors": [
+        "Build it with AI",
+        "Compare before adopting"
+      ],
+      "visualMode": "C",
+      "preferredComponents": [
+        "TierLane",
+        "MetadataPanel"
+      ],
+      "actors": [
+        {
+          "id": "choice",
+          "description": "Decision Card — two options, neutral"
+        },
+        {
+          "id": "host",
+          "description": "AI App — recognizable chat window, violet"
+        },
+        {
+          "id": "server",
+          "description": "MCP Server — layered violet service module"
+        },
+        {
+          "id": "api",
+          "description": "Hotel API — service gateway, cyan"
+        }
+      ],
+      "layout": "Use shared CompletePrompt presentation; architecture comparison left, prompt composer right; no narration captions. Reserve upper headline and lower progress safe zones; cyan request, violet response, labeled red error.",
+      "initialState": "Show named actors in layout; all transient cards, active links and outcomes hidden until their cue.",
+      "motionCues": [
+        {
+          "triggerPhrase": "If you are building an AI app, you can test this decision on your own project. The implementation prompt in the video description asks your coding assistant to inspect your existing A P I integration, compare both designs and build a small read only example only if M C P is justified.",
+          "occurrence": 1,
+          "action": "reveal or update",
+          "source": "choice",
+          "target": "host",
+          "details": "Reveal complete prompt composer with readable sections, no code wall Show exact anchor: Build it with AI. Hold until next beat; remove previous transient anchor."
+        },
+        {
+          "triggerPhrase": "Use a test environment and compare the same request through both paths. Check the results, permissions and failure behavior before deciding which design to keep. The goal is not to add M C P everywhere. It is to choose the connection that fits the job.",
+          "occurrence": 1,
+          "action": "reveal or update",
+          "source": "host",
+          "target": "server",
+          "details": "Show two test paths and human decision card Show exact anchor: Compare before adopting. Hold until next beat; remove previous transient anchor."
+        }
+      ],
+      "camera": "Stable framing; emphasize active actor without moving endpoints.",
+      "transition": "Retain recurring actor identity and replace only changed topology or cards; simple dissolve.",
+      "assetPaths": [],
+      "claimIds": [
+        "C6",
+        "C8"
+      ],
+      "acceptanceCriteria": [
+        "Reveal complete prompt composer with readable sections, no code wall",
+        "Show two test paths and human decision card"
+      ]
+    }
+  ]
+}

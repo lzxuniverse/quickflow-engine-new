@@ -1,0 +1,119 @@
+{
+  "chapterId": "CH05",
+  "title": "What MCP Cannot Fix",
+  "kind": "MAIN",
+  "scenes": [
+    {
+      "sceneId": "CH05-S01",
+      "purpose": "Failure and trust boundaries",
+      "narrationText": "Imagine the hotel API is temporarily unavailable. The MCP server can report a tool execution error, and the app can explain that it could not check the room. The common protocol has not repaired the hotel system. A failed check must not become a confident answer that the room is free. Now imagine the app requests a room that the user is not allowed to inspect. The server must enforce access controls and validate the request. The app should also make sensitive actions visible to the user. A common protocol is not a substitute for permission checks. Even a successful result only tells us what the source returned. The source could contain outdated information. A free room might be booked by another guest a moment later. Checking and reserving are different operations, and a reservation would need its own safeguards. There is also an operational cost. The server is another component to maintain, secure and monitor. It may introduce additional processing or network work depending on deployment. We cannot say how much slower or faster it is without measuring the actual system.",
+      "ttsText": "Imagine the hotel A P I is temporarily unavailable. The M C P server can report a tool execution error, and the app can explain that it could not check the room. The common protocol has not repaired the hotel system. A failed check must not become a confident answer that the room is free. Now imagine the app requests a room that the user is not allowed to inspect. The server must enforce access controls and validate the request. The app should also make sensitive actions visible to the user. A common protocol is not a substitute for permission checks. Even a successful result only tells us what the source returned. The source could contain outdated information. A free room might be booked by another guest a moment later. Checking and reserving are different operations, and a reservation would need its own safeguards. There is also an operational cost. The server is another component to maintain, secure and monitor. It may introduce additional processing or network work depending on deployment. We cannot say how much slower or faster it is without measuring the actual system.",
+      "onScreenText": [
+        "AI App",
+        "MCP Client",
+        "MCP Server",
+        "Hotel API",
+        "Hotel System",
+        "Result",
+        "Permission Check",
+        "Check failed",
+        "Access denied",
+        "Data is not a guarantee",
+        "Another component"
+      ],
+      "visualAnchors": [
+        "Check failed",
+        "Access denied",
+        "Data is not a guarantee",
+        "Another component"
+      ],
+      "visualMode": "A",
+      "preferredComponents": [
+        "IsoPlinth",
+        "directional connectors",
+        "state cards"
+      ],
+      "actors": [
+        {
+          "id": "host",
+          "description": "AI App — recognizable chat window, violet"
+        },
+        {
+          "id": "client",
+          "description": "MCP Client — violet connector inside AI App boundary"
+        },
+        {
+          "id": "server",
+          "description": "MCP Server — layered violet service module"
+        },
+        {
+          "id": "api",
+          "description": "Hotel API — service gateway, cyan"
+        },
+        {
+          "id": "hotel",
+          "description": "Hotel System — room and database, teal"
+        },
+        {
+          "id": "result",
+          "description": "Result — compact data card, teal success or red error"
+        },
+        {
+          "id": "gate",
+          "description": "Permission Check — shield, amber or red"
+        }
+      ],
+      "layout": "Same MCP path; permission gate inside host and server validation at server; error result below. Reserve upper headline and lower progress safe zones; cyan request, violet response, labeled red error.",
+      "initialState": "Show named actors in layout; all transient cards, active links and outcomes hidden until their cue.",
+      "motionCues": [
+        {
+          "triggerPhrase": "Imagine the hotel A P I is temporarily unavailable. The M C P server can report a tool execution error, and the app can explain that it could not check the room. The common protocol has not repaired the hotel system. A failed check must not become a confident answer that the room is free.",
+          "occurrence": 1,
+          "action": "reveal or update",
+          "source": "api",
+          "target": "server",
+          "details": "Stop downstream request at API; return red error through client; no free badge Show exact anchor: Check failed. Hold until next beat; remove previous transient anchor."
+        },
+        {
+          "triggerPhrase": "Now imagine the app requests a room that the user is not allowed to inspect. The server must enforce access controls and validate the request. The app should also make sensitive actions visible to the user. A common protocol is not a substitute for permission checks.",
+          "occurrence": 1,
+          "action": "reveal or update",
+          "source": "gate",
+          "target": "server",
+          "details": "Block unauthorized request before hotel; show red denial Show exact anchor: Access denied. Hold until next beat; remove previous transient anchor."
+        },
+        {
+          "triggerPhrase": "Even a successful result only tells us what the source returned. The source could contain outdated information. A free room might be booked by another guest a moment later. Checking and reserving are different operations, and a reservation would need its own safeguards.",
+          "occurrence": 1,
+          "action": "reveal or update",
+          "source": "result",
+          "target": "hotel",
+          "details": "Show free result then separate later occupied state; never animate reservation by AI Show exact anchor: Data is not a guarantee. Hold until next beat; remove previous transient anchor."
+        },
+        {
+          "triggerPhrase": "There is also an operational cost. The server is another component to maintain, secure and monitor. It may introduce additional processing or network work depending on deployment. We cannot say how much slower or faster it is without measuring the actual system.",
+          "occurrence": 1,
+          "action": "reveal or update",
+          "source": "server",
+          "target": "api",
+          "details": "Highlight server as extra boundary; no fabricated latency figures Show exact anchor: Another component. Hold until next beat; remove previous transient anchor."
+        }
+      ],
+      "camera": "Stable framing; emphasize active actor without moving endpoints.",
+      "transition": "Retain recurring actor identity and replace only changed topology or cards; simple dissolve.",
+      "assetPaths": [],
+      "claimIds": [
+        "C4",
+        "C6",
+        "C7",
+        "C8"
+      ],
+      "acceptanceCriteria": [
+        "Stop downstream request at API; return red error through client; no free badge",
+        "Block unauthorized request before hotel; show red denial",
+        "Show free result then separate later occupied state; never animate reservation by AI",
+        "Highlight server as extra boundary; no fabricated latency figures"
+      ]
+    }
+  ]
+}

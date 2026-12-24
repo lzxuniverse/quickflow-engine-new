@@ -8,7 +8,7 @@ QuickFlow Product Flow is the canonical production direction, delivered through 
 
 ## Effective production defaults
 
-Fictional booking scenes use [canonical example data](EXAMPLE_DATA.md), sourced from the shared engine configuration: Room 101, string identifier, spoken one-oh-one. Content adapters own example values; diagram and typography renderers remain domain-independent.
+Scenes use the current INPUT.zip's approved domain, actors, illustrative values and visual metaphors under [example data ownership](EXAMPLE_DATA.md). Keep those values internally consistent within the video; no shared room identifier or prior-video scenario is required. Content adapters own example values; diagram, typography and motion renderers remain domain-independent. Existing semantic actor families are reusable capabilities, not a required cast or domain.
 
 Use the current [typography authority](CANONICAL_HEADLINE.md) and [engineering reuse map](ENGINEERING_PLAYBOOK.md#reuse-approved-engine-behavior). The effective baseline is canonical flat 40px scene headers with strict glyph coverage; exact PNG channel artwork with open animated underline; readable cyan top-right chapter title/counter; continuous brand-gradient chapter progress with muted dark-blue upcoming segments; unique roster-derived actor colors, functional shapes and shared synchronized zoom/bob; owner-derived route-safe annotations; grouped MechanismStrip fields and concise status comparison cards. Older descriptive baseline examples below do not override these linked current contracts. Do not copy historical typography, rotation, per-column decoration or episode-specific coordinates into new productions.
 

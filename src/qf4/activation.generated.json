@@ -1,0 +1,1213 @@
+[
+  {
+    "chapterId": "CH00",
+    "frame": 31,
+    "ids": [
+      "host"
+    ]
+  },
+  {
+    "chapterId": "CH00",
+    "frame": 65,
+    "ids": [
+      "api"
+    ]
+  },
+  {
+    "chapterId": "CH00",
+    "frame": 1232,
+    "ids": [
+      "guest"
+    ]
+  },
+  {
+    "chapterId": "CH00",
+    "frame": 872,
+    "ids": [
+      "host"
+    ]
+  },
+  {
+    "chapterId": "CH00",
+    "frame": 1077,
+    "ids": [
+      "host"
+    ]
+  },
+  {
+    "chapterId": "CH00",
+    "frame": 587,
+    "ids": [
+      "api"
+    ]
+  },
+  {
+    "chapterId": "CH00",
+    "frame": 971,
+    "ids": [
+      "api"
+    ]
+  },
+  {
+    "chapterId": "CH00",
+    "frame": 399,
+    "ids": [
+      "hotel"
+    ]
+  },
+  {
+    "chapterId": "CH00",
+    "frame": 1506,
+    "ids": [
+      "hotel"
+    ]
+  },
+  {
+    "chapterId": "CH01",
+    "frame": 2956,
+    "ids": [
+      "guest"
+    ]
+  },
+  {
+    "chapterId": "CH01",
+    "frame": 2911,
+    "ids": [
+      "host"
+    ]
+  },
+  {
+    "chapterId": "CH01",
+    "frame": 3018,
+    "ids": [
+      "host"
+    ]
+  },
+  {
+    "chapterId": "CH01",
+    "frame": 3393,
+    "ids": [
+      "host"
+    ]
+  },
+  {
+    "chapterId": "CH01",
+    "frame": 3671,
+    "ids": [
+      "host"
+    ]
+  },
+  {
+    "chapterId": "CH01",
+    "frame": 4103,
+    "ids": [
+      "host"
+    ]
+  },
+  {
+    "chapterId": "CH01",
+    "frame": 4170,
+    "ids": [
+      "host"
+    ]
+  },
+  {
+    "chapterId": "CH01",
+    "frame": 2870,
+    "ids": [
+      "adapter"
+    ]
+  },
+  {
+    "chapterId": "CH01",
+    "frame": 3105,
+    "ids": [
+      "adapter"
+    ]
+  },
+  {
+    "chapterId": "CH01",
+    "frame": 3443,
+    "ids": [
+      "adapter"
+    ]
+  },
+  {
+    "chapterId": "CH01",
+    "frame": 3722,
+    "ids": [
+      "adapter"
+    ]
+  },
+  {
+    "chapterId": "CH01",
+    "frame": 4043,
+    "ids": [
+      "adapter"
+    ]
+  },
+  {
+    "chapterId": "CH01",
+    "frame": 2491,
+    "ids": [
+      "api"
+    ]
+  },
+  {
+    "chapterId": "CH01",
+    "frame": 3758,
+    "ids": [
+      "api"
+    ]
+  },
+  {
+    "chapterId": "CH01",
+    "frame": 2156,
+    "ids": [
+      "hotel"
+    ]
+  },
+  {
+    "chapterId": "CH01",
+    "frame": 2198,
+    "ids": [
+      "hotel"
+    ]
+  },
+  {
+    "chapterId": "CH01",
+    "frame": 2570,
+    "ids": [
+      "hotel"
+    ]
+  },
+  {
+    "chapterId": "CH01",
+    "frame": 3206,
+    "ids": [
+      "hotel"
+    ]
+  },
+  {
+    "chapterId": "CH01",
+    "frame": 3925,
+    "ids": [
+      "hotel"
+    ]
+  },
+  {
+    "chapterId": "CH01",
+    "frame": 4441,
+    "ids": [
+      "host"
+    ]
+  },
+  {
+    "chapterId": "CH01",
+    "frame": 5134,
+    "ids": [
+      "host"
+    ]
+  },
+  {
+    "chapterId": "CH01",
+    "frame": 4484,
+    "ids": [
+      "adapter"
+    ]
+  },
+  {
+    "chapterId": "CH01",
+    "frame": 4864,
+    "ids": [
+      "api"
+    ]
+  },
+  {
+    "chapterId": "CH01",
+    "frame": 5311,
+    "ids": [
+      "api"
+    ]
+  },
+  {
+    "chapterId": "CH01",
+    "frame": 4749,
+    "ids": [
+      "hotel"
+    ]
+  },
+  {
+    "chapterId": "CH02",
+    "frame": 5902,
+    "ids": [
+      "host"
+    ]
+  },
+  {
+    "chapterId": "CH02",
+    "frame": 6081,
+    "ids": [
+      "host"
+    ]
+  },
+  {
+    "chapterId": "CH02",
+    "frame": 6136,
+    "ids": [
+      "host"
+    ]
+  },
+  {
+    "chapterId": "CH02",
+    "frame": 6211,
+    "ids": [
+      "host"
+    ]
+  },
+  {
+    "chapterId": "CH02",
+    "frame": 6299,
+    "ids": [
+      "host"
+    ]
+  },
+  {
+    "chapterId": "CH02",
+    "frame": 6383,
+    "ids": [
+      "host"
+    ]
+  },
+  {
+    "chapterId": "CH02",
+    "frame": 6464,
+    "ids": [
+      "host"
+    ]
+  },
+  {
+    "chapterId": "CH02",
+    "frame": 6988,
+    "ids": [
+      "host"
+    ]
+  },
+  {
+    "chapterId": "CH02",
+    "frame": 6238,
+    "ids": [
+      "adapter"
+    ]
+  },
+  {
+    "chapterId": "CH02",
+    "frame": 6321,
+    "ids": [
+      "adapter"
+    ]
+  },
+  {
+    "chapterId": "CH02",
+    "frame": 6841,
+    "ids": [
+      "adapter"
+    ]
+  },
+  {
+    "chapterId": "CH02",
+    "frame": 7456,
+    "ids": [
+      "api"
+    ]
+  },
+  {
+    "chapterId": "CH02",
+    "frame": 7648,
+    "ids": [
+      "api"
+    ]
+  },
+  {
+    "chapterId": "CH02",
+    "frame": 5761,
+    "ids": [
+      "hotel"
+    ]
+  },
+  {
+    "chapterId": "CH02",
+    "frame": 6004,
+    "ids": [
+      "hotel"
+    ]
+  },
+  {
+    "chapterId": "CH02",
+    "frame": 7098,
+    "ids": [
+      "hotel"
+    ]
+  },
+  {
+    "chapterId": "CH02",
+    "frame": 6072,
+    "ids": [
+      "apps"
+    ]
+  },
+  {
+    "chapterId": "CH02",
+    "frame": 6093,
+    "ids": [
+      "services"
+    ]
+  },
+  {
+    "chapterId": "CH02",
+    "frame": 7033,
+    "ids": [
+      "gate"
+    ]
+  },
+  {
+    "chapterId": "CH03",
+    "frame": 7874,
+    "ids": [
+      "host"
+    ]
+  },
+  {
+    "chapterId": "CH03",
+    "frame": 7966,
+    "ids": [
+      "host"
+    ]
+  },
+  {
+    "chapterId": "CH03",
+    "frame": 8642,
+    "ids": [
+      "host"
+    ]
+  },
+  {
+    "chapterId": "CH03",
+    "frame": 9242,
+    "ids": [
+      "host"
+    ]
+  },
+  {
+    "chapterId": "CH03",
+    "frame": 9003,
+    "ids": [
+      "adapter"
+    ]
+  },
+  {
+    "chapterId": "CH03",
+    "frame": 8690,
+    "ids": [
+      "client"
+    ]
+  },
+  {
+    "chapterId": "CH03",
+    "frame": 8708,
+    "ids": [
+      "client"
+    ]
+  },
+  {
+    "chapterId": "CH03",
+    "frame": 8783,
+    "ids": [
+      "server"
+    ]
+  },
+  {
+    "chapterId": "CH03",
+    "frame": 8803,
+    "ids": [
+      "server"
+    ]
+  },
+  {
+    "chapterId": "CH03",
+    "frame": 8943,
+    "ids": [
+      "server"
+    ]
+  },
+  {
+    "chapterId": "CH03",
+    "frame": 9480,
+    "ids": [
+      "server"
+    ]
+  },
+  {
+    "chapterId": "CH03",
+    "frame": 9114,
+    "ids": [
+      "api"
+    ]
+  },
+  {
+    "chapterId": "CH03",
+    "frame": 9598,
+    "ids": [
+      "api"
+    ]
+  },
+  {
+    "chapterId": "CH03",
+    "frame": 9808,
+    "ids": [
+      "api"
+    ]
+  },
+  {
+    "chapterId": "CH03",
+    "frame": 7909,
+    "ids": [
+      "hotel"
+    ]
+  },
+  {
+    "chapterId": "CH03",
+    "frame": 8974,
+    "ids": [
+      "hotel"
+    ]
+  },
+  {
+    "chapterId": "CH03",
+    "frame": 9102,
+    "ids": [
+      "hotel"
+    ]
+  },
+  {
+    "chapterId": "CH03",
+    "frame": 9361,
+    "ids": [
+      "hotel"
+    ]
+  },
+  {
+    "chapterId": "CH03",
+    "frame": 9419,
+    "ids": [
+      "hotel"
+    ]
+  },
+  {
+    "chapterId": "CH03",
+    "frame": 9587,
+    "ids": [
+      "hotel"
+    ]
+  },
+  {
+    "chapterId": "CH03",
+    "frame": 10000,
+    "ids": [
+      "host"
+    ]
+  },
+  {
+    "chapterId": "CH03",
+    "frame": 10082,
+    "ids": [
+      "host"
+    ]
+  },
+  {
+    "chapterId": "CH03",
+    "frame": 10404,
+    "ids": [
+      "host"
+    ]
+  },
+  {
+    "chapterId": "CH03",
+    "frame": 11365,
+    "ids": [
+      "host"
+    ]
+  },
+  {
+    "chapterId": "CH03",
+    "frame": 11442,
+    "ids": [
+      "host"
+    ]
+  },
+  {
+    "chapterId": "CH03",
+    "frame": 11714,
+    "ids": [
+      "host"
+    ]
+  },
+  {
+    "chapterId": "CH03",
+    "frame": 12318,
+    "ids": [
+      "host"
+    ]
+  },
+  {
+    "chapterId": "CH03",
+    "frame": 10726,
+    "ids": [
+      "client"
+    ]
+  },
+  {
+    "chapterId": "CH03",
+    "frame": 11830,
+    "ids": [
+      "client"
+    ]
+  },
+  {
+    "chapterId": "CH03",
+    "frame": 12292,
+    "ids": [
+      "client"
+    ]
+  },
+  {
+    "chapterId": "CH03",
+    "frame": 10149,
+    "ids": [
+      "server"
+    ]
+  },
+  {
+    "chapterId": "CH03",
+    "frame": 10243,
+    "ids": [
+      "server"
+    ]
+  },
+  {
+    "chapterId": "CH03",
+    "frame": 10337,
+    "ids": [
+      "server"
+    ]
+  },
+  {
+    "chapterId": "CH03",
+    "frame": 10355,
+    "ids": [
+      "server"
+    ]
+  },
+  {
+    "chapterId": "CH03",
+    "frame": 10471,
+    "ids": [
+      "server"
+    ]
+  },
+  {
+    "chapterId": "CH03",
+    "frame": 10565,
+    "ids": [
+      "server"
+    ]
+  },
+  {
+    "chapterId": "CH03",
+    "frame": 10676,
+    "ids": [
+      "server"
+    ]
+  },
+  {
+    "chapterId": "CH03",
+    "frame": 10753,
+    "ids": [
+      "server"
+    ]
+  },
+  {
+    "chapterId": "CH03",
+    "frame": 10933,
+    "ids": [
+      "server"
+    ]
+  },
+  {
+    "chapterId": "CH03",
+    "frame": 11891,
+    "ids": [
+      "server"
+    ]
+  },
+  {
+    "chapterId": "CH03",
+    "frame": 11985,
+    "ids": [
+      "server"
+    ]
+  },
+  {
+    "chapterId": "CH03",
+    "frame": 12242,
+    "ids": [
+      "server"
+    ]
+  },
+  {
+    "chapterId": "CH03",
+    "frame": 12059,
+    "ids": [
+      "api"
+    ]
+  },
+  {
+    "chapterId": "CH03",
+    "frame": 12046,
+    "ids": [
+      "hotel"
+    ]
+  },
+  {
+    "chapterId": "CH03",
+    "frame": 12124,
+    "ids": [
+      "hotel"
+    ]
+  },
+  {
+    "chapterId": "CH04",
+    "frame": 12530,
+    "ids": [
+      "host"
+    ]
+  },
+  {
+    "chapterId": "CH04",
+    "frame": 12619,
+    "ids": [
+      "host"
+    ]
+  },
+  {
+    "chapterId": "CH04",
+    "frame": 12889,
+    "ids": [
+      "host"
+    ]
+  },
+  {
+    "chapterId": "CH04",
+    "frame": 13490,
+    "ids": [
+      "host"
+    ]
+  },
+  {
+    "chapterId": "CH04",
+    "frame": 14356,
+    "ids": [
+      "host"
+    ]
+  },
+  {
+    "chapterId": "CH04",
+    "frame": 14493,
+    "ids": [
+      "host"
+    ]
+  },
+  {
+    "chapterId": "CH04",
+    "frame": 14689,
+    "ids": [
+      "host"
+    ]
+  },
+  {
+    "chapterId": "CH04",
+    "frame": 14791,
+    "ids": [
+      "host"
+    ]
+  },
+  {
+    "chapterId": "CH04",
+    "frame": 12929,
+    "ids": [
+      "adapter"
+    ]
+  },
+  {
+    "chapterId": "CH04",
+    "frame": 13083,
+    "ids": [
+      "adapter"
+    ]
+  },
+  {
+    "chapterId": "CH04",
+    "frame": 14226,
+    "ids": [
+      "adapter"
+    ]
+  },
+  {
+    "chapterId": "CH04",
+    "frame": 12847,
+    "ids": [
+      "client"
+    ]
+  },
+  {
+    "chapterId": "CH04",
+    "frame": 13025,
+    "ids": [
+      "client"
+    ]
+  },
+  {
+    "chapterId": "CH04",
+    "frame": 13395,
+    "ids": [
+      "client"
+    ]
+  },
+  {
+    "chapterId": "CH04",
+    "frame": 13531,
+    "ids": [
+      "server"
+    ]
+  },
+  {
+    "chapterId": "CH04",
+    "frame": 13817,
+    "ids": [
+      "server"
+    ]
+  },
+  {
+    "chapterId": "CH04",
+    "frame": 14005,
+    "ids": [
+      "server"
+    ]
+  },
+  {
+    "chapterId": "CH04",
+    "frame": 14214,
+    "ids": [
+      "server"
+    ]
+  },
+  {
+    "chapterId": "CH04",
+    "frame": 13901,
+    "ids": [
+      "api"
+    ]
+  },
+  {
+    "chapterId": "CH04",
+    "frame": 14177,
+    "ids": [
+      "api"
+    ]
+  },
+  {
+    "chapterId": "CH04",
+    "frame": 14157,
+    "ids": [
+      "hotel"
+    ]
+  },
+  {
+    "chapterId": "CH04",
+    "frame": 12522,
+    "ids": [
+      "apps"
+    ]
+  },
+  {
+    "chapterId": "CH04",
+    "frame": 12544,
+    "ids": [
+      "services"
+    ]
+  },
+  {
+    "chapterId": "CH04",
+    "frame": 14841,
+    "ids": [
+      "gate"
+    ]
+  },
+  {
+    "chapterId": "CH04",
+    "frame": 15583,
+    "ids": [
+      "host"
+    ]
+  },
+  {
+    "chapterId": "CH04",
+    "frame": 15753,
+    "ids": [
+      "host"
+    ]
+  },
+  {
+    "chapterId": "CH04",
+    "frame": 16298,
+    "ids": [
+      "host"
+    ]
+  },
+  {
+    "chapterId": "CH04",
+    "frame": 16510,
+    "ids": [
+      "host"
+    ]
+  },
+  {
+    "chapterId": "CH04",
+    "frame": 15437,
+    "ids": [
+      "adapter"
+    ]
+  },
+  {
+    "chapterId": "CH04",
+    "frame": 15679,
+    "ids": [
+      "adapter"
+    ]
+  },
+  {
+    "chapterId": "CH04",
+    "frame": 16003,
+    "ids": [
+      "adapter"
+    ]
+  },
+  {
+    "chapterId": "CH04",
+    "frame": 15426,
+    "ids": [
+      "server"
+    ]
+  },
+  {
+    "chapterId": "CH04",
+    "frame": 16520,
+    "ids": [
+      "server"
+    ]
+  },
+  {
+    "chapterId": "CH04",
+    "frame": 16193,
+    "ids": [
+      "hotel"
+    ]
+  },
+  {
+    "chapterId": "CH04",
+    "frame": 15576,
+    "ids": [
+      "apps"
+    ]
+  },
+  {
+    "chapterId": "CH04",
+    "frame": 16434,
+    "ids": [
+      "gate"
+    ]
+  },
+  {
+    "chapterId": "CH05",
+    "frame": 18035,
+    "ids": [
+      "guest"
+    ]
+  },
+  {
+    "chapterId": "CH05",
+    "frame": 16890,
+    "ids": [
+      "host"
+    ]
+  },
+  {
+    "chapterId": "CH05",
+    "frame": 17251,
+    "ids": [
+      "host"
+    ]
+  },
+  {
+    "chapterId": "CH05",
+    "frame": 17509,
+    "ids": [
+      "host"
+    ]
+  },
+  {
+    "chapterId": "CH05",
+    "frame": 16789,
+    "ids": [
+      "server"
+    ]
+  },
+  {
+    "chapterId": "CH05",
+    "frame": 16808,
+    "ids": [
+      "server"
+    ]
+  },
+  {
+    "chapterId": "CH05",
+    "frame": 17377,
+    "ids": [
+      "server"
+    ]
+  },
+  {
+    "chapterId": "CH05",
+    "frame": 18357,
+    "ids": [
+      "server"
+    ]
+  },
+  {
+    "chapterId": "CH05",
+    "frame": 16692,
+    "ids": [
+      "api"
+    ]
+  },
+  {
+    "chapterId": "CH05",
+    "frame": 16679,
+    "ids": [
+      "hotel"
+    ]
+  },
+  {
+    "chapterId": "CH05",
+    "frame": 17042,
+    "ids": [
+      "hotel"
+    ]
+  },
+  {
+    "chapterId": "CH05",
+    "frame": 17408,
+    "ids": [
+      "gate"
+    ]
+  },
+  {
+    "chapterId": "CH05",
+    "frame": 17696,
+    "ids": [
+      "gate"
+    ]
+  },
+  {
+    "chapterId": "CH06",
+    "frame": 18844,
+    "ids": [
+      "host"
+    ]
+  },
+  {
+    "chapterId": "CH06",
+    "frame": 19076,
+    "ids": [
+      "host"
+    ]
+  },
+  {
+    "chapterId": "CH06",
+    "frame": 19274,
+    "ids": [
+      "host"
+    ]
+  },
+  {
+    "chapterId": "CH06",
+    "frame": 19515,
+    "ids": [
+      "host"
+    ]
+  },
+  {
+    "chapterId": "CH06",
+    "frame": 19718,
+    "ids": [
+      "host"
+    ]
+  },
+  {
+    "chapterId": "CH06",
+    "frame": 19790,
+    "ids": [
+      "host"
+    ]
+  },
+  {
+    "chapterId": "CH06",
+    "frame": 19984,
+    "ids": [
+      "host"
+    ]
+  },
+  {
+    "chapterId": "CH06",
+    "frame": 20111,
+    "ids": [
+      "host"
+    ]
+  },
+  {
+    "chapterId": "CH06",
+    "frame": 20305,
+    "ids": [
+      "host"
+    ]
+  },
+  {
+    "chapterId": "CH06",
+    "frame": 18918,
+    "ids": [
+      "adapter"
+    ]
+  },
+  {
+    "chapterId": "CH06",
+    "frame": 20590,
+    "ids": [
+      "adapter"
+    ]
+  },
+  {
+    "chapterId": "CH06",
+    "frame": 19943,
+    "ids": [
+      "server"
+    ]
+  },
+  {
+    "chapterId": "CH06",
+    "frame": 20264,
+    "ids": [
+      "server"
+    ]
+  },
+  {
+    "chapterId": "CH06",
+    "frame": 18882,
+    "ids": [
+      "api"
+    ]
+  },
+  {
+    "chapterId": "CH06",
+    "frame": 20576,
+    "ids": [
+      "api"
+    ]
+  },
+  {
+    "chapterId": "CH06",
+    "frame": 20988,
+    "ids": [
+      "host"
+    ]
+  },
+  {
+    "chapterId": "CH06",
+    "frame": 21243,
+    "ids": [
+      "api"
+    ]
+  },
+  {
+    "chapterId": "CH06",
+    "frame": 21613,
+    "ids": [
+      "gate"
+    ]
+  },
+  {
+    "chapterId": "CH07",
+    "frame": 21978,
+    "ids": [
+      "guest"
+    ]
+  },
+  {
+    "chapterId": "CH07",
+    "frame": 22982,
+    "ids": [
+      "host"
+    ]
+  },
+  {
+    "chapterId": "CH07",
+    "frame": 22220,
+    "ids": [
+      "adapter"
+    ]
+  },
+  {
+    "chapterId": "CH07",
+    "frame": 22205,
+    "ids": [
+      "api"
+    ]
+  },
+  {
+    "chapterId": "CH07",
+    "frame": 22439,
+    "ids": [
+      "api"
+    ]
+  },
+  {
+    "chapterId": "CH07",
+    "frame": 22557,
+    "ids": [
+      "api"
+    ]
+  },
+  {
+    "chapterId": "CH07",
+    "frame": 22137,
+    "ids": [
+      "hotel"
+    ]
+  },
+  {
+    "chapterId": "build-it-with-ai",
+    "frame": 24200,
+    "ids": [
+      "gate"
+    ]
+  }
+]

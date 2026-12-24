@@ -1,0 +1,209 @@
+{
+  "chapterId": "CH03",
+  "title": "What MCP Changes",
+  "kind": "MAIN",
+  "scenes": [
+    {
+      "sceneId": "CH03-S01",
+      "purpose": "Standard interface",
+      "narrationText": "Instead of teaching each app the details of every hotel service, imagine giving the apps a shared way to ask what tools are available. This is the role of the Model Context Protocol, or MCP. It is a standard for exchanging context and capabilities. Here we focus on tools; M C P also supports resources and prompts. Here we focus on tools; MCP also supports resources and prompts. The AI app contains a connector called an MCP client. It communicates with an MCP server, a program that exposes capabilities. In this example the server contains the hotel specific adapter. It still knows how to call the existing hotel API. The service specific code remains, but compatible apps can reuse a common discovery and calling interface. The hotel does not have to throw away its booking system. The new server can translate a common tool request into the request that the old hotel API understands. Other MCP servers might use a database or local code instead. An API wrapper is one design, not a requirement.",
+      "ttsText": "Instead of teaching each app the details of every hotel service, imagine giving the apps a shared way to ask what tools are available. This is the role of the Model Context Protocol, or M C P. It is a standard for exchanging context and capabilities. Here we focus on tools; M C P also supports resources and prompts. Here we focus on tools; MCP also supports resources and prompts. The AI app contains a connector called an M C P client. It communicates with an M C P server, a program that exposes capabilities. In this example the server contains the hotel specific adapter. It still knows how to call the existing hotel A P I. The service specific code remains, but compatible apps can reuse a common discovery and calling interface. The hotel does not have to throw away its booking system. The new server can translate a common tool request into the request that the old hotel A P I understands. Other M C P servers might use a database or local code instead. An A P I wrapper is one design, not a requirement.",
+      "onScreenText": [
+        "AI App",
+        "MCP Client",
+        "MCP Server",
+        "Hotel API",
+        "Hotel System",
+        "Model Context Protocol",
+        "Client → Server → API",
+        "Keep the existing API"
+      ],
+      "visualAnchors": [
+        "Model Context Protocol",
+        "Client → Server → API",
+        "Keep the existing API"
+      ],
+      "visualMode": "A",
+      "preferredComponents": [
+        "IsoPlinth",
+        "directional connectors",
+        "state cards"
+      ],
+      "actors": [
+        {
+          "id": "host",
+          "description": "AI App — recognizable chat window, violet"
+        },
+        {
+          "id": "client",
+          "description": "MCP Client — violet connector inside AI App boundary"
+        },
+        {
+          "id": "server",
+          "description": "MCP Server — layered violet service module"
+        },
+        {
+          "id": "api",
+          "description": "Hotel API — service gateway, cyan"
+        },
+        {
+          "id": "hotel",
+          "description": "Hotel System — room and database, teal"
+        }
+      ],
+      "layout": "AI App boundary contains MCP Client; MCP Server separate; Hotel API and Hotel System right. Reserve upper headline and lower progress safe zones; cyan request, violet response, labeled red error.",
+      "initialState": "Show named actors in layout; all transient cards, active links and outcomes hidden until their cue.",
+      "motionCues": [
+        {
+          "triggerPhrase": "Instead of teaching each app the details of every hotel service, imagine giving the apps a shared way to ask what tools are available. This is the role of the Model Context Protocol, or M C P. It is a standard for exchanging context and capabilities. Here we focus on tools; M C P also supports resources and prompts. Here we focus on tools; MCP also supports resources and prompts.",
+          "occurrence": 1,
+          "action": "reveal or update",
+          "source": "host",
+          "target": "client",
+          "details": "Reveal MCP client inside app boundary Show exact anchor: Model Context Protocol. Hold until next beat; remove previous transient anchor."
+        },
+        {
+          "triggerPhrase": "The AI app contains a connector called an M C P client. It communicates with an M C P server, a program that exposes capabilities. In this example the server contains the hotel specific adapter. It still knows how to call the existing hotel A P I. The service specific code remains, but compatible apps can reuse a common discovery and calling interface.",
+          "occurrence": 1,
+          "action": "reveal or update",
+          "source": "client",
+          "target": "server",
+          "details": "Reveal server and distinct downstream API link Show exact anchor: Client → Server → API. Hold until next beat; remove previous transient anchor."
+        },
+        {
+          "triggerPhrase": "The hotel does not have to throw away its booking system. The new server can translate a common tool request into the request that the old hotel A P I understands. Other M C P servers might use a database or local code instead. An A P I wrapper is one design, not a requirement.",
+          "occurrence": 1,
+          "action": "reveal or update",
+          "source": "server",
+          "target": "api",
+          "details": "Highlight unchanged hotel API and show alternative local-code inset Show exact anchor: Keep the existing API. Hold until next beat; remove previous transient anchor."
+        }
+      ],
+      "camera": "Stable framing; emphasize active actor without moving endpoints.",
+      "transition": "Retain recurring actor identity and replace only changed topology or cards; simple dissolve.",
+      "assetPaths": [],
+      "claimIds": [
+        "C1",
+        "C4"
+      ],
+      "acceptanceCriteria": [
+        "Reveal MCP client inside app boundary",
+        "Reveal server and distinct downstream API link",
+        "Highlight unchanged hotel API and show alternative local-code inset"
+      ]
+    },
+    {
+      "sceneId": "CH03-S02",
+      "purpose": "Discovery and invocation",
+      "narrationText": "Before choosing a tool, the app needs to know what it can use. Our app is already configured to connect to this server. Tool discovery asks that connected server what it offers; it does not search the Internet for every M C P server. Our app is already configured to connect to this server. Tool discovery asks that connected server what it offers; it does not search the Internet for every MCP server. Its client asks the server for the available tools. The standard operation is called tools list. The server returns a description of each available tool and the inputs it expects. Our fictional room checking tool describes its purpose and requires a room number and a date. That description is not the room data itself. It tells the app how to request the data. The app can present this tool to its model when deciding how to answer. The model proposes the room checking tool with room 402 and June ten. The app controls whether that proposed action is allowed. Its client sends the standard tool call to the server with the chosen name and arguments. The server translates the arguments into the hotel API request. The hotel returns the same free room result as before. The server packages that result for the client, and the app uses it to compose an answer. The room has not been booked.",
+      "ttsText": "Before choosing a tool, the app needs to know what it can use. Our app is already configured to connect to this server. Tool discovery asks that connected server what it offers; it does not search the Internet for every M C P server. Our app is already configured to connect to this server. Tool discovery asks that connected server what it offers; it does not search the Internet for every MCP server. Its client asks the server for the available tools. The standard operation is called tools list. The server returns a description of each available tool and the inputs it expects. Our fictional room checking tool describes its purpose and requires a room number and a date. That description is not the room data itself. It tells the app how to request the data. The app can present this tool to its model when deciding how to answer. The model proposes the room checking tool with room four oh two and June ten. The app controls whether that proposed action is allowed. Its client sends the standard tool call to the server with the chosen name and arguments. The server translates the arguments into the hotel A P I request. The hotel returns the same free room result as before. The server packages that result for the client, and the app uses it to compose an answer. The room has not been booked.",
+      "onScreenText": [
+        "AI App",
+        "MCP Client",
+        "MCP Server",
+        "Tool List",
+        "Hotel API",
+        "Hotel System",
+        "Result",
+        "tools/list",
+        "Tool description + inputs",
+        "tools/call",
+        "Free • not booked"
+      ],
+      "visualAnchors": [
+        "tools/list",
+        "Tool description + inputs",
+        "tools/call",
+        "Free • not booked"
+      ],
+      "visualMode": "A",
+      "preferredComponents": [
+        "IsoPlinth",
+        "directional connectors",
+        "state cards"
+      ],
+      "actors": [
+        {
+          "id": "host",
+          "description": "AI App — recognizable chat window, violet"
+        },
+        {
+          "id": "client",
+          "description": "MCP Client — violet connector inside AI App boundary"
+        },
+        {
+          "id": "server",
+          "description": "MCP Server — layered violet service module"
+        },
+        {
+          "id": "catalog",
+          "description": "Tool List — stacked cards, violet"
+        },
+        {
+          "id": "api",
+          "description": "Hotel API — service gateway, cyan"
+        },
+        {
+          "id": "hotel",
+          "description": "Hotel System — room and database, teal"
+        },
+        {
+          "id": "result",
+          "description": "Result — compact data card, teal success or red error"
+        }
+      ],
+      "layout": "Same topology; catalog above server and result below hotel. Reserve upper headline and lower progress safe zones; cyan request, violet response, labeled red error.",
+      "initialState": "Show named actors in layout; all transient cards, active links and outcomes hidden until their cue.",
+      "motionCues": [
+        {
+          "triggerPhrase": "Before choosing a tool, the app needs to know what it can use. Our app is already configured to connect to this server. Tool discovery asks that connected server what it offers; it does not search the Internet for every M C P server. Our app is already configured to connect to this server. Tool discovery asks that connected server what it offers; it does not search the Internet for every MCP server. Its client asks the server for the available tools. The standard operation is called tools list. The server returns a description of each available tool and the inputs it expects.",
+          "occurrence": 1,
+          "action": "reveal or update",
+          "source": "client",
+          "target": "server",
+          "details": "Send discovery packet, return catalog to client Show exact anchor: tools/list. Hold until next beat; remove previous transient anchor."
+        },
+        {
+          "triggerPhrase": "Our fictional room checking tool describes its purpose and requires a room number and a date. That description is not the room data itself. It tells the app how to request the data. The app can present this tool to its model when deciding how to answer.",
+          "occurrence": 1,
+          "action": "reveal or update",
+          "source": "catalog",
+          "target": "host",
+          "details": "Expand one catalog card; distinguish description from data Show exact anchor: Tool description + inputs. Hold until next beat; remove previous transient anchor."
+        },
+        {
+          "triggerPhrase": "The model proposes the room checking tool with room four oh two and June ten. The app controls whether that proposed action is allowed. Its client sends the standard tool call to the server with the chosen name and arguments.",
+          "occurrence": 1,
+          "action": "reveal or update",
+          "source": "client",
+          "target": "server",
+          "details": "Show approved read-only call with exact example fields Show exact anchor: tools/call. Hold until next beat; remove previous transient anchor."
+        },
+        {
+          "triggerPhrase": "The server translates the arguments into the hotel A P I request. The hotel returns the same free room result as before. The server packages that result for the client, and the app uses it to compose an answer. The room has not been booked.",
+          "occurrence": 1,
+          "action": "reveal or update",
+          "source": "server",
+          "target": "api",
+          "details": "Animate request to hotel via API then violet result back through server and client; reveal result card Show exact anchor: Free • not booked. Hold until next beat; remove previous transient anchor."
+        }
+      ],
+      "camera": "Stable framing; emphasize active actor without moving endpoints.",
+      "transition": "Retain recurring actor identity and replace only changed topology or cards; simple dissolve.",
+      "assetPaths": [],
+      "claimIds": [
+        "C1",
+        "C3",
+        "C4",
+        "C6",
+        "C7"
+      ],
+      "acceptanceCriteria": [
+        "Send discovery packet, return catalog to client",
+        "Expand one catalog card; distinguish description from data",
+        "Show approved read-only call with exact example fields",
+        "Animate request to hotel via API then violet result back through server and client; reveal result card"
+      ]
+    }
+  ]
+}

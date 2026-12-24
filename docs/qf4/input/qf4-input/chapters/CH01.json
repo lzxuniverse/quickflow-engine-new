@@ -1,0 +1,191 @@
+{
+  "chapterId": "CH01",
+  "title": "How a Direct API Works",
+  "kind": "MAIN",
+  "scenes": [
+    {
+      "sceneId": "CH01-S01",
+      "purpose": "Direct request construction",
+      "narrationText": "Start with a hotel that already has a booking system. It keeps track of rooms and exposes a way for other software to ask questions. That doorway is an application programming interface, or API. A developer reads the hotel interface description and learns which operation checks a room. In our example, the operation needs a room number and a date. The developer builds a small adapter inside the AI app. When the guest asks about room 402, the app extracts the room number and date. The adapter turns those values into the particular request that this hotel expects. The model can propose an operation with structured arguments. The app checks that proposal, and the adapter executes the API request. The model can propose an operation with structured arguments. The app checks that proposal, and the adapter executes the A P I request. The model does not need to invent a web address. The hotel system looks up the room and returns a result. The adapter reads the response and gives the app a useful value. The app can then explain that the room is free, without making a reservation.",
+      "ttsText": "Start with a hotel that already has a booking system. It keeps track of rooms and exposes a way for other software to ask questions. That doorway is an application programming interface, or A P I. A developer reads the hotel interface description and learns which operation checks a room. In our example, the operation needs a room number and a date. The developer builds a small adapter inside the AI app. When the guest asks about room four oh two, the app extracts the room number and date. The adapter turns those values into the particular request that this hotel expects. The model can propose an operation with structured arguments. The app checks that proposal, and the adapter executes the API request. The model can propose an operation with structured arguments. The app checks that proposal, and the adapter executes the A P I request. The model does not need to invent a web address. The hotel system looks up the room and returns a result. The adapter reads the response and gives the app a useful value. The app can then explain that the room is free, without making a reservation.",
+      "onScreenText": [
+        "Guest",
+        "AI App",
+        "Custom Adapter",
+        "Hotel API",
+        "Hotel System",
+        "Application programming interface",
+        "Room + date",
+        "Build request",
+        "Free • not booked"
+      ],
+      "visualAnchors": [
+        "Application programming interface",
+        "Room + date",
+        "Build request",
+        "Free • not booked"
+      ],
+      "visualMode": "A",
+      "preferredComponents": [
+        "IsoPlinth",
+        "directional connectors",
+        "state cards"
+      ],
+      "actors": [
+        {
+          "id": "guest",
+          "description": "Guest — human silhouette, neutral silver"
+        },
+        {
+          "id": "host",
+          "description": "AI App — recognizable chat window, violet"
+        },
+        {
+          "id": "adapter",
+          "description": "Custom Adapter — small amber code module"
+        },
+        {
+          "id": "api",
+          "description": "Hotel API — service gateway, cyan"
+        },
+        {
+          "id": "hotel",
+          "description": "Hotel System — room and database, teal"
+        }
+      ],
+      "layout": "Left to right guest, AI App with adapter inside, Hotel API, Hotel System. Reserve upper headline and lower progress safe zones; cyan request, violet response, labeled red error.",
+      "initialState": "Show named actors in layout; all transient cards, active links and outcomes hidden until their cue.",
+      "motionCues": [
+        {
+          "triggerPhrase": "Start with a hotel that already has a booking system. It keeps track of rooms and exposes a way for other software to ask questions. That doorway is an application programming interface, or A P I.",
+          "occurrence": 1,
+          "action": "reveal or update",
+          "source": "api",
+          "target": "hotel",
+          "details": "Reveal service boundary and doorway to hotel Show exact anchor: Application programming interface. Hold until next beat; remove previous transient anchor."
+        },
+        {
+          "triggerPhrase": "A developer reads the hotel interface description and learns which operation checks a room. In our example, the operation needs a room number and a date. The developer builds a small adapter inside the AI app.",
+          "occurrence": 1,
+          "action": "reveal or update",
+          "source": "host",
+          "target": "adapter",
+          "details": "Show operation card then adapter receiving two fields Show exact anchor: Room + date. Hold until next beat; remove previous transient anchor."
+        },
+        {
+          "triggerPhrase": "When the guest asks about room four oh two, the app extracts the room number and date. The adapter turns those values into the particular request that this hotel expects. The model can propose an operation with structured arguments. The app checks that proposal, and the adapter executes the API request. The model can propose an operation with structured arguments. The app checks that proposal, and the adapter executes the A P I request. The model does not need to invent a web address.",
+          "occurrence": 1,
+          "action": "reveal or update",
+          "source": "adapter",
+          "target": "api",
+          "details": "Move room and date packet through adapter to API Show exact anchor: Build request. Hold until next beat; remove previous transient anchor."
+        },
+        {
+          "triggerPhrase": "The hotel system looks up the room and returns a result. The adapter reads the response and gives the app a useful value. The app can then explain that the room is free, without making a reservation.",
+          "occurrence": 1,
+          "action": "reveal or update",
+          "source": "hotel",
+          "target": "host",
+          "details": "Return violet packet with free status; show no booking action Show exact anchor: Free • not booked. Hold until next beat; remove previous transient anchor."
+        }
+      ],
+      "camera": "Stable framing; emphasize active actor without moving endpoints.",
+      "transition": "Retain recurring actor identity and replace only changed topology or cards; simple dissolve.",
+      "assetPaths": [],
+      "claimIds": [
+        "C2",
+        "C7"
+      ],
+      "acceptanceCriteria": [
+        "Reveal service boundary and doorway to hotel",
+        "Show operation card then adapter receiving two fields",
+        "Move room and date packet through adapter to API",
+        "Return violet packet with free status; show no booking action"
+      ]
+    },
+    {
+      "sceneId": "CH01-S02",
+      "purpose": "Direct integration strengths",
+      "narrationText": "This is a perfectly reasonable design. If the app only checks rooms, the adapter can be small. The team controls exactly which operation is allowed and which fields are returned. There is no need to expose every hotel function. The team can also use a machine readable API description. A standard called OpenAPI describes web operations and their inputs in a form software can understand. An AI app can use that information to build or discover callable operations too. So the difference is not that APIs are for humans and MCP is for machines. Both can serve software and AI. The real question is how much work each application must repeat to understand and use a growing collection of services.",
+      "ttsText": "This is a perfectly reasonable design. If the app only checks rooms, the adapter can be small. The team controls exactly which operation is allowed and which fields are returned. There is no need to expose every hotel function. The team can also use a machine readable A P I description. A standard called OpenA P I describes web operations and their inputs in a form software can understand. An AI app can use that information to build or discover callable operations too. So the difference is not that A P Is are for humans and M C P is for machines. Both can serve software and AI. The real question is how much work each application must repeat to understand and use a growing collection of services.",
+      "onScreenText": [
+        "AI App",
+        "Custom Adapter",
+        "Hotel API",
+        "Result",
+        "One fixed operation",
+        "OpenAPI description",
+        "Reuse is the question"
+      ],
+      "visualAnchors": [
+        "One fixed operation",
+        "OpenAPI description",
+        "Reuse is the question"
+      ],
+      "visualMode": "A",
+      "preferredComponents": [
+        "IsoPlinth",
+        "directional connectors",
+        "state cards"
+      ],
+      "actors": [
+        {
+          "id": "host",
+          "description": "AI App — recognizable chat window, violet"
+        },
+        {
+          "id": "adapter",
+          "description": "Custom Adapter — small amber code module"
+        },
+        {
+          "id": "api",
+          "description": "Hotel API — service gateway, cyan"
+        },
+        {
+          "id": "result",
+          "description": "Result — compact data card, teal success or red error"
+        }
+      ],
+      "layout": "Retain direct path; result card below API. Reserve upper headline and lower progress safe zones; cyan request, violet response, labeled red error.",
+      "initialState": "Show named actors in layout; all transient cards, active links and outcomes hidden until their cue.",
+      "motionCues": [
+        {
+          "triggerPhrase": "This is a perfectly reasonable design. If the app only checks rooms, the adapter can be small. The team controls exactly which operation is allowed and which fields are returned. There is no need to expose every hotel function.",
+          "occurrence": 1,
+          "action": "reveal or update",
+          "source": "host",
+          "target": "adapter",
+          "details": "Isolate single read-only adapter Show exact anchor: One fixed operation. Hold until next beat; remove previous transient anchor."
+        },
+        {
+          "triggerPhrase": "The team can also use a machine readable A P I description. A standard called OpenA P I describes web operations and their inputs in a form software can understand. An AI app can use that information to build or discover callable operations too.",
+          "occurrence": 1,
+          "action": "reveal or update",
+          "source": "api",
+          "target": "adapter",
+          "details": "Show machine-readable operation card feeding adapter Show exact anchor: OpenAPI description. Hold until next beat; remove previous transient anchor."
+        },
+        {
+          "triggerPhrase": "So the difference is not that A P Is are for humans and M C P is for machines. Both can serve software and AI. The real question is how much work each application must repeat to understand and use a growing collection of services.",
+          "occurrence": 1,
+          "action": "reveal or update",
+          "source": "adapter",
+          "target": "host",
+          "details": "Keep direct path intact and reveal repeated adapter silhouettes Show exact anchor: Reuse is the question. Hold until next beat; remove previous transient anchor."
+        }
+      ],
+      "camera": "Stable framing; emphasize active actor without moving endpoints.",
+      "transition": "Retain recurring actor identity and replace only changed topology or cards; simple dissolve.",
+      "assetPaths": [],
+      "claimIds": [
+        "C2",
+        "C8"
+      ],
+      "acceptanceCriteria": [
+        "Isolate single read-only adapter",
+        "Show machine-readable operation card feeding adapter",
+        "Keep direct path intact and reveal repeated adapter silhouettes"
+      ]
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-"""The same editorial example values consumed by TypeScript. No episode state."""
+"""Opt-in legacy fixture shared with TypeScript; current INPUT owns new-video content."""
 import json
 from pathlib import Path
 

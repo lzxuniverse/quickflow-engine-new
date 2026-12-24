@@ -1,0 +1,39 @@
+{
+  "chapterId": "CH08",
+  "title": "End Screen",
+  "kind": "END_SCREEN",
+  "scenes": [
+    {
+      "sceneId": "CH08-S01",
+      "purpose": "Separate 9-second end screen",
+      "narrationText": "",
+      "ttsText": "",
+      "onScreenText": [],
+      "visualAnchors": [],
+      "visualMode": "END_SCREEN",
+      "preferredComponents": [
+        "EndScreen"
+      ],
+      "actors": [],
+      "layout": "Use existing engine end screen with reserved YouTube element zones.",
+      "initialState": "End screen visible.",
+      "motionCues": [
+        {
+          "triggerPhrase": null,
+          "occurrence": 1,
+          "action": "hold",
+          "source": null,
+          "target": null,
+          "details": "Hold for 9 seconds; existing engine end screen behavior."
+        }
+      ],
+      "camera": "Static",
+      "transition": "End",
+      "assetPaths": [],
+      "claimIds": [],
+      "acceptanceCriteria": [
+        "Separate nine-second end screen; no narration."
+      ]
+    }
+  ]
+}

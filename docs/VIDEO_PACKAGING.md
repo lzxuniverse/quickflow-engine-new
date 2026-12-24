@@ -20,7 +20,8 @@ Standardized rules for generating one high-performing **Video Title** and **Thum
 Run all three layers in order before selecting the final pair:
 
 ### 1. Viral Benchmark (YouTube Research)
-- Search YouTube for 3–5 high-performing / viral videos on the exact same topic (or closest adjacent mechanism).
+- CEO + GE own this market research and the approved topic/domain decision. CG uses their supplied evidence for packaging; AG/CX preserve the supplied creative package during production. Do not require repeated market research, historical video catalogs or YouTube access as an engineering prerequisite. An explicit owner request for GE packaging research uses this same guidance.
+- For that research, search YouTube for 3–5 high-performing / viral videos on the exact same topic (or closest adjacent mechanism).
 - Extract:
   - Exact verified video title, channel name, observed view count, and URL.
   - Dominant search keyword phrasing viewers already use.
