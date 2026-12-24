@@ -517,11 +517,11 @@ test('latched emphasis rises smoothly and stays on without flashing or decaying'
 });
 
 test('active artwork motion is bounded, deterministic and inactive artwork stays still',()=>{
- assert.deepEqual(activeArtworkAt(150,30,undefined,1),{y:0,angle:0,scale:1,glow:0});
- assert.deepEqual(activeArtworkAt(0,30,0,1),{y:0,angle:0,scale:1,glow:0});
+ assert.deepEqual(activeArtworkAt(150,30,undefined,1),{y:0,angle:0,scale:0.88,glow:0});
+ assert.deepEqual(activeArtworkAt(0,30,0,1),{y:0,angle:0,scale:0.88,glow:0});
  for(let frame=0;frame<600;frame++){
   const pose=activeArtworkAt(frame,30,0,1);
-  assert.ok(Math.abs(pose.y)<=12&&Math.abs(pose.angle)<=2&&pose.scale>=.7&&pose.scale<=1&&pose.glow<=1);
+  assert.ok(Math.abs(pose.y)<=12&&Math.abs(pose.angle)<=2&&pose.scale>=.88&&pose.scale<=1.06&&pose.glow<=1);
   assert.deepEqual(pose,activeArtworkAt(frame,30,0,1));
  }
  const html=renderToStaticMarkup(<svg><Connector id="traffic" points={[{x:0,y:0},{x:200,y:0}]} quiet={false}/><Packet id="request" x={80} y={0} outcome="pending" heading={180}/></svg>);
@@ -584,10 +584,10 @@ test('badge and card template families preserve content and explicit geometry',(
 
 
 test('active artwork zoom loops without rotation or flattening',()=>{
- const small=artworkPoseAt(260,240,105,30,0,1),large=artworkPoseAt(260,240,210,30,0,1);
- assert.ok(Math.abs(small.scale-.7)<1e-9);assert.ok(Math.abs(large.scale-1)<1e-9);
+ const small=artworkPoseAt(260,240,210,30,0,1),large=artworkPoseAt(260,240,105,30,0,1);
+ assert.ok(Math.abs(small.scale-.88)<1e-9);assert.ok(Math.abs(large.scale-1.06)<1e-9);
  assert.equal(large.angle,0);assert.ok(!large.transform.includes('rotate')&&!large.transform.includes('skew'));
- assert.equal(artworkPoseAt(260,240,72,30,undefined,1).scale,1);
+ assert.equal(artworkPoseAt(260,240,72,30,undefined,1).scale,0.88);
 });
 
 test('global channel branding is subtle, aligned, scaled, and appears after 1.5s',()=>{
@@ -718,8 +718,9 @@ test('active blocks share zoom bob and glow phase regardless of activation cue o
    assert.deepEqual(attached,{x:10+pose.point({x:180,y:30}).x,y:20+pose.point({x:180,y:30}).y});
   }
  }
- assert.deepEqual(activeArtworkAt(150,30,0,0),{y:0,angle:0,scale:1,glow:0});
- assert.deepEqual(activeArtworkAt(50,30,100,1),{y:0,angle:0,scale:1,glow:0});
+ assert.deepEqual(activeArtworkAt(150,30,0,0),{y:0,angle:0,scale:0.88,glow:0});
+ assert.deepEqual(activeArtworkAt(50,30,100,1),{y:0,angle:0,scale:0.88,glow:0});
+ assert.ok(activeArtworkAt(150,30,0,1).scale>=0.88,'active artwork must stay at or above inactive minimum scale');
 });
 
 
@@ -1090,4 +1091,64 @@ test('public engine entry and existing defaults example carry the corrected prod
  assert.match(prompt,/data-prompt-token="identifier"/);
  assert.match(prompt,/data-composer-toolbar="true"/);
  assert.match(prompt,/font-size="32"/);
+});
+
+test('resolveSceneLinks includes structural connections and continuing packet routes and rejects missing link definitions',()=>{
+ const links=[
+  {id:'host-adapter',forward:'hostToAdapter',back:'adapterToHost'},
+  {id:'client-server',forward:'clientToServer',back:'serverToClient'},
+  {id:'server-api',forward:'serverToApi',back:'apiToServer'},
+ ] as const;
+ const routes={
+  hostToAdapter:['host','adapter'] as const,
+  adapterToHost:['adapter','host'] as const,
+  hostToClient:['host','client'] as const,
+  clientToServer:['client','server'] as const,
+  serverToClient:['server','client'] as const,
+  serverToApi:['server','api'] as const,
+  apiToServer:['api','server'] as const,
+ };
+ const visible=new Set<'host'|'adapter'|'client'|'server'|'api'>(['host','adapter','client','server','api']);
+ const resolved=Engine.resolveSceneLinks({
+  links,
+  routes,
+  visibleActors:visible,
+  explicitRoutes:['hostToAdapter','clientToServer'],
+  activeRoutes:['serverToApi'],
+ });
+ assert.deepEqual(resolved.map(l=>l.id),['host-adapter','client-server','server-api']);
+ assert.throws(()=>Engine.resolveSceneLinks({
+  links,
+  routes,
+  visibleActors:visible,
+  explicitRoutes:['hostToClient'],
+ }),/Missing scene link for route: hostToClient/);
+});
+
+test('assertDiagramClearance rejects node, boundary, and route-node overlaps and attachedElbowRoute supports shared elbowX',()=>{
+ const a={x:100,y:200,width:260,height:230,ports:[{id:'out-right',x:260,y:115,direction:'out' as const}]};
+ const b={x:700,y:400,width:260,height:230,ports:[{id:'in-left',x:0,y:115,direction:'in' as const}]};
+ const elbow=Engine.attachedElbowRoute({node:a,port:'out-right'},{node:b,port:'in-left'},620);
+ assert.equal(elbow[1].x,620);
+ assert.equal(elbow[2].x,620);
+ assert.throws(()=>Engine.assertDiagramClearance({
+  nodes:{a,b},
+  visibleActors:new Set(['a','b']),
+  boundary:{x:50,y:150,width:700,height:350},
+  boundaryMembers:new Set(['a']),
+ }),/overlaps group boundary/);
+ assert.throws(()=>Engine.assertDiagramClearance({
+  nodes:{a,b:{...b,x:860},mid:{x:460,y:200,width:260,height:230}},
+  visibleActors:new Set(['a','b','mid']),
+  routes:[{from:'a',to:'b',points:[{x:360,y:315},{x:860,y:315}]}],
+ }),/crosses node mid/);
+ const expanded=Engine.expandDiagramColumns(
+  {a:{x:100,y:200,width:260,height:230},b:{x:580,y:200,width:260,height:230},c:{x:1060,y:200,width:260,height:230}},
+  new Set(['a','b','c']),
+  {x:40,y:205,width:1840,height:590},
+  0.72,
+ );
+ assert.equal(expanded.a.x,100);
+ assert.ok(expanded.c.x>1060,'sparse 3-node scene expands horizontally to fill viewport at maxScale');
+ assert.equal(expanded.b.x-expanded.a.x,expanded.c.x-expanded.b.x,'expanded column spacing stays uniform');
 });

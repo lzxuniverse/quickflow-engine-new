@@ -21,6 +21,7 @@ import {
   activityAt,
   palette as C,
   receiveForPort,
+  resolveSceneLinks,
 } from '../style2';
 import {OutroThanksComposition} from '../style2/SceneLayouts';
 import {sceneRegions} from '../style2/layout';
@@ -41,7 +42,9 @@ import roadmapConfig from './roadmap.json';
 import reviewCaptions from './review-captions.generated.json';
 import {qf4SoundCues} from './presentation';
 import {
+  QF4_MAX_SCALE,
   QF4_SCENES,
+  QF4_VIEWPORT,
   chapterPlaybackAt,
   cueFrame,
   diagramForMoment,
@@ -120,6 +123,7 @@ const ROUTE_ENDPOINTS: Record<RouteKey, {from: {actor: ActorId; port: string}; t
 const LINK_PAIRS: readonly {id: string; forward: RouteKey; back?: RouteKey}[] = [
   {id: 'guest-host', forward: 'guestToHost', back: 'hostToGuest'},
   {id: 'host-adapter', forward: 'hostToAdapter', back: 'adapterToHost'},
+  {id: 'host-client', forward: 'hostToClient', back: 'clientToHost'},
   {id: 'adapter-api', forward: 'adapterToApi', back: 'apiToAdapter'},
   {id: 'host-api', forward: 'hostToApi', back: 'apiToHost'},
   {id: 'host-server', forward: 'hostToServer', back: 'serverToHost'},
@@ -180,9 +184,9 @@ export const ArchitectureStage: React.FC<{spec: SceneVisualSpec; timing: Qf4Segm
   const cameraBounds = target.cameraBounds;
   const anchorPlacement = visualAnchorPlacementFor(
     cameraBounds,
-    {x: 80, y: 300, width: viewportWidth, height: 470},
+    QF4_VIEWPORT,
     current.anchorNodes,
-    1.65,
+    QF4_MAX_SCALE,
     current.anchorRoutes,
   );
   const hostHeader = visualAnchorHeaderMetrics(
@@ -239,13 +243,21 @@ export const ArchitectureStage: React.FC<{spec: SceneVisualSpec; timing: Qf4Segm
       )
     : null;
 
+  const visibleLinks = resolveSceneLinks({
+    links: LINK_PAIRS,
+    routes: routeActors,
+    visibleActors,
+    explicitRoutes: [...spec.flows.map((f) => f.route), ...(spec.connections ?? [])],
+    activeRoutes: activeFlows.map((f) => f.route),
+  });
+
   return (
     <g data-layout="qf4-architecture" data-scene-id={spec.sceneId} data-topology-purpose={diagram.purpose}>
       <DiagramViewport
         content={cameraBounds}
         previousContent={previous?.cameraBounds}
-        viewport={{x: 80, y: 300, width: viewportWidth, height: 470}}
-        maxScale={1.65}
+        viewport={QF4_VIEWPORT}
+        maxScale={QF4_MAX_SCALE}
         referenceRowReserve={visualAnchorDesign.cameraReserve}
       >
         {spec.showHostBoundary && visibleActors.has('host') && current.hostContents.width > 0 && (
@@ -266,10 +278,8 @@ export const ArchitectureStage: React.FC<{spec: SceneVisualSpec; timing: Qf4Segm
           />
         )}
 
-        {LINK_PAIRS.map((link) => {
+        {visibleLinks.map((link) => {
           const [a, b] = routeActors[link.forward];
-          const isUsed = spec.flows.some((f) => f.route === link.forward || f.route === link.back);
-          if (!isUsed || !visibleActors.has(a) || !visibleActors.has(b)) return null;
           const replay = activeFlows.find((flow) => flow.route === link.forward || flow.route === link.back);
           const reverse = replay?.route === link.back;
           const active =
@@ -383,7 +393,7 @@ export const ArchitectureStage: React.FC<{spec: SceneVisualSpec; timing: Qf4Segm
         <g data-region="qf4-takeaway">
           <TakeawayCard
             x={440}
-            y={810}
+            y={845}
             width={1040}
             title={currentCard.title}
             summary={currentCard.lines[0]}

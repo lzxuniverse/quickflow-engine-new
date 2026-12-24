@@ -75,6 +75,7 @@ export type SceneVisualSpec = {
     cueIndex?: number;
   };
   flows: readonly FlowStepSpec[];
+  connections?: readonly RouteKey[];
   cards: readonly EvidenceCardSpec[];
 };
 
@@ -112,6 +113,7 @@ export const QF4_SCENES: Record<string, SceneVisualSpec> = {
       {id: 'MCP', label: 'MCP', caption: 'Shared tools', route: 'clientToServer', outcome: 'verified', cueIndex: 1},
       {id: 'DB', label: 'Hotel', caption: 'Same hotel', route: 'apiToHotel', outcome: 'verified', cueIndex: 2},
     ],
+    connections: ['hostToAdapter', 'hostToClient', 'serverToApi'],
     cards: [
       {title: 'Same Hotel', icon: 'data', lines: ['The underlying API still does its job', 'MCP can still call the same API'], highlightOnCue: 0},
       {title: 'Different Connection Work', icon: 'integration', lines: ['How the app discovers operations', 'How much integration code can be reused'], highlightOnCue: 1},
@@ -191,6 +193,7 @@ export const QF4_SCENES: Record<string, SceneVisualSpec> = {
       {id: 'WRAP', label: 'Translate', caption: 'Server → API', route: 'serverToApi', outcome: 'verified', cueIndex: 1},
       {id: 'KEEP', label: 'Hotel DB', caption: 'Existing system', route: 'apiToHotel', outcome: 'verified', cueIndex: 2},
     ],
+    connections: ['hostToClient'],
     cards: [
       {title: 'Client → Server → API', icon: 'tool', lines: ['AI app hosts a standard MCP client', 'Service-specific code stays on the server'], highlightOnCue: 1},
       {title: 'Keep The Existing API', icon: 'integration', lines: ['Compatible apps share discovery and calling', 'Servers can also wrap databases or local code'], highlightOnCue: 2},
@@ -210,12 +213,15 @@ export const QF4_SCENES: Record<string, SceneVisualSpec> = {
     flows: [
       {id: 'LIST', label: 'tools/list', caption: 'Discover tools', route: 'clientToServer', outcome: 'pending', cueIndex: 0},
       {id: 'SCHEMA', label: 'Tool schema', caption: 'Room + date inputs', route: 'serverToClient', outcome: 'verified', cueIndex: 1},
+      {id: 'ALLOW', label: 'Approve tool', caption: 'App allows call', route: 'hostToClient', outcome: 'verified', cueIndex: 2},
       {id: 'CALL', label: 'tools/call', caption: 'Room 402 · June 10', route: 'clientToServer', outcome: 'pending', cueIndex: 2},
       {id: 'API', label: 'API request', caption: 'Translated call', route: 'serverToApi', outcome: 'pending', cueIndex: 2},
       {id: 'DB', label: 'Lookup', caption: 'Hotel check', route: 'apiToHotel', outcome: 'pending', cueIndex: 3},
       {id: 'BACK', label: 'Free', caption: 'Same result', route: 'hotelToApi', outcome: 'verified', cueIndex: 3},
       {id: 'RES', label: 'Tool result', caption: 'Free · not booked', route: 'serverToClient', outcome: 'verified', cueIndex: 3},
+      {id: 'USE', label: 'Compose answer', caption: 'App receives result', route: 'clientToHost', outcome: 'verified', cueIndex: 3},
     ],
+    connections: ['hostToClient'],
     cards: [
       {title: 'tools/list', icon: 'tool', lines: ['Connected server describes its tools', 'Tool discovery is not an Internet search'], highlightOnCue: 0},
       {title: 'tools/call', icon: 'result', lines: ['App approves the proposed tool call', 'Server translates and returns the free status'], highlightOnCue: 2},
@@ -223,7 +229,7 @@ export const QF4_SCENES: Record<string, SceneVisualSpec> = {
   },
   'CH04-S01': {
     sceneId: 'CH04-S01',
-    heading: 'NINE ADAPTERS OR SIX',
+    heading: 'NINE ADAPTERS OR SIX?',
     subtitle: '3 client integrations + 3 service adapters = 6 reusable pieces',
     kind: 'evidence',
     layoutMode: 'six',
@@ -274,7 +280,9 @@ export const QF4_SCENES: Record<string, SceneVisualSpec> = {
       {id: 'TRY', label: 'tools/call', caption: 'Upstream down', route: 'clientToServer', outcome: 'pending', cueIndex: 0},
       {id: 'FAIL', label: 'isError: true', caption: 'Check failed', route: 'serverToApi', outcome: 'rejected', cueIndex: 0},
       {id: 'DENY', label: 'Access denied', caption: 'Permission check', route: 'serverToClient', outcome: 'rejected', cueIndex: 1},
+      {id: 'APP_ERR', label: 'Explain failure', caption: 'App reports error', route: 'clientToHost', outcome: 'rejected', cueIndex: 1},
     ],
+    connections: ['hostToClient', 'apiToHotel'],
     cards: [
       {title: 'Check Failed · Access Denied', icon: 'warning', lines: ['Protocol does not repair a broken API', 'Server must enforce permissions per request'], highlightOnCue: 1},
       {title: 'Data Is Not A Guarantee', icon: 'shield', lines: ['Returned data can be stale a moment later', 'MCP server is another component to secure & monitor'], highlightOnCue: 2},
@@ -294,6 +302,7 @@ export const QF4_SCENES: Record<string, SceneVisualSpec> = {
       {id: 'MCP', label: 'Shared tools', caption: 'Many apps', route: 'hostToServer', outcome: 'verified', cueIndex: 1},
       {id: 'CO', label: 'Coexist', caption: 'Same backend', route: 'serverToApi', outcome: 'verified', cueIndex: 2},
     ],
+    connections: ['adapterToApi'],
     cards: [
       {title: 'One App: Direct May Fit', icon: 'integration', lines: ['Simple, stable internal operation', 'No extra protocol layer needed'], highlightOnCue: 0},
       {title: 'Check Compatibility And Ownership', icon: 'tool', lines: ['Target apps support the shared tool contract', 'A team owns server operation and permissions'], highlightOnCue: 1},
@@ -332,6 +341,7 @@ export const QF4_SCENES: Record<string, SceneVisualSpec> = {
       {id: 'MCP', label: 'MCP tool', caption: 'Standard discovery', route: 'clientToServer', outcome: 'verified', cueIndex: 0},
       {id: 'SAME', label: 'Room 402 free', caption: 'Same hotel', route: 'apiToHotel', outcome: 'verified', cueIndex: 1},
     ],
+    connections: ['hostToAdapter', 'hostToClient', 'serverToApi'],
     cards: [
       {title: 'Same Answer, Different Path', icon: 'result', lines: ['Direct adapter knew the operation in advance', 'MCP standardized discovery and tool calls'], highlightOnCue: 0},
       {title: 'Choose The Right Interface', icon: 'shield', lines: ['APIs expose what systems can do', 'Add MCP when a shared tool interface helps'], highlightOnCue: 1},

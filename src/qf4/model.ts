@@ -6,9 +6,9 @@ import {platformSideAnchor} from '../style2/IsoPlatform';
 import {reveal, roundedRoute} from '../style2/motion';
 import {chapterActivityAt, type ChapterActivityEvent, type ChapterFlow, type PacketReceipt} from '../style2/activity';
 import {compileSequentialFlows} from '../style2/participation';
-import {diagramViewAt, fitDiagramView, nodeArtworkBounds, nodeLabelAnchor, textBounds, unionBounds} from '../style2/layout';
+import {diagramViewAt, expandDiagramColumns, fitDiagramView, nodeArtworkBounds, nodeLabelAnchor, textBounds, unionBounds} from '../style2/layout';
 import {createPacketReplay, type PacketPassWindow} from '../style2/packetMotion';
-import {actorReferenceContext, resolveVisualAnchors, visualAnchorDesign, visualAnchorOwnerBounds} from '../style2/visualAnchors';
+import {actorReferenceContext, resolveVisualAnchors, visualAnchorDesign, visualAnchorHeaderMetrics, visualAnchorOwnerBounds} from '../style2/visualAnchors';
 import {visibleActorsForScene, routeActors} from './participants';
 import {QF4_SCENES, type ActorId, type RouteKey, type SceneVisualSpec} from './scenes.data';
 
@@ -85,102 +85,120 @@ const box = (x: number, y: number, w = 260, h = 230): NodeBox => ({
 
 export type DiagramNodes = Record<ActorId, NodeBox>;
 
+export const QF4_VIEWPORT = {x: 40, y: 205, width: 1840, height: 590} as const;
+export const QF4_MAX_SCALE = 0.72;
+
 const positionsForMode = (mode: SceneVisualSpec['layoutMode']): Record<ActorId, {x: number; y: number}> => {
   switch (mode) {
     case 'comparison':
       return {
-        guest: {x: 40, y: 400},
-        host: {x: 180, y: 390},
-        adapter: {x: 780, y: 220},
-        client: {x: 780, y: 560},
-        server: {x: 1380, y: 560},
-        api: {x: 1980, y: 390},
-        hotel: {x: 2580, y: 390},
-        apps: {x: 180, y: 390},
-        services: {x: 1980, y: 390},
-        gate: {x: 1380, y: 220},
+        guest: {x: 40, y: 390},
+        host: {x: 80, y: 390},
+        adapter: {x: 560, y: 195},
+        client: {x: 560, y: 585},
+        server: {x: 1040, y: 585},
+        api: {x: 1520, y: 390},
+        hotel: {x: 2000, y: 390},
+        apps: {x: 80, y: 390},
+        services: {x: 1520, y: 390},
+        gate: {x: 1040, y: 195},
       };
     case 'multiply':
       return {
-        guest: {x: 100, y: 400},
-        host: {x: 260, y: 400},
-        adapter: {x: 920, y: 400},
-        client: {x: 920, y: 560},
-        server: {x: 1560, y: 560},
-        api: {x: 1560, y: 400},
-        hotel: {x: 2100, y: 400},
-        apps: {x: 260, y: 400},
-        services: {x: 1560, y: 400},
-        gate: {x: 920, y: 220},
+        guest: {x: 100, y: 390},
+        host: {x: 160, y: 390},
+        adapter: {x: 820, y: 390},
+        client: {x: 820, y: 565},
+        server: {x: 1460, y: 565},
+        api: {x: 1460, y: 390},
+        hotel: {x: 1960, y: 390},
+        apps: {x: 160, y: 390},
+        services: {x: 1460, y: 390},
+        gate: {x: 820, y: 195},
       };
     case 'six':
       return {
-        guest: {x: 100, y: 400},
-        host: {x: 200, y: 400},
-        adapter: {x: 820, y: 240},
-        client: {x: 820, y: 400},
-        server: {x: 1440, y: 400},
-        api: {x: 2060, y: 400},
-        hotel: {x: 2660, y: 400},
-        apps: {x: 200, y: 400},
-        services: {x: 2060, y: 400},
-        gate: {x: 1440, y: 200},
+        guest: {x: 80, y: 390},
+        host: {x: 80, y: 390},
+        adapter: {x: 680, y: 195},
+        client: {x: 680, y: 390},
+        server: {x: 1280, y: 390},
+        api: {x: 1880, y: 390},
+        hotel: {x: 2360, y: 390},
+        apps: {x: 80, y: 390},
+        services: {x: 1880, y: 390},
+        gate: {x: 1280, y: 195},
       };
     case 'failure':
       return {
-        guest: {x: 60, y: 420},
-        host: {x: 200, y: 420},
-        adapter: {x: 780, y: 220},
-        client: {x: 760, y: 420},
-        gate: {x: 1060, y: 190},
-        server: {x: 1360, y: 420},
-        api: {x: 1960, y: 420},
-        hotel: {x: 2560, y: 420},
-        apps: {x: 200, y: 420},
-        services: {x: 1960, y: 420},
+        guest: {x: 60, y: 440},
+        host: {x: 80, y: 440},
+        adapter: {x: 560, y: 150},
+        client: {x: 560, y: 440},
+        gate: {x: 1060, y: 150},
+        server: {x: 1060, y: 440},
+        api: {x: 1560, y: 440},
+        hotel: {x: 2060, y: 440},
+        apps: {x: 80, y: 440},
+        services: {x: 1560, y: 440},
       };
     case 'decision':
       return {
-        guest: {x: 80, y: 400},
-        host: {x: 220, y: 390},
-        adapter: {x: 860, y: 220},
-        client: {x: 860, y: 560},
-        server: {x: 860, y: 560},
+        guest: {x: 80, y: 390},
+        host: {x: 100, y: 390},
+        adapter: {x: 920, y: 225},
+        client: {x: 920, y: 555},
+        server: {x: 920, y: 555},
+        api: {x: 1740, y: 390},
+        hotel: {x: 2340, y: 390},
+        apps: {x: 100, y: 390},
+        services: {x: 1740, y: 390},
+        gate: {x: 920, y: 225},
+      };
+    case 'direct':
+      return {
+        guest: {x: 80, y: 390},
+        host: {x: 560, y: 390},
+        adapter: {x: 1040, y: 390},
+        client: {x: 1040, y: 390},
+        server: {x: 1520, y: 390},
         api: {x: 1520, y: 390},
-        hotel: {x: 2140, y: 390},
-        apps: {x: 220, y: 390},
+        hotel: {x: 2000, y: 390},
+        apps: {x: 560, y: 390},
         services: {x: 1520, y: 390},
-        gate: {x: 860, y: 220},
+        gate: {x: 1520, y: 150},
       };
     case 'mcp':
-    case 'direct':
     default:
       return {
-        guest: {x: 120, y: 400},
-        host: {x: 720, y: 400},
-        adapter: {x: 1320, y: 400},
-        client: {x: 1320, y: 400},
-        server: {x: 1920, y: 400},
-        api: {x: 2520, y: 400},
-        hotel: {x: 3120, y: 400},
-        apps: {x: 720, y: 400},
-        services: {x: 2520, y: 400},
-        gate: {x: 1920, y: 200},
+        guest: {x: 80, y: 390},
+        host: {x: 560, y: 390},
+        adapter: {x: 1040, y: 390},
+        client: {x: 1040, y: 390},
+        server: {x: 1520, y: 390},
+        api: {x: 2000, y: 390},
+        hotel: {x: 2480, y: 390},
+        apps: {x: 560, y: 390},
+        services: {x: 2000, y: 390},
+        gate: {x: 1520, y: 150},
       };
   }
 };
 
 const routesForNodes = (nodes: DiagramNodes): Record<RouteKey, readonly Point[]> => {
-  const connect = (from: ActorId, to: ActorId, fromSide = 'out-right', toSide = 'in-left'): readonly Point[] =>
-    roundedRoute(attachedElbowRoute({node: nodes[from], port: fromSide}, {node: nodes[to], port: toSide}));
+  const connect = (from: ActorId, to: ActorId, elbowX?: number, fromSide = 'out-right', toSide = 'in-left'): readonly Point[] =>
+    roundedRoute(attachedElbowRoute({node: nodes[from], port: fromSide}, {node: nodes[to], port: toSide}, elbowX));
+
+  // Symmetric merge lane between the rightmost upstream branch (server) and api.
+  const mergeX = (nodes.server.x + nodes.server.width + nodes.api.x) / 2;
 
   return {
     guestToHost: connect('guest', 'host'),
     hostToGuest: [...connect('guest', 'host')].reverse(),
     hostToAdapter: connect('host', 'adapter'),
     adapterToHost: [...connect('host', 'adapter')].reverse(),
-    adapterToApi: connect('adapter', 'api'),
-    apiToAdapter: [...connect('adapter', 'api')].reverse(),
+    adapterToApi: connect('adapter', 'api', mergeX),
+    apiToAdapter: [...connect('adapter', 'api', mergeX)].reverse(),
     hostToApi: connect('host', 'api'),
     apiToHost: [...connect('host', 'api')].reverse(),
     hostToClient: connect('host', 'client'),
@@ -189,8 +207,8 @@ const routesForNodes = (nodes: DiagramNodes): Record<RouteKey, readonly Point[]>
     serverToHost: [...connect('host', 'server')].reverse(),
     clientToServer: connect('client', 'server'),
     serverToClient: [...connect('client', 'server')].reverse(),
-    serverToApi: connect('server', 'api'),
-    apiToServer: [...connect('server', 'api')].reverse(),
+    serverToApi: connect('server', 'api', mergeX),
+    apiToServer: [...connect('server', 'api', mergeX)].reverse(),
     apiToHotel: connect('api', 'hotel'),
     hotelToApi: [...connect('api', 'hotel')].reverse(),
     appsToServices: connect('apps', 'services'),
@@ -205,20 +223,22 @@ const routesForNodes = (nodes: DiagramNodes): Record<RouteKey, readonly Point[]>
 
 export const diagramForSpec = (spec: SceneVisualSpec) => {
   const pos = positionsForMode(spec.layoutMode);
-  const nodes = Object.fromEntries(
+  const rawNodes = Object.fromEntries(
     (Object.keys(pos) as ActorId[]).map((id) => [id, box(pos[id].x, pos[id].y)]),
   ) as DiagramNodes;
+  const nodes = expandDiagramColumns(rawNodes, visibleActorsForScene(spec), QF4_VIEWPORT, QF4_MAX_SCALE);
   return {nodes, routes: routesForNodes(nodes), purpose: spec.layoutMode};
 };
 
 export const framingFor = (spec: SceneVisualSpec, diagram: ReturnType<typeof diagramForSpec>) => {
   const visibleActors = visibleActorsForScene(spec);
   const boxes = [...visibleActors].map((id) => diagram.nodes[id]);
-  const minX = Math.min(...boxes.map((b) => b.x)) - 120;
-  const minY = Math.min(...boxes.map((b) => b.y)) - 90;
-  const maxX = Math.max(...boxes.map((b) => b.x + b.width)) + 120;
-  const maxY = Math.max(...boxes.map((b) => b.y + b.height)) + 110;
-  const cameraBounds = {x: minX, y: minY, width: maxX - minX, height: maxY - minY};
+  const rawMinX = Math.min(...boxes.map((b) => b.x)) - 60;
+  const rawMinY = Math.min(...boxes.map((b) => b.y)) - 50;
+  const rawMaxX = Math.max(...boxes.map((b) => b.x + b.width)) + 60;
+  const rawMaxY = Math.max(...boxes.map((b) => b.y + b.height)) + 115;
+  const rawBounds = {x: rawMinX, y: rawMinY, width: rawMaxX - rawMinX, height: rawMaxY - rawMinY};
+  const initialCamera = fitDiagramView(rawBounds, QF4_VIEWPORT, QF4_MAX_SCALE);
 
   const anchorNodes = [...visibleActors].map((id) => ({
     x: diagram.nodes[id].x,
@@ -229,16 +249,31 @@ export const framingFor = (spec: SceneVisualSpec, diagram: ReturnType<typeof dia
   const anchorRoutes = spec.flows.map((f) => diagram.routes[f.route]);
   const hostMembers: {node: NodeBox; label: string; role: string}[] = [
     ...(visibleActors.has('host') ? [{node: diagram.nodes.host, label: 'AI App', role: 'ai-application'}] : []),
+    ...(visibleActors.has('adapter') && spec.showHostBoundary ? [{node: diagram.nodes.adapter, label: 'Custom Adapter', role: 'backend-service'}] : []),
     ...(visibleActors.has('client') ? [{node: diagram.nodes.client, label: 'MCP Client', role: 'mcp-client'}] : []),
   ];
-  const camera = fitDiagramView(cameraBounds, {x: 80, y: 300, width: 1760, height: 470}, 1.65);
   const hostBoxes = hostMembers.map(({node, label, role}) => {
     const labelAnchor = nodeLabelAnchor(node);
     const base = unionBounds([nodeArtworkBounds(node), textBounds(label, labelAnchor, 30)]);
     const resolved = resolveVisualAnchors(role, actorReferenceContext(0, Infinity, true, role === 'ai-application' ? 'ai-application' : undefined));
-    return visualAnchorOwnerBounds(base, labelAnchor, resolved.roleSymbol ? 1 : resolved.logos.length, camera.scale);
+    return visualAnchorOwnerBounds(base, labelAnchor, resolved.roleSymbol ? 1 : resolved.logos.length, initialCamera.scale);
   });
   const hostContents = hostBoxes.length > 0 ? unionBounds(hostBoxes) : {x: 0, y: 0, width: 0, height: 0};
+  const hostHeader = visualAnchorHeaderMetrics(
+    initialCamera.scale,
+    Boolean(spec.permissionGate && spec.permissionGate !== 'none'),
+  );
+  const boundaryBounds =
+    spec.showHostBoundary && visibleActors.has('host') && hostContents.width > 0
+      ? {
+          x: hostContents.x - 40,
+          y: hostContents.y - hostHeader.titleBand - 16,
+          width: hostContents.width + 80,
+          height: hostContents.height + hostHeader.titleBand + 56,
+        }
+      : undefined;
+  const cameraBounds = boundaryBounds ? unionBounds([rawBounds, boundaryBounds]) : rawBounds;
+  const camera = fitDiagramView(cameraBounds, QF4_VIEWPORT, QF4_MAX_SCALE);
 
   return {
     visibleActors,
@@ -286,9 +321,9 @@ export const diagramProjectionAt = (frame: number) => {
   const motion = diagramForMoment(timing, local);
   const target = framingFor(spec, motion.target);
   const previous = motion.previousSpec ? framingFor(motion.previousSpec, diagramForSpec(motion.previousSpec)) : undefined;
-  const camera = diagramViewAt(target.cameraBounds, {x: 80, y: 300, width: 1760, height: 470}, {
+  const camera = diagramViewAt(target.cameraBounds, QF4_VIEWPORT, {
     previousContent: previous?.cameraBounds,
-    maxScale: 1.65,
+    maxScale: QF4_MAX_SCALE,
     referenceRowReserve: visualAnchorDesign.cameraReserve,
     frame,
     origin: timing.from,
@@ -351,7 +386,11 @@ const chapterFlowsFor = (chapterId: string): ChapterPlan => {
 
   const flowEvents: ChapterActivityEvent[] = compiled.flows.map((f) => ({
     frame: f.start,
-    ids: [...routeActors[f.route as RouteKey], `route:${f.route}`],
+    ids: [
+      ...routeActors[f.route as RouteKey],
+      ...(f.route === 'hostToServer' ? (['client'] as const) : []),
+      `route:${f.route}`,
+    ],
   }));
 
   return {

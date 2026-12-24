@@ -47,6 +47,21 @@ export const resolveSceneParticipants=<Actor extends string>(participants:readon
  }
  return visible;
 };
+export type SceneLink<Route extends string>={id:string;forward:Route;back?:Route};
+/** Resolves scene connectors for declared flows, structural connections, and continuing packet routes. */
+export const resolveSceneLinks=<Actor extends string,Route extends string>({links,routes,visibleActors,explicitRoutes,activeRoutes=[]}:{links:readonly SceneLink<Route>[];routes:Readonly<Record<Route,readonly [Actor,Actor]>>;visibleActors:ReadonlySet<Actor>;explicitRoutes:readonly Route[];activeRoutes?:readonly Route[]}):readonly SceneLink<Route>[]=>{
+ const required=new Set<Route>([...explicitRoutes,...activeRoutes]);
+ for(const route of required){
+  const [a,b]=routes[route];
+  if(!visibleActors.has(a)||!visibleActors.has(b))continue;
+  if(!links.some(link=>link.forward===route||link.back===route))throw Error(`Missing scene link for route: ${route}`);
+ }
+ return links.filter(link=>{
+  const [a,b]=routes[link.forward];
+  if(!visibleActors.has(a)||!visibleActors.has(b))return false;
+  return required.has(link.forward)||(link.back?required.has(link.back):false);
+ });
+};
 export type WorkflowRecapBeat<Actor extends string,Route extends string>={key:string;at?:number;after?:string|readonly string[];route:Route;actors:readonly Actor[];id:string;label:string;caption?:string;outcome?:'pending'|'verified'|'rejected'};
 /** Recap timing follows narration anchors AND real predecessor arrivals; no new operations occur. */
 export const compileWorkflowRecap=<Actor extends string,Route extends string>({beats,routes,start,end,fps,sampleAt}:{beats:readonly WorkflowRecapBeat<Actor,Route>[];routes:Readonly<Record<Route,readonly [Actor,Actor]>>;start:number;end:number;fps:number;sampleAt:(frame:number,route:Route)=>PacketRouteSample})=>{

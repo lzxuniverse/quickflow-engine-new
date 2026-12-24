@@ -83,8 +83,9 @@ export const activityAt=(frame:number,schedule:ActivitySchedule):ActivityVisual=
 export const activeArtworkAt=(frame:number,fps:number,firstAt:number|undefined,strength:number)=>{
  const age=firstAt===undefined||!Number.isFinite(frame)?0:Math.max(0,frame-firstAt);
  const amount=firstAt===undefined||strength<=0?0:reveal(age,0,24);
- if(amount===0)return {y:0,angle:0,scale:1,glow:0};
+ const baseScale=.88;
+ if(amount===0)return {y:0,angle:0,scale:baseScale,glow:0};
  // Never restart the oscillator when a different actor activates or a scene changes.
  const phase=frame/Math.max(1,fps)*Math.PI*2/7;
- return {y:-12*amount*Math.sin(phase),angle:0,scale:1-.30*amount*(1-Math.cos(phase))/2,glow:amount*(.55+.45*(1-Math.cos(phase))/2)};
+ return {y:-10*amount*Math.sin(phase),angle:0,scale:baseScale+.18*amount*(1-Math.cos(phase))/2,glow:amount*(.55+.45*(1-Math.cos(phase))/2)};
 };

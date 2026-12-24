@@ -120,3 +120,92 @@ test('qf4 multilingual SRTs, Studio review captions, and out/ deliverables exist
     assert.ok(ytOut.includes(variant.prompt), `out/qf4-YouTube-Package.md missing ${variant.language}`);
   }
 });
+
+test('qf4 comparison and coexistence scenes resolve all structural links including host-client and server-api', () => {
+  const {QF4_SCENES, visibleActorsForScene, routeActors} = require('./model');
+  const {resolveSceneLinks} = require('../style2');
+  const linkPairs = [
+    {id: 'guest-host', forward: 'guestToHost', back: 'hostToGuest'},
+    {id: 'host-adapter', forward: 'hostToAdapter', back: 'adapterToHost'},
+    {id: 'host-client', forward: 'hostToClient', back: 'clientToHost'},
+    {id: 'adapter-api', forward: 'adapterToApi', back: 'apiToAdapter'},
+    {id: 'host-api', forward: 'hostToApi', back: 'apiToHost'},
+    {id: 'host-server', forward: 'hostToServer', back: 'serverToHost'},
+    {id: 'client-server', forward: 'clientToServer', back: 'serverToClient'},
+    {id: 'server-api', forward: 'serverToApi', back: 'apiToServer'},
+    {id: 'api-hotel', forward: 'apiToHotel', back: 'hotelToApi'},
+    {id: 'apps-services', forward: 'appsToServices'},
+    {id: 'apps-client', forward: 'appsToClient', back: 'clientToApps'},
+    {id: 'server-services', forward: 'serverToServices', back: 'servicesToServer'},
+    {id: 'apps-server', forward: 'appsToServer', back: 'serverToApps'},
+  ];
+  for (const id of ['CH00-S02', 'CH03-S01', 'CH03-S02', 'CH05-S01', 'CH06-S01', 'CH07-S01']) {
+    const spec = QF4_SCENES[id];
+    const resolved = resolveSceneLinks({
+      links: linkPairs,
+      routes: routeActors,
+      visibleActors: visibleActorsForScene(spec),
+      explicitRoutes: [...spec.flows.map((f: any) => f.route), ...(spec.connections ?? [])],
+    });
+    assert.ok(resolved.some((l: any) => l.id === 'server-api'), `${id} missing server-api link`);
+    if (id !== 'CH06-S01') {
+      assert.ok(resolved.some((l: any) => l.id === 'host-client'), `${id} missing host-client link`);
+    } else {
+      assert.ok(resolved.some((l: any) => l.id === 'adapter-api'), `${id} missing adapter-api link`);
+    }
+  }
+});
+
+test('all qf4 scenes pass engine diagram clearance with zero node, boundary, or route-node overlaps', () => {
+  const {QF4_SCENES, diagramForSpec, framingFor, routeActors, visibleActorsForScene} = require('./model');
+  const {assertDiagramClearance} = require('../style2');
+  for (const spec of Object.values(QF4_SCENES) as any[]) {
+    const diagram = diagramForSpec(spec);
+    const visibleActors = visibleActorsForScene(spec);
+    const framing = framingFor(spec, diagram);
+    const {visualAnchorHeaderMetrics} = require('../style2/visualAnchors');
+    const hostHeader = visualAnchorHeaderMetrics(
+      framing.camera.scale,
+      Boolean(spec.permissionGate && spec.permissionGate !== 'none'),
+    );
+    const boundary =
+      spec.showHostBoundary && visibleActors.has('host') && framing.hostContents.width > 0
+        ? {
+            x: framing.hostContents.x - 40,
+            y: framing.hostContents.y - hostHeader.titleBand,
+            width: framing.hostContents.width + 80,
+            height: framing.hostContents.height + hostHeader.titleBand + 40,
+          }
+        : undefined;
+    const routes = [...spec.flows.map((f: any) => f.route), ...(spec.connections ?? [])].map((route: string) => ({
+      from: routeActors[route][0],
+      to: routeActors[route][1],
+      points: diagram.routes[route],
+    }));
+    assertDiagramClearance({
+      nodes: diagram.nodes,
+      visibleActors,
+      boundary,
+      boundaryMembers: new Set(['host', 'adapter', 'client']),
+      routes,
+    });
+    if (boundary) {
+      const {QF4_VIEWPORT, QF4_MAX_SCALE} = require('./model');
+      const {diagramViewAt} = require('../style2/layout');
+      const {visualAnchorDesign} = require('../style2/visualAnchors');
+      const pose = diagramViewAt(framing.cameraBounds, QF4_VIEWPORT, {
+        maxScale: QF4_MAX_SCALE,
+        referenceRowReserve: visualAnchorDesign.cameraReserve,
+        frame: 0,
+        origin: 0,
+      });
+      const top = pose.y + boundary.y * pose.scale;
+      const bottom = pose.y + (boundary.y + boundary.height) * pose.scale;
+      assert.ok(top >= QF4_VIEWPORT.y, `${spec.sceneId} boundary top ${top} clipped above ${QF4_VIEWPORT.y}`);
+      assert.ok(
+        bottom <= QF4_VIEWPORT.y + QF4_VIEWPORT.height,
+        `${spec.sceneId} boundary bottom ${bottom} clipped below ${QF4_VIEWPORT.y + QF4_VIEWPORT.height}`,
+      );
+    }
+  }
+});
