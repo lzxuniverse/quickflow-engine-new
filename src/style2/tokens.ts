@@ -24,6 +24,7 @@ export const materialAt=(material:NodeMaterial,attention:number):NodeMaterial=>{
   return {...material,top:mixColor(material.top,palette.bg,quiet),front:mixColor(material.front,palette.bg,quiet),side:mixColor(material.side,palette.bg,quiet*0.5),rim:mixColor(material.rim,palette.bg,quiet)};
 };
 export const diagramRules={idleOpacity:0.95,routeWidth:3,activeWidth:3,labelSize:25,branchGap:96,compactDepth:0.1} as const;
+export const diagramViewportDefaults={viewport:{x:40,y:205,width:1840,height:590},maxScale:0.72,takeawayY:845} as const;
 export const typography = {family:"Arial, Helvetica, sans-serif", headline:60, node:30, compactNode:30, label:27, detail:23} as const;
 /** Journey cards separate chapter order from readable topic/outcome copy. */
 export const roadmapCardDesign={
