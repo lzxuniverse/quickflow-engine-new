@@ -64,9 +64,12 @@ class YouTubeTranslationsTest(unittest.TestCase):
                     captions.assert_no_duplicate_narration_sentences(seg.get("text", ""), f"{ep}/{seg.get('id')}")
             srts = sorted(ep_dir.glob(f"{ep}.*.srt"))
             if srts:
+                en_srt = ep_dir / f"{ep}.en.srt"
+                en_content = en_srt.read_text(encoding="utf-8") if en_srt.exists() else None
                 counts = set()
                 for srt in srts:
-                    counts.add(captions.assert_no_duplicate_srt_cues(srt.read_text(encoding="utf-8"), srt.name))
+                    ref = en_content if en_content and srt != en_srt else None
+                    counts.add(captions.assert_no_duplicate_srt_cues(srt.read_text(encoding="utf-8"), srt.name, ref))
                 self.assertEqual(len(counts), 1, f"All {ep} SRTs must share exact cue count, got {counts}")
 
 

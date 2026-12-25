@@ -150,11 +150,28 @@ def assert_no_duplicate_narration_sentences(text, label=""):
         raise ValueError(f"{prefix}duplicate consecutive narration sentences: {dups[0]}")
 
 
-def assert_no_duplicate_srt_cues(srt_content, label=""):
+def _parse_srt_cues(srt_content):
     blocks = [b.strip().splitlines() for b in (srt_content or "").strip().split("\n\n") if b.strip()]
-    cues = [" ".join(b[2:]).strip() for b in blocks if len(b) >= 3]
-    for i in range(len(cues) - 1):
-        if _normalize_sentence(cues[i]) == _normalize_sentence(cues[i + 1]):
-            prefix = f"{label}: " if label else ""
-            raise ValueError(f"{prefix}duplicate consecutive SRT cue #{i + 1}: {cues[i]}")
+    return [" ".join(b[2:]).strip() for b in blocks if len(b) >= 3]
+
+
+def assert_no_duplicate_srt_cues(srt_content, label="", reference_srt_content=None):
+    cues = _parse_srt_cues(srt_content)
+    normed = [_normalize_sentence(c) for c in cues]
+    ref_normed = [_normalize_sentence(c) for c in _parse_srt_cues(reference_srt_content)] if reference_srt_content else None
+    prefix = f"{label}: " if label else ""
+    if ref_normed is not None and len(ref_normed) == len(normed):
+        seen = {}
+        for i, val in enumerate(normed):
+            if val in seen:
+                prev = seen[val]
+                if ref_normed[prev] != ref_normed[i]:
+                    raise ValueError(f"{prefix}duplicate/shifted SRT cue #{i + 1} (repeats #{prev + 1}): {cues[i]}")
+            else:
+                seen[val] = i
+    else:
+        for i in range(len(normed)):
+            for j in range(i + 1, min(len(normed), i + 16)):
+                if normed[i] == normed[j]:
+                    raise ValueError(f"{prefix}duplicate SRT cue #{j + 1} (repeats #{i + 1}): {cues[j]}")
     return len(cues)

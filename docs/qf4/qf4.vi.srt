@@ -1,62 +1,71 @@
 1
 00:00:00,500 --> 00:00:02,867
-Một ứng dụng AI đã có thể gọi API rồi.
+Một ứng dụng AI vốn đã có thể gọi trực tiếp một API.
 
 2
 00:00:03,733 --> 00:00:06,100
-Vậy tại sao phải thêm một lớp nữa gọi là MCP?
+Vậy tại sao lại thêm một lớp nữa gọi là MCP?
 
 3
 00:00:06,933 --> 00:00:09,833
-Hãy so sánh cả hai hướng và xem khi nào mỗi hướng hợp lý.
+Hãy cùng so sánh cả hai hướng và xem khi nào mỗi
+hướng hợp lý.
 
 4
 00:00:11,700 --> 00:00:14,200
-Cả hai hướng đều có thể chạm tới cùng một hệ thống khách sạn.
+Cả hai hướng đều có thể đi tới cùng một hệ thống
+khách sạn.
 
 5
 00:00:15,067 --> 00:00:18,700
-Ta đang so sánh hai thiết kế tích hợp; hướng MCP có thể
+Ta đang so sánh hai thiết kế tích hợp, và thiết kế
+MCP vẫn có
 
 6
 00:00:18,700 --> 00:00:20,633
-vẫn sử dụng cùng một API đằng sau nó.
+thể dùng chính API đó ở phía sau.
 
 7
 00:00:21,500 --> 00:00:24,933
-MCP mang lại cho ứng dụng AI cách chung để khám phá và dùng công cụ.
+MCP mang lại cho các ứng dụng AI một cách chung để
+khám phá và sử dụng công cụ.
 
 8
 00:00:25,800 --> 00:00:27,700
-API vẫn làm đúng công việc của nó.
+API phía sau vẫn làm đúng công việc của nó.
 
 9
 00:00:28,567 --> 00:00:31,433
-Điểm khác biệt là cách ứng dụng biết mình có thể hỏi gì, và
+Điểm khác biệt là ứng dụng biết mình có thể yêu cầu
+gì bằng cách nào, và
 
 10
 00:00:31,433 --> 00:00:33,267
-bao nhiêu công sức kết nối có thể tái sử dụng.
+bao nhiêu phần code kết nối có thể tái sử dụng.
 
 11
 00:00:34,133 --> 00:00:37,667
-Hãy tưởng tượng một vị khách hỏi phòng 402 có trống ngày 10 tháng 6 không.
+Hãy hình dung một vị khách hỏi phòng 402 có trống
+vào ngày 10 tháng 6 không.
 
 12
 00:00:38,533 --> 00:00:41,933
-Mọi dữ liệu phòng trong video này đều là giả lập, nên ta có thể theo dõi
+Mọi dữ liệu phòng trong video này đều là giả định,
+để ta theo dõi được
 
 13
 00:00:41,933 --> 00:00:44,367
-cơ chế mà không phụ thuộc vào khách sạn thật.
+cơ chế mà không phụ thuộc vào một khách sạn thật.
 
 14
 00:00:46,267 --> 00:00:50,267
-Hãy theo một lượt kiểm tra phòng qua API trực tiếp và máy chủ MCP.
+Hãy theo dõi một lượt kiểm tra phòng qua API trực
+tiếp và qua MCP server.
 
 15
 00:00:51,133 --> 00:00:54,700
-Ta sẽ thấy chỗ kết nối nhân lên, điều MCP thực sự giải quyết,
+Ta sẽ thấy chỗ nào các kết nối nhân lên, MCP thực sự
+giải quyết điều gì,
 
 16
 00:00:54,833 --> 00:00:56,333
@@ -64,35 +73,42 @@ và khi nào mỗi hướng phù hợp nhất.
 
 17
 00:00:57,200 --> 00:01:00,433
-Sau đó ta sẽ chia sẻ ba prompt để xây dựng cùng AI coding agent.
+Sau đó ta sẽ chia sẻ ba prompt để xây dựng cùng AI
+coding agent.
 
 18
 00:01:04,833 --> 00:01:07,767
-Bắt đầu với một khách sạn đã có sẵn hệ thống đặt phòng.
+Bắt đầu với một khách sạn đã có sẵn hệ thống đặt
+phòng.
 
 19
 00:01:08,633 --> 00:01:12,767
-Nó theo dõi phòng trống và mở một cổng để phần mềm khác đặt câu hỏi.
+Nó theo dõi phòng trống và mở một cổng để phần mềm
+khác đặt câu hỏi.
 
 20
 00:01:13,600 --> 00:01:17,333
-Cánh cửa đó là giao diện lập trình ứng dụng hoặc API.
+Cánh cửa đó là giao diện lập trình ứng dụng, hay
+API.
 
 21
 00:01:18,167 --> 00:01:21,433
-Lập trình viên xây dựng một bộ chuyển đổi nhỏ bên trong ứng dụng AI.
+Lập trình viên đọc mô tả giao diện của khách sạn và
+biết được
 
 22
 00:01:21,433 --> 00:01:22,733
-Khi khách hỏi về phòng 402, ứng dụng trích xuất
+thao tác nào dùng để kiểm tra phòng.
 
 23
 00:01:23,600 --> 00:01:26,967
-số phòng và ngày.
+Trong ví dụ này, thao tác đó cần một số phòng và một
+ngày.
 
 24
 00:01:27,800 --> 00:01:31,000
-Bộ chuyển đổi biến các giá trị đó thành yêu cầu cụ thể mà
+Lập trình viên xây dựng một bộ chuyển đổi nhỏ bên
+trong ứng dụng AI.
 
 25
 00:01:31,833 --> 00:01:35,100
@@ -100,207 +116,236 @@ Khi khách hỏi về phòng 402, ứng dụng trích xuất
 
 26
 00:01:35,100 --> 00:01:36,133
-Mô hình có thể đề xuất một thao tác với các đối số có cấu trúc.
+số phòng và ngày.
 
 27
 00:01:36,967 --> 00:01:40,500
-Ứng dụng sẽ kiểm tra đề xuất đó và bộ điều hợp sẽ thực thi yêu cầu API.
+Bộ chuyển đổi biến các giá trị đó thành yêu cầu cụ
+thể mà
 
 28
 00:01:40,500 --> 00:01:41,533
-Mô hình có thể đề xuất một thao tác với các đối số có cấu trúc.
+khách sạn này mong đợi.
 
 29
 00:01:42,367 --> 00:01:45,700
-Bộ chuyển đổi đọc phản hồi và đưa cho ứng dụng giá trị hữu ích.
+Mô hình có thể đề xuất một thao tác với các tham số
+có cấu trúc.
 
 30
 00:01:46,533 --> 00:01:50,800
-Ứng dụng sẽ kiểm tra đề xuất đó và bộ điều hợp sẽ thực thi yêu cầu API.
+Ứng dụng kiểm tra đề xuất đó, và bộ chuyển đổi thực
+thi yêu cầu API.
 
 31
 00:01:51,633 --> 00:01:54,167
-Nếu ứng dụng chỉ kiểm tra phòng, bộ chuyển đổi có thể rất nhỏ.
+Mô hình không cần tự bịa ra một địa chỉ web.
 
 32
 00:01:55,000 --> 00:01:58,067
-Đội ngũ kiểm soát chính xác thao tác nào được phép và
+Hệ thống khách sạn tra cứu phòng và trả về kết quả.
 
 33
 00:01:58,900 --> 00:02:02,267
-trường dữ liệu nào được trả về.
+Bộ chuyển đổi đọc phản hồi và đưa cho ứng dụng giá
+trị hữu ích.
 
 34
 00:02:03,133 --> 00:02:06,933
-Ứng dụng sau đó giải thích rằng phòng đang trống, mà không đặt phòng.
+Sau đó ứng dụng có thể giải thích rằng phòng đang
+trống, mà không đặt phòng.
 
 35
 00:02:08,833 --> 00:02:11,100
-Một chuẩn gọi là OpenAPI mô tả các thao tác web và
+Đây là một thiết kế hoàn toàn hợp lý.
 
 36
 00:02:11,967 --> 00:02:15,033
-đầu vào theo dạng phần mềm có thể hiểu.
+Nếu ứng dụng chỉ kiểm tra phòng, bộ chuyển đổi có
+thể rất nhỏ.
 
 37
 00:02:15,900 --> 00:02:18,967
-Ứng dụng AI cũng có thể dùng thông tin đó để tạo hoặc khám phá thao tác.
+Đội ngũ kiểm soát chính xác thao tác nào được phép
+và
 
 38
 00:02:18,967 --> 00:02:20,000
-Vậy điểm khác biệt không phải là API cho người còn MCP cho máy.
+những trường dữ liệu nào được trả về.
 
 39
 00:02:20,867 --> 00:02:23,533
-Cả hai đều có thể phục vụ phần mềm và AI.
+Không cần thiết phải mở ra mọi chức năng của khách
+sạn.
 
 40
 00:02:24,367 --> 00:02:27,600
-Đội ngũ cũng có thể dùng mô tả API mà máy đọc được.
+Đội ngũ cũng có thể dùng một bản mô tả API mà máy
+đọc được.
 
 41
 00:02:28,467 --> 00:02:31,767
-Một chuẩn gọi là OpenAPI mô tả các thao tác web và
+Một chuẩn gọi là OpenAPI mô tả các thao tác web cùng
 
 42
 00:02:31,767 --> 00:02:34,033
-Giờ hãy tưởng tượng khách sạn thêm trợ lý du lịch và trợ lý
+đầu vào của chúng ở dạng phần mềm có thể hiểu.
 
 43
 00:02:34,867 --> 00:02:39,233
-Ứng dụng AI cũng có thể dùng thông tin đó để tạo hoặc khám phá thao tác.
+Ứng dụng AI cũng có thể dùng thông tin đó để tạo
+hoặc khám phá các thao tác gọi được.
 
 44
 00:02:40,067 --> 00:02:44,167
-Vậy điểm khác biệt không phải là API cho người còn MCP cho máy.
+Vậy điểm khác biệt không phải API cho người còn MCP
+cho máy.
 
 45
 00:02:45,033 --> 00:02:47,100
-cần ba bộ chuyển đổi.
+Cả hai đều có thể phục vụ phần mềm và AI.
 
 46
 00:02:47,933 --> 00:02:51,067
-Ứng dụng thứ hai cần thêm ba bộ nữa.
+Câu hỏi thực sự là mỗi ứng dụng phải lặp lại bao
+nhiêu công việc để
 
 47
 00:02:51,067 --> 00:02:53,633
-Ứng dụng thứ ba cũng cần thêm ba bộ nữa.
+hiểu và sử dụng một tập hợp dịch vụ ngày càng tăng.
 
 48
 00:02:55,533 --> 00:02:59,000
-Hãy đếm số mảnh mã tích hợp riêng lẻ, không phải số thông điệp
+Giờ hãy hình dung khách sạn thêm một trợ lý du lịch
+và một trợ lý hỗ trợ
 
 49
 00:02:59,000 --> 00:03:01,300
-đi qua chúng.
+khách hàng bên cạnh ứng dụng chat ban đầu.
 
 50
 00:03:02,133 --> 00:03:05,500
-Giả sử dịch vụ giá đổi tên một trường dữ liệu.
+Mỗi ứng dụng đều cần thông tin phòng, giá cả và
+chính sách khách sạn.
 
 51
 00:03:06,333 --> 00:03:10,000
-Ta có ba ứng dụng và ba dịch vụ, và mọi ứng dụng đều cần mọi dịch vụ.
+Ta có ba ứng dụng và ba dịch vụ, và mỗi ứng dụng cần
+cả ba dịch vụ.
 
 52
 00:03:10,867 --> 00:03:14,467
-xử lý lỗi và quyền hạn đúng cách.
+Nếu mỗi ứng dụng tự xây bộ chuyển đổi riêng cho từng
+dịch vụ, ứng dụng thứ nhất
 
 53
 00:03:14,467 --> 00:03:15,633
-Bản thân khách sạn không hề trở nên phức tạp hơn.
+cần ba bộ chuyển đổi.
 
 54
 00:03:16,467 --> 00:03:18,433
-Công việc tích hợp mới là thứ phức tạp lên.
+Ứng dụng thứ hai cần thêm ba bộ nữa.
 
 55
 00:03:19,267 --> 00:03:21,067
-Đây là một ví dụ cố tình đơn giản hóa.
+Ứng dụng thứ ba cần thêm ba bộ nữa.
 
 56
 00:03:21,900 --> 00:03:25,467
-Các đội ngũ thực tế có thể dùng chung thư viện, sinh client từ mô tả API
+Hãy đếm số mảnh code tích hợp riêng biệt, không phải
+số thông điệp
 
 57
 00:03:25,467 --> 00:03:26,533
-hoặc dùng nền tảng tích hợp sẵn có.
+chạy qua chúng.
 
 58
 00:03:27,367 --> 00:03:30,233
-Con số chín không phải chi phí bắt buộc khi dùng API.
+Giả sử dịch vụ giá thay đổi tên của một trường dữ
+liệu.
 
 59
 00:03:31,067 --> 00:03:33,833
-Đó là chi phí của chính thiết kế ta vừa vẽ.
+Mỗi bộ chuyển đổi giá độc lập đều có thể phải cập
+nhật.
 
 60
 00:03:34,667 --> 00:03:37,867
-Thay vì dạy từng ứng dụng chi tiết của mọi dịch vụ khách sạn,
+Các đội ngũ phải phối hợp phát hành, và mỗi ứng dụng
+vẫn phải
 
 61
 00:03:37,867 --> 00:03:39,867
-hãy cho các ứng dụng một cách chung để hỏi xem có công cụ nào.
+xử lý lỗi cũng như phân quyền cho đúng.
 
 62
 00:03:40,733 --> 00:03:43,500
-Đó là vai trò của Model Context Protocol, viết tắt là MCP.
+Bản thân khách sạn không hề trở nên phức tạp hơn.
 
 63
 00:03:44,367 --> 00:03:45,933
-Nó là một chuẩn để trao đổi ngữ cảnh và năng lực.
+Công việc tích hợp mới là thứ phức tạp lên.
 
 64
 00:03:46,800 --> 00:03:49,133
-Ở đây ta tập trung vào tools; MCP còn hỗ trợ resources và prompts.
+Đây là một ví dụ được đơn giản hóa có chủ đích.
 
 65
 00:03:50,000 --> 00:03:53,300
-Các đội ngũ thực tế có thể dùng chung thư viện, sinh client từ mô tả API
+Các đội ngũ thực tế có thể dùng chung thư viện, sinh
+client từ mô tả
 
 66
 00:03:53,300 --> 00:03:56,033
-Ứng dụng AI chứa một trình kết nối gọi là MCP client.
+API hoặc dùng một nền tảng tích hợp có sẵn.
 
 67
 00:03:56,867 --> 00:03:59,967
-Con số chín không phải chi phí bắt buộc khi dùng API.
+Con số chín không phải chi phí bất khả kháng khi
+dùng API.
 
 68
 00:04:00,833 --> 00:04:03,800
-Trong ví dụ này, server chứa bộ chuyển đổi riêng của khách sạn.
+Nó là chi phí của chính kiểu thiết kế ta vừa vẽ ra.
 
 69
 00:04:05,667 --> 00:04:08,733
-Nó vẫn biết cách gọi API khách sạn hiện có.
+Thay vì dạy từng ứng dụng chi tiết của mọi dịch vụ
+khách sạn,
 
 70
 00:04:08,967 --> 00:04:12,300
-hãy cho các ứng dụng một cách chung để hỏi xem có công cụ nào.
+hãy hình dung cho các ứng dụng một cách chung để hỏi
+xem có những công cụ nào.
 
 71
 00:04:13,133 --> 00:04:16,767
-Đó là vai trò của Model Context Protocol, viết tắt là MCP.
+Đó chính là vai trò của Model Context Protocol, viết
+tắt là MCP.
 
 72
 00:04:17,633 --> 00:04:20,933
-Server mới có thể dịch yêu cầu công cụ chung thành yêu cầu
+Đây là một chuẩn để trao đổi ngữ cảnh và năng lực.
 
 73
 00:04:21,767 --> 00:04:25,933
-Ở đây ta tập trung vào tools; MCP còn hỗ trợ resources và prompts.
+Ở đây ta tập trung vào tools; MCP còn hỗ trợ cả
+resources và prompts.
 
 74
 00:04:26,767 --> 00:04:30,000
-Ứng dụng AI chứa một trình kết nối gọi là MCP client.
+Ứng dụng AI chứa một trình kết nối gọi là MCP
+client.
 
 75
 00:04:30,867 --> 00:04:35,400
-Nó giao tiếp với MCP server, chương trình cung cấp các năng lực.
+Nó giao tiếp với MCP server, một chương trình phơi
+bày các năng lực.
 
 76
 00:04:36,267 --> 00:04:39,933
-Trong ví dụ này, server chứa bộ chuyển đổi riêng của khách sạn.
+Trong ví dụ này, server chứa bộ chuyển đổi đặc thù
+của khách sạn.
 
 77
 00:04:40,767 --> 00:04:43,733
@@ -308,19 +353,22 @@ Nó vẫn biết cách gọi API khách sạn hiện có.
 
 78
 00:04:44,567 --> 00:04:48,133
-Client của nó hỏi server danh sách công cụ khả dụng.
+Phần code đặc thù của dịch vụ vẫn còn đó, nhưng các
+ứng dụng tương thích có thể
 
 79
 00:04:48,133 --> 00:04:50,267
-Thao tác chuẩn đó gọi là tools/list.
+tái sử dụng một giao diện khám phá và gọi công cụ
+chung.
 
 80
 00:04:51,100 --> 00:04:54,067
-Server trả về mô tả từng công cụ khả dụng và
+Khách sạn không phải vứt bỏ hệ thống đặt phòng cũ.
 
 81
 00:04:54,933 --> 00:04:58,300
-các đầu vào mà nó yêu cầu.
+Server mới có thể dịch yêu cầu công cụ chuẩn thành
+yêu cầu
 
 82
 00:04:58,300 --> 00:05:00,500
@@ -328,103 +376,118 @@ mà API khách sạn cũ hiểu được.
 
 83
 00:05:01,367 --> 00:05:05,133
-Các MCP server khác có thể dùng cơ sở dữ liệu hoặc mã cục bộ.
+Các MCP server khác có thể dùng cơ sở dữ liệu hoặc
+code cục bộ thay thế.
 
 84
 00:05:06,000 --> 00:05:09,133
-Bọc quanh API chỉ là một cách thiết kế, không phải bắt buộc.
+Bọc quanh một API chỉ là một cách thiết kế, không
+phải yêu cầu bắt buộc.
 
 85
 00:05:11,033 --> 00:05:14,200
-Ứng dụng có thể đưa công cụ này cho mô hình khi quyết định cách trả lời.
+Trước khi chọn một công cụ, ứng dụng cần biết mình
+có thể dùng gì.
 
 86
 00:05:15,033 --> 00:05:18,033
-tên và tham số đã chọn.
+Ứng dụng của ta đã được cấu hình sẵn để kết nối tới
+server này.
 
 87
 00:05:18,867 --> 00:05:22,333
-Server dịch các tham số thành yêu cầu API khách sạn.
+Việc khám phá công cụ là hỏi server đã kết nối xem
+nó cung cấp gì; nó
 
 88
 00:05:22,333 --> 00:05:24,933
-Khách sạn trả về cùng kết quả phòng trống như trước.
+không đi tìm khắp Internet mọi MCP server.
 
 89
 00:05:25,800 --> 00:05:28,733
-Server đóng gói kết quả cho client, và ứng dụng dùng nó
+Client của nó hỏi server danh sách các công cụ hiện
+có.
 
 90
 00:05:29,567 --> 00:05:31,900
-để soạn câu trả lời.
+Thao tác chuẩn này được gọi là tools list.
 
 91
 00:05:32,767 --> 00:05:35,900
-Phòng vẫn chưa hề được đặt.
+Server trả về mô tả của từng công cụ khả dụng cùng
+với
 
 92
 00:05:35,900 --> 00:05:37,000
-Quay lại ví dụ ba ứng dụng và ba dịch vụ.
+các đầu vào mà công cụ đó mong đợi.
 
 93
 00:05:37,833 --> 00:05:41,167
-Giả sử mọi ứng dụng đều hỗ trợ cùng năng lực MCP, và
+Công cụ kiểm tra phòng giả định của ta mô tả mục
+đích và yêu cầu
 
 94
 00:05:41,167 --> 00:05:42,500
-mọi dịch vụ đều mở giao diện công cụ tương thích.
+một số phòng cùng một ngày.
 
 95
 00:05:43,333 --> 00:05:45,900
-Ta có thể xây tích hợp client chung một lần mỗi ứng dụng và
+Bản mô tả đó không phải chính dữ liệu phòng.
 
 96
 00:05:46,733 --> 00:05:48,900
-bộ chuyển đổi dịch vụ một lần mỗi dịch vụ.
+Nó chỉ cho ứng dụng biết cách gửi yêu cầu lấy dữ
+liệu.
 
 97
 00:05:49,767 --> 00:05:53,267
-Ứng dụng có thể đưa công cụ này cho mô hình khi quyết định cách trả lời.
+Ứng dụng có thể đưa công cụ này cho mô hình khi
+quyết định cách trả lời.
 
 98
 00:05:54,133 --> 00:05:57,967
-Mô hình đề xuất công cụ kiểm tra phòng với phòng 402 và ngày 10 tháng 6.
+Mô hình đề xuất gọi công cụ kiểm tra phòng với phòng
+402 và ngày 10 tháng 6.
 
 99
 00:05:58,833 --> 00:06:01,767
-Mỗi ứng dụng vẫn có thể kết nối tới từng server, nên số kết nối mạng
+Ứng dụng kiểm soát xem hành động được đề xuất đó có
+được phép không.
 
 100
 00:06:02,600 --> 00:06:05,567
-không nhất thiết là sáu.
+Client gửi lệnh gọi công cụ chuẩn tới server kèm
+theo
 
 101
 00:06:05,567 --> 00:06:07,033
-Ta đang đếm công sức tích hợp có thể tái sử dụng.
+tên công cụ và các tham số đã chọn.
 
 102
 00:06:07,867 --> 00:06:11,633
-Server dịch các tham số thành yêu cầu API khách sạn.
+Server dịch các tham số đó thành yêu cầu API của
+khách sạn.
 
 103
 00:06:12,500 --> 00:06:15,600
-Điều cần kiểm chứng là server có giữ được giao diện tool
+Khách sạn trả về đúng kết quả phòng trống như trước.
 
 104
 00:06:16,433 --> 00:06:19,800
-ổn định khi API phía sau thay đổi hay không.
+Server đóng gói kết quả đó cho client, và ứng dụng
+dùng nó
 
 105
 00:06:19,800 --> 00:06:20,933
-Nếu API giá khách sạn thay đổi, bộ chuyển đổi trên server có thể hấp thụ
+để soạn câu trả lời.
 
 106
 00:06:21,800 --> 00:06:23,333
-thay đổi đó mà vẫn giữ hợp đồng công cụ ổn định.
+Phòng vẫn chưa hề được đặt.
 
 107
 00:06:25,233 --> 00:06:27,667
-Các ứng dụng có thể không cần sửa gì.
+Quay lại với ba ứng dụng và ba dịch vụ của chúng ta.
 
 108
 00:06:28,500 --> 00:06:32,000
@@ -432,147 +495,173 @@ Giả sử mọi ứng dụng đều hỗ trợ cùng năng lực MCP, và
 
 109
 00:06:32,000 --> 00:06:34,767
-vẫn có thể cần thêm công sức.
+mỗi dịch vụ đều mở ra một giao diện công cụ tương
+thích.
 
 110
 00:06:35,633 --> 00:06:38,633
-Lợi thế tăng lên khi nhiều ứng dụng tương thích dùng chung công cụ.
+Ta có thể xây dựng phần tích hợp client chung một
+lần cho mỗi ứng dụng và
 
 111
 00:06:38,633 --> 00:06:40,967
-Nó thu hẹp khi mỗi ứng dụng có nhu cầu rất khác, quyền hạn
+bộ chuyển đổi đặc thù dịch vụ một lần cho mỗi dịch
+vụ.
 
 112
 00:06:41,800 --> 00:06:45,267
-khác nhau, hoặc nhóm đã có sẵn thư viện tích hợp mạnh.
+Như vậy ta có ba phần tích hợp client cộng với ba bộ
+chuyển đổi dịch vụ.
 
 113
 00:06:46,133 --> 00:06:50,167
-Sáu phần triển khai thay vì chín phần trong mô hình đếm đơn giản hóa này.
+Sáu mảnh triển khai thay vì chín trong mô hình đếm
+đơn giản hóa này.
 
 114
 00:06:51,000 --> 00:06:54,633
-Dịch vụ giá từng trả về số tiền theo đô la, nhưng phiên bản mới
+Đây là các nhóm công việc tích hợp có thể tái sử
+dụng, không phải số
 
 115
 00:06:54,633 --> 00:06:57,100
-lại trả về số tiền theo xu.
+lượng client instance hay server triển khai bắt
+buộc.
 
 116
 00:06:57,967 --> 00:07:01,333
-Nếu bộ chuyển đổi trên server đổi giá trị đúng và giữ
+Mỗi ứng dụng vẫn có thể kết nối tới từng server, nên
+số kết nối
 
 117
 00:07:01,333 --> 00:07:03,433
-kết quả công khai theo đô la, cả ba ứng dụng vẫn dùng chung hợp đồng.
+mạng không nhất thiết là sáu.
 
 118
 00:07:04,267 --> 00:07:06,733
-Nếu bộ chuyển đổi quên quy đổi giá trị, mọi ứng dụng đều có thể nhận
+Ta đang đếm phần công việc tích hợp có thể tái sử
+dụng.
 
 119
 00:07:07,567 --> 00:07:10,767
-Bộ chuyển đổi dùng chung cần bài kiểm thử kiểm tra ý nghĩa kết quả,
+Phép thử thực tế là liệu server có giữ được hợp đồng
+công cụ
 
 120
 00:07:10,767 --> 00:07:12,967
-chứ không chỉ kiểm tra xem thông điệp có đến nơi không.
+ổn định khi API bên dưới thay đổi hay không.
 
 121
 00:07:13,833 --> 00:07:17,367
-Nếu API giá khách sạn thay đổi, bộ chuyển đổi trên server có thể hấp thụ
+Nếu API giá khách sạn thay đổi, bộ chuyển đổi trên
+server có thể hấp thụ
 
 122
 00:07:17,367 --> 00:07:19,733
-Ứng dụng tương thích có thể khám phá công cụ mới khi làm mới
+thay đổi đó mà vẫn giữ nguyên hợp đồng công cụ.
 
 123
 00:07:20,567 --> 00:07:22,333
-danh sách, nhưng chỉ khám phá thôi không cấp quyền hủy đặt phòng.
+Các ứng dụng có thể không cần sửa gì cả.
 
 124
 00:07:23,167 --> 00:07:26,233
-Ứng dụng và server vẫn phải quyết định ai được phép thực hiện thao tác đó.
+Nhưng nếu ý nghĩa công cụ đổi, hoặc một ứng dụng cần
+tính năng
 
 125
 00:07:26,233 --> 00:07:28,867
-Hãy tưởng tượng API khách sạn tạm thời không khả dụng.
+đặc biệt, vẫn có thể phải làm thêm việc.
 
 126
 00:07:29,733 --> 00:07:33,533
-Lợi thế tăng lên khi nhiều ứng dụng tương thích dùng chung công cụ.
+Lợi thế tăng lên khi nhiều ứng dụng tương thích dùng
+chung các công cụ đó.
 
 127
 00:07:34,367 --> 00:07:37,467
-Giao thức chung không sửa chữa được hệ thống khách sạn.
+Nó thu hẹp lại khi mỗi ứng dụng có nhu cầu rất khác
+nhau, khi phân quyền
 
 128
 00:07:37,467 --> 00:07:41,000
-Lượt kiểm tra thất bại không được biến thành câu trả lời chắc nịch rằng phòng trống.
+khác nhau, hoặc khi đội ngũ đã có sẵn thư viện tích
+hợp mạnh.
 
 129
 00:07:41,867 --> 00:07:45,800
-Phép tính này là mô hình tư duy, không phải lời hứa tiết kiệm chi phí.
+Phép tính này chỉ là mô hình tư duy, không phải lời
+hứa chắc chắn về tiết kiệm công sức.
 
 130
 00:07:47,667 --> 00:07:49,400
-Ứng dụng cũng nên hiển thị rõ các hành động nhạy cảm cho người dùng.
+Hãy xét một thay đổi cụ thể.
 
 131
 00:07:50,267 --> 00:07:53,367
-Giao thức chung không thể thay thế việc kiểm tra quyền.
+Dịch vụ giá trước đây trả về số tiền theo đô la,
+nhưng phiên bản
 
 132
 00:07:53,367 --> 00:07:55,233
-Ngay cả kết quả thành công cũng chỉ cho biết nguồn đã trả về gì.
+mới lại trả về số tiền theo xu.
 
 133
 00:07:56,100 --> 00:07:59,367
-Nguồn dữ liệu có thể chứa thông tin đã cũ.
+Nếu bộ chuyển đổi trên server quy đổi giá trị mới
+cho đúng và giữ
 
 134
 00:07:59,367 --> 00:08:03,700
-kết quả công khai theo đô la, cả ba ứng dụng vẫn dùng chung hợp đồng.
+kết quả công cụ công khai theo đô la, cả ba ứng dụng
+vẫn dùng chung một hợp đồng.
 
 135
 00:08:04,533 --> 00:08:08,100
-sẽ cần các biện pháp bảo vệ riêng.
+Nếu bộ chuyển đổi quên quy đổi giá trị, mọi ứng dụng
+đều có thể nhận
 
 136
 00:08:08,100 --> 00:08:09,000
-Ngoài ra còn có chi phí vận hành.
+sai mức giá.
 
 137
 00:08:09,833 --> 00:08:14,333
-Tái sử dụng giảm việc lặp lại, nhưng cũng tập trung trách nhiệm.
+Tái sử dụng giúp giảm việc lặp lại, nhưng cũng tập
+trung trách nhiệm lại một chỗ.
 
 138
 00:08:15,167 --> 00:08:18,300
-Ta không thể nói nó chậm hay nhanh hơn bao nhiêu nếu chưa đo hệ thống thật.
+Một bộ chuyển đổi dùng chung cần các bài kiểm thử
+kiểm tra ý nghĩa kết quả,
 
 139
 00:08:18,533 --> 00:08:20,300
-Với một ứng dụng nội bộ gọi một API ổn định, bộ chuyển đổi trực tiếp
+chứ không chỉ kiểm tra xem thông điệp có tới nơi hay
+không.
 
 140
 00:08:21,133 --> 00:08:23,867
-có thể là lựa chọn đơn giản nhất.
+Giờ giả sử khách sạn thêm một công cụ hủy đặt phòng.
 
 141
 00:08:24,700 --> 00:08:27,833
-Nếu đội ngũ đã rõ thao tác, kiểm soát ứng dụng và ít khi
+Một ứng dụng tương thích có thể khám phá công cụ mới
+khi làm mới
 
 142
 00:08:27,833 --> 00:08:31,533
-danh sách, nhưng chỉ khám phá thôi không cấp quyền hủy đặt phòng.
+danh sách, nhưng chỉ khám phá thôi không tự động cấp
+quyền hủy đặt phòng.
 
 143
 00:08:32,367 --> 00:08:35,700
-Với nhiều ứng dụng AI cần tập công cụ dùng chung ngày càng lớn,
+Ứng dụng và server vẫn phải quyết định ai được phép
+thực hiện thao tác đó.
 
 144
 00:08:37,600 --> 00:08:40,867
-Hãy tưởng tượng API khách sạn tạm thời không khả dụng.
+Hãy hình dung API khách sạn tạm thời không khả dụng.
 
 145
 00:08:41,700 --> 00:08:45,233
@@ -580,191 +669,225 @@ MCP server có thể báo lỗi thực thi công cụ, và
 
 146
 00:08:45,233 --> 00:08:47,367
-khỏi phần triển khai dịch vụ.
+ứng dụng có thể giải thích rằng nó không kiểm tra
+được phòng.
 
 147
 00:08:48,233 --> 00:08:51,167
-Giá trị lớn nhất khi công cụ thực sự được tái sử dụng qua các ứng dụng.
+Giao thức chung không hề sửa được hệ thống khách sạn
+đang lỗi.
 
 148
 00:08:52,033 --> 00:08:55,567
-Lượt kiểm tra thất bại không được biến thành câu trả lời chắc nịch rằng phòng trống.
+Một lượt kiểm tra thất bại không được biến thành câu
+trả lời chắc nịch rằng phòng trống.
 
 149
 00:08:56,433 --> 00:09:00,433
-Giờ tưởng tượng ứng dụng yêu cầu phòng mà người dùng không được phép xem.
+Giờ hãy hình dung ứng dụng yêu cầu một phòng mà
+người dùng không có quyền xem.
 
 150
 00:09:01,300 --> 00:09:04,800
-dùng chung giao diện tool được không, và ai vận hành server.
+Server phải thực thi kiểm soát truy cập và xác thực
+yêu cầu.
 
 151
 00:09:05,633 --> 00:09:08,867
-Chỉ số lượng ứng dụng không quyết định câu trả lời.
+Ứng dụng cũng nên hiển thị rõ các thao tác nhạy cảm
+cho người dùng.
 
 152
 00:09:09,733 --> 00:09:13,000
-Bạn cũng có thể kết hợp cả hai hướng trong một sản phẩm.
+Một giao thức chung không thể thay thế cho bước kiểm
+tra phân quyền.
 
 153
 00:09:13,867 --> 00:09:17,367
-Thao tác nội bộ cố định có thể giữ bộ chuyển đổi API trực tiếp,
+Ngay cả kết quả thành công cũng chỉ cho biết nguồn
+dữ liệu đã trả về gì.
 
 154
 00:09:18,233 --> 00:09:20,633
-trong khi công cụ dùng chung được mở qua MCP.
+Nguồn đó có thể đang chứa thông tin đã cũ.
 
 155
 00:09:21,500 --> 00:09:24,533
-Hãy bắt đầu từ yêu cầu, đừng từ độ phổ biến của giao thức.
+Một phòng đang trống có thể bị khách khác đặt chỉ
+một lát sau đó.
 
 156
 00:09:25,400 --> 00:09:28,767
-Hai hướng tiếp cận không hề loại trừ lẫn nhau.
+Kiểm tra và đặt phòng là hai thao tác khác nhau, và
+thao tác đặt phòng
 
 157
 00:09:28,767 --> 00:09:30,200
-Nếu bạn đang xây ứng dụng AI, bạn có thể thử quyết định này trên dự án của mình.
+cần có các lớp bảo vệ riêng.
 
 158
 00:09:31,033 --> 00:09:33,100
-Prompt triển khai trong phần mô tả video yêu cầu trợ lý lập trình
+Ngoài ra còn có chi phí vận hành.
 
 159
 00:09:33,967 --> 00:09:37,667
-Server là thêm một thành phần phải duy trì, bảo mật và giám sát.
+Server là một thành phần nữa phải bảo trì, bảo mật
+và giám sát.
 
 160
 00:09:38,500 --> 00:09:42,500
-Nó có thể thêm công việc xử lý hoặc mạng tùy theo cách triển khai.
+Nó có thể phát sinh thêm chi phí xử lý hoặc mạng tùy
+theo cách triển khai.
 
 161
 00:09:43,367 --> 00:09:47,600
-Ta không thể nói nó chậm hay nhanh hơn bao nhiêu nếu chưa đo hệ thống thật.
+Ta không thể nói nó chậm hay nhanh hơn bao nhiêu nếu
+chưa đo trên hệ thống thật.
 
 162
 00:09:49,500 --> 00:09:52,800
-Với một ứng dụng nội bộ gọi một API ổn định, bộ chuyển đổi trực tiếp
+Với một ứng dụng nội bộ gọi một API ổn định, bộ
+chuyển đổi
 
 163
 00:09:52,800 --> 00:09:54,567
-Vị khách của chúng ta đã hỏi phòng 402 có trống không.
+trực tiếp có thể là lựa chọn đơn giản nhất.
 
 164
 00:09:55,433 --> 00:09:58,733
-Cả hai thiết kế đều có thể trả lời bằng cùng hệ thống khách sạn.
+Nếu đội ngũ đã nắm rõ thao tác, kiểm soát ứng dụng
+và hiếm khi
 
 165
 00:09:58,733 --> 00:10:01,900
-Bộ chuyển đổi API trực tiếp biết trước thao tác từ đầu.
+đổi tích hợp, thêm một giao thức mới có thể không
+giải quyết được
 
 166
 00:10:01,900 --> 00:10:02,933
-Hướng MCP mang lại cách chuẩn để khám phá và gọi công cụ
+vấn đề đáng phải giải quyết.
 
 167
 00:10:03,800 --> 00:10:07,367
-có thể dùng chính API đó.
+Với nhiều ứng dụng AI cần một tập công cụ dùng chung
+ngày càng lớn, M C
 
 168
 00:10:07,367 --> 00:10:08,833
-Vậy MCP bổ sung thêm những gì?
+P trở nên hấp dẫn hơn.
 
 169
 00:10:09,700 --> 00:10:12,933
-API phơi bày những gì hệ thống có thể làm.
+Một giao diện khám phá và gọi chuẩn giúp tách biệt
+phần tích hợp
 
 170
 00:10:12,933 --> 00:10:15,033
-MCP giúp chia sẻ các năng lực đó dễ dàng hơn với ứng dụng AI tương thích.
+ứng dụng khỏi phần triển khai dịch vụ.
 
 171
 00:10:15,900 --> 00:10:19,900
-Giá trị lớn nhất khi công cụ thực sự được tái sử dụng qua các ứng dụng.
+Giá trị lớn nhất khi các công cụ thực sự được tái sử
+dụng qua nhiều ứng dụng đó.
 
 172
 00:10:20,767 --> 00:10:24,233
-Hãy tạm dừng để chép prompt đầy đủ này vào AI coding agent.
+Hãy kiểm tra xem các ứng dụng đích đã hỗ trợ MCP
+chưa, liệu chúng
 
 173
 00:10:24,233 --> 00:10:27,467
-Với Python, hãy dùng phiên bản này.
+có dùng chung được một hợp đồng công cụ không, và ai
+sẽ vận hành server.
 
 174
 00:10:28,333 --> 00:10:30,600
-Yêu cầu agent kiểm tra API và so sánh cả hai thiết kế.
+Chỉ riêng số lượng ứng dụng không quyết định câu trả
+lời.
 
 175
 00:10:31,467 --> 00:10:34,167
-Bộ kiểm thử dùng dữ liệu giả lập, không dùng thông tin xác thực thật.
+Bạn cũng có thể kết hợp cả hai hướng trong cùng một
+sản phẩm.
 
 176
 00:10:35,000 --> 00:10:38,267
-Thao tác nội bộ cố định có thể giữ bộ chuyển đổi API trực tiếp,
+Một thao tác nội bộ cố định có thể giữ bộ chuyển đổi
+API trực tiếp,
 
 177
 00:10:38,433 --> 00:10:41,133
-trong khi công cụ dùng chung được mở qua MCP.
+trong khi các công cụ dùng lại được mở ra qua MCP.
 
 178
 00:10:41,267 --> 00:10:44,500
-Chọn một ngôn ngữ rồi để agent kiểm thử cả hai hướng.
+Hãy bắt đầu từ yêu cầu bài toán, đừng chạy theo độ
+phổ biến của giao thức.
 
 179
 00:10:45,367 --> 00:10:47,933
-QuickFlow giúp công nghệ dễ hiểu hơn qua các quy trình trực quan.
+Hai hướng tiếp cận này không loại trừ lẫn nhau.
 
 180
 00:10:49,800 --> 00:10:53,933
-Nếu bạn đang xây ứng dụng AI, bạn có thể thử quyết định này trên dự án của mình.
+Nếu bạn đang xây dựng một ứng dụng AI, bạn có thể
+thử quyết định này trên dự án của mình.
 
 181
 00:10:54,800 --> 00:10:57,933
-Prompt triển khai trong phần mô tả video yêu cầu trợ lý lập trình
+Prompt triển khai trong phần mô tả video yêu cầu trợ
+lý lập trình
 
 182
 00:10:57,933 --> 00:11:01,500
-kiểm tra tích hợp API sẵn có, so sánh cả hai thiết kế
+kiểm tra tích hợp API hiện có, so sánh cả hai
 
 183
 00:11:01,500 --> 00:11:05,600
-và chỉ dựng ví dụ chỉ đọc nhỏ nếu MCP thực sự hợp lý.
+thiết kế và chỉ dựng ví dụ chỉ-đọc nhỏ nếu MCP thực
+sự đáng dùng.
 
 184
 00:11:06,433 --> 00:11:10,067
-Hãy dùng môi trường thử nghiệm và so sánh cùng một yêu cầu qua cả hai hướng.
+Hãy dùng môi trường thử nghiệm và so sánh cùng một
+yêu cầu qua cả hai đường.
 
 185
 00:11:10,900 --> 00:11:14,433
-Kiểm tra kết quả, quyền hạn và hành vi lỗi trước khi quyết định
+Kiểm tra kết quả, phân quyền và hành vi khi lỗi
+trước khi quyết định
 
 186
 00:11:14,433 --> 00:11:15,533
-giữ thiết kế nào.
+giữ lại thiết kế nào.
 
 187
 00:11:16,400 --> 00:11:18,800
-Mục tiêu không phải là gắn MCP ở khắp mọi nơi.
+Mục tiêu không phải là nhét MCP vào mọi nơi.
 
 188
 00:11:19,667 --> 00:11:22,033
-Mà là chọn kết nối phù hợp với công việc.
+Mà là chọn kiểu kết nối phù hợp với công việc.
 
 189
 00:11:23,900 --> 00:11:26,433
-Vị khách của chúng ta đã hỏi phòng 402 có trống không.
+Vị khách của chúng ta đã hỏi phòng 402 có trống
+không.
 
 190
 00:11:27,300 --> 00:11:30,300
-Cả hai thiết kế đều có thể trả lời bằng cùng hệ thống khách sạn.
+Cả hai thiết kế đều có thể trả lời bằng cùng hệ
+thống khách sạn đó.
 
 191
 00:11:31,133 --> 00:11:34,200
-Bộ chuyển đổi API trực tiếp biết trước thao tác từ đầu.
+Bộ chuyển đổi API trực tiếp biết trước thao tác cần
+gọi.
 
 192
 00:11:35,033 --> 00:11:38,400
-Hướng MCP mang lại cách chuẩn để khám phá và gọi công cụ
+Hướng MCP mang lại một cách chuẩn để khám phá và gọi
+công cụ
 
 193
 00:11:38,400 --> 00:11:40,067
@@ -772,7 +895,7 @@ có thể dùng chính API đó.
 
 194
 00:11:40,933 --> 00:11:42,533
-Vậy MCP bổ sung thêm những gì?
+Vậy MCP bổ sung thêm điều gì?
 
 195
 00:11:43,400 --> 00:11:45,700
@@ -780,23 +903,26 @@ API phơi bày những gì hệ thống có thể làm.
 
 196
 00:11:46,533 --> 00:11:51,333
-MCP giúp chia sẻ các năng lực đó dễ dàng hơn với ứng dụng AI tương thích.
+MCP giúp các năng lực đó dễ chia sẻ hơn với các ứng
+dụng AI tương thích.
 
 197
 00:11:52,200 --> 00:11:55,000
-Tích hợp API trực tiếp có thể đã đủ.
+Một tích hợp API trực tiếp đôi khi đã là đủ.
 
 198
 00:11:55,867 --> 00:11:59,800
-Thêm MCP khi các ứng dụng tương thích được hưởng lợi từ giao diện công cụ dùng chung.
+Hãy thêm MCP khi các ứng dụng tương thích hưởng lợi
+từ giao diện công cụ chung.
 
 199
 00:12:00,667 --> 00:12:03,867
-Hiểu rõ sự khác biệt đó hữu ích hơn việc chọn một bên thắng cuộc.
+Hiểu rõ sự khác biệt đó hữu ích hơn việc chọn một
+bên thắng cuộc.
 
 200
 00:12:05,800 --> 00:12:08,300
-Hãy so sánh cả hai hướng tích hợp bằng mã nguồn.
+Hãy cùng so sánh cả hai hướng tích hợp bằng code.
 
 201
 00:12:09,167 --> 00:12:11,367
@@ -804,7 +930,8 @@ Chọn TypeScript cho hệ sinh thái Node.
 
 202
 00:12:12,233 --> 00:12:15,633
-Hãy tạm dừng để chép prompt đầy đủ này vào AI coding agent.
+Hãy tạm dừng để chép toàn bộ prompt này vào AI
+coding agent của bạn.
 
 203
 00:12:20,000 --> 00:12:21,833
@@ -812,27 +939,32 @@ Với Python, hãy dùng phiên bản này.
 
 204
 00:12:22,667 --> 00:12:26,167
-Yêu cầu agent kiểm tra API và so sánh cả hai thiết kế.
+Yêu cầu agent kiểm tra API của bạn và so sánh cả hai
+thiết kế.
 
 205
 00:12:27,000 --> 00:12:30,100
-Bộ kiểm thử dùng dữ liệu giả lập, không dùng thông tin xác thực thật.
+Bộ kiểm thử dùng dữ liệu giả lập, không dùng thông
+tin xác thực thật.
 
 206
 00:12:34,467 --> 00:12:35,700
-Đây là phiên bản Go.
+Còn đây là phiên bản Go.
 
 207
 00:12:36,567 --> 00:12:40,233
-Mỗi prompt đều kiểm tra khám phá công cụ, quyền hạn và hành vi lỗi.
+Mỗi prompt đều kiểm tra phần khám phá, phân quyền và
+hành vi khi lỗi.
 
 208
 00:12:41,067 --> 00:12:44,133
-Chọn một ngôn ngữ rồi để agent kiểm thử cả hai hướng.
+Chọn một ngôn ngữ rồi để agent kiểm thử cả hai
+hướng.
 
 209
 00:12:48,500 --> 00:12:52,500
-QuickFlow giúp công nghệ dễ hiểu hơn qua các quy trình trực quan.
+QuickFlow giúp công nghệ dễ hiểu hơn qua các luồng
+trực quan.
 
 210
 00:12:58,100 --> 00:12:59,200
@@ -840,4 +972,4 @@ Cảm ơn bạn đã theo dõi.
 
 211
 00:13:00,033 --> 00:13:01,767
-Đăng ký kênh để xem thêm từ QuickFlow.
+Hãy đăng ký kênh để xem thêm nhiều video QuickFlow.

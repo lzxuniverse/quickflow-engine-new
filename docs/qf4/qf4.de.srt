@@ -4,59 +4,69 @@ Eine KI-App kann bereits direkt eine API aufrufen.
 
 2
 00:00:03,733 --> 00:00:06,100
-Warum also noch eine weitere Schicht namens MCP hinzufügen?
+Warum also eine weitere Schicht namens MCP
+hinzufügen?
 
 3
 00:00:06,933 --> 00:00:09,833
-Vergleichen wir beide Wege und schauen, wann welcher sinnvoll ist.
+Vergleichen wir beide Wege und schauen, wann welcher
+sinnvoll ist.
 
 4
 00:00:11,700 --> 00:00:14,200
-Beide Wege erreichen dasselbe Hotelsystem.
+Beide Wege können dasselbe Hotelsystem erreichen.
 
 5
 00:00:15,067 --> 00:00:18,700
-Wir vergleichen zwei Integrationsdesigns und das MCP-Design kann
+Wir vergleichen zwei Integrationsdesigns, und das
+MCP-Design kann
 
 6
 00:00:18,700 --> 00:00:20,633
-Verwenden Sie immer noch die gleiche API dahinter.
+dahinter weiterhin dieselbe API nutzen.
 
 7
 00:00:21,500 --> 00:00:24,933
-MCP gibt KI-Apps einen einheitlichen Weg, Tools zu entdecken und zu nutzen.
+MCP gibt KI-Apps einen einheitlichen Weg, Tools zu
+entdecken und zu nutzen.
 
 8
 00:00:25,800 --> 00:00:27,700
-Die API erledigt weiterhin ihre Arbeit.
+Die API erledigt weiterhin ihre Aufgabe.
 
 9
 00:00:28,567 --> 00:00:31,433
-Der Unterschied liegt darin, wie die App erfährt, was sie fragen darf, und
+Der Unterschied liegt darin, wie die App erfährt,
+was sie anfragen kann, und wie
 
 10
 00:00:31,433 --> 00:00:33,267
-wie viel Verbindungsarbeit wiederverwendbar ist.
+viel Integrationsarbeit sich wiederverwenden lässt.
 
 11
 00:00:34,133 --> 00:00:37,667
-Stellen wir uns einen Gast vor, der fragt, ob Zimmer 402 am 10. Juni frei ist.
+Stellen Sie sich einen Gast vor, der fragt, ob
+Zimmer 402 am 10. Juni frei ist.
 
 12
 00:00:38,533 --> 00:00:41,933
-Alle Zimmerdaten in diesem Video sind fiktiv, damit wir den
+Alle Zimmerdaten in diesem Video sind fiktiv, damit
+wir dem
 
 13
 00:00:41,933 --> 00:00:44,367
-Mechanismus ohne echtes Hotel verfolgen können.
+Mechanismus folgen können, ohne von einem echten
+Hotel abzuhängen.
 
 14
 00:00:46,267 --> 00:00:50,267
-Folgen wir einer Zimmerprüfung über eine direkte API und einen MCP-Server.
+Verfolgen wir eine Zimmerprüfung über eine direkte
+API und einen MCP-Server.
 
 15
 00:00:51,133 --> 00:00:54,700
-Wir sehen, wo Verbindungen wachsen, was MCP wirklich löst
+Wir sehen, wo sich Verbindungen vervielfachen, was
+MCP wirklich löst,
 
 16
 00:00:54,833 --> 00:00:56,333
@@ -64,263 +74,311 @@ und wann welcher Weg am besten passt.
 
 17
 00:00:57,200 --> 00:01:00,433
-Danach teilen wir drei Prompts für deinen Coding-Agenten.
+Danach teilen wir drei Prompts, um es mit einem
+KI-Coding-Agenten zu bauen.
 
 18
 00:01:04,833 --> 00:01:07,767
-Beginnen wir mit einem Hotel, das bereits ein Buchungssystem hat.
+Beginnen wir mit einem Hotel, das bereits ein
+Buchungssystem besitzt.
 
 19
 00:01:08,633 --> 00:01:12,767
-Es verwaltet Zimmer und öffnet eine Tür für andere Software.
+Es verwaltet Zimmer und bietet anderen Programmen
+einen Weg, Fragen zu stellen.
 
 20
 00:01:13,600 --> 00:01:17,333
-Diese Tür ist eine Anwendungsprogrammierschnittstelle oder API.
+Dieser Zugang ist eine Programmierschnittstelle,
+kurz API.
 
 21
 00:01:18,167 --> 00:01:21,433
-Der Entwickler baut einen kleinen Adapter in der KI-App.
+Ein Entwickler liest die Schnittstellenbeschreibung
+des Hotels und erfährt, welche
 
 22
 00:01:21,433 --> 00:01:22,733
-Fragt der Gast nach Zimmer 402, extrahiert die App
+Operation ein Zimmer prüft.
 
 23
 00:01:23,600 --> 00:01:26,967
-Zimmernummer und Datum.
+In unserem Beispiel benötigt die Operation eine
+Zimmernummer und ein Datum.
 
 24
 00:01:27,800 --> 00:01:31,000
-Der Adapter wandelt diese Werte in genau die Anfrage um,
+Der Entwickler baut einen kleinen Adapter innerhalb
+der KI-App.
 
 25
 00:01:31,833 --> 00:01:35,100
 Fragt der Gast nach Zimmer 402, extrahiert die App
+die
 
 26
 00:01:35,100 --> 00:01:36,133
-Das Modell kann eine Operation mit strukturierten Argumenten vorschlagen.
+Zimmernummer und das Datum.
 
 27
 00:01:36,967 --> 00:01:40,500
-Die App prüft diesen Vorschlag und der Adapter führt die API-Anfrage aus.
+Der Adapter wandelt diese Werte in die spezielle
+Anfrage um, die dieses
 
 28
 00:01:40,500 --> 00:01:41,533
-Das Modell kann eine Operation mit strukturierten Argumenten vorschlagen.
+Hotel erwartet.
 
 29
 00:01:42,367 --> 00:01:45,700
-Der Adapter liest die Antwort und gibt der App einen nutzbaren Wert.
+Das Modell kann eine Operation mit strukturierten
+Argumenten vorschlagen.
 
 30
 00:01:46,533 --> 00:01:50,800
-Die App prüft diesen Vorschlag und der Adapter führt die API-Anfrage aus.
+Die App prüft diesen Vorschlag, und der Adapter
+führt die API-Anfrage aus.
 
 31
 00:01:51,633 --> 00:01:54,167
-Prüft die App nur Zimmer, bleibt der Adapter klein.
+Das Modell muss keine Webadresse erfinden.
 
 32
 00:01:55,000 --> 00:01:58,067
-Das Team steuert exakt, welche Operation erlaubt ist und
+Das Hotelsystem schlägt das Zimmer nach und gibt ein
+Ergebnis zurück.
 
 33
 00:01:58,900 --> 00:02:02,267
-welche Felder zurückkommen.
+Der Adapter liest die Antwort und gibt der App einen
+nutzbaren Wert.
 
 34
 00:02:03,133 --> 00:02:06,933
-Die App erklärt dann, dass das Zimmer frei ist, ohne zu buchen.
+Die App kann dann erklären, dass das Zimmer frei
+ist, ohne zu buchen.
 
 35
 00:02:08,833 --> 00:02:11,100
-Ein Standard namens OpenAPI beschreibt Weboperationen und ihre
+Das ist ein völlig vernünftiges Design.
 
 36
 00:02:11,967 --> 00:02:15,033
-Eingaben so, dass Software sie versteht.
+Wenn die App nur Zimmer prüft, kann der Adapter sehr
+klein bleiben.
 
 37
 00:02:15,900 --> 00:02:18,967
-Auch eine KI-App kann damit aufrufbare Operationen bauen oder finden.
+Das Team steuert genau, welche Operation erlaubt ist
+und welche
 
 38
 00:02:18,967 --> 00:02:20,000
-Der Unterschied ist also nicht: APIs für Menschen, MCP für Maschinen.
+Datenfelder zurückgegeben werden.
 
 39
 00:02:20,867 --> 00:02:23,533
-Beide können Software und KI bedienen.
+Es besteht kein Bedarf, jede Hotelfunktion
+freizugeben.
 
 40
 00:02:24,367 --> 00:02:27,600
-Das Team kann auch eine maschinenlesbare API-Beschreibung nutzen.
+Das Team kann auch eine maschinenlesbare
+API-Beschreibung nutzen.
 
 41
 00:02:28,467 --> 00:02:31,767
-Ein Standard namens OpenAPI beschreibt Weboperationen und ihre
+Ein Standard namens OpenAPI beschreibt
+Web-Operationen und ihre
 
 42
 00:02:31,767 --> 00:02:34,033
-Nun fügt das Hotel einen Reiseassistenten und einen Kundensupport
+Eingaben in einer Form, die Software verstehen kann.
 
 43
 00:02:34,867 --> 00:02:39,233
-Auch eine KI-App kann damit aufrufbare Operationen bauen oder finden.
+Eine KI-App kann diese Information nutzen, um
+aufrufbare Operationen zu bauen oder zu finden.
 
 44
 00:02:40,067 --> 00:02:44,167
-Der Unterschied ist also nicht: APIs für Menschen, MCP für Maschinen.
+Der Unterschied ist also nicht, dass APIs für
+Menschen und MCP für Maschinen sind.
 
 45
 00:02:45,033 --> 00:02:47,100
-drei Adapter.
+Beide können Software und KI bedienen.
 
 46
 00:02:47,933 --> 00:02:51,067
-Die zweite App braucht drei weitere.
+Die eigentliche Frage ist, wie viel Arbeit jede App
+wiederholen muss, um
 
 47
 00:02:51,067 --> 00:02:53,633
-Die dritte App braucht ebenfalls drei weitere.
+eine wachsende Sammlung von Diensten zu verstehen
+und zu nutzen.
 
 48
 00:02:55,533 --> 00:02:59,000
-Zähle die einzelnen Integrationsbausteine, nicht die Nachrichten,
+Nun stellen Sie sich vor, das Hotel ergänzt einen
+Reiseassistenten und einen
 
 49
 00:02:59,000 --> 00:03:01,300
-die darüber fließen.
+Kundensupport-Assistenten neben der ursprünglichen
+Chat-App.
 
 50
 00:03:02,133 --> 00:03:05,500
-Angenommen, der Preisdienst ändert den Namen eines Feldes.
+Jede braucht Zimmerinformationen, Preise und
+Hotelrichtlinien.
 
 51
 00:03:06,333 --> 00:03:10,000
-Wir haben drei Apps und drei Dienste, und jede App braucht jeden Dienst.
+Wir haben drei Apps und drei Dienste, und jede App
+braucht jeden Dienst.
 
 52
 00:03:10,867 --> 00:03:14,467
-Fehler und Berechtigungen sauber behandeln.
+Wenn jede App ihren eigenen Adapter für jeden Dienst
+baut, braucht die erste App
 
 53
 00:03:14,467 --> 00:03:15,633
-Das Hotel selbst ist nicht komplizierter geworden.
+drei Adapter.
 
 54
 00:03:16,467 --> 00:03:18,433
-Die Integrationsarbeit schon.
+Die zweite App braucht weitere drei.
 
 55
 00:03:19,267 --> 00:03:21,067
-Das ist bewusst ein einfaches Beispiel.
+Die dritte App braucht weitere drei.
 
 56
 00:03:21,900 --> 00:03:25,467
-Echte Teams teilen Bibliotheken, generieren Clients aus API-Specs
+Zählen Sie die einzelnen Stücke Integrationscode,
+nicht die Nachrichten, die
 
 57
 00:03:25,467 --> 00:03:26,533
-oder nutzen eine bestehende Integrationsplattform.
+darüber laufen.
 
 58
 00:03:27,367 --> 00:03:30,233
-Neun ist kein unvermeidlicher Preis für APIs.
+Angenommen, der Preisdienst ändert den Namen eines
+Feldes.
 
 59
 00:03:31,067 --> 00:03:33,833
-Es ist der Preis genau dieses Entwurfs.
+Jeder unabhängige Preisadapter muss möglicherweise
+aktualisiert werden.
 
 60
 00:03:34,667 --> 00:03:37,867
-Statt jeder App die Details jedes Hoteldienstes beizubringen,
+Die Teams müssen ihre Releases koordinieren, und
+jede App muss weiterhin
 
 61
 00:03:37,867 --> 00:03:39,867
-geben wir den Apps einen gemeinsamen Weg zu fragen, welche Tools es gibt.
+Fehler und Berechtigungen korrekt behandeln.
 
 62
 00:03:40,733 --> 00:03:43,500
-Das ist die Rolle des Model Context Protocol, kurz MCP.
+Das Hotel selbst ist nicht komplizierter geworden.
 
 63
 00:03:44,367 --> 00:03:45,933
-Es ist ein Standard zum Austausch von Kontext und Fähigkeiten.
+Die Integrationsarbeit schon.
 
 64
 00:03:46,800 --> 00:03:49,133
-Hier konzentrieren wir uns auf Werkzeuge; MCP unterstützt auch Ressourcen und Eingabeaufforderungen.
+Dies ist ein bewusst einfaches Beispiel.
 
 65
 00:03:50,000 --> 00:03:53,300
-Echte Teams teilen Bibliotheken, generieren Clients aus API-Specs
+Echte Teams können Bibliotheken teilen, Clients aus
+API-Beschreibungen
 
 66
 00:03:53,300 --> 00:03:56,033
-Die KI-App enthält einen Connector namens MCP-Client.
+generieren oder eine bestehende
+Integrationsplattform nutzen.
 
 67
 00:03:56,867 --> 00:03:59,967
-Neun ist kein unvermeidlicher Preis für APIs.
+Neun ist kein unvermeidlicher Preis für die Nutzung
+von APIs.
 
 68
 00:04:00,833 --> 00:04:03,800
-In diesem Beispiel enthält der Server den hotelspezifischen Adapter.
+Es ist der Preis genau des Designs, das wir gerade
+gezeichnet haben.
 
 69
 00:04:05,667 --> 00:04:08,733
-Er weiß weiterhin, wie die bestehende Hotel-API aufgerufen wird.
+Statt jeder App die Details jedes Hoteldienstes
+beizubringen,
 
 70
 00:04:08,967 --> 00:04:12,300
-geben wir den Apps einen gemeinsamen Weg zu fragen, welche Tools es gibt.
+geben wir den Apps einen gemeinsamen Weg, verfügbare
+Tools abzufragen.
 
 71
 00:04:13,133 --> 00:04:16,767
-Das ist die Rolle des Model Context Protocol, kurz MCP.
+Das ist die Rolle des Model Context Protocol, kurz
+MCP.
 
 72
 00:04:17,633 --> 00:04:20,933
-Der neue Server übersetzt eine gemeinsame Tool-Anfrage in die Anfrage,
+Es ist ein Standard zum Austausch von Kontext und
+Fähigkeiten.
 
 73
 00:04:21,767 --> 00:04:25,933
-Hier konzentrieren wir uns auf Werkzeuge; MCP unterstützt auch Ressourcen und Eingabeaufforderungen.
+Hier konzentrieren wir uns auf Tools; MCP
+unterstützt auch Resources und Prompts.
 
 74
 00:04:26,767 --> 00:04:30,000
-Die KI-App enthält einen Connector namens MCP-Client.
+Die KI-App enthält einen Connector namens
+MCP-Client.
 
 75
 00:04:30,867 --> 00:04:35,400
-Er spricht mit einem MCP-Server, der Fähigkeiten bereitstellt.
+Er kommuniziert mit einem MCP-Server, einem
+Programm, das Fähigkeiten bereitstellt.
 
 76
 00:04:36,267 --> 00:04:39,933
-In diesem Beispiel enthält der Server den hotelspezifischen Adapter.
+In diesem Beispiel enthält der Server den
+hotelspezifischen Adapter.
 
 77
 00:04:40,767 --> 00:04:43,733
-Er weiß weiterhin, wie die bestehende Hotel-API aufgerufen wird.
+Er weiß weiterhin, wie die bestehende Hotel-API
+aufgerufen wird.
 
 78
 00:04:44,567 --> 00:04:48,133
-Ihr Client fragt den Server nach den verfügbaren Tools.
+Der dienstspezifische Code bleibt erhalten, aber
+kompatible Apps können
 
 79
 00:04:48,133 --> 00:04:50,267
-Die Standardoperation heißt tools/list.
+eine gemeinsame Schnittstelle zum Finden und
+Aufrufen wiederverwenden.
 
 80
 00:04:51,100 --> 00:04:54,067
-Der Server liefert eine Beschreibung jedes Tools und
+Das Hotel muss sein Buchungssystem nicht wegwerfen.
 
 81
 00:04:54,933 --> 00:04:58,300
-der erwarteten Eingaben.
+Der neue Server kann eine gemeinsame Tool-Anfrage in
+die Anfrage übersetzen,
 
 82
 00:04:58,300 --> 00:05:00,500
@@ -328,451 +386,531 @@ die die alte Hotel-API versteht.
 
 83
 00:05:01,367 --> 00:05:05,133
-Andere MCP-Server nutzen stattdessen eine Datenbank oder lokalen Code.
+Andere MCP-Server können stattdessen eine Datenbank
+oder lokalen Code nutzen.
 
 84
 00:05:06,000 --> 00:05:09,133
-Ein API-Wrapper ist ein Design, keine Pflicht.
+Ein API-Wrapper ist ein mögliches Design, keine
+Pflicht.
 
 85
 00:05:11,033 --> 00:05:14,200
-Die App zeigt dieses Tool dem Modell zur Entscheidungsfindung.
+Bevor die App ein Tool wählt, muss sie wissen, was
+sie nutzen kann.
 
 86
 00:05:15,033 --> 00:05:18,033
-und Argumenten an den Server.
+Unsere App ist bereits so konfiguriert, dass sie
+sich mit diesem Server verbindet.
 
 87
 00:05:18,867 --> 00:05:22,333
-Der Server übersetzt die Argumente in die Hotel-API-Anfrage.
+Tool-Discovery fragt den verbundenen Server, was er
+anbietet; sie
 
 88
 00:05:22,333 --> 00:05:24,933
-Das Hotel liefert dasselbe Ergebnis wie zuvor.
+durchsucht nicht das gesamte Internet nach jedem
+MCP-Server.
 
 89
 00:05:25,800 --> 00:05:28,733
-Der Server verpackt es für den Client, und die App formuliert
+Ihr Client fragt den Server nach den verfügbaren
+Tools.
 
 90
 00:05:29,567 --> 00:05:31,900
-damit die Antwort.
+Die Standardoperation heißt tools list.
 
 91
 00:05:32,767 --> 00:05:35,900
-Das Zimmer wurde nicht gebucht.
+Der Server liefert eine Beschreibung jedes
+verfügbaren Tools und der
 
 92
 00:05:35,900 --> 00:05:37,000
-Zurück zu unseren drei Apps und drei Diensten.
+erwarteten Eingaben zurück.
 
 93
 00:05:37,833 --> 00:05:41,167
-Angenommen, jede App unterstützt dieselben MCP-Fähigkeiten und
+Unser fiktives Zimmerprüf-Tool beschreibt seinen
+Zweck und verlangt
 
 94
 00:05:41,167 --> 00:05:42,500
-jeder Dienst bietet eine kompatible Tool-Schnittstelle.
+eine Zimmernummer und ein Datum.
 
 95
 00:05:43,333 --> 00:05:45,900
-Wir bauen die Client-Integration einmal pro App und den
+Diese Beschreibung sind nicht die Zimmerdaten
+selbst.
 
 96
 00:05:46,733 --> 00:05:48,900
-Dienstadapter einmal pro Dienst.
+Sie sagt der App, wie die Daten angefordert werden.
 
 97
 00:05:49,767 --> 00:05:53,267
-Die App zeigt dieses Tool dem Modell zur Entscheidungsfindung.
+Die App kann dieses Tool dem Modell bei der
+Antwortwahl vorlegen.
 
 98
 00:05:54,133 --> 00:05:57,967
-Das Modell schlägt das Tool mit Zimmer 402 und 10. Juni vor.
+Das Modell schlägt das Zimmerprüf-Tool mit Zimmer
+402 und dem 10. Juni vor.
 
 99
 00:05:58,833 --> 00:06:01,767
-Jede App kann sich weiter mit jedem Server verbinden, daher sind
+Die App entscheidet, ob diese vorgeschlagene Aktion
+erlaubt ist.
 
 100
 00:06:02,600 --> 00:06:05,567
-die Netzwerkverbindungen nicht zwingend sechs.
+Ihr Client sendet den Standard-Tool-Aufruf mit dem
 
 101
 00:06:05,567 --> 00:06:07,033
-Wir zählen wiederverwendbare Integrationsarbeit.
+gewählten Namen und den Argumenten an den Server.
 
 102
 00:06:07,867 --> 00:06:11,633
-Der Server übersetzt die Argumente in die Hotel-API-Anfrage.
+Der Server übersetzt die Argumente in die
+Hotel-API-Anfrage.
 
 103
 00:06:12,500 --> 00:06:15,600
-Der Praxistest besteht darin, ob der Server den Toolvertrag einhalten kann
+Das Hotel liefert dasselbe freie Zimmerergebnis wie
+zuvor.
 
 104
 00:06:16,433 --> 00:06:19,800
-stabil, wenn sich die zugrunde liegende API ändert.
+Der Server verpackt das Ergebnis für den Client, und
+die App nutzt es,
 
 105
 00:06:19,800 --> 00:06:20,933
-Ändert sich die Hotel-Preis-API, fängt der Serveradapter die
+um eine Antwort zu formulieren.
 
 106
 00:06:21,800 --> 00:06:23,333
-Änderung ab und hält den Tool-Vertrag stabil.
+Das Zimmer wurde nicht gebucht.
 
 107
 00:06:25,233 --> 00:06:27,667
-Die Apps müssen sich eventuell nicht ändern.
+Zurück zu unseren drei Apps und drei Diensten.
 
 108
 00:06:28,500 --> 00:06:32,000
-Angenommen, jede App unterstützt dieselben MCP-Fähigkeiten und
+Angenommen, jede App unterstützt dieselben
+MCP-Fähigkeiten, und
 
 109
 00:06:32,000 --> 00:06:34,767
-bleibt zusätzliche Arbeit nötig.
+jeder Dienst bietet eine kompatible
+Tool-Schnittstelle an.
 
 110
 00:06:35,633 --> 00:06:38,633
-Der Vorteil wächst, wenn viele kompatible Apps dieselben Tools teilen.
+Wir können die gemeinsame Client-Integration einmal
+pro App und den
 
 111
 00:06:38,633 --> 00:06:40,967
-Er schrumpft bei sehr unterschiedlichen Bedürfnissen, Rechten
+dienstspezifischen Adapter einmal pro Dienst bauen.
 
 112
 00:06:41,800 --> 00:06:45,267
-oder wenn Teams schon eine starke Integrationsbibliothek teilen.
+Das ergibt drei Client-Integrationen plus drei
+Dienst-Adapter.
 
 113
 00:06:46,133 --> 00:06:50,167
-Sechs Implementierungsteile statt neun in diesem vereinfachten Zählmodell.
+Sechs Implementierungsteile statt neun in diesem
+vereinfachten Zählmodell.
 
 114
 00:06:51,000 --> 00:06:54,633
-Der Preisdienst lieferte Dollar, aber eine neue Version
+Das sind Kategorien wiederverwendbarer
+Integrationsarbeit, keine erforderliche
 
 115
 00:06:54,633 --> 00:06:57,100
-liefert den Betrag in Cent.
+Anzahl von Client-Instanzen oder betriebenen
+Servern.
 
 116
 00:06:57,967 --> 00:07:01,333
-Rechnet der Serveradapter korrekt um und hält das öffentliche
+Jede App kann sich weiterhin mit jedem Server
+verbinden, daher ist die Zahl der
 
 117
 00:07:01,333 --> 00:07:03,433
-Ergebnis in Dollar, nutzen alle drei Apps denselben Vertrag weiter.
+Netzwerkverbindungen nicht zwingend sechs.
 
 118
 00:07:04,267 --> 00:07:06,733
-Vergisst der Adapter die Umrechnung, erhalten alle Apps
+Wir zählen wiederverwendbare Integrationsarbeit.
 
 119
 00:07:07,567 --> 00:07:10,767
-Ein gemeinsamer Adapter braucht Tests für die Bedeutung seiner Ergebnisse,
+Der Praxistest ist, ob der Server den Tool-Vertrag
+stabil halten kann,
 
 120
 00:07:10,767 --> 00:07:12,967
-nicht nur dafür, ob eine Nachricht ankam.
+wenn sich die zugrunde liegende API ändert.
 
 121
 00:07:13,833 --> 00:07:17,367
-Ändert sich die Hotel-Preis-API, fängt der Serveradapter die
+Ändert sich die Hotel-Preis-API, kann der
+Server-Adapter die Änderung
 
 122
 00:07:17,367 --> 00:07:19,733
-Eine kompatible App entdeckt es beim Aktualisieren der Liste,
+auffangen und den Tool-Vertrag stabil halten.
 
 123
 00:07:20,567 --> 00:07:22,333
-aber Entdecken allein gewährt kein Recht zur Stornierung.
+Die Apps benötigen möglicherweise keine Änderung.
 
 124
 00:07:23,167 --> 00:07:26,233
-App und Server müssen weiterhin prüfen, wer diese Aktion ausführen darf.
+Ändert sich aber die Bedeutung des Tools oder
+braucht eine App eine
 
 125
 00:07:26,233 --> 00:07:28,867
-Stellen wir uns vor, die Hotel-API ist vorübergehend nicht erreichbar.
+Sonderfunktion, kann dennoch zusätzliche Arbeit
+nötig sein.
 
 126
 00:07:29,733 --> 00:07:33,533
-Der Vorteil wächst, wenn viele kompatible Apps dieselben Tools teilen.
+Der Vorteil wächst, wenn viele kompatible Apps
+dieselben Tools nutzen.
 
 127
 00:07:34,367 --> 00:07:37,467
-Das gemeinsame Protokoll hat das Hotelsystem nicht repariert.
+Er schrumpft, wenn jede App sehr unterschiedliche
+Bedürfnisse hat, Rechte
 
 128
 00:07:37,467 --> 00:07:41,000
-Eine fehlgeschlagene Prüfung darf kein sicheres Ja werden.
+abweichen oder Teams bereits eine starke
+Integrationsbibliothek teilen.
 
 129
 00:07:41,867 --> 00:07:45,800
-Diese Rechnung ist ein Denkmodell, kein garantiertes Sparversprechen.
+Die Rechnung ist ein Denkmodell, kein Versprechen
+garantierter Einsparung.
 
 130
 00:07:47,667 --> 00:07:49,400
-Die App sollte sensible Aktionen für den Nutzer sichtbar machen.
+Betrachten wir eine konkrete Änderung.
 
 131
 00:07:50,267 --> 00:07:53,367
-Ein gemeinsames Protokoll ersetzt keine Berechtigungsprüfungen.
+Der Preisdienst gab früher einen Betrag in Dollar
+zurück, aber eine neue
 
 132
 00:07:53,367 --> 00:07:55,233
-Selbst ein Erfolg zeigt nur, was die Quelle geliefert hat.
+Version liefert einen Betrag in Cent.
 
 133
 00:07:56,100 --> 00:07:59,367
-Die Quelle könnte veraltete Daten enthalten.
+Rechnet der Server-Adapter den neuen Wert richtig um
+und hält das
 
 134
 00:07:59,367 --> 00:08:03,700
-Ergebnis in Dollar, nutzen alle drei Apps denselben Vertrag weiter.
+öffentliche Tool-Ergebnis in Dollar, nutzen alle
+drei Apps weiter denselben Vertrag.
 
 135
 00:08:04,533 --> 00:08:08,100
-bräuchte eigene Schutzmaßnahmen.
+Vergisst der Adapter die Umrechnung, erhält
+möglicherweise jede App
 
 136
 00:08:08,100 --> 00:08:09,000
-Es gibt auch Betriebskosten.
+den falschen Preis.
 
 137
 00:08:09,833 --> 00:08:14,333
-Wiederverwendung spart Doppelarbeit, bündelt aber Verantwortung.
+Wiederverwendung reduziert doppelte Arbeit, bündelt
+aber auch Verantwortung.
 
 138
 00:08:15,167 --> 00:08:18,300
-Wie viel langsamer oder schneller es ist, zeigt erst eine Messung.
+Ein gemeinsamer Adapter braucht Tests, die die
+Bedeutung der Ergebnisse prüfen,
 
 139
 00:08:18,533 --> 00:08:20,300
-Für eine interne App mit einer stabilen API kann ein direkter
+nicht nur, ob eine Nachricht angekommen ist.
 
 140
 00:08:21,133 --> 00:08:23,867
-Adapter die einfachste Wahl sein.
+Nehmen wir nun an, das Hotel fügt ein
+Stornierungs-Tool hinzu.
 
 141
 00:08:24,700 --> 00:08:27,833
-Kennt das Team die Operation, kontrolliert die App und ändert sie kaum,
+Eine kompatible App kann das neue Tool beim
+Aktualisieren der Liste
 
 142
 00:08:27,833 --> 00:08:31,533
-aber Entdecken allein gewährt kein Recht zur Stornierung.
+entdecken, aber Entdecken allein gewährt kein Recht
+zur Stornierung.
 
 143
 00:08:32,367 --> 00:08:35,700
-wird MCP attraktiver.
+App und Server müssen weiterhin festlegen, wer diese
+Aktion ausführen darf.
 
 144
 00:08:37,600 --> 00:08:40,867
-Stellen wir uns vor, die Hotel-API ist vorübergehend nicht erreichbar.
+Stellen wir uns vor, die Hotel-API ist vorübergehend
+nicht erreichbar.
 
 145
 00:08:41,700 --> 00:08:45,233
-Der MCP-Server meldet einen Ausführungsfehler und
+Der MCP-Server kann einen Tool-Ausführungsfehler
+melden, und die
 
 146
 00:08:45,233 --> 00:08:47,367
-Der Nutzen ist am größten, wenn Tools wirklich geteilt werden.
+App kann erklären, dass sie das Zimmer nicht prüfen
+konnte.
 
 147
 00:08:48,233 --> 00:08:51,167
-Man kann auch beide Ansätze in einem Produkt kombinieren.
+Das gemeinsame Protokoll hat das Hotelsystem nicht
+repariert.
 
 148
 00:08:52,033 --> 00:08:55,567
-Eine fehlgeschlagene Prüfung darf kein sicheres Ja werden.
+Eine fehlgeschlagene Prüfung darf keine sichere
+Antwort werden, dass das Zimmer frei sei.
 
 149
 00:08:56,433 --> 00:09:00,433
-Nun fragt die App ein Zimmer an, das der Nutzer nicht sehen darf.
+Nehmen wir an, die App fragt ein Zimmer an, das der
+Nutzer nicht einsehen darf.
 
 150
 00:09:01,300 --> 00:09:04,800
-können denselben Tool-Vertrag nutzen und wer den Server betreibt.
+Der Server muss Zugriffskontrollen durchsetzen und
+die Anfrage prüfen.
 
 151
 00:09:05,633 --> 00:09:08,867
-Die Anzahl der Apps allein entscheidet nicht über die Antwort.
+Die App sollte sensible Aktionen zudem für den
+Nutzer sichtbar machen.
 
 152
 00:09:09,733 --> 00:09:13,000
-Eine feste interne Operation behält ihren direkten Adapter,
+Ein gemeinsames Protokoll ersetzt keine
+Berechtigungsprüfungen.
 
 153
 00:09:13,867 --> 00:09:17,367
-während wiederverwendbare Tools über MCP laufen.
+Selbst ein erfolgreiches Ergebnis zeigt nur, was die
+Quelle geliefert hat.
 
 154
 00:09:18,233 --> 00:09:20,633
-Starte bei den Anforderungen, nicht beim Hype eines Protokolls.
+Die Quelle könnte veraltete Informationen enthalten.
 
 155
 00:09:21,500 --> 00:09:24,533
-Beide Ansätze schließen einander nicht aus.
+Ein freies Zimmer könnte einen Moment später von
+einem anderen Gast gebucht werden.
 
 156
 00:09:25,400 --> 00:09:28,767
-Wenn du eine KI-App baust, teste diese Entscheidung an deinem Projekt.
+Prüfen und Buchen sind verschiedene Operationen, und
+eine Buchung
 
 157
 00:09:28,767 --> 00:09:30,200
-Der Prompt in der Beschreibung bittet deinen Coding-Assistenten,
+bräuchte ihre eigenen Schutzmechanismen.
 
 158
 00:09:31,033 --> 00:09:33,100
-deine API-Integration zu prüfen, beide Wege zu vergleichen
+Es gibt auch Betriebskosten.
 
 159
 00:09:33,967 --> 00:09:37,667
-Der Server ist eine weitere Komponente für Wartung, Schutz und Monitoring.
+Der Server ist eine weitere Komponente zum Warten,
+Absichern und Überwachen.
 
 160
 00:09:38,500 --> 00:09:42,500
-Je nach Deployment entsteht zusätzlicher Rechen- oder Netzaufwand.
+Je nach Deployment kann er zusätzliche
+Verarbeitungs- oder Netzwerklast bringen.
 
 161
 00:09:43,367 --> 00:09:47,600
-Wie viel langsamer oder schneller es ist, zeigt erst eine Messung.
+Wie viel langsamer oder schneller es ist, wissen wir
+ohne echte Messung nicht.
 
 162
 00:09:49,500 --> 00:09:52,800
-Für eine interne App mit einer stabilen API kann ein direkter
+Für eine interne App, die eine stabile API aufruft,
+kann ein direkter
 
 163
 00:09:52,800 --> 00:09:54,567
-Unser Gast fragte, ob Zimmer 402 frei ist.
+Adapter die einfachste Wahl sein.
 
 164
 00:09:55,433 --> 00:09:58,733
-Beide Entwürfe konnten mit demselben Hotelsystem antworten.
+Wenn das Team die Operation kennt, die App
+kontrolliert und die Integration
 
 165
 00:09:58,733 --> 00:10:01,900
-Der direkte Adapter kannte die Operation im Voraus.
+selten ändert, löst ein neues Protokoll vielleicht
+kein
 
 166
 00:10:01,900 --> 00:10:02,933
-Der MCP-Weg bot ein Standardverfahren zum Finden und Aufrufen
+lohnenswertes Problem.
 
 167
 00:10:03,800 --> 00:10:07,367
-eines Tools über genau diese API.
+Für mehrere KI-Apps mit wachsendem Bedarf an
+gemeinsamen Tools wird M C
 
 168
 00:10:07,367 --> 00:10:08,833
-Was fügt MCP hinzu?
+P attraktiver.
 
 169
 00:10:09,700 --> 00:10:12,933
-APIs legen offen, was Systeme können.
+Eine Standard-Schnittstelle zum Finden und Aufrufen
+trennt App-Integration
 
 170
 00:10:12,933 --> 00:10:15,033
-MCP erleichtert das Teilen dieser Fähigkeiten mit passenden KI-Apps.
+von der Dienst-Implementierung.
 
 171
 00:10:15,900 --> 00:10:19,900
-Man kann auch beide Ansätze in einem Produkt kombinieren.
+Der Wert ist am größten, wenn die Tools über diese
+Apps hinweg wiederverwendet werden.
 
 172
 00:10:20,767 --> 00:10:24,233
-Pausiere und kopiere den ganzen Prompt in deinen Coding-Agenten.
+Prüfen Sie, ob die Ziel-Apps MCP schon unterstützen,
+ob sie denselben
 
 173
 00:10:24,233 --> 00:10:27,467
-Für Python nutze diese Variante.
+Tool-Vertrag teilen können und wer den Server
+betreibt.
 
 174
 00:10:28,333 --> 00:10:30,600
-Lass den Agenten deine API prüfen und beide Ansätze vergleichen.
+Die App-Anzahl allein entscheidet nicht über die
+Antwort.
 
 175
 00:10:31,467 --> 00:10:34,167
-Die Tests nutzen Mockdaten, keine echten Zugangsdaten.
+Sie können auch beide Ansätze in einem Produkt
+kombinieren.
 
 176
 00:10:35,000 --> 00:10:38,267
-während wiederverwendbare Tools über MCP laufen.
+Eine feste interne Operation kann ihren direkten
+API-Adapter behalten,
 
 177
 00:10:38,433 --> 00:10:41,133
-Starte bei den Anforderungen, nicht beim Hype eines Protokolls.
+während wiederverwendbare Tools über MCP
+bereitgestellt werden.
 
 178
 00:10:41,267 --> 00:10:44,500
-Wähle eine Sprache und lass den Agenten beide Wege testen.
+Starten Sie bei den Anforderungen, nicht bei der
+Popularität eines Protokolls.
 
 179
 00:10:45,367 --> 00:10:47,933
-QuickFlow macht Technik durch visuelle Abläufe verständlich.
+Beide Ansätze schließen einander nicht aus.
 
 180
 00:10:49,800 --> 00:10:53,933
-Der Prompt in der Beschreibung bittet deinen Coding-Assistenten,
+Wenn Sie eine KI-App bauen, können Sie diese
+Entscheidung am eigenen Projekt testen.
 
 181
 00:10:54,800 --> 00:10:57,933
-deine API-Integration zu prüfen, beide Wege zu vergleichen
+Der Implementierungs-Prompt in der Videobeschreibung
+bittet Ihren Coding-Assistenten,
 
 182
 00:10:57,933 --> 00:11:01,500
-und nur bei Bedarf ein kleines Lese-Beispiel
+Ihre bestehende API-Integration zu prüfen, beide
+Designs zu vergleichen
 
 183
 00:11:01,500 --> 00:11:05,600
-zu bauen.
+und nur bei Bedarf ein kleines schreibgeschütztes
+Beispiel zu bauen.
 
 184
 00:11:06,433 --> 00:11:10,067
-Nutze eine Testumgebung und vergleiche dieselbe Anfrage auf beiden Wegen.
+Nutzen Sie eine Testumgebung und vergleichen Sie
+dieselbe Anfrage über beide Pfade.
 
 185
 00:11:10,900 --> 00:11:14,433
-Prüfe Ergebnisse, Rechte und Fehlerverhalten, bevor du entscheidest,
+Prüfen Sie Ergebnisse, Berechtigungen und
+Fehlerverhalten, bevor Sie entscheiden,
 
 186
 00:11:14,433 --> 00:11:15,533
-welches Design du behältst.
+welches Design Sie behalten.
 
 187
 00:11:16,400 --> 00:11:18,800
-Ziel ist nicht, überall MCP einzubauen.
+Das Ziel ist nicht, MCP überall einzuführen.
 
 188
 00:11:19,667 --> 00:11:22,033
-Sondern die Verbindung zu wählen, die zur Aufgabe passt.
+Sondern die Verbindung zu wählen, die zur Aufgabe
+passt.
 
 189
 00:11:23,900 --> 00:11:26,433
-Unser Gast fragte, ob Zimmer 402 frei ist.
+Unser Gast fragte, ob Zimmer 402 frei sei.
 
 190
 00:11:27,300 --> 00:11:30,300
-Beide Entwürfe konnten mit demselben Hotelsystem antworten.
+Beide Designs konnten mit demselben Hotelsystem
+antworten.
 
 191
 00:11:31,133 --> 00:11:34,200
-Der direkte Adapter kannte die Operation im Voraus.
+Der direkte API-Adapter kannte die Operation im
+Voraus.
 
 192
 00:11:35,033 --> 00:11:38,400
-Der MCP-Weg bot ein Standardverfahren zum Finden und Aufrufen
+Der MCP-Weg bot eine Standardmethode zum Entdecken
+und Aufrufen eines Tools,
 
 193
 00:11:38,400 --> 00:11:40,067
-eines Tools über genau diese API.
+das genau diese API nutzen konnte.
 
 194
 00:11:40,933 --> 00:11:42,533
-Was fügt MCP hinzu?
+Was fügt MCP also hinzu?
 
 195
 00:11:43,400 --> 00:11:45,700
@@ -780,19 +918,23 @@ APIs legen offen, was Systeme können.
 
 196
 00:11:46,533 --> 00:11:51,333
-MCP erleichtert das Teilen dieser Fähigkeiten mit passenden KI-Apps.
+MCP macht diese Fähigkeiten für kompatible KI-Apps
+leichter teilbar.
 
 197
 00:11:52,200 --> 00:11:55,000
-Eine direkte API-Integration kann bereits ausreichen.
+Eine direkte API-Integration kann bereits
+ausreichen.
 
 198
 00:11:55,867 --> 00:11:59,800
-Fügen Sie MCP hinzu, wenn kompatible Apps von einer gemeinsamen Tool-Schnittstelle profitieren.
+Fügen Sie MCP hinzu, wenn kompatible Apps von einer
+gemeinsamen Tool-Schnittstelle profitieren.
 
 199
 00:12:00,667 --> 00:12:03,867
-Diesen Unterschied zu verstehen hilft mehr als einen Sieger zu küren.
+Diesen Unterschied zu verstehen ist nützlicher, als
+einen Sieger zu küren.
 
 200
 00:12:05,800 --> 00:12:08,300
@@ -800,39 +942,45 @@ Vergleichen wir beide Integrationswege im Code.
 
 201
 00:12:09,167 --> 00:12:11,367
-Wähle TypeScript für das Node-Ökosystem.
+Wählen Sie TypeScript für das Node-Ökosystem.
 
 202
 00:12:12,233 --> 00:12:15,633
-Pausiere und kopiere den ganzen Prompt in deinen Coding-Agenten.
+Pausieren Sie, um diesen vollständigen Prompt in
+Ihren KI-Coding-Agenten zu kopieren.
 
 203
 00:12:20,000 --> 00:12:21,833
-Für Python nutze diese Variante.
+Für Python nutzen Sie diese Version.
 
 204
 00:12:22,667 --> 00:12:26,167
-Lass den Agenten deine API prüfen und beide Ansätze vergleichen.
+Bitten Sie den Agenten, Ihre API zu prüfen und beide
+Designs zu vergleichen.
 
 205
 00:12:27,000 --> 00:12:30,100
-Die Tests nutzen Mockdaten, keine echten Zugangsdaten.
+Die Testsuite nutzt Mock-Daten, keine echten
+Zugangsdaten.
 
 206
 00:12:34,467 --> 00:12:35,700
-Hier ist die Go-Variante.
+Hier ist die Go-Version.
 
 207
 00:12:36,567 --> 00:12:40,233
-Jeder Prompt prüft Erkennung, Berechtigungen und Fehlerverhalten.
+Jeder Prompt prüft Discovery, Berechtigungen und
+Fehlerverhalten.
 
 208
 00:12:41,067 --> 00:12:44,133
-Wähle eine Sprache und lass den Agenten beide Wege testen.
+Wählen Sie eine Sprache und lassen Sie den Agenten
+beide Wege testen.
 
 209
 00:12:48,500 --> 00:12:52,500
-QuickFlow macht Technik durch visuelle Abläufe verständlich.
+QuickFlow macht Technik durch visuelle Workflows
+leichter verständlich.
 
 210
 00:12:58,100 --> 00:12:59,200
@@ -840,4 +988,4 @@ Danke fürs Zuschauen.
 
 211
 00:13:00,033 --> 00:13:01,767
-Abonniere für mehr von QuickFlow.
+Abonnieren Sie für mehr QuickFlow.
