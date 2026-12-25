@@ -27,22 +27,10 @@ Ordered chapters (engineering supplies actual timestamps):
 Estimated duration: 701.0s. Natural mid-roll candidates: after Where Connections Multiply and Nine Adapters or Six? (owner chooses actual breaks).
 
 Quiz
-1. What happens to the existing hotel API in the MCP example?
-A. It is deleted
-B. It remains behind the tool adapter
-C. It becomes the model
-D. It automatically books rooms
+1. What happens to the existing hotel API when an AI app connects through an MCP server?
+A. It is deleted and replaced by the AI model
+B. It remains behind the MCP server, which translates tool calls into API requests
+C. It automatically books the room on every tool discovery call
 
-2. What does nine versus six count?
-A. Network packets
-B. Hotel rooms
-C. Illustrative integration pieces
-D. Guaranteed cost savings
-
-3. When might direct integration be simpler?
-A. One fixed app and API
-B. Every possible system
-C. Only when AI is absent
-D. Never
-
-Answer key: 1 B, 2 C, 3 A.
+Answer key: B
+Explanation: MCP standardizes how compatible AI apps discover and invoke tools (`tools/list`, `tools/call`), while the MCP server still calls the existing Hotel API behind it.

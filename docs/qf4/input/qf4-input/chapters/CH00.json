@@ -85,8 +85,8 @@
     {
       "sceneId": "CH00-S02",
       "purpose": "Early answer and context",
-      "narrationText": "Both paths can reach the same hotel system. We are comparing two integration designs, and the M C P design can still use the same A P I behind it. We are comparing two integration designs, and the MCP design can still use the same API behind it. MCP gives AI apps a common way to discover and use tools. The API still does its job. The difference is how the app learns what it can ask for, and how much connection work can be reused. Imagine a guest asking whether room 402 is free on June ten. All the room data in this video is fictional, so we can follow the mechanism without depending on a real hotel.",
-      "ttsText": "Both paths can reach the same hotel system. We are comparing two integration designs, and the M C P design can still use the same A P I behind it. We are comparing two integration designs, and the MCP design can still use the same API behind it. M C P gives AI apps a common way to discover and use tools. The A P I still does its job. The difference is how the app learns what it can ask for, and how much connection work can be reused. Imagine a guest asking whether room four oh two is free on June ten. All the room data in this video is fictional, so we can follow the mechanism without depending on a real hotel.",
+      "narrationText": "Both paths can reach the same hotel system. We are comparing two integration designs, and the MCP design can still use the same API behind it. MCP gives AI apps a common way to discover and use tools. The API still does its job. The difference is how the app learns what it can ask for, and how much connection work can be reused. Imagine a guest asking whether room 402 is free on June ten. All the room data in this video is fictional, so we can follow the mechanism without depending on a real hotel.",
+      "ttsText": "Both paths can reach the same hotel system. We are comparing two integration designs, and the M C P design can still use the same A P I behind it. M C P gives AI apps a common way to discover and use tools. The A P I still does its job. The difference is how the app learns what it can ask for, and how much connection work can be reused. Imagine a guest asking whether room four oh two is free on June ten. All the room data in this video is fictional, so we can follow the mechanism without depending on a real hotel.",
       "onScreenText": [
         "AI App",
         "Custom Adapter",
@@ -139,7 +139,7 @@
       "initialState": "Show named actors in layout; all transient cards, active links and outcomes hidden until their cue.",
       "motionCues": [
         {
-          "triggerPhrase": "Both paths can reach the same hotel system. We are comparing two integration designs, and the M C P design can still use the same A P I behind it. We are comparing two integration designs, and the MCP design can still use the same API behind it. M C P gives AI apps a common way to discover and use tools.",
+          "triggerPhrase": "Both paths can reach the same hotel system. We are comparing two integration designs, and the M C P design can still use the same A P I behind it. M C P gives AI apps a common way to discover and use tools.",
           "occurrence": 1,
           "action": "reveal or update",
           "source": "host",

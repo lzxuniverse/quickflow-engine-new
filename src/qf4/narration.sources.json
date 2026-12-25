@@ -174,7 +174,7 @@
     },
     {
       "id": "CH00-S02",
-      "text": "Both paths can reach the same hotel system. We are comparing two integration designs, and the M C P design can still use the same A P I behind it. We are comparing two integration designs, and the MCP design can still use the same API behind it. M C P gives AI apps a common way to discover and use tools. The A P I still does its job. The difference is how the app learns what it can ask for, and how much connection work can be reused. Imagine a guest asking whether room four oh two is free on June ten. All the room data in this video is fictional, so we can follow the mechanism without depending on a real hotel.",
+      "text": "Both paths can reach the same hotel system. We are comparing two integration designs, and the M C P design can still use the same A P I behind it. M C P gives AI apps a common way to discover and use tools. The A P I still does its job. The difference is how the app learns what it can ask for, and how much connection work can be reused. Imagine a guest asking whether room four oh two is free on June ten. All the room data in this video is fictional, so we can follow the mechanism without depending on a real hotel.",
       "startFrame": 0,
       "windowFrames": 3000,
       "asset": "audio/qf4/CH00-S02.mp3",
@@ -189,8 +189,8 @@
         "pitch": "+0Hz",
         "captions": false
       },
-      "audioDurationSeconds": 40.032,
-      "sha256": "7b74ba4af5fdf8566791f67555f2d328afa0ee67bb3019c34b7b6a3e2981e689",
+      "audioDurationSeconds": 33.648,
+      "sha256": "9c05ab096159ef9248c6f225bc6a50e0c96bb6c0e8f0b0ad1c5d19c4a0f2e2f0",
       "words": [
         {
           "text": "Both",
@@ -343,485 +343,395 @@
           "endSeconds": 9.025
         },
         {
-          "text": "We",
-          "startSeconds": 9.9125,
-          "endSeconds": 10.0875
-        },
-        {
-          "text": "are",
-          "startSeconds": 10.1125,
-          "endSeconds": 10.2125
-        },
-        {
-          "text": "comparing",
-          "startSeconds": 10.2375,
-          "endSeconds": 10.675
-        },
-        {
-          "text": "two",
-          "startSeconds": 10.6875,
-          "endSeconds": 10.85
-        },
-        {
-          "text": "integration",
-          "startSeconds": 10.875,
-          "endSeconds": 11.375
-        },
-        {
-          "text": "designs",
-          "startSeconds": 11.4,
-          "endSeconds": 11.9
-        },
-        {
-          "text": "and",
-          "startSeconds": 12.1125,
-          "endSeconds": 12.2375
-        },
-        {
-          "text": "the",
-          "startSeconds": 12.2625,
-          "endSeconds": 12.337499999999999
-        },
-        {
-          "text": "MCP",
-          "startSeconds": 12.3625,
-          "endSeconds": 12.8625
-        },
-        {
-          "text": "design",
-          "startSeconds": 12.8875,
-          "endSeconds": 13.299999999999999
-        },
-        {
-          "text": "can",
-          "startSeconds": 13.3125,
-          "endSeconds": 13.4625
-        },
-        {
-          "text": "still",
-          "startSeconds": 13.475,
-          "endSeconds": 13.737499999999999
-        },
-        {
-          "text": "use",
-          "startSeconds": 13.7625,
-          "endSeconds": 13.962499999999999
-        },
-        {
-          "text": "the",
-          "startSeconds": 13.9875,
-          "endSeconds": 14.0875
-        },
-        {
-          "text": "same",
-          "startSeconds": 14.1125,
-          "endSeconds": 14.387500000000001
-        },
-        {
-          "text": "API",
-          "startSeconds": 14.4125,
-          "endSeconds": 14.8375
-        },
-        {
-          "text": "behind",
-          "startSeconds": 14.85,
-          "endSeconds": 15.2125
-        },
-        {
-          "text": "it",
-          "startSeconds": 15.225,
-          "endSeconds": 15.4
-        },
-        {
           "text": "M",
-          "startSeconds": 16.2875,
-          "endSeconds": 16.5
+          "startSeconds": 9.9125,
+          "endSeconds": 10.125
         },
         {
           "text": "C",
-          "startSeconds": 16.5125,
-          "endSeconds": 16.7
+          "startSeconds": 10.1375,
+          "endSeconds": 10.325
         },
         {
           "text": "P",
-          "startSeconds": 16.725,
-          "endSeconds": 16.925
+          "startSeconds": 10.35,
+          "endSeconds": 10.549999999999999
         },
         {
           "text": "gives",
-          "startSeconds": 16.9375,
-          "endSeconds": 17.2
+          "startSeconds": 10.5625,
+          "endSeconds": 10.825
         },
         {
           "text": "AI",
-          "startSeconds": 17.2125,
-          "endSeconds": 17.45
+          "startSeconds": 10.8375,
+          "endSeconds": 11.075000000000001
         },
         {
           "text": "apps",
-          "startSeconds": 17.475,
-          "endSeconds": 17.6625
+          "startSeconds": 11.1,
+          "endSeconds": 11.2875
         },
         {
           "text": "a",
-          "startSeconds": 17.675,
-          "endSeconds": 17.7375
+          "startSeconds": 11.3,
+          "endSeconds": 11.3625
         },
         {
           "text": "common",
-          "startSeconds": 17.7625,
-          "endSeconds": 18.099999999999998
+          "startSeconds": 11.3875,
+          "endSeconds": 11.725
         },
         {
           "text": "way",
-          "startSeconds": 18.1125,
-          "endSeconds": 18.2375
+          "startSeconds": 11.7375,
+          "endSeconds": 11.8625
         },
         {
           "text": "to",
-          "startSeconds": 18.2625,
-          "endSeconds": 18.3625
+          "startSeconds": 11.8875,
+          "endSeconds": 11.987499999999999
         },
         {
           "text": "discover",
-          "startSeconds": 18.375,
-          "endSeconds": 18.875
+          "startSeconds": 12.0,
+          "endSeconds": 12.5
         },
         {
           "text": "and",
-          "startSeconds": 18.8875,
-          "endSeconds": 18.9625
+          "startSeconds": 12.5125,
+          "endSeconds": 12.587499999999999
         },
         {
           "text": "use",
-          "startSeconds": 18.9875,
-          "endSeconds": 19.1875
+          "startSeconds": 12.6125,
+          "endSeconds": 12.8125
         },
         {
           "text": "tools",
-          "startSeconds": 19.2125,
-          "endSeconds": 19.7
+          "startSeconds": 12.8375,
+          "endSeconds": 13.325000000000001
         },
         {
           "text": "The",
-          "startSeconds": 20.5875,
-          "endSeconds": 20.737499999999997
+          "startSeconds": 14.2125,
+          "endSeconds": 14.3625
         },
         {
           "text": "A",
-          "startSeconds": 20.7625,
-          "endSeconds": 20.925
+          "startSeconds": 14.3875,
+          "endSeconds": 14.549999999999999
         },
         {
           "text": "P",
-          "startSeconds": 20.9375,
-          "endSeconds": 21.2125
+          "startSeconds": 14.5625,
+          "endSeconds": 14.8375
         },
         {
           "text": "I",
-          "startSeconds": 21.2375,
-          "endSeconds": 21.35
+          "startSeconds": 14.8625,
+          "endSeconds": 14.975000000000001
         },
         {
           "text": "still",
-          "startSeconds": 21.375,
-          "endSeconds": 21.6875
+          "startSeconds": 15.0,
+          "endSeconds": 15.3125
         },
         {
           "text": "does",
-          "startSeconds": 21.7125,
-          "endSeconds": 21.9
+          "startSeconds": 15.3375,
+          "endSeconds": 15.525
         },
         {
           "text": "its",
-          "startSeconds": 21.9125,
-          "endSeconds": 22.075000000000003
+          "startSeconds": 15.5375,
+          "endSeconds": 15.7
         },
         {
           "text": "job",
-          "startSeconds": 22.0875,
-          "endSeconds": 22.4625
+          "startSeconds": 15.7125,
+          "endSeconds": 16.0875
         },
         {
           "text": "The",
-          "startSeconds": 23.35,
-          "endSeconds": 23.4875
+          "startSeconds": 16.975,
+          "endSeconds": 17.1125
         },
         {
           "text": "difference",
-          "startSeconds": 23.5125,
-          "endSeconds": 23.8875
+          "startSeconds": 17.1375,
+          "endSeconds": 17.5125
         },
         {
           "text": "is",
-          "startSeconds": 23.9,
-          "endSeconds": 24.0125
+          "startSeconds": 17.525,
+          "endSeconds": 17.6375
         },
         {
           "text": "how",
-          "startSeconds": 24.0375,
-          "endSeconds": 24.1625
+          "startSeconds": 17.6625,
+          "endSeconds": 17.7875
         },
         {
           "text": "the",
-          "startSeconds": 24.175,
-          "endSeconds": 24.2875
+          "startSeconds": 17.8,
+          "endSeconds": 17.9125
         },
         {
           "text": "app",
-          "startSeconds": 24.3125,
-          "endSeconds": 24.525
+          "startSeconds": 17.9375,
+          "endSeconds": 18.15
         },
         {
           "text": "learns",
-          "startSeconds": 24.5375,
-          "endSeconds": 24.837500000000002
+          "startSeconds": 18.1625,
+          "endSeconds": 18.462500000000002
         },
         {
           "text": "what",
-          "startSeconds": 24.8625,
-          "endSeconds": 25.0
+          "startSeconds": 18.4875,
+          "endSeconds": 18.625
         },
         {
           "text": "it",
-          "startSeconds": 25.0125,
-          "endSeconds": 25.0875
+          "startSeconds": 18.6375,
+          "endSeconds": 18.7125
         },
         {
           "text": "can",
-          "startSeconds": 25.1125,
-          "endSeconds": 25.25
+          "startSeconds": 18.7375,
+          "endSeconds": 18.875
         },
         {
           "text": "ask",
-          "startSeconds": 25.275,
-          "endSeconds": 25.5125
+          "startSeconds": 18.9,
+          "endSeconds": 19.1375
         },
         {
           "text": "for",
-          "startSeconds": 25.5375,
-          "endSeconds": 25.8
+          "startSeconds": 19.1625,
+          "endSeconds": 19.425
         },
         {
           "text": "and",
-          "startSeconds": 26.0125,
-          "endSeconds": 26.0875
+          "startSeconds": 19.6375,
+          "endSeconds": 19.7125
         },
         {
           "text": "how",
-          "startSeconds": 26.1,
-          "endSeconds": 26.225
+          "startSeconds": 19.725,
+          "endSeconds": 19.85
         },
         {
           "text": "much",
-          "startSeconds": 26.2375,
-          "endSeconds": 26.4375
+          "startSeconds": 19.8625,
+          "endSeconds": 20.0625
         },
         {
           "text": "connection",
-          "startSeconds": 26.45,
-          "endSeconds": 26.912499999999998
+          "startSeconds": 20.075,
+          "endSeconds": 20.537499999999998
         },
         {
           "text": "work",
-          "startSeconds": 26.9375,
-          "endSeconds": 27.1375
+          "startSeconds": 20.5625,
+          "endSeconds": 20.7625
         },
         {
           "text": "can",
-          "startSeconds": 27.1625,
-          "endSeconds": 27.3
+          "startSeconds": 20.7875,
+          "endSeconds": 20.925
         },
         {
           "text": "be",
-          "startSeconds": 27.3125,
-          "endSeconds": 27.4375
+          "startSeconds": 20.9375,
+          "endSeconds": 21.0625
         },
         {
           "text": "reused",
-          "startSeconds": 27.45,
-          "endSeconds": 28.037499999999998
+          "startSeconds": 21.075,
+          "endSeconds": 21.662499999999998
         },
         {
           "text": "Imagine",
-          "startSeconds": 28.9125,
-          "endSeconds": 29.375
+          "startSeconds": 22.5375,
+          "endSeconds": 23.0
         },
         {
           "text": "a",
-          "startSeconds": 29.4,
-          "endSeconds": 29.45
+          "startSeconds": 23.025,
+          "endSeconds": 23.075
         },
         {
           "text": "guest",
-          "startSeconds": 29.4625,
-          "endSeconds": 29.737499999999997
+          "startSeconds": 23.0875,
+          "endSeconds": 23.362499999999997
         },
         {
           "text": "asking",
-          "startSeconds": 29.7625,
-          "endSeconds": 30.125
+          "startSeconds": 23.3875,
+          "endSeconds": 23.75
         },
         {
           "text": "whether",
-          "startSeconds": 30.1375,
-          "endSeconds": 30.412499999999998
+          "startSeconds": 23.7625,
+          "endSeconds": 24.037499999999998
         },
         {
           "text": "room",
-          "startSeconds": 30.4375,
-          "endSeconds": 30.6125
+          "startSeconds": 24.0625,
+          "endSeconds": 24.2375
         },
         {
           "text": "four",
-          "startSeconds": 30.6375,
-          "endSeconds": 30.8875
+          "startSeconds": 24.2625,
+          "endSeconds": 24.5125
         },
         {
           "text": "oh",
-          "startSeconds": 30.9,
-          "endSeconds": 30.9625
+          "startSeconds": 24.525,
+          "endSeconds": 24.5875
         },
         {
           "text": "two",
-          "startSeconds": 30.9875,
-          "endSeconds": 31.2625
+          "startSeconds": 24.6125,
+          "endSeconds": 24.8875
         },
         {
           "text": "is",
-          "startSeconds": 31.275,
-          "endSeconds": 31.4
+          "startSeconds": 24.9,
+          "endSeconds": 25.025
         },
         {
           "text": "free",
-          "startSeconds": 31.425,
-          "endSeconds": 31.650000000000002
+          "startSeconds": 25.05,
+          "endSeconds": 25.275000000000002
         },
         {
           "text": "on",
-          "startSeconds": 31.675,
-          "endSeconds": 31.8
+          "startSeconds": 25.3,
+          "endSeconds": 25.425
         },
         {
           "text": "June",
-          "startSeconds": 31.825,
-          "endSeconds": 32.05
+          "startSeconds": 25.45,
+          "endSeconds": 25.675
         },
         {
           "text": "ten",
-          "startSeconds": 32.075,
-          "endSeconds": 32.4375
+          "startSeconds": 25.7,
+          "endSeconds": 26.0625
         },
         {
           "text": "All",
-          "startSeconds": 33.325,
-          "endSeconds": 33.525000000000006
+          "startSeconds": 26.95,
+          "endSeconds": 27.15
         },
         {
           "text": "the",
-          "startSeconds": 33.55,
-          "endSeconds": 33.662499999999994
+          "startSeconds": 27.175,
+          "endSeconds": 27.2875
         },
         {
           "text": "room",
-          "startSeconds": 33.6875,
-          "endSeconds": 33.9
+          "startSeconds": 27.3125,
+          "endSeconds": 27.525
         },
         {
           "text": "data",
-          "startSeconds": 33.925,
-          "endSeconds": 34.2125
+          "startSeconds": 27.55,
+          "endSeconds": 27.837500000000002
         },
         {
           "text": "in",
-          "startSeconds": 34.225,
-          "endSeconds": 34.325
+          "startSeconds": 27.85,
+          "endSeconds": 27.950000000000003
         },
         {
           "text": "this",
-          "startSeconds": 34.35,
-          "endSeconds": 34.525
+          "startSeconds": 27.975,
+          "endSeconds": 28.150000000000002
         },
         {
           "text": "video",
-          "startSeconds": 34.55,
-          "endSeconds": 34.912499999999994
+          "startSeconds": 28.175,
+          "endSeconds": 28.5375
         },
         {
           "text": "is",
-          "startSeconds": 34.9375,
-          "endSeconds": 35.0625
+          "startSeconds": 28.5625,
+          "endSeconds": 28.6875
         },
         {
           "text": "fictional",
-          "startSeconds": 35.075,
-          "endSeconds": 35.525000000000006
+          "startSeconds": 28.7,
+          "endSeconds": 29.15
         },
         {
           "text": "so",
-          "startSeconds": 35.8375,
-          "endSeconds": 35.9375
+          "startSeconds": 29.4625,
+          "endSeconds": 29.5625
         },
         {
           "text": "we",
-          "startSeconds": 35.95,
-          "endSeconds": 36.075
+          "startSeconds": 29.575,
+          "endSeconds": 29.7
         },
         {
           "text": "can",
-          "startSeconds": 36.1,
-          "endSeconds": 36.237500000000004
+          "startSeconds": 29.725,
+          "endSeconds": 29.8625
         },
         {
           "text": "follow",
-          "startSeconds": 36.2625,
-          "endSeconds": 36.575
+          "startSeconds": 29.8875,
+          "endSeconds": 30.2
         },
         {
           "text": "the",
-          "startSeconds": 36.6,
-          "endSeconds": 36.7125
+          "startSeconds": 30.225,
+          "endSeconds": 30.337500000000002
         },
         {
           "text": "mechanism",
-          "startSeconds": 36.725,
-          "endSeconds": 37.300000000000004
+          "startSeconds": 30.35,
+          "endSeconds": 30.925
         },
         {
           "text": "without",
-          "startSeconds": 37.325,
-          "endSeconds": 37.625
+          "startSeconds": 30.95,
+          "endSeconds": 31.25
         },
         {
           "text": "depending",
-          "startSeconds": 37.6375,
-          "endSeconds": 38.087500000000006
+          "startSeconds": 31.2625,
+          "endSeconds": 31.7125
         },
         {
           "text": "on",
-          "startSeconds": 38.1125,
-          "endSeconds": 38.224999999999994
+          "startSeconds": 31.7375,
+          "endSeconds": 31.85
         },
         {
           "text": "a",
-          "startSeconds": 38.25,
-          "endSeconds": 38.2875
+          "startSeconds": 31.875,
+          "endSeconds": 31.9125
         },
         {
           "text": "real",
-          "startSeconds": 38.3,
-          "endSeconds": 38.574999999999996
+          "startSeconds": 31.925,
+          "endSeconds": 32.2
         },
         {
           "text": "hotel",
-          "startSeconds": 38.6,
-          "endSeconds": 39.1375
+          "startSeconds": 32.225,
+          "endSeconds": 32.7625
         }
       ]
     },
     {
       "id": "CH01-S01",
-      "text": "Start with a hotel that already has a booking system. It keeps track of rooms and exposes a way for other software to ask questions. That doorway is an application programming interface, or A P I. A developer reads the hotel interface description and learns which operation checks a room. In our example, the operation needs a room number and a date. The developer builds a small adapter inside the AI app. When the guest asks about room four oh two, the app extracts the room number and date. The adapter turns those values into the particular request that this hotel expects. The model can propose an operation with structured arguments. The app checks that proposal, and the adapter executes the API request. The model can propose an operation with structured arguments. The app checks that proposal, and the adapter executes the A P I request. The model does not need to invent a web address. The hotel system looks up the room and returns a result. The adapter reads the response and gives the app a useful value. The app can then explain that the room is free, without making a reservation.",
+      "text": "Start with a hotel that already has a booking system. It keeps track of rooms and exposes a way for other software to ask questions. That doorway is an application programming interface, or A P I. A developer reads the hotel interface description and learns which operation checks a room. In our example, the operation needs a room number and a date. The developer builds a small adapter inside the AI app. When the guest asks about room four oh two, the app extracts the room number and date. The adapter turns those values into the particular request that this hotel expects. The model can propose an operation with structured arguments. The app checks that proposal, and the adapter executes the API request. The model does not need to invent a web address. The hotel system looks up the room and returns a result. The adapter reads the response and gives the app a useful value. The app can then explain that the room is free, without making a reservation.",
       "startFrame": 0,
       "windowFrames": 3000,
       "asset": "audio/qf4/CH01-S01.mp3",
@@ -836,8 +746,8 @@
         "pitch": "+0Hz",
         "captions": false
       },
-      "audioDurationSeconds": 72.408,
-      "sha256": "30bc8aebbb165585393dd8722d1d669e67604702747286920243d162b8b538b1",
+      "audioDurationSeconds": 63.096,
+      "sha256": "877569e31ffe9ce3db76df524ef6f7ed407456f936aa61678669eef09f264b3c",
       "words": [
         {
           "text": "Start",
@@ -1457,352 +1367,237 @@
         {
           "text": "The",
           "startSeconds": 46.9125,
-          "endSeconds": 47.050000000000004
+          "endSeconds": 47.0375
         },
         {
           "text": "model",
-          "startSeconds": 47.0625,
-          "endSeconds": 47.4125
-        },
-        {
-          "text": "can",
-          "startSeconds": 47.4375,
-          "endSeconds": 47.6
-        },
-        {
-          "text": "propose",
-          "startSeconds": 47.625,
-          "endSeconds": 48.0625
-        },
-        {
-          "text": "an",
-          "startSeconds": 48.0875,
-          "endSeconds": 48.1875
-        },
-        {
-          "text": "operation",
-          "startSeconds": 48.2125,
-          "endSeconds": 48.8125
-        },
-        {
-          "text": "with",
-          "startSeconds": 48.8375,
-          "endSeconds": 48.9875
-        },
-        {
-          "text": "structured",
-          "startSeconds": 49.0,
-          "endSeconds": 49.525
-        },
-        {
-          "text": "arguments",
-          "startSeconds": 49.55,
-          "endSeconds": 50.2125
-        },
-        {
-          "text": "The",
-          "startSeconds": 51.0875,
-          "endSeconds": 51.2375
-        },
-        {
-          "text": "app",
-          "startSeconds": 51.2625,
-          "endSeconds": 51.45
-        },
-        {
-          "text": "checks",
-          "startSeconds": 51.475,
-          "endSeconds": 51.75
-        },
-        {
-          "text": "that",
-          "startSeconds": 51.775,
-          "endSeconds": 51.925
-        },
-        {
-          "text": "proposal",
-          "startSeconds": 51.9375,
-          "endSeconds": 52.5
-        },
-        {
-          "text": "and",
-          "startSeconds": 52.725,
-          "endSeconds": 52.8125
-        },
-        {
-          "text": "the",
-          "startSeconds": 52.8375,
-          "endSeconds": 52.949999999999996
-        },
-        {
-          "text": "adapter",
-          "startSeconds": 52.9625,
-          "endSeconds": 53.4125
-        },
-        {
-          "text": "executes",
-          "startSeconds": 53.4375,
-          "endSeconds": 53.9875
-        },
-        {
-          "text": "the",
-          "startSeconds": 54.0125,
-          "endSeconds": 54.125
-        },
-        {
-          "text": "A",
-          "startSeconds": 54.15,
-          "endSeconds": 54.2875
-        },
-        {
-          "text": "P",
-          "startSeconds": 54.3125,
-          "endSeconds": 54.5625
-        },
-        {
-          "text": "I",
-          "startSeconds": 54.5875,
-          "endSeconds": 54.725
-        },
-        {
-          "text": "request",
-          "startSeconds": 54.75,
-          "endSeconds": 55.35
-        },
-        {
-          "text": "The",
-          "startSeconds": 56.225,
-          "endSeconds": 56.35
-        },
-        {
-          "text": "model",
-          "startSeconds": 56.3625,
-          "endSeconds": 56.7125
+          "startSeconds": 47.05,
+          "endSeconds": 47.4
         },
         {
           "text": "does",
-          "startSeconds": 56.7375,
-          "endSeconds": 56.912499999999994
+          "startSeconds": 47.425,
+          "endSeconds": 47.599999999999994
         },
         {
           "text": "not",
-          "startSeconds": 56.9375,
-          "endSeconds": 57.175
+          "startSeconds": 47.625,
+          "endSeconds": 47.8625
         },
         {
           "text": "need",
-          "startSeconds": 57.1875,
-          "endSeconds": 57.3875
+          "startSeconds": 47.875,
+          "endSeconds": 48.075
         },
         {
           "text": "to",
-          "startSeconds": 57.4125,
-          "endSeconds": 57.525
+          "startSeconds": 48.1,
+          "endSeconds": 48.2125
         },
         {
           "text": "invent",
-          "startSeconds": 57.55,
-          "endSeconds": 57.875
+          "startSeconds": 48.2375,
+          "endSeconds": 48.5625
         },
         {
           "text": "a",
-          "startSeconds": 57.9,
-          "endSeconds": 57.9625
+          "startSeconds": 48.5875,
+          "endSeconds": 48.65
         },
         {
           "text": "web",
-          "startSeconds": 57.9875,
-          "endSeconds": 58.199999999999996
+          "startSeconds": 48.675,
+          "endSeconds": 48.887499999999996
         },
         {
           "text": "address",
-          "startSeconds": 58.2125,
-          "endSeconds": 58.725
+          "startSeconds": 48.9,
+          "endSeconds": 49.4125
         },
         {
           "text": "The",
-          "startSeconds": 59.6,
-          "endSeconds": 59.7125
+          "startSeconds": 50.2875,
+          "endSeconds": 50.4
         },
         {
           "text": "hotel",
-          "startSeconds": 59.7375,
-          "endSeconds": 60.137499999999996
+          "startSeconds": 50.425,
+          "endSeconds": 50.824999999999996
         },
         {
           "text": "system",
-          "startSeconds": 60.1625,
-          "endSeconds": 60.575
+          "startSeconds": 50.85,
+          "endSeconds": 51.2625
         },
         {
           "text": "looks",
-          "startSeconds": 60.6,
-          "endSeconds": 60.825
+          "startSeconds": 51.2875,
+          "endSeconds": 51.5125
         },
         {
           "text": "up",
-          "startSeconds": 60.85,
-          "endSeconds": 60.9625
+          "startSeconds": 51.5375,
+          "endSeconds": 51.65
         },
         {
           "text": "the",
-          "startSeconds": 60.9875,
-          "endSeconds": 61.0875
+          "startSeconds": 51.675,
+          "endSeconds": 51.775
         },
         {
           "text": "room",
-          "startSeconds": 61.1125,
-          "endSeconds": 61.412499999999994
+          "startSeconds": 51.8,
+          "endSeconds": 52.099999999999994
         },
         {
           "text": "and",
-          "startSeconds": 61.4375,
-          "endSeconds": 61.55
+          "startSeconds": 52.125,
+          "endSeconds": 52.2375
         },
         {
           "text": "returns",
-          "startSeconds": 61.575,
-          "endSeconds": 61.987500000000004
+          "startSeconds": 52.2625,
+          "endSeconds": 52.675000000000004
         },
         {
           "text": "a",
-          "startSeconds": 62.0,
-          "endSeconds": 62.05
+          "startSeconds": 52.6875,
+          "endSeconds": 52.7375
         },
         {
           "text": "result",
-          "startSeconds": 62.075,
-          "endSeconds": 62.612500000000004
+          "startSeconds": 52.7625,
+          "endSeconds": 53.300000000000004
         },
         {
           "text": "The",
-          "startSeconds": 63.4875,
-          "endSeconds": 63.637499999999996
+          "startSeconds": 54.175,
+          "endSeconds": 54.324999999999996
         },
         {
           "text": "adapter",
-          "startSeconds": 63.65,
-          "endSeconds": 64.1375
+          "startSeconds": 54.3375,
+          "endSeconds": 54.824999999999996
         },
         {
           "text": "reads",
-          "startSeconds": 64.1625,
-          "endSeconds": 64.39999999999999
+          "startSeconds": 54.85,
+          "endSeconds": 55.0875
         },
         {
           "text": "the",
-          "startSeconds": 64.425,
-          "endSeconds": 64.52499999999999
+          "startSeconds": 55.1125,
+          "endSeconds": 55.2125
         },
         {
           "text": "response",
-          "startSeconds": 64.5375,
-          "endSeconds": 65.1125
+          "startSeconds": 55.225,
+          "endSeconds": 55.800000000000004
         },
         {
           "text": "and",
-          "startSeconds": 65.125,
-          "endSeconds": 65.225
+          "startSeconds": 55.8125,
+          "endSeconds": 55.9125
         },
         {
           "text": "gives",
-          "startSeconds": 65.25,
-          "endSeconds": 65.5
+          "startSeconds": 55.9375,
+          "endSeconds": 56.1875
         },
         {
           "text": "the",
-          "startSeconds": 65.525,
-          "endSeconds": 65.625
+          "startSeconds": 56.2125,
+          "endSeconds": 56.3125
         },
         {
           "text": "app",
-          "startSeconds": 65.65,
-          "endSeconds": 65.875
+          "startSeconds": 56.3375,
+          "endSeconds": 56.5625
         },
         {
           "text": "a",
-          "startSeconds": 65.8875,
-          "endSeconds": 65.9375
+          "startSeconds": 56.575,
+          "endSeconds": 56.625
         },
         {
           "text": "useful",
-          "startSeconds": 65.9625,
-          "endSeconds": 66.36250000000001
+          "startSeconds": 56.65,
+          "endSeconds": 57.05
         },
         {
           "text": "value",
-          "startSeconds": 66.375,
-          "endSeconds": 66.8375
+          "startSeconds": 57.0625,
+          "endSeconds": 57.525
         },
         {
           "text": "The",
-          "startSeconds": 67.7125,
-          "endSeconds": 67.86250000000001
+          "startSeconds": 58.4,
+          "endSeconds": 58.55
         },
         {
           "text": "app",
-          "startSeconds": 67.8875,
-          "endSeconds": 68.05
+          "startSeconds": 58.575,
+          "endSeconds": 58.737500000000004
         },
         {
           "text": "can",
-          "startSeconds": 68.0625,
-          "endSeconds": 68.2
+          "startSeconds": 58.75,
+          "endSeconds": 58.8875
         },
         {
           "text": "then",
-          "startSeconds": 68.225,
-          "endSeconds": 68.375
+          "startSeconds": 58.9125,
+          "endSeconds": 59.0625
         },
         {
           "text": "explain",
-          "startSeconds": 68.4,
-          "endSeconds": 68.8125
+          "startSeconds": 59.0875,
+          "endSeconds": 59.5
         },
         {
           "text": "that",
-          "startSeconds": 68.8375,
-          "endSeconds": 68.9625
+          "startSeconds": 59.525,
+          "endSeconds": 59.65
         },
         {
           "text": "the",
-          "startSeconds": 68.9875,
-          "endSeconds": 69.1
+          "startSeconds": 59.675,
+          "endSeconds": 59.787499999999994
         },
         {
           "text": "room",
-          "startSeconds": 69.125,
-          "endSeconds": 69.3375
+          "startSeconds": 59.8125,
+          "endSeconds": 60.025
         },
         {
           "text": "is",
-          "startSeconds": 69.35,
-          "endSeconds": 69.46249999999999
+          "startSeconds": 60.0375,
+          "endSeconds": 60.15
         },
         {
           "text": "free",
-          "startSeconds": 69.475,
-          "endSeconds": 69.8125
+          "startSeconds": 60.1625,
+          "endSeconds": 60.5
         },
         {
           "text": "without",
-          "startSeconds": 70.05,
-          "endSeconds": 70.3625
+          "startSeconds": 60.7375,
+          "endSeconds": 61.05
         },
         {
           "text": "making",
-          "startSeconds": 70.375,
-          "endSeconds": 70.6875
+          "startSeconds": 61.0625,
+          "endSeconds": 61.375
         },
         {
           "text": "a",
-          "startSeconds": 70.7,
-          "endSeconds": 70.75
+          "startSeconds": 61.3875,
+          "endSeconds": 61.4375
         },
         {
           "text": "reservation",
-          "startSeconds": 70.775,
-          "endSeconds": 71.5125
+          "startSeconds": 61.4625,
+          "endSeconds": 62.199999999999996
         }
       ]
     },
@@ -3357,7 +3152,7 @@
     },
     {
       "id": "CH03-S01",
-      "text": "Instead of teaching each app the details of every hotel service, imagine giving the apps a shared way to ask what tools are available. This is the role of the Model Context Protocol, or M C P. It is a standard for exchanging context and capabilities. Here we focus on tools; M C P also supports resources and prompts. Here we focus on tools; MCP also supports resources and prompts. The AI app contains a connector called an M C P client. It communicates with an M C P server, a program that exposes capabilities. In this example the server contains the hotel specific adapter. It still knows how to call the existing hotel A P I. The service specific code remains, but compatible apps can reuse a common discovery and calling interface. The hotel does not have to throw away its booking system. The new server can translate a common tool request into the request that the old hotel A P I understands. Other M C P servers might use a database or local code instead. An A P I wrapper is one design, not a requirement.",
+      "text": "Instead of teaching each app the details of every hotel service, imagine giving the apps a shared way to ask what tools are available. This is the role of the Model Context Protocol, or M C P. It is a standard for exchanging context and capabilities. Here we focus on tools; M C P also supports resources and prompts. The AI app contains a connector called an M C P client. It communicates with an M C P server, a program that exposes capabilities. In this example the server contains the hotel specific adapter. It still knows how to call the existing hotel A P I. The service specific code remains, but compatible apps can reuse a common discovery and calling interface. The hotel does not have to throw away its booking system. The new server can translate a common tool request into the request that the old hotel A P I understands. Other M C P servers might use a database or local code instead. An A P I wrapper is one design, not a requirement.",
       "startFrame": 0,
       "windowFrames": 3000,
       "asset": "audio/qf4/CH03-S01.mp3",
@@ -3372,8 +3167,8 @@
         "pitch": "+0Hz",
         "captions": false
       },
-      "audioDurationSeconds": 69.48,
-      "sha256": "9c4f20c3e2f690a63355f0e933901e89a19e3fdaec5fcb1529f51014faf01436",
+      "audioDurationSeconds": 64.44,
+      "sha256": "084033ca8270fb52882cbc3c69e9725cb3f0d35f88fcbdf117b4d774f5045e36",
       "words": [
         {
           "text": "Instead",
@@ -3671,655 +3466,600 @@
           "endSeconds": 20.35
         },
         {
-          "text": "Here",
-          "startSeconds": 21.225,
-          "endSeconds": 21.450000000000003
-        },
-        {
-          "text": "we",
-          "startSeconds": 21.475,
-          "endSeconds": 21.587500000000002
-        },
-        {
-          "text": "focus",
-          "startSeconds": 21.6125,
-          "endSeconds": 22.025000000000002
-        },
-        {
-          "text": "on",
-          "startSeconds": 22.05,
-          "endSeconds": 22.175
-        },
-        {
-          "text": "tools",
-          "startSeconds": 22.2,
-          "endSeconds": 22.5875
-        },
-        {
-          "text": "MCP",
-          "startSeconds": 22.7625,
-          "endSeconds": 23.3625
-        },
-        {
-          "text": "also",
-          "startSeconds": 23.3875,
-          "endSeconds": 23.6875
-        },
-        {
-          "text": "supports",
-          "startSeconds": 23.7125,
-          "endSeconds": 24.162499999999998
-        },
-        {
-          "text": "resources",
-          "startSeconds": 24.1875,
-          "endSeconds": 24.75
-        },
-        {
-          "text": "and",
-          "startSeconds": 24.775,
-          "endSeconds": 24.8875
-        },
-        {
-          "text": "prompts",
-          "startSeconds": 24.9125,
-          "endSeconds": 25.400000000000002
-        },
-        {
           "text": "The",
-          "startSeconds": 26.2625,
-          "endSeconds": 26.412499999999998
+          "startSeconds": 21.225,
+          "endSeconds": 21.375
         },
         {
           "text": "AI",
-          "startSeconds": 26.4375,
-          "endSeconds": 26.7625
+          "startSeconds": 21.4,
+          "endSeconds": 21.724999999999998
         },
         {
           "text": "app",
-          "startSeconds": 26.7875,
-          "endSeconds": 26.975
+          "startSeconds": 21.75,
+          "endSeconds": 21.9375
         },
         {
           "text": "contains",
-          "startSeconds": 27.0,
-          "endSeconds": 27.4125
+          "startSeconds": 21.9625,
+          "endSeconds": 22.375
         },
         {
           "text": "a",
-          "startSeconds": 27.425,
-          "endSeconds": 27.4875
+          "startSeconds": 22.3875,
+          "endSeconds": 22.45
         },
         {
           "text": "connector",
-          "startSeconds": 27.5125,
-          "endSeconds": 27.974999999999998
+          "startSeconds": 22.475,
+          "endSeconds": 22.9375
         },
         {
           "text": "called",
-          "startSeconds": 28.0,
-          "endSeconds": 28.2375
+          "startSeconds": 22.9625,
+          "endSeconds": 23.2
         },
         {
           "text": "an",
-          "startSeconds": 28.2625,
-          "endSeconds": 28.3625
+          "startSeconds": 23.225,
+          "endSeconds": 23.325000000000003
         },
         {
           "text": "M",
-          "startSeconds": 28.3875,
-          "endSeconds": 28.5625
+          "startSeconds": 23.35,
+          "endSeconds": 23.525000000000002
         },
         {
           "text": "C",
-          "startSeconds": 28.575,
-          "endSeconds": 28.775
+          "startSeconds": 23.5375,
+          "endSeconds": 23.7375
         },
         {
           "text": "P",
-          "startSeconds": 28.8,
-          "endSeconds": 28.962500000000002
+          "startSeconds": 23.7625,
+          "endSeconds": 23.925
         },
         {
           "text": "client",
-          "startSeconds": 28.9875,
-          "endSeconds": 29.45
+          "startSeconds": 23.95,
+          "endSeconds": 24.412499999999998
         },
         {
           "text": "It",
-          "startSeconds": 30.3375,
-          "endSeconds": 30.5
+          "startSeconds": 25.3,
+          "endSeconds": 25.462500000000002
         },
         {
           "text": "communicates",
-          "startSeconds": 30.525,
-          "endSeconds": 31.174999999999997
+          "startSeconds": 25.4875,
+          "endSeconds": 26.1375
         },
         {
           "text": "with",
-          "startSeconds": 31.2,
-          "endSeconds": 31.3375
+          "startSeconds": 26.1625,
+          "endSeconds": 26.3
         },
         {
           "text": "an",
-          "startSeconds": 31.3625,
-          "endSeconds": 31.475
+          "startSeconds": 26.325,
+          "endSeconds": 26.4375
         },
         {
           "text": "M",
-          "startSeconds": 31.5,
-          "endSeconds": 31.6625
+          "startSeconds": 26.4625,
+          "endSeconds": 26.625
         },
         {
           "text": "C",
-          "startSeconds": 31.675,
-          "endSeconds": 31.900000000000002
+          "startSeconds": 26.6375,
+          "endSeconds": 26.8625
         },
         {
           "text": "P",
-          "startSeconds": 31.925,
-          "endSeconds": 32.125
+          "startSeconds": 26.8875,
+          "endSeconds": 27.0875
         },
         {
           "text": "server",
-          "startSeconds": 32.15,
-          "endSeconds": 32.5375
+          "startSeconds": 27.1125,
+          "endSeconds": 27.5
         },
         {
           "text": "a",
-          "startSeconds": 32.75,
-          "endSeconds": 32.8125
+          "startSeconds": 27.7125,
+          "endSeconds": 27.775
         },
         {
           "text": "program",
-          "startSeconds": 32.825,
-          "endSeconds": 33.275000000000006
+          "startSeconds": 27.7875,
+          "endSeconds": 28.2375
         },
         {
           "text": "that",
-          "startSeconds": 33.3,
-          "endSeconds": 33.425
+          "startSeconds": 28.2625,
+          "endSeconds": 28.3875
         },
         {
           "text": "exposes",
-          "startSeconds": 33.45,
-          "endSeconds": 33.987500000000004
+          "startSeconds": 28.4125,
+          "endSeconds": 28.950000000000003
         },
         {
           "text": "capabilities",
-          "startSeconds": 34.0125,
-          "endSeconds": 34.85
+          "startSeconds": 28.975,
+          "endSeconds": 29.8125
         },
         {
           "text": "In",
-          "startSeconds": 35.7375,
-          "endSeconds": 35.925
+          "startSeconds": 30.7,
+          "endSeconds": 30.8875
         },
         {
           "text": "this",
-          "startSeconds": 35.95,
-          "endSeconds": 36.125
+          "startSeconds": 30.9125,
+          "endSeconds": 31.087500000000002
         },
         {
           "text": "example",
-          "startSeconds": 36.15,
-          "endSeconds": 36.65
+          "startSeconds": 31.1125,
+          "endSeconds": 31.6125
         },
         {
           "text": "the",
-          "startSeconds": 36.675,
-          "endSeconds": 36.8
+          "startSeconds": 31.6375,
+          "endSeconds": 31.7625
         },
         {
           "text": "server",
-          "startSeconds": 36.825,
-          "endSeconds": 37.212500000000006
+          "startSeconds": 31.7875,
+          "endSeconds": 32.175000000000004
         },
         {
           "text": "contains",
-          "startSeconds": 37.2375,
-          "endSeconds": 37.7125
+          "startSeconds": 32.2,
+          "endSeconds": 32.675000000000004
         },
         {
           "text": "the",
-          "startSeconds": 37.7375,
-          "endSeconds": 37.8375
+          "startSeconds": 32.7,
+          "endSeconds": 32.800000000000004
         },
         {
           "text": "hotel",
-          "startSeconds": 37.8625,
-          "endSeconds": 38.287499999999994
+          "startSeconds": 32.825,
+          "endSeconds": 33.25
         },
         {
           "text": "specific",
-          "startSeconds": 38.3125,
-          "endSeconds": 38.825
+          "startSeconds": 33.275,
+          "endSeconds": 33.7875
         },
         {
           "text": "adapter",
-          "startSeconds": 38.8375,
-          "endSeconds": 39.375
+          "startSeconds": 33.8,
+          "endSeconds": 34.3375
         },
         {
           "text": "It",
-          "startSeconds": 40.2625,
-          "endSeconds": 40.4125
+          "startSeconds": 35.225,
+          "endSeconds": 35.375
         },
         {
           "text": "still",
-          "startSeconds": 40.4375,
-          "endSeconds": 40.6875
+          "startSeconds": 35.4,
+          "endSeconds": 35.65
         },
         {
           "text": "knows",
-          "startSeconds": 40.7125,
-          "endSeconds": 40.925
+          "startSeconds": 35.675,
+          "endSeconds": 35.887499999999996
         },
         {
           "text": "how",
-          "startSeconds": 40.95,
-          "endSeconds": 41.0625
+          "startSeconds": 35.9125,
+          "endSeconds": 36.025
         },
         {
           "text": "to",
-          "startSeconds": 41.0875,
-          "endSeconds": 41.1875
+          "startSeconds": 36.05,
+          "endSeconds": 36.15
         },
         {
           "text": "call",
-          "startSeconds": 41.2,
-          "endSeconds": 41.400000000000006
+          "startSeconds": 36.1625,
+          "endSeconds": 36.362500000000004
         },
         {
           "text": "the",
-          "startSeconds": 41.425,
-          "endSeconds": 41.525
+          "startSeconds": 36.3875,
+          "endSeconds": 36.487500000000004
         },
         {
           "text": "existing",
-          "startSeconds": 41.55,
-          "endSeconds": 42.1125
+          "startSeconds": 36.5125,
+          "endSeconds": 37.075
         },
         {
           "text": "hotel",
-          "startSeconds": 42.1375,
-          "endSeconds": 42.5125
+          "startSeconds": 37.1,
+          "endSeconds": 37.475
         },
         {
           "text": "A",
-          "startSeconds": 42.5375,
-          "endSeconds": 42.6
+          "startSeconds": 37.5,
+          "endSeconds": 37.5625
         },
         {
           "text": "P",
-          "startSeconds": 42.625,
-          "endSeconds": 42.85
+          "startSeconds": 37.5875,
+          "endSeconds": 37.8125
         },
         {
           "text": "I",
-          "startSeconds": 42.875,
-          "endSeconds": 43.175
+          "startSeconds": 37.8375,
+          "endSeconds": 38.137499999999996
         },
         {
           "text": "The",
-          "startSeconds": 44.05,
-          "endSeconds": 44.1875
+          "startSeconds": 39.0125,
+          "endSeconds": 39.150000000000006
         },
         {
           "text": "service",
-          "startSeconds": 44.2125,
-          "endSeconds": 44.55
+          "startSeconds": 39.175,
+          "endSeconds": 39.512499999999996
         },
         {
           "text": "specific",
-          "startSeconds": 44.575,
-          "endSeconds": 45.050000000000004
+          "startSeconds": 39.5375,
+          "endSeconds": 40.0125
         },
         {
           "text": "code",
-          "startSeconds": 45.075,
-          "endSeconds": 45.300000000000004
+          "startSeconds": 40.0375,
+          "endSeconds": 40.2625
         },
         {
           "text": "remains",
-          "startSeconds": 45.3125,
-          "endSeconds": 45.775
+          "startSeconds": 40.275,
+          "endSeconds": 40.7375
         },
         {
           "text": "but",
-          "startSeconds": 46.0125,
-          "endSeconds": 46.1625
+          "startSeconds": 40.975,
+          "endSeconds": 41.125
         },
         {
           "text": "compatible",
-          "startSeconds": 46.1875,
-          "endSeconds": 46.775
+          "startSeconds": 41.15,
+          "endSeconds": 41.7375
         },
         {
           "text": "apps",
-          "startSeconds": 46.7875,
-          "endSeconds": 47.050000000000004
+          "startSeconds": 41.75,
+          "endSeconds": 42.0125
         },
         {
           "text": "can",
-          "startSeconds": 47.0625,
-          "endSeconds": 47.2375
+          "startSeconds": 42.025,
+          "endSeconds": 42.199999999999996
         },
         {
           "text": "reuse",
-          "startSeconds": 47.2625,
-          "endSeconds": 47.6
+          "startSeconds": 42.225,
+          "endSeconds": 42.5625
         },
         {
           "text": "a",
-          "startSeconds": 47.625,
-          "endSeconds": 47.6875
+          "startSeconds": 42.5875,
+          "endSeconds": 42.65
         },
         {
           "text": "common",
-          "startSeconds": 47.7125,
-          "endSeconds": 48.012499999999996
+          "startSeconds": 42.675,
+          "endSeconds": 42.974999999999994
         },
         {
           "text": "discovery",
-          "startSeconds": 48.0375,
-          "endSeconds": 48.575
+          "startSeconds": 43.0,
+          "endSeconds": 43.5375
         },
         {
           "text": "and",
-          "startSeconds": 48.6,
-          "endSeconds": 48.7125
+          "startSeconds": 43.5625,
+          "endSeconds": 43.675
         },
         {
           "text": "calling",
-          "startSeconds": 48.7375,
-          "endSeconds": 49.0625
+          "startSeconds": 43.7,
+          "endSeconds": 44.025000000000006
         },
         {
           "text": "interface",
-          "startSeconds": 49.075,
-          "endSeconds": 49.725
+          "startSeconds": 44.0375,
+          "endSeconds": 44.6875
         },
         {
           "text": "The",
-          "startSeconds": 50.6,
-          "endSeconds": 50.725
+          "startSeconds": 45.5625,
+          "endSeconds": 45.6875
         },
         {
           "text": "hotel",
-          "startSeconds": 50.75,
-          "endSeconds": 51.175
+          "startSeconds": 45.7125,
+          "endSeconds": 46.137499999999996
         },
         {
           "text": "does",
-          "startSeconds": 51.2,
-          "endSeconds": 51.375
+          "startSeconds": 46.1625,
+          "endSeconds": 46.3375
         },
         {
           "text": "not",
-          "startSeconds": 51.4,
-          "endSeconds": 51.5875
+          "startSeconds": 46.3625,
+          "endSeconds": 46.55
         },
         {
           "text": "have",
-          "startSeconds": 51.6125,
-          "endSeconds": 51.787499999999994
+          "startSeconds": 46.575,
+          "endSeconds": 46.75
         },
         {
           "text": "to",
-          "startSeconds": 51.8125,
-          "endSeconds": 51.9125
+          "startSeconds": 46.775,
+          "endSeconds": 46.875
         },
         {
           "text": "throw",
-          "startSeconds": 51.9375,
-          "endSeconds": 52.225
+          "startSeconds": 46.9,
+          "endSeconds": 47.1875
         },
         {
           "text": "away",
-          "startSeconds": 52.25,
-          "endSeconds": 52.5
+          "startSeconds": 47.2125,
+          "endSeconds": 47.4625
         },
         {
           "text": "its",
-          "startSeconds": 52.525,
-          "endSeconds": 52.675
+          "startSeconds": 47.4875,
+          "endSeconds": 47.637499999999996
         },
         {
           "text": "booking",
-          "startSeconds": 52.6875,
-          "endSeconds": 53.0625
+          "startSeconds": 47.65,
+          "endSeconds": 48.025
         },
         {
           "text": "system",
-          "startSeconds": 53.0875,
-          "endSeconds": 53.5375
+          "startSeconds": 48.05,
+          "endSeconds": 48.5
         },
         {
           "text": "The",
-          "startSeconds": 54.425,
-          "endSeconds": 54.537499999999994
+          "startSeconds": 49.3875,
+          "endSeconds": 49.5
         },
         {
           "text": "new",
-          "startSeconds": 54.5625,
-          "endSeconds": 54.7125
+          "startSeconds": 49.525,
+          "endSeconds": 49.675
         },
         {
           "text": "server",
-          "startSeconds": 54.7375,
-          "endSeconds": 55.125
+          "startSeconds": 49.7,
+          "endSeconds": 50.087500000000006
         },
         {
           "text": "can",
-          "startSeconds": 55.15,
-          "endSeconds": 55.2875
+          "startSeconds": 50.1125,
+          "endSeconds": 50.25
         },
         {
           "text": "translate",
-          "startSeconds": 55.3125,
-          "endSeconds": 55.825
+          "startSeconds": 50.275,
+          "endSeconds": 50.7875
         },
         {
           "text": "a",
-          "startSeconds": 55.85,
-          "endSeconds": 55.9125
+          "startSeconds": 50.8125,
+          "endSeconds": 50.875
         },
         {
           "text": "common",
-          "startSeconds": 55.925,
-          "endSeconds": 56.275
+          "startSeconds": 50.8875,
+          "endSeconds": 51.237500000000004
         },
         {
           "text": "tool",
-          "startSeconds": 56.3,
-          "endSeconds": 56.574999999999996
+          "startSeconds": 51.2625,
+          "endSeconds": 51.5375
         },
         {
           "text": "request",
-          "startSeconds": 56.5875,
-          "endSeconds": 57.05
+          "startSeconds": 51.55,
+          "endSeconds": 52.012499999999996
         },
         {
           "text": "into",
-          "startSeconds": 57.075,
-          "endSeconds": 57.225
+          "startSeconds": 52.0375,
+          "endSeconds": 52.1875
         },
         {
           "text": "the",
-          "startSeconds": 57.25,
-          "endSeconds": 57.3375
+          "startSeconds": 52.2125,
+          "endSeconds": 52.3
         },
         {
           "text": "request",
-          "startSeconds": 57.35,
-          "endSeconds": 57.775
+          "startSeconds": 52.3125,
+          "endSeconds": 52.7375
         },
         {
           "text": "that",
-          "startSeconds": 57.7875,
-          "endSeconds": 57.9
+          "startSeconds": 52.75,
+          "endSeconds": 52.8625
         },
         {
           "text": "the",
-          "startSeconds": 57.925,
-          "endSeconds": 58.037499999999994
+          "startSeconds": 52.8875,
+          "endSeconds": 53.0
         },
         {
           "text": "old",
-          "startSeconds": 58.0625,
-          "endSeconds": 58.2625
+          "startSeconds": 53.025,
+          "endSeconds": 53.225
         },
         {
           "text": "hotel",
-          "startSeconds": 58.2875,
-          "endSeconds": 58.65
+          "startSeconds": 53.25,
+          "endSeconds": 53.6125
         },
         {
           "text": "A",
-          "startSeconds": 58.675,
-          "endSeconds": 58.7375
+          "startSeconds": 53.6375,
+          "endSeconds": 53.7
         },
         {
           "text": "P",
-          "startSeconds": 58.7625,
-          "endSeconds": 59.0
+          "startSeconds": 53.725,
+          "endSeconds": 53.9625
         },
         {
           "text": "I",
-          "startSeconds": 59.025,
-          "endSeconds": 59.199999999999996
+          "startSeconds": 53.9875,
+          "endSeconds": 54.162499999999994
         },
         {
           "text": "understands",
-          "startSeconds": 59.225,
-          "endSeconds": 59.9625
+          "startSeconds": 54.1875,
+          "endSeconds": 54.925
         },
         {
           "text": "Other",
-          "startSeconds": 60.8375,
-          "endSeconds": 61.175
+          "startSeconds": 55.8,
+          "endSeconds": 56.137499999999996
         },
         {
           "text": "M",
-          "startSeconds": 61.2,
-          "endSeconds": 61.325
+          "startSeconds": 56.1625,
+          "endSeconds": 56.2875
         },
         {
           "text": "C",
-          "startSeconds": 61.35,
-          "endSeconds": 61.550000000000004
+          "startSeconds": 56.3125,
+          "endSeconds": 56.5125
         },
         {
           "text": "P",
-          "startSeconds": 61.575,
-          "endSeconds": 61.7625
+          "startSeconds": 56.5375,
+          "endSeconds": 56.725
         },
         {
           "text": "servers",
-          "startSeconds": 61.7875,
-          "endSeconds": 62.237500000000004
+          "startSeconds": 56.75,
+          "endSeconds": 57.2
         },
         {
           "text": "might",
-          "startSeconds": 62.2625,
-          "endSeconds": 62.475
+          "startSeconds": 57.225,
+          "endSeconds": 57.4375
         },
         {
           "text": "use",
-          "startSeconds": 62.4875,
-          "endSeconds": 62.6875
+          "startSeconds": 57.45,
+          "endSeconds": 57.650000000000006
         },
         {
           "text": "a",
-          "startSeconds": 62.7125,
-          "endSeconds": 62.775
+          "startSeconds": 57.675,
+          "endSeconds": 57.7375
         },
         {
           "text": "database",
-          "startSeconds": 62.7875,
-          "endSeconds": 63.300000000000004
+          "startSeconds": 57.75,
+          "endSeconds": 58.2625
         },
         {
           "text": "or",
-          "startSeconds": 63.325,
-          "endSeconds": 63.4375
+          "startSeconds": 58.2875,
+          "endSeconds": 58.4
         },
         {
           "text": "local",
-          "startSeconds": 63.4625,
-          "endSeconds": 63.8
+          "startSeconds": 58.425,
+          "endSeconds": 58.762499999999996
         },
         {
           "text": "code",
-          "startSeconds": 63.825,
-          "endSeconds": 64.0625
+          "startSeconds": 58.7875,
+          "endSeconds": 59.025
         },
         {
           "text": "instead",
-          "startSeconds": 64.0875,
-          "endSeconds": 64.60000000000001
+          "startSeconds": 59.05,
+          "endSeconds": 59.5625
         },
         {
           "text": "An",
-          "startSeconds": 65.475,
-          "endSeconds": 65.64999999999999
+          "startSeconds": 60.4375,
+          "endSeconds": 60.6125
         },
         {
           "text": "A",
-          "startSeconds": 65.675,
-          "endSeconds": 65.75
+          "startSeconds": 60.6375,
+          "endSeconds": 60.712500000000006
         },
         {
           "text": "P",
-          "startSeconds": 65.775,
-          "endSeconds": 66.0
+          "startSeconds": 60.7375,
+          "endSeconds": 60.9625
         },
         {
           "text": "I",
-          "startSeconds": 66.025,
-          "endSeconds": 66.1375
+          "startSeconds": 60.9875,
+          "endSeconds": 61.099999999999994
         },
         {
           "text": "wrapper",
-          "startSeconds": 66.1625,
-          "endSeconds": 66.5375
+          "startSeconds": 61.125,
+          "endSeconds": 61.5
         },
         {
           "text": "is",
-          "startSeconds": 66.55,
-          "endSeconds": 66.675
+          "startSeconds": 61.5125,
+          "endSeconds": 61.6375
         },
         {
           "text": "one",
-          "startSeconds": 66.7,
-          "endSeconds": 66.875
+          "startSeconds": 61.6625,
+          "endSeconds": 61.8375
         },
         {
           "text": "design",
-          "startSeconds": 66.9,
-          "endSeconds": 67.36250000000001
+          "startSeconds": 61.8625,
+          "endSeconds": 62.324999999999996
         },
         {
           "text": "not",
-          "startSeconds": 67.625,
-          "endSeconds": 67.8125
+          "startSeconds": 62.5875,
+          "endSeconds": 62.775
         },
         {
           "text": "a",
-          "startSeconds": 67.8375,
-          "endSeconds": 67.86250000000001
+          "startSeconds": 62.8,
+          "endSeconds": 62.824999999999996
         },
         {
           "text": "requirement",
-          "startSeconds": 67.875,
-          "endSeconds": 68.5875
+          "startSeconds": 62.8375,
+          "endSeconds": 63.55
         }
       ]
     },
     {
       "id": "CH03-S02",
-      "text": "Before choosing a tool, the app needs to know what it can use. Our app is already configured to connect to this server. Tool discovery asks that connected server what it offers; it does not search the Internet for every M C P server. Our app is already configured to connect to this server. Tool discovery asks that connected server what it offers; it does not search the Internet for every MCP server. Its client asks the server for the available tools. The standard operation is called tools list. The server returns a description of each available tool and the inputs it expects. Our fictional room checking tool describes its purpose and requires a room number and a date. That description is not the room data itself. It tells the app how to request the data. The app can present this tool to its model when deciding how to answer. The model proposes the room checking tool with room four oh two and June ten. The app controls whether that proposed action is allowed. Its client sends the standard tool call to the server with the chosen name and arguments. The server translates the arguments into the hotel A P I request. The hotel returns the same free room result as before. The server packages that result for the client, and the app uses it to compose an answer. The room has not been booked.",
+      "text": "Before choosing a tool, the app needs to know what it can use. Our app is already configured to connect to this server. Tool discovery asks that connected server what it offers; it does not search the Internet for every M C P server. Its client asks the server for the available tools. The standard operation is called tools list. The server returns a description of each available tool and the inputs it expects. Our fictional room checking tool describes its purpose and requires a room number and a date. That description is not the room data itself. It tells the app how to request the data. The app can present this tool to its model when deciding how to answer. The model proposes the room checking tool with room four oh two and June ten. The app controls whether that proposed action is allowed. Its client sends the standard tool call to the server with the chosen name and arguments. The server translates the arguments into the hotel A P I request. The hotel returns the same free room result as before. The server packages that result for the client, and the app uses it to compose an answer. The room has not been booked.",
       "startFrame": 0,
       "windowFrames": 3000,
       "asset": "audio/qf4/CH03-S02.mp3",
@@ -4334,8 +4074,8 @@
         "pitch": "+0Hz",
         "captions": false
       },
-      "audioDurationSeconds": 84.0,
-      "sha256": "9b612341e7e837912a2121dd7b58e186d6f0c46dd9c5db6e9e42bf68d520f878",
+      "audioDurationSeconds": 73.272,
+      "sha256": "81ccbd753c4e02a050ac0e2ccf20ee1947707e70b0450154d02809781cfd555d",
       "words": [
         {
           "text": "Before",
@@ -4558,965 +4298,820 @@
           "endSeconds": 13.9875
         },
         {
-          "text": "Our",
-          "startSeconds": 14.875,
-          "endSeconds": 15.125
-        },
-        {
-          "text": "app",
-          "startSeconds": 15.1375,
-          "endSeconds": 15.325
-        },
-        {
-          "text": "is",
-          "startSeconds": 15.35,
-          "endSeconds": 15.5
-        },
-        {
-          "text": "already",
-          "startSeconds": 15.525,
-          "endSeconds": 15.950000000000001
-        },
-        {
-          "text": "configured",
-          "startSeconds": 15.975,
-          "endSeconds": 16.5125
-        },
-        {
-          "text": "to",
-          "startSeconds": 16.5375,
-          "endSeconds": 16.637500000000003
-        },
-        {
-          "text": "connect",
-          "startSeconds": 16.6625,
-          "endSeconds": 17.0375
-        },
-        {
-          "text": "to",
-          "startSeconds": 17.0625,
-          "endSeconds": 17.15
-        },
-        {
-          "text": "this",
-          "startSeconds": 17.175,
-          "endSeconds": 17.35
-        },
-        {
-          "text": "server",
-          "startSeconds": 17.375,
-          "endSeconds": 17.825
-        },
-        {
-          "text": "Tool",
-          "startSeconds": 18.7,
-          "endSeconds": 18.9375
-        },
-        {
-          "text": "discovery",
-          "startSeconds": 18.9625,
-          "endSeconds": 19.5
-        },
-        {
-          "text": "asks",
-          "startSeconds": 19.525,
-          "endSeconds": 19.849999999999998
-        },
-        {
-          "text": "that",
-          "startSeconds": 19.875,
-          "endSeconds": 20.025
-        },
-        {
-          "text": "connected",
-          "startSeconds": 20.05,
-          "endSeconds": 20.4875
-        },
-        {
-          "text": "server",
-          "startSeconds": 20.5125,
-          "endSeconds": 20.9
-        },
-        {
-          "text": "what",
-          "startSeconds": 20.925,
-          "endSeconds": 21.0625
-        },
-        {
-          "text": "it",
-          "startSeconds": 21.0875,
-          "endSeconds": 21.162499999999998
-        },
-        {
-          "text": "offers",
-          "startSeconds": 21.1875,
-          "endSeconds": 21.575
-        },
-        {
-          "text": "it",
-          "startSeconds": 21.8625,
-          "endSeconds": 21.95
-        },
-        {
-          "text": "does",
-          "startSeconds": 21.975,
-          "endSeconds": 22.1625
-        },
-        {
-          "text": "not",
-          "startSeconds": 22.1875,
-          "endSeconds": 22.3875
-        },
-        {
-          "text": "search",
-          "startSeconds": 22.4,
-          "endSeconds": 22.674999999999997
-        },
-        {
-          "text": "the",
-          "startSeconds": 22.6875,
-          "endSeconds": 22.7875
-        },
-        {
-          "text": "Internet",
-          "startSeconds": 22.8125,
-          "endSeconds": 23.2125
-        },
-        {
-          "text": "for",
-          "startSeconds": 23.2375,
-          "endSeconds": 23.425
-        },
-        {
-          "text": "every",
-          "startSeconds": 23.4375,
-          "endSeconds": 23.675
-        },
-        {
-          "text": "MCP",
-          "startSeconds": 23.7,
-          "endSeconds": 24.1875
-        },
-        {
-          "text": "server",
-          "startSeconds": 24.2125,
-          "endSeconds": 24.7125
-        },
-        {
           "text": "Its",
-          "startSeconds": 25.6,
-          "endSeconds": 25.825000000000003
+          "startSeconds": 14.875,
+          "endSeconds": 15.1
         },
         {
           "text": "client",
-          "startSeconds": 25.85,
-          "endSeconds": 26.212500000000002
+          "startSeconds": 15.125,
+          "endSeconds": 15.4875
         },
         {
           "text": "asks",
-          "startSeconds": 26.2375,
-          "endSeconds": 26.6
+          "startSeconds": 15.5125,
+          "endSeconds": 15.875
         },
         {
           "text": "the",
-          "startSeconds": 26.625,
-          "endSeconds": 26.75
+          "startSeconds": 15.9,
+          "endSeconds": 16.025
         },
         {
           "text": "server",
-          "startSeconds": 26.775,
-          "endSeconds": 27.174999999999997
+          "startSeconds": 16.05,
+          "endSeconds": 16.45
         },
         {
           "text": "for",
-          "startSeconds": 27.2,
-          "endSeconds": 27.3375
+          "startSeconds": 16.475,
+          "endSeconds": 16.6125
         },
         {
           "text": "the",
-          "startSeconds": 27.35,
-          "endSeconds": 27.450000000000003
+          "startSeconds": 16.625,
+          "endSeconds": 16.725
         },
         {
           "text": "available",
-          "startSeconds": 27.475,
-          "endSeconds": 27.962500000000002
+          "startSeconds": 16.75,
+          "endSeconds": 17.2375
         },
         {
           "text": "tools",
-          "startSeconds": 27.9875,
-          "endSeconds": 28.5
+          "startSeconds": 17.2625,
+          "endSeconds": 17.775
         },
         {
           "text": "The",
-          "startSeconds": 29.3875,
-          "endSeconds": 29.525
+          "startSeconds": 18.6625,
+          "endSeconds": 18.8
         },
         {
           "text": "standard",
-          "startSeconds": 29.55,
-          "endSeconds": 29.962500000000002
+          "startSeconds": 18.825,
+          "endSeconds": 19.2375
         },
         {
           "text": "operation",
-          "startSeconds": 29.9875,
-          "endSeconds": 30.5625
+          "startSeconds": 19.2625,
+          "endSeconds": 19.8375
         },
         {
           "text": "is",
-          "startSeconds": 30.575,
-          "endSeconds": 30.6875
+          "startSeconds": 19.85,
+          "endSeconds": 19.962500000000002
         },
         {
           "text": "called",
-          "startSeconds": 30.7,
-          "endSeconds": 30.95
+          "startSeconds": 19.975,
+          "endSeconds": 20.225
         },
         {
           "text": "tools",
-          "startSeconds": 30.975,
-          "endSeconds": 31.3
+          "startSeconds": 20.25,
+          "endSeconds": 20.575
         },
         {
           "text": "list",
-          "startSeconds": 31.3125,
-          "endSeconds": 31.6875
+          "startSeconds": 20.5875,
+          "endSeconds": 20.9625
         },
         {
           "text": "The",
-          "startSeconds": 32.575,
-          "endSeconds": 32.725
+          "startSeconds": 21.85,
+          "endSeconds": 22.0
         },
         {
           "text": "server",
-          "startSeconds": 32.75,
-          "endSeconds": 33.1375
+          "startSeconds": 22.025,
+          "endSeconds": 22.412499999999998
         },
         {
           "text": "returns",
-          "startSeconds": 33.1625,
-          "endSeconds": 33.5875
+          "startSeconds": 22.4375,
+          "endSeconds": 22.8625
         },
         {
           "text": "a",
-          "startSeconds": 33.6125,
-          "endSeconds": 33.662499999999994
+          "startSeconds": 22.8875,
+          "endSeconds": 22.9375
         },
         {
           "text": "description",
-          "startSeconds": 33.6875,
-          "endSeconds": 34.2625
+          "startSeconds": 22.9625,
+          "endSeconds": 23.537499999999998
         },
         {
           "text": "of",
-          "startSeconds": 34.275,
-          "endSeconds": 34.375
+          "startSeconds": 23.55,
+          "endSeconds": 23.650000000000002
         },
         {
           "text": "each",
-          "startSeconds": 34.4,
-          "endSeconds": 34.5875
+          "startSeconds": 23.675,
+          "endSeconds": 23.8625
         },
         {
           "text": "available",
-          "startSeconds": 34.6125,
-          "endSeconds": 35.099999999999994
+          "startSeconds": 23.8875,
+          "endSeconds": 24.375
         },
         {
           "text": "tool",
-          "startSeconds": 35.125,
-          "endSeconds": 35.5
+          "startSeconds": 24.4,
+          "endSeconds": 24.775
         },
         {
           "text": "and",
-          "startSeconds": 35.5125,
-          "endSeconds": 35.587500000000006
+          "startSeconds": 24.7875,
+          "endSeconds": 24.8625
         },
         {
           "text": "the",
-          "startSeconds": 35.6,
-          "endSeconds": 35.6875
+          "startSeconds": 24.875,
+          "endSeconds": 24.9625
         },
         {
           "text": "inputs",
-          "startSeconds": 35.7125,
-          "endSeconds": 36.1
+          "startSeconds": 24.9875,
+          "endSeconds": 25.375
         },
         {
           "text": "it",
-          "startSeconds": 36.1125,
-          "endSeconds": 36.1875
+          "startSeconds": 25.3875,
+          "endSeconds": 25.4625
         },
         {
           "text": "expects",
-          "startSeconds": 36.2,
-          "endSeconds": 36.7875
+          "startSeconds": 25.475,
+          "endSeconds": 26.0625
         },
         {
           "text": "Our",
-          "startSeconds": 37.65,
-          "endSeconds": 37.8625
+          "startSeconds": 26.925,
+          "endSeconds": 27.1375
         },
         {
           "text": "fictional",
-          "startSeconds": 37.8875,
-          "endSeconds": 38.325
+          "startSeconds": 27.1625,
+          "endSeconds": 27.6
         },
         {
           "text": "room",
-          "startSeconds": 38.35,
-          "endSeconds": 38.5375
+          "startSeconds": 27.625,
+          "endSeconds": 27.8125
         },
         {
           "text": "checking",
-          "startSeconds": 38.5625,
-          "endSeconds": 38.9
+          "startSeconds": 27.8375,
+          "endSeconds": 28.174999999999997
         },
         {
           "text": "tool",
-          "startSeconds": 38.925,
-          "endSeconds": 39.199999999999996
+          "startSeconds": 28.2,
+          "endSeconds": 28.474999999999998
         },
         {
           "text": "describes",
-          "startSeconds": 39.225,
-          "endSeconds": 39.7125
+          "startSeconds": 28.5,
+          "endSeconds": 28.9875
         },
         {
           "text": "its",
-          "startSeconds": 39.7375,
-          "endSeconds": 39.875
+          "startSeconds": 29.0125,
+          "endSeconds": 29.15
         },
         {
           "text": "purpose",
-          "startSeconds": 39.8875,
-          "endSeconds": 40.300000000000004
+          "startSeconds": 29.1625,
+          "endSeconds": 29.575000000000003
         },
         {
           "text": "and",
-          "startSeconds": 40.3125,
-          "endSeconds": 40.4375
+          "startSeconds": 29.5875,
+          "endSeconds": 29.7125
         },
         {
           "text": "requires",
-          "startSeconds": 40.4625,
-          "endSeconds": 40.9625
+          "startSeconds": 29.7375,
+          "endSeconds": 30.2375
         },
         {
           "text": "a",
-          "startSeconds": 40.9875,
-          "endSeconds": 41.05
+          "startSeconds": 30.2625,
+          "endSeconds": 30.325
         },
         {
           "text": "room",
-          "startSeconds": 41.075,
-          "endSeconds": 41.3125
+          "startSeconds": 30.35,
+          "endSeconds": 30.587500000000002
         },
         {
           "text": "number",
-          "startSeconds": 41.3375,
-          "endSeconds": 41.675
+          "startSeconds": 30.6125,
+          "endSeconds": 30.95
         },
         {
           "text": "and",
-          "startSeconds": 41.7,
-          "endSeconds": 41.800000000000004
+          "startSeconds": 30.975,
+          "endSeconds": 31.075000000000003
         },
         {
           "text": "a",
-          "startSeconds": 41.825,
-          "endSeconds": 41.8875
+          "startSeconds": 31.1,
+          "endSeconds": 31.1625
         },
         {
           "text": "date",
-          "startSeconds": 41.9,
-          "endSeconds": 42.262499999999996
+          "startSeconds": 31.175,
+          "endSeconds": 31.5375
         },
         {
           "text": "That",
-          "startSeconds": 43.15,
-          "endSeconds": 43.375
+          "startSeconds": 32.425,
+          "endSeconds": 32.65
         },
         {
           "text": "description",
-          "startSeconds": 43.3875,
-          "endSeconds": 44.0
+          "startSeconds": 32.6625,
+          "endSeconds": 33.275
         },
         {
           "text": "is",
-          "startSeconds": 44.0125,
-          "endSeconds": 44.1375
+          "startSeconds": 33.2875,
+          "endSeconds": 33.4125
         },
         {
           "text": "not",
-          "startSeconds": 44.15,
-          "endSeconds": 44.3625
+          "startSeconds": 33.425,
+          "endSeconds": 33.637499999999996
         },
         {
           "text": "the",
-          "startSeconds": 44.3875,
-          "endSeconds": 44.5
+          "startSeconds": 33.6625,
+          "endSeconds": 33.775
         },
         {
           "text": "room",
-          "startSeconds": 44.525,
-          "endSeconds": 44.75
+          "startSeconds": 33.8,
+          "endSeconds": 34.025
         },
         {
           "text": "data",
-          "startSeconds": 44.775,
-          "endSeconds": 45.0625
+          "startSeconds": 34.05,
+          "endSeconds": 34.3375
         },
         {
           "text": "itself",
-          "startSeconds": 45.0875,
-          "endSeconds": 45.6625
+          "startSeconds": 34.3625,
+          "endSeconds": 34.9375
         },
         {
           "text": "It",
-          "startSeconds": 46.55,
-          "endSeconds": 46.7375
+          "startSeconds": 35.825,
+          "endSeconds": 36.0125
         },
         {
           "text": "tells",
-          "startSeconds": 46.7625,
-          "endSeconds": 47.0
+          "startSeconds": 36.0375,
+          "endSeconds": 36.275
         },
         {
           "text": "the",
-          "startSeconds": 47.025,
-          "endSeconds": 47.137499999999996
+          "startSeconds": 36.3,
+          "endSeconds": 36.412499999999994
         },
         {
           "text": "app",
-          "startSeconds": 47.1625,
-          "endSeconds": 47.3875
+          "startSeconds": 36.4375,
+          "endSeconds": 36.6625
         },
         {
           "text": "how",
-          "startSeconds": 47.4,
-          "endSeconds": 47.5375
+          "startSeconds": 36.675,
+          "endSeconds": 36.8125
         },
         {
           "text": "to",
-          "startSeconds": 47.5625,
-          "endSeconds": 47.6625
+          "startSeconds": 36.8375,
+          "endSeconds": 36.9375
         },
         {
           "text": "request",
-          "startSeconds": 47.675,
-          "endSeconds": 48.099999999999994
+          "startSeconds": 36.95,
+          "endSeconds": 37.375
         },
         {
           "text": "the",
-          "startSeconds": 48.125,
-          "endSeconds": 48.225
+          "startSeconds": 37.4,
+          "endSeconds": 37.5
         },
         {
           "text": "data",
-          "startSeconds": 48.25,
-          "endSeconds": 48.6875
+          "startSeconds": 37.525,
+          "endSeconds": 37.9625
         },
         {
           "text": "The",
-          "startSeconds": 49.5625,
-          "endSeconds": 49.7125
+          "startSeconds": 38.8375,
+          "endSeconds": 38.9875
         },
         {
           "text": "app",
-          "startSeconds": 49.725,
-          "endSeconds": 49.9125
+          "startSeconds": 39.0,
+          "endSeconds": 39.1875
         },
         {
           "text": "can",
-          "startSeconds": 49.925,
-          "endSeconds": 50.0875
+          "startSeconds": 39.2,
+          "endSeconds": 39.362500000000004
         },
         {
           "text": "present",
-          "startSeconds": 50.1125,
-          "endSeconds": 50.5
+          "startSeconds": 39.3875,
+          "endSeconds": 39.775000000000006
         },
         {
           "text": "this",
-          "startSeconds": 50.525,
-          "endSeconds": 50.699999999999996
+          "startSeconds": 39.8,
+          "endSeconds": 39.974999999999994
         },
         {
           "text": "tool",
-          "startSeconds": 50.725,
-          "endSeconds": 50.987500000000004
+          "startSeconds": 40.0,
+          "endSeconds": 40.2625
         },
         {
           "text": "to",
-          "startSeconds": 51.0125,
-          "endSeconds": 51.1375
+          "startSeconds": 40.2875,
+          "endSeconds": 40.4125
         },
         {
           "text": "its",
-          "startSeconds": 51.15,
-          "endSeconds": 51.3
+          "startSeconds": 40.425,
+          "endSeconds": 40.574999999999996
         },
         {
           "text": "model",
-          "startSeconds": 51.3125,
-          "endSeconds": 51.6625
+          "startSeconds": 40.5875,
+          "endSeconds": 40.9375
         },
         {
           "text": "when",
-          "startSeconds": 51.6875,
-          "endSeconds": 51.8125
+          "startSeconds": 40.9625,
+          "endSeconds": 41.0875
         },
         {
           "text": "deciding",
-          "startSeconds": 51.8375,
-          "endSeconds": 52.3125
+          "startSeconds": 41.1125,
+          "endSeconds": 41.5875
         },
         {
           "text": "how",
-          "startSeconds": 52.3375,
-          "endSeconds": 52.4375
+          "startSeconds": 41.6125,
+          "endSeconds": 41.7125
         },
         {
           "text": "to",
-          "startSeconds": 52.45,
-          "endSeconds": 52.5625
+          "startSeconds": 41.725,
+          "endSeconds": 41.8375
         },
         {
           "text": "answer",
-          "startSeconds": 52.5875,
-          "endSeconds": 53.0375
+          "startSeconds": 41.8625,
+          "endSeconds": 42.3125
         },
         {
           "text": "The",
-          "startSeconds": 53.925,
-          "endSeconds": 54.05
+          "startSeconds": 43.2,
+          "endSeconds": 43.325
         },
         {
           "text": "model",
-          "startSeconds": 54.0625,
-          "endSeconds": 54.375
+          "startSeconds": 43.3375,
+          "endSeconds": 43.65
         },
         {
           "text": "proposes",
-          "startSeconds": 54.3875,
-          "endSeconds": 54.900000000000006
+          "startSeconds": 43.6625,
+          "endSeconds": 44.175000000000004
         },
         {
           "text": "the",
-          "startSeconds": 54.925,
-          "endSeconds": 55.037499999999994
+          "startSeconds": 44.2,
+          "endSeconds": 44.3125
         },
         {
           "text": "room",
-          "startSeconds": 55.0625,
-          "endSeconds": 55.2625
+          "startSeconds": 44.3375,
+          "endSeconds": 44.5375
         },
         {
           "text": "checking",
-          "startSeconds": 55.2875,
-          "endSeconds": 55.625
+          "startSeconds": 44.5625,
+          "endSeconds": 44.9
         },
         {
           "text": "tool",
-          "startSeconds": 55.65,
-          "endSeconds": 55.925
+          "startSeconds": 44.925,
+          "endSeconds": 45.199999999999996
         },
         {
           "text": "with",
-          "startSeconds": 55.9375,
-          "endSeconds": 56.1125
+          "startSeconds": 45.2125,
+          "endSeconds": 45.387499999999996
         },
         {
           "text": "room",
-          "startSeconds": 56.1375,
-          "endSeconds": 56.337500000000006
+          "startSeconds": 45.4125,
+          "endSeconds": 45.612500000000004
         },
         {
           "text": "four",
-          "startSeconds": 56.3625,
-          "endSeconds": 56.662499999999994
+          "startSeconds": 45.6375,
+          "endSeconds": 45.9375
         },
         {
           "text": "oh",
-          "startSeconds": 56.675,
-          "endSeconds": 56.75
+          "startSeconds": 45.95,
+          "endSeconds": 46.025000000000006
         },
         {
           "text": "two",
-          "startSeconds": 56.7625,
-          "endSeconds": 56.987500000000004
+          "startSeconds": 46.0375,
+          "endSeconds": 46.2625
         },
         {
           "text": "and",
-          "startSeconds": 57.0125,
-          "endSeconds": 57.1
+          "startSeconds": 46.2875,
+          "endSeconds": 46.375
         },
         {
           "text": "June",
-          "startSeconds": 57.125,
-          "endSeconds": 57.35
+          "startSeconds": 46.4,
+          "endSeconds": 46.625
         },
         {
           "text": "ten",
-          "startSeconds": 57.375,
-          "endSeconds": 57.75
+          "startSeconds": 46.65,
+          "endSeconds": 47.025
         },
         {
           "text": "The",
-          "startSeconds": 58.6375,
-          "endSeconds": 58.7875
+          "startSeconds": 47.9125,
+          "endSeconds": 48.0625
         },
         {
           "text": "app",
-          "startSeconds": 58.8125,
-          "endSeconds": 59.0
+          "startSeconds": 48.0875,
+          "endSeconds": 48.275
         },
         {
           "text": "controls",
-          "startSeconds": 59.0125,
-          "endSeconds": 59.525000000000006
+          "startSeconds": 48.2875,
+          "endSeconds": 48.800000000000004
         },
         {
           "text": "whether",
-          "startSeconds": 59.55,
-          "endSeconds": 59.824999999999996
+          "startSeconds": 48.825,
+          "endSeconds": 49.1
         },
         {
           "text": "that",
-          "startSeconds": 59.85,
-          "endSeconds": 59.987500000000004
+          "startSeconds": 49.125,
+          "endSeconds": 49.2625
         },
         {
           "text": "proposed",
-          "startSeconds": 60.0125,
-          "endSeconds": 60.5
+          "startSeconds": 49.2875,
+          "endSeconds": 49.775
         },
         {
           "text": "action",
-          "startSeconds": 60.525,
-          "endSeconds": 60.875
+          "startSeconds": 49.8,
+          "endSeconds": 50.15
         },
         {
           "text": "is",
-          "startSeconds": 60.9,
-          "endSeconds": 61.025
+          "startSeconds": 50.175,
+          "endSeconds": 50.3
         },
         {
           "text": "allowed",
-          "startSeconds": 61.05,
-          "endSeconds": 61.525
+          "startSeconds": 50.325,
+          "endSeconds": 50.800000000000004
         },
         {
           "text": "Its",
-          "startSeconds": 62.4125,
-          "endSeconds": 62.625
+          "startSeconds": 51.6875,
+          "endSeconds": 51.9
         },
         {
           "text": "client",
-          "startSeconds": 62.65,
-          "endSeconds": 62.9875
+          "startSeconds": 51.925,
+          "endSeconds": 52.262499999999996
         },
         {
           "text": "sends",
-          "startSeconds": 63.0125,
-          "endSeconds": 63.300000000000004
+          "startSeconds": 52.2875,
+          "endSeconds": 52.575
         },
         {
           "text": "the",
-          "startSeconds": 63.325,
-          "endSeconds": 63.4375
+          "startSeconds": 52.6,
+          "endSeconds": 52.7125
         },
         {
           "text": "standard",
-          "startSeconds": 63.4625,
-          "endSeconds": 63.9
+          "startSeconds": 52.7375,
+          "endSeconds": 53.175
         },
         {
           "text": "tool",
-          "startSeconds": 63.925,
-          "endSeconds": 64.1625
+          "startSeconds": 53.2,
+          "endSeconds": 53.4375
         },
         {
           "text": "call",
-          "startSeconds": 64.175,
-          "endSeconds": 64.4125
+          "startSeconds": 53.45,
+          "endSeconds": 53.6875
         },
         {
           "text": "to",
-          "startSeconds": 64.4375,
-          "endSeconds": 64.525
+          "startSeconds": 53.7125,
+          "endSeconds": 53.8
         },
         {
           "text": "the",
-          "startSeconds": 64.55,
-          "endSeconds": 64.675
+          "startSeconds": 53.825,
+          "endSeconds": 53.95
         },
         {
           "text": "server",
-          "startSeconds": 64.7,
-          "endSeconds": 65.10000000000001
+          "startSeconds": 53.975,
+          "endSeconds": 54.375
         },
         {
           "text": "with",
-          "startSeconds": 65.125,
-          "endSeconds": 65.2625
+          "startSeconds": 54.4,
+          "endSeconds": 54.5375
         },
         {
           "text": "the",
-          "startSeconds": 65.2875,
-          "endSeconds": 65.375
+          "startSeconds": 54.5625,
+          "endSeconds": 54.65
         },
         {
           "text": "chosen",
-          "startSeconds": 65.3875,
-          "endSeconds": 65.78750000000001
+          "startSeconds": 54.6625,
+          "endSeconds": 55.0625
         },
         {
           "text": "name",
-          "startSeconds": 65.8,
-          "endSeconds": 66.02499999999999
+          "startSeconds": 55.075,
+          "endSeconds": 55.300000000000004
         },
         {
           "text": "and",
-          "startSeconds": 66.05,
-          "endSeconds": 66.1625
+          "startSeconds": 55.325,
+          "endSeconds": 55.4375
         },
         {
           "text": "arguments",
-          "startSeconds": 66.1875,
-          "endSeconds": 66.8
+          "startSeconds": 55.4625,
+          "endSeconds": 56.074999999999996
         },
         {
           "text": "The",
-          "startSeconds": 67.675,
-          "endSeconds": 67.8125
+          "startSeconds": 56.95,
+          "endSeconds": 57.087500000000006
         },
         {
           "text": "server",
-          "startSeconds": 67.8375,
-          "endSeconds": 68.2125
+          "startSeconds": 57.1125,
+          "endSeconds": 57.4875
         },
         {
           "text": "translates",
-          "startSeconds": 68.2375,
-          "endSeconds": 68.83749999999999
+          "startSeconds": 57.5125,
+          "endSeconds": 58.112500000000004
         },
         {
           "text": "the",
-          "startSeconds": 68.8625,
-          "endSeconds": 68.975
+          "startSeconds": 58.1375,
+          "endSeconds": 58.25
         },
         {
           "text": "arguments",
-          "startSeconds": 69.0,
-          "endSeconds": 69.525
+          "startSeconds": 58.275,
+          "endSeconds": 58.8
         },
         {
           "text": "into",
-          "startSeconds": 69.55,
-          "endSeconds": 69.71249999999999
+          "startSeconds": 58.825,
+          "endSeconds": 58.987500000000004
         },
         {
           "text": "the",
-          "startSeconds": 69.7375,
-          "endSeconds": 69.83749999999999
+          "startSeconds": 59.0125,
+          "endSeconds": 59.112500000000004
         },
         {
           "text": "hotel",
-          "startSeconds": 69.8625,
-          "endSeconds": 70.27499999999999
+          "startSeconds": 59.1375,
+          "endSeconds": 59.550000000000004
         },
         {
           "text": "A",
-          "startSeconds": 70.3,
-          "endSeconds": 70.375
+          "startSeconds": 59.575,
+          "endSeconds": 59.650000000000006
         },
         {
           "text": "P",
-          "startSeconds": 70.4,
-          "endSeconds": 70.65
+          "startSeconds": 59.675,
+          "endSeconds": 59.925
         },
         {
           "text": "I",
-          "startSeconds": 70.675,
-          "endSeconds": 70.825
+          "startSeconds": 59.95,
+          "endSeconds": 60.1
         },
         {
           "text": "request",
-          "startSeconds": 70.85,
-          "endSeconds": 71.425
+          "startSeconds": 60.125,
+          "endSeconds": 60.7
         },
         {
           "text": "The",
-          "startSeconds": 72.3,
-          "endSeconds": 72.425
+          "startSeconds": 61.575,
+          "endSeconds": 61.7
         },
         {
           "text": "hotel",
-          "startSeconds": 72.45,
-          "endSeconds": 72.85000000000001
+          "startSeconds": 61.725,
+          "endSeconds": 62.125
         },
         {
           "text": "returns",
-          "startSeconds": 72.8625,
-          "endSeconds": 73.3
+          "startSeconds": 62.1375,
+          "endSeconds": 62.575
         },
         {
           "text": "the",
-          "startSeconds": 73.325,
-          "endSeconds": 73.4375
+          "startSeconds": 62.6,
+          "endSeconds": 62.7125
         },
         {
           "text": "same",
-          "startSeconds": 73.45,
-          "endSeconds": 73.7375
+          "startSeconds": 62.725,
+          "endSeconds": 63.0125
         },
         {
           "text": "free",
-          "startSeconds": 73.7625,
-          "endSeconds": 74.0
+          "startSeconds": 63.0375,
+          "endSeconds": 63.275
         },
         {
           "text": "room",
-          "startSeconds": 74.025,
-          "endSeconds": 74.25
+          "startSeconds": 63.3,
+          "endSeconds": 63.525
         },
         {
           "text": "result",
-          "startSeconds": 74.2625,
-          "endSeconds": 74.675
+          "startSeconds": 63.5375,
+          "endSeconds": 63.95
         },
         {
           "text": "as",
-          "startSeconds": 74.7,
-          "endSeconds": 74.78750000000001
+          "startSeconds": 63.975,
+          "endSeconds": 64.0625
         },
         {
           "text": "before",
-          "startSeconds": 74.8,
-          "endSeconds": 75.3625
+          "startSeconds": 64.075,
+          "endSeconds": 64.6375
         },
         {
           "text": "The",
-          "startSeconds": 76.25,
-          "endSeconds": 76.3875
+          "startSeconds": 65.525,
+          "endSeconds": 65.66250000000001
         },
         {
           "text": "server",
-          "startSeconds": 76.4125,
-          "endSeconds": 76.77499999999999
+          "startSeconds": 65.6875,
+          "endSeconds": 66.05
         },
         {
           "text": "packages",
-          "startSeconds": 76.7875,
-          "endSeconds": 77.3
+          "startSeconds": 66.0625,
+          "endSeconds": 66.575
         },
         {
           "text": "that",
-          "startSeconds": 77.325,
-          "endSeconds": 77.4625
+          "startSeconds": 66.6,
+          "endSeconds": 66.7375
         },
         {
           "text": "result",
-          "startSeconds": 77.475,
-          "endSeconds": 77.8125
+          "startSeconds": 66.75,
+          "endSeconds": 67.0875
         },
         {
           "text": "for",
-          "startSeconds": 77.825,
-          "endSeconds": 77.9375
+          "startSeconds": 67.1,
+          "endSeconds": 67.21249999999999
         },
         {
           "text": "the",
-          "startSeconds": 77.95,
-          "endSeconds": 78.03750000000001
+          "startSeconds": 67.225,
+          "endSeconds": 67.3125
         },
         {
           "text": "client",
-          "startSeconds": 78.05,
-          "endSeconds": 78.4875
+          "startSeconds": 67.325,
+          "endSeconds": 67.7625
         },
         {
           "text": "and",
-          "startSeconds": 78.6875,
-          "endSeconds": 78.775
+          "startSeconds": 67.9625,
+          "endSeconds": 68.05000000000001
         },
         {
           "text": "the",
-          "startSeconds": 78.8,
-          "endSeconds": 78.9125
+          "startSeconds": 68.075,
+          "endSeconds": 68.1875
         },
         {
           "text": "app",
-          "startSeconds": 78.9375,
-          "endSeconds": 79.1375
+          "startSeconds": 68.2125,
+          "endSeconds": 68.41250000000001
         },
         {
           "text": "uses",
-          "startSeconds": 79.1625,
-          "endSeconds": 79.4875
+          "startSeconds": 68.4375,
+          "endSeconds": 68.7625
         },
         {
           "text": "it",
-          "startSeconds": 79.5125,
-          "endSeconds": 79.60000000000001
+          "startSeconds": 68.7875,
+          "endSeconds": 68.875
         },
         {
           "text": "to",
-          "startSeconds": 79.6125,
-          "endSeconds": 79.71249999999999
+          "startSeconds": 68.8875,
+          "endSeconds": 68.9875
         },
         {
           "text": "compose",
-          "startSeconds": 79.7375,
-          "endSeconds": 80.1375
+          "startSeconds": 69.0125,
+          "endSeconds": 69.41250000000001
         },
         {
           "text": "an",
-          "startSeconds": 80.1625,
-          "endSeconds": 80.25
+          "startSeconds": 69.4375,
+          "endSeconds": 69.525
         },
         {
           "text": "answer",
-          "startSeconds": 80.275,
-          "endSeconds": 80.7125
+          "startSeconds": 69.55,
+          "endSeconds": 69.9875
         },
         {
           "text": "The",
-          "startSeconds": 81.6,
-          "endSeconds": 81.75
+          "startSeconds": 70.875,
+          "endSeconds": 71.025
         },
         {
           "text": "room",
-          "startSeconds": 81.775,
-          "endSeconds": 82.03750000000001
+          "startSeconds": 71.05,
+          "endSeconds": 71.3125
         },
         {
           "text": "has",
-          "startSeconds": 82.0625,
-          "endSeconds": 82.25
+          "startSeconds": 71.3375,
+          "endSeconds": 71.525
         },
         {
           "text": "not",
-          "startSeconds": 82.2625,
-          "endSeconds": 82.5125
+          "startSeconds": 71.5375,
+          "endSeconds": 71.7875
         },
         {
           "text": "been",
-          "startSeconds": 82.525,
-          "endSeconds": 82.6875
+          "startSeconds": 71.8,
+          "endSeconds": 71.96249999999999
         },
         {
           "text": "booked",
-          "startSeconds": 82.7125,
-          "endSeconds": 83.11250000000001
+          "startSeconds": 71.9875,
+          "endSeconds": 72.3875
         }
       ]
     },
     {
       "id": "CH04-S01",
-      "text": "Return to our three apps and three services. Assume every app supports the same M C P capabilities, and every service exposes a compatible tool interface. We can build the common client integration once per app and the service specific adapter once per service. That gives us three client integrations plus three service adapters. Six implementation pieces instead of nine in this simplified counting model. These are categories of reusable integration work, not a required number of client instances or deployed servers. Each app may still connect to each server, so the number of network connections is not necessarily six. We are counting reusable integration work. The practical test is whether the server can keep the tool contract stable when the underlying A P I changes. The practical test is whether the server can keep the tool contract stable when the underlying API changes. If the hotel price A P I changes, the server adapter can absorb the change while keeping the tool contract stable. The apps may not need a change. But if the meaning of the tool changes, or an app needs a special feature, additional work may still be necessary. The advantage grows when many compatible apps reuse the same tools. It shrinks when each app has very different needs, when permissions differ, or when teams already share a strong integration library. The arithmetic is a mental model, not a promise of engineering savings.",
+      "text": "Return to our three apps and three services. Assume every app supports the same M C P capabilities, and every service exposes a compatible tool interface. We can build the common client integration once per app and the service specific adapter once per service. That gives us three client integrations plus three service adapters. Six implementation pieces instead of nine in this simplified counting model. These are categories of reusable integration work, not a required number of client instances or deployed servers. Each app may still connect to each server, so the number of network connections is not necessarily six. We are counting reusable integration work. The practical test is whether the server can keep the tool contract stable when the underlying A P I changes. If the hotel price A P I changes, the server adapter can absorb the change while keeping the tool contract stable. The apps may not need a change. But if the meaning of the tool changes, or an app needs a special feature, additional work may still be necessary. The advantage grows when many compatible apps reuse the same tools. It shrinks when each app has very different needs, when permissions differ, or when teams already share a strong integration library. The arithmetic is a mental model, not a promise of engineering savings.",
       "startFrame": 0,
       "windowFrames": 3000,
       "asset": "audio/qf4/CH04-S01.mp3",
@@ -5531,8 +5126,8 @@
         "pitch": "+0Hz",
         "captions": false
       },
-      "audioDurationSeconds": 87.84,
-      "sha256": "591bd261ae7f0c7a39c64de3c307361250648780b4075879fbc806849bd67e5c",
+      "audioDurationSeconds": 81.528,
+      "sha256": "1112d09015dd9476573e6b4c557eefec896eb622585aaf79450b50afd174271c",
       "words": [
         {
           "text": "Return",
@@ -6165,559 +5760,469 @@
           "endSeconds": 47.824999999999996
         },
         {
-          "text": "The",
-          "startSeconds": 48.7125,
-          "endSeconds": 48.85
-        },
-        {
-          "text": "practical",
-          "startSeconds": 48.875,
-          "endSeconds": 49.375
-        },
-        {
-          "text": "test",
-          "startSeconds": 49.4,
-          "endSeconds": 49.7125
-        },
-        {
-          "text": "is",
-          "startSeconds": 49.7375,
-          "endSeconds": 49.849999999999994
-        },
-        {
-          "text": "whether",
-          "startSeconds": 49.875,
-          "endSeconds": 50.125
-        },
-        {
-          "text": "the",
-          "startSeconds": 50.15,
-          "endSeconds": 50.25
-        },
-        {
-          "text": "server",
-          "startSeconds": 50.275,
-          "endSeconds": 50.65
-        },
-        {
-          "text": "can",
-          "startSeconds": 50.675,
-          "endSeconds": 50.824999999999996
-        },
-        {
-          "text": "keep",
-          "startSeconds": 50.85,
-          "endSeconds": 51.0375
-        },
-        {
-          "text": "the",
-          "startSeconds": 51.0625,
-          "endSeconds": 51.1625
-        },
-        {
-          "text": "tool",
-          "startSeconds": 51.1875,
-          "endSeconds": 51.45
-        },
-        {
-          "text": "contract",
-          "startSeconds": 51.475,
-          "endSeconds": 51.9375
-        },
-        {
-          "text": "stable",
-          "startSeconds": 51.9625,
-          "endSeconds": 52.324999999999996
-        },
-        {
-          "text": "when",
-          "startSeconds": 52.35,
-          "endSeconds": 52.4625
-        },
-        {
-          "text": "the",
-          "startSeconds": 52.475,
-          "endSeconds": 52.575
-        },
-        {
-          "text": "underlying",
-          "startSeconds": 52.6,
-          "endSeconds": 53.112500000000004
-        },
-        {
-          "text": "API",
-          "startSeconds": 53.125,
-          "endSeconds": 53.55
-        },
-        {
-          "text": "changes",
-          "startSeconds": 53.575,
-          "endSeconds": 54.1375
-        },
-        {
           "text": "If",
-          "startSeconds": 55.025,
-          "endSeconds": 55.1875
+          "startSeconds": 48.7125,
+          "endSeconds": 48.875
         },
         {
           "text": "the",
-          "startSeconds": 55.2125,
-          "endSeconds": 55.3
+          "startSeconds": 48.9,
+          "endSeconds": 48.9875
         },
         {
           "text": "hotel",
-          "startSeconds": 55.325,
-          "endSeconds": 55.675000000000004
+          "startSeconds": 49.0125,
+          "endSeconds": 49.362500000000004
         },
         {
           "text": "price",
-          "startSeconds": 55.7,
-          "endSeconds": 55.987500000000004
+          "startSeconds": 49.3875,
+          "endSeconds": 49.675000000000004
         },
         {
           "text": "A",
-          "startSeconds": 56.0125,
-          "endSeconds": 56.075
+          "startSeconds": 49.7,
+          "endSeconds": 49.7625
         },
         {
           "text": "P",
-          "startSeconds": 56.1,
-          "endSeconds": 56.300000000000004
+          "startSeconds": 49.7875,
+          "endSeconds": 49.987500000000004
         },
         {
           "text": "I",
-          "startSeconds": 56.325,
-          "endSeconds": 56.425000000000004
+          "startSeconds": 50.0125,
+          "endSeconds": 50.112500000000004
         },
         {
           "text": "changes",
-          "startSeconds": 56.45,
-          "endSeconds": 56.900000000000006
+          "startSeconds": 50.1375,
+          "endSeconds": 50.587500000000006
         },
         {
           "text": "the",
-          "startSeconds": 57.1,
-          "endSeconds": 57.2
+          "startSeconds": 50.7875,
+          "endSeconds": 50.8875
         },
         {
           "text": "server",
-          "startSeconds": 57.225,
-          "endSeconds": 57.6
+          "startSeconds": 50.9125,
+          "endSeconds": 51.2875
         },
         {
           "text": "adapter",
-          "startSeconds": 57.625,
-          "endSeconds": 58.0125
+          "startSeconds": 51.3125,
+          "endSeconds": 51.7
         },
         {
           "text": "can",
-          "startSeconds": 58.0375,
-          "endSeconds": 58.1625
+          "startSeconds": 51.725,
+          "endSeconds": 51.85
         },
         {
           "text": "absorb",
-          "startSeconds": 58.1875,
-          "endSeconds": 58.525
+          "startSeconds": 51.875,
+          "endSeconds": 52.2125
         },
         {
           "text": "the",
-          "startSeconds": 58.55,
-          "endSeconds": 58.625
+          "startSeconds": 52.2375,
+          "endSeconds": 52.3125
         },
         {
           "text": "change",
-          "startSeconds": 58.6375,
-          "endSeconds": 59.0125
+          "startSeconds": 52.325,
+          "endSeconds": 52.7
         },
         {
           "text": "while",
-          "startSeconds": 59.025,
-          "endSeconds": 59.2125
+          "startSeconds": 52.7125,
+          "endSeconds": 52.9
         },
         {
           "text": "keeping",
-          "startSeconds": 59.2375,
-          "endSeconds": 59.5625
+          "startSeconds": 52.925,
+          "endSeconds": 53.25
         },
         {
           "text": "the",
-          "startSeconds": 59.5875,
-          "endSeconds": 59.6875
+          "startSeconds": 53.275,
+          "endSeconds": 53.375
         },
         {
           "text": "tool",
-          "startSeconds": 59.7125,
-          "endSeconds": 59.975
+          "startSeconds": 53.4,
+          "endSeconds": 53.6625
         },
         {
           "text": "contract",
-          "startSeconds": 60.0,
-          "endSeconds": 60.45
+          "startSeconds": 53.6875,
+          "endSeconds": 54.1375
         },
         {
           "text": "stable",
-          "startSeconds": 60.4625,
-          "endSeconds": 60.9
+          "startSeconds": 54.15,
+          "endSeconds": 54.5875
         },
         {
           "text": "The",
-          "startSeconds": 61.775,
-          "endSeconds": 61.9375
+          "startSeconds": 55.4625,
+          "endSeconds": 55.625
         },
         {
           "text": "apps",
-          "startSeconds": 61.9625,
-          "endSeconds": 62.25
+          "startSeconds": 55.65,
+          "endSeconds": 55.9375
         },
         {
           "text": "may",
-          "startSeconds": 62.2625,
-          "endSeconds": 62.425000000000004
+          "startSeconds": 55.95,
+          "endSeconds": 56.112500000000004
         },
         {
           "text": "not",
-          "startSeconds": 62.45,
-          "endSeconds": 62.7
+          "startSeconds": 56.1375,
+          "endSeconds": 56.3875
         },
         {
           "text": "need",
-          "startSeconds": 62.7125,
-          "endSeconds": 62.887499999999996
+          "startSeconds": 56.4,
+          "endSeconds": 56.574999999999996
         },
         {
           "text": "a",
-          "startSeconds": 62.9,
-          "endSeconds": 62.9375
+          "startSeconds": 56.5875,
+          "endSeconds": 56.625
         },
         {
           "text": "change",
-          "startSeconds": 62.9625,
-          "endSeconds": 63.5
+          "startSeconds": 56.65,
+          "endSeconds": 57.1875
         },
         {
           "text": "But",
-          "startSeconds": 64.3625,
-          "endSeconds": 64.5125
+          "startSeconds": 58.05,
+          "endSeconds": 58.199999999999996
         },
         {
           "text": "if",
-          "startSeconds": 64.5375,
-          "endSeconds": 64.63749999999999
+          "startSeconds": 58.225,
+          "endSeconds": 58.325
         },
         {
           "text": "the",
-          "startSeconds": 64.65,
-          "endSeconds": 64.73750000000001
+          "startSeconds": 58.3375,
+          "endSeconds": 58.425
         },
         {
           "text": "meaning",
-          "startSeconds": 64.7625,
-          "endSeconds": 65.0625
+          "startSeconds": 58.45,
+          "endSeconds": 58.75
         },
         {
           "text": "of",
-          "startSeconds": 65.0875,
-          "endSeconds": 65.16250000000001
+          "startSeconds": 58.775,
+          "endSeconds": 58.85
         },
         {
           "text": "the",
-          "startSeconds": 65.1875,
-          "endSeconds": 65.2875
+          "startSeconds": 58.875,
+          "endSeconds": 58.975
         },
         {
           "text": "tool",
-          "startSeconds": 65.3125,
-          "endSeconds": 65.5625
+          "startSeconds": 59.0,
+          "endSeconds": 59.25
         },
         {
           "text": "changes",
-          "startSeconds": 65.575,
-          "endSeconds": 66.03750000000001
+          "startSeconds": 59.2625,
+          "endSeconds": 59.725
         },
         {
           "text": "or",
-          "startSeconds": 66.25,
-          "endSeconds": 66.3875
+          "startSeconds": 59.9375,
+          "endSeconds": 60.075
         },
         {
           "text": "an",
-          "startSeconds": 66.4125,
-          "endSeconds": 66.5
+          "startSeconds": 60.1,
+          "endSeconds": 60.1875
         },
         {
           "text": "app",
-          "startSeconds": 66.525,
-          "endSeconds": 66.72500000000001
+          "startSeconds": 60.2125,
+          "endSeconds": 60.4125
         },
         {
           "text": "needs",
-          "startSeconds": 66.7375,
-          "endSeconds": 66.9375
+          "startSeconds": 60.425,
+          "endSeconds": 60.625
         },
         {
           "text": "a",
-          "startSeconds": 66.9625,
-          "endSeconds": 67.025
+          "startSeconds": 60.65,
+          "endSeconds": 60.7125
         },
         {
           "text": "special",
-          "startSeconds": 67.05,
-          "endSeconds": 67.4125
+          "startSeconds": 60.7375,
+          "endSeconds": 61.099999999999994
         },
         {
           "text": "feature",
-          "startSeconds": 67.4375,
-          "endSeconds": 67.825
+          "startSeconds": 61.125,
+          "endSeconds": 61.5125
         },
         {
           "text": "additional",
-          "startSeconds": 68.0875,
-          "endSeconds": 68.55000000000001
+          "startSeconds": 61.775,
+          "endSeconds": 62.2375
         },
         {
           "text": "work",
-          "startSeconds": 68.575,
-          "endSeconds": 68.78750000000001
+          "startSeconds": 62.2625,
+          "endSeconds": 62.475
         },
         {
           "text": "may",
-          "startSeconds": 68.8,
-          "endSeconds": 68.9125
+          "startSeconds": 62.4875,
+          "endSeconds": 62.599999999999994
         },
         {
           "text": "still",
-          "startSeconds": 68.9375,
-          "endSeconds": 69.2125
+          "startSeconds": 62.625,
+          "endSeconds": 62.9
         },
         {
           "text": "be",
-          "startSeconds": 69.225,
-          "endSeconds": 69.33749999999999
+          "startSeconds": 62.9125,
+          "endSeconds": 63.025
         },
         {
           "text": "necessary",
-          "startSeconds": 69.3625,
-          "endSeconds": 70.0375
+          "startSeconds": 63.05,
+          "endSeconds": 63.724999999999994
         },
         {
           "text": "The",
-          "startSeconds": 70.925,
-          "endSeconds": 71.0625
+          "startSeconds": 64.6125,
+          "endSeconds": 64.75
         },
         {
           "text": "advantage",
-          "startSeconds": 71.0875,
-          "endSeconds": 71.5625
+          "startSeconds": 64.775,
+          "endSeconds": 65.25
         },
         {
           "text": "grows",
-          "startSeconds": 71.5875,
-          "endSeconds": 71.95
+          "startSeconds": 65.275,
+          "endSeconds": 65.6375
         },
         {
           "text": "when",
-          "startSeconds": 71.975,
-          "endSeconds": 72.13749999999999
+          "startSeconds": 65.6625,
+          "endSeconds": 65.82499999999999
         },
         {
           "text": "many",
-          "startSeconds": 72.1625,
-          "endSeconds": 72.4125
+          "startSeconds": 65.85,
+          "endSeconds": 66.1
         },
         {
           "text": "compatible",
-          "startSeconds": 72.4375,
-          "endSeconds": 73.0375
+          "startSeconds": 66.125,
+          "endSeconds": 66.725
         },
         {
           "text": "apps",
-          "startSeconds": 73.05,
-          "endSeconds": 73.3125
+          "startSeconds": 66.7375,
+          "endSeconds": 67.0
         },
         {
           "text": "reuse",
-          "startSeconds": 73.3375,
-          "endSeconds": 73.7625
+          "startSeconds": 67.025,
+          "endSeconds": 67.45
         },
         {
           "text": "the",
-          "startSeconds": 73.7875,
-          "endSeconds": 73.88749999999999
+          "startSeconds": 67.475,
+          "endSeconds": 67.57499999999999
         },
         {
           "text": "same",
-          "startSeconds": 73.9,
-          "endSeconds": 74.16250000000001
+          "startSeconds": 67.5875,
+          "endSeconds": 67.85000000000001
         },
         {
           "text": "tools",
-          "startSeconds": 74.1875,
-          "endSeconds": 74.7
+          "startSeconds": 67.875,
+          "endSeconds": 68.3875
         },
         {
           "text": "It",
-          "startSeconds": 75.575,
-          "endSeconds": 75.75
+          "startSeconds": 69.2625,
+          "endSeconds": 69.4375
         },
         {
           "text": "shrinks",
-          "startSeconds": 75.7625,
-          "endSeconds": 76.0875
+          "startSeconds": 69.45,
+          "endSeconds": 69.775
         },
         {
           "text": "when",
-          "startSeconds": 76.1,
-          "endSeconds": 76.2375
+          "startSeconds": 69.7875,
+          "endSeconds": 69.925
         },
         {
           "text": "each",
-          "startSeconds": 76.2625,
-          "endSeconds": 76.45
+          "startSeconds": 69.95,
+          "endSeconds": 70.1375
         },
         {
           "text": "app",
-          "startSeconds": 76.475,
-          "endSeconds": 76.6625
+          "startSeconds": 70.1625,
+          "endSeconds": 70.35
         },
         {
           "text": "has",
-          "startSeconds": 76.675,
-          "endSeconds": 76.83749999999999
+          "startSeconds": 70.3625,
+          "endSeconds": 70.52499999999999
         },
         {
           "text": "very",
-          "startSeconds": 76.8625,
-          "endSeconds": 77.1125
+          "startSeconds": 70.55,
+          "endSeconds": 70.8
         },
         {
           "text": "different",
-          "startSeconds": 77.125,
-          "endSeconds": 77.4625
+          "startSeconds": 70.8125,
+          "endSeconds": 71.15
         },
         {
           "text": "needs",
-          "startSeconds": 77.475,
-          "endSeconds": 77.8
+          "startSeconds": 71.1625,
+          "endSeconds": 71.4875
         },
         {
           "text": "when",
-          "startSeconds": 77.9875,
-          "endSeconds": 78.125
+          "startSeconds": 71.675,
+          "endSeconds": 71.8125
         },
         {
           "text": "permissions",
-          "startSeconds": 78.1375,
-          "endSeconds": 78.65
+          "startSeconds": 71.825,
+          "endSeconds": 72.3375
         },
         {
           "text": "differ",
-          "startSeconds": 78.6625,
-          "endSeconds": 78.9875
+          "startSeconds": 72.35,
+          "endSeconds": 72.675
         },
         {
           "text": "or",
-          "startSeconds": 79.2875,
-          "endSeconds": 79.4375
+          "startSeconds": 72.975,
+          "endSeconds": 73.125
         },
         {
           "text": "when",
-          "startSeconds": 79.4625,
-          "endSeconds": 79.60000000000001
+          "startSeconds": 73.15,
+          "endSeconds": 73.28750000000001
         },
         {
           "text": "teams",
-          "startSeconds": 79.625,
-          "endSeconds": 79.925
+          "startSeconds": 73.3125,
+          "endSeconds": 73.6125
         },
         {
           "text": "already",
-          "startSeconds": 79.95,
-          "endSeconds": 80.275
+          "startSeconds": 73.6375,
+          "endSeconds": 73.9625
         },
         {
           "text": "share",
-          "startSeconds": 80.2875,
-          "endSeconds": 80.5375
+          "startSeconds": 73.975,
+          "endSeconds": 74.225
         },
         {
           "text": "a",
-          "startSeconds": 80.5625,
-          "endSeconds": 80.625
+          "startSeconds": 74.25,
+          "endSeconds": 74.3125
         },
         {
           "text": "strong",
-          "startSeconds": 80.65,
-          "endSeconds": 81.0125
+          "startSeconds": 74.3375,
+          "endSeconds": 74.7
         },
         {
           "text": "integration",
-          "startSeconds": 81.0375,
-          "endSeconds": 81.57499999999999
+          "startSeconds": 74.725,
+          "endSeconds": 75.26249999999999
         },
         {
           "text": "library",
-          "startSeconds": 81.6,
-          "endSeconds": 82.1625
+          "startSeconds": 75.2875,
+          "endSeconds": 75.85
         },
         {
           "text": "The",
-          "startSeconds": 83.05,
-          "endSeconds": 83.175
+          "startSeconds": 76.7375,
+          "endSeconds": 76.8625
         },
         {
           "text": "arithmetic",
-          "startSeconds": 83.1875,
-          "endSeconds": 83.825
+          "startSeconds": 76.875,
+          "endSeconds": 77.5125
         },
         {
           "text": "is",
-          "startSeconds": 83.8375,
-          "endSeconds": 83.9625
+          "startSeconds": 77.525,
+          "endSeconds": 77.65
         },
         {
           "text": "a",
-          "startSeconds": 83.9875,
-          "endSeconds": 84.05
+          "startSeconds": 77.675,
+          "endSeconds": 77.7375
         },
         {
           "text": "mental",
-          "startSeconds": 84.0625,
-          "endSeconds": 84.3875
+          "startSeconds": 77.75,
+          "endSeconds": 78.075
         },
         {
           "text": "model",
-          "startSeconds": 84.4,
-          "endSeconds": 84.73750000000001
+          "startSeconds": 78.0875,
+          "endSeconds": 78.42500000000001
         },
         {
           "text": "not",
-          "startSeconds": 84.975,
-          "endSeconds": 85.13749999999999
+          "startSeconds": 78.6625,
+          "endSeconds": 78.82499999999999
         },
         {
           "text": "a",
-          "startSeconds": 85.1625,
-          "endSeconds": 85.225
+          "startSeconds": 78.85,
+          "endSeconds": 78.9125
         },
         {
           "text": "promise",
-          "startSeconds": 85.2375,
-          "endSeconds": 85.6375
+          "startSeconds": 78.925,
+          "endSeconds": 79.325
         },
         {
           "text": "of",
-          "startSeconds": 85.6625,
-          "endSeconds": 85.76249999999999
+          "startSeconds": 79.35,
+          "endSeconds": 79.44999999999999
         },
         {
           "text": "engineering",
-          "startSeconds": 85.7875,
-          "endSeconds": 86.3625
+          "startSeconds": 79.475,
+          "endSeconds": 80.05
         },
         {
           "text": "savings",
-          "startSeconds": 86.3875,
-          "endSeconds": 86.95
+          "startSeconds": 80.075,
+          "endSeconds": 80.6375
         }
       ]
     },
@@ -8377,7 +7882,7 @@
     },
     {
       "id": "CH06-S01",
-      "text": "For one internal app that calls one stable A P I, a direct adapter may be the simplest choice. If the team already knows the operation, controls the app and rarely changes the integration, adding a new protocol might not solve a problem worth solving. For several AI apps that need a growing set of shared tools, M C P becomes more attractive. A standard discovery and calling interface can help separate app integration from service implementation. The value is greatest when the tools can actually be reused across those apps. Check whether the target apps already support M C P, whether they can share the same tool contract, and who will operate the server. App count alone does not decide the answer. Check whether the target apps already support MCP, whether they can share the same tool contract, and who will operate the server. App count alone does not decide the answer. You can also use both approaches in one product. A fixed internal operation can keep its direct A P I adapter, while reusable tools are exposed through M C P. Start with the requirements, not the popularity of a protocol. The two approaches are not mutually exclusive.",
+      "text": "For one internal app that calls one stable A P I, a direct adapter may be the simplest choice. If the team already knows the operation, controls the app and rarely changes the integration, adding a new protocol might not solve a problem worth solving. For several AI apps that need a growing set of shared tools, M C P becomes more attractive. A standard discovery and calling interface can help separate app integration from service implementation. The value is greatest when the tools can actually be reused across those apps. Check whether the target apps already support M C P, whether they can share the same tool contract, and who will operate the server. App count alone does not decide the answer. You can also use both approaches in one product. A fixed internal operation can keep its direct A P I adapter, while reusable tools are exposed through M C P. Start with the requirements, not the popularity of a protocol. The two approaches are not mutually exclusive.",
       "startFrame": 0,
       "windowFrames": 3000,
       "asset": "audio/qf4/CH06-S01.mp3",
@@ -8392,8 +7897,8 @@
         "pitch": "+0Hz",
         "captions": false
       },
-      "audioDurationSeconds": 70.128,
-      "sha256": "fa553a7861e32bed8683d524729981d31697d4e5c80ab964abce5fa8f4cd5d24",
+      "audioDurationSeconds": 59.4,
+      "sha256": "823b19d77b70a2ca7176bf2bbc0327529b7eaece1df092223246f336f4d7c932",
       "words": [
         {
           "text": "For",
@@ -9011,389 +8516,239 @@
           "endSeconds": 41.199999999999996
         },
         {
-          "text": "Check",
-          "startSeconds": 42.075,
-          "endSeconds": 42.3875
-        },
-        {
-          "text": "whether",
-          "startSeconds": 42.4125,
-          "endSeconds": 42.6625
-        },
-        {
-          "text": "the",
-          "startSeconds": 42.6875,
-          "endSeconds": 42.8
-        },
-        {
-          "text": "target",
-          "startSeconds": 42.8125,
-          "endSeconds": 43.1875
-        },
-        {
-          "text": "apps",
-          "startSeconds": 43.2125,
-          "endSeconds": 43.449999999999996
-        },
-        {
-          "text": "already",
-          "startSeconds": 43.4625,
-          "endSeconds": 43.85
-        },
-        {
-          "text": "support",
-          "startSeconds": 43.875,
-          "endSeconds": 44.2625
-        },
-        {
-          "text": "MCP",
-          "startSeconds": 44.275,
-          "endSeconds": 44.875
-        },
-        {
-          "text": "whether",
-          "startSeconds": 45.15,
-          "endSeconds": 45.4
-        },
-        {
-          "text": "they",
-          "startSeconds": 45.425,
-          "endSeconds": 45.537499999999994
-        },
-        {
-          "text": "can",
-          "startSeconds": 45.55,
-          "endSeconds": 45.6875
-        },
-        {
-          "text": "share",
-          "startSeconds": 45.7125,
-          "endSeconds": 45.949999999999996
-        },
-        {
-          "text": "the",
-          "startSeconds": 45.975,
-          "endSeconds": 46.075
-        },
-        {
-          "text": "same",
-          "startSeconds": 46.0875,
-          "endSeconds": 46.3375
-        },
-        {
-          "text": "tool",
-          "startSeconds": 46.3625,
-          "endSeconds": 46.6125
-        },
-        {
-          "text": "contract",
-          "startSeconds": 46.6375,
-          "endSeconds": 47.1625
-        },
-        {
-          "text": "and",
-          "startSeconds": 47.3375,
-          "endSeconds": 47.425
-        },
-        {
-          "text": "who",
-          "startSeconds": 47.4375,
-          "endSeconds": 47.5375
-        },
-        {
-          "text": "will",
-          "startSeconds": 47.55,
-          "endSeconds": 47.699999999999996
-        },
-        {
-          "text": "operate",
-          "startSeconds": 47.725,
-          "endSeconds": 48.15
-        },
-        {
-          "text": "the",
-          "startSeconds": 48.175,
-          "endSeconds": 48.275
-        },
-        {
-          "text": "server",
-          "startSeconds": 48.3,
-          "endSeconds": 48.775
-        },
-        {
-          "text": "App",
-          "startSeconds": 49.6625,
-          "endSeconds": 49.925000000000004
-        },
-        {
-          "text": "count",
-          "startSeconds": 49.9375,
-          "endSeconds": 50.1375
-        },
-        {
-          "text": "alone",
-          "startSeconds": 50.1625,
-          "endSeconds": 50.5125
-        },
-        {
-          "text": "does",
-          "startSeconds": 50.5375,
-          "endSeconds": 50.7125
-        },
-        {
-          "text": "not",
-          "startSeconds": 50.725,
-          "endSeconds": 50.9125
-        },
-        {
-          "text": "decide",
-          "startSeconds": 50.925,
-          "endSeconds": 51.3125
-        },
-        {
-          "text": "the",
-          "startSeconds": 51.325,
-          "endSeconds": 51.425000000000004
-        },
-        {
-          "text": "answer",
-          "startSeconds": 51.45,
-          "endSeconds": 51.9125
-        },
-        {
           "text": "You",
-          "startSeconds": 52.7875,
-          "endSeconds": 52.975
+          "startSeconds": 42.075,
+          "endSeconds": 42.2625
         },
         {
           "text": "can",
-          "startSeconds": 53.0,
-          "endSeconds": 53.1625
+          "startSeconds": 42.2875,
+          "endSeconds": 42.45
         },
         {
           "text": "also",
-          "startSeconds": 53.1875,
-          "endSeconds": 53.45
+          "startSeconds": 42.475,
+          "endSeconds": 42.737500000000004
         },
         {
           "text": "use",
-          "startSeconds": 53.475,
-          "endSeconds": 53.7125
+          "startSeconds": 42.7625,
+          "endSeconds": 43.0
         },
         {
           "text": "both",
-          "startSeconds": 53.7375,
-          "endSeconds": 54.0
+          "startSeconds": 43.025,
+          "endSeconds": 43.2875
         },
         {
           "text": "approaches",
-          "startSeconds": 54.025,
-          "endSeconds": 54.525
+          "startSeconds": 43.3125,
+          "endSeconds": 43.8125
         },
         {
           "text": "in",
-          "startSeconds": 54.55,
-          "endSeconds": 54.675
+          "startSeconds": 43.8375,
+          "endSeconds": 43.9625
         },
         {
           "text": "one",
-          "startSeconds": 54.7,
-          "endSeconds": 54.8875
+          "startSeconds": 43.9875,
+          "endSeconds": 44.175
         },
         {
           "text": "product",
-          "startSeconds": 54.9,
-          "endSeconds": 55.449999999999996
+          "startSeconds": 44.1875,
+          "endSeconds": 44.7375
         },
         {
           "text": "A",
-          "startSeconds": 56.3375,
-          "endSeconds": 56.4625
+          "startSeconds": 45.625,
+          "endSeconds": 45.75
         },
         {
           "text": "fixed",
-          "startSeconds": 56.4875,
-          "endSeconds": 56.8
+          "startSeconds": 45.775,
+          "endSeconds": 46.0875
         },
         {
           "text": "internal",
-          "startSeconds": 56.825,
-          "endSeconds": 57.225
+          "startSeconds": 46.1125,
+          "endSeconds": 46.512499999999996
         },
         {
           "text": "operation",
-          "startSeconds": 57.25,
-          "endSeconds": 57.7625
+          "startSeconds": 46.5375,
+          "endSeconds": 47.050000000000004
         },
         {
           "text": "can",
-          "startSeconds": 57.7875,
-          "endSeconds": 57.925000000000004
+          "startSeconds": 47.075,
+          "endSeconds": 47.212500000000006
         },
         {
           "text": "keep",
-          "startSeconds": 57.95,
-          "endSeconds": 58.1375
+          "startSeconds": 47.2375,
+          "endSeconds": 47.425
         },
         {
           "text": "its",
-          "startSeconds": 58.1625,
-          "endSeconds": 58.3125
+          "startSeconds": 47.45,
+          "endSeconds": 47.6
         },
         {
           "text": "direct",
-          "startSeconds": 58.325,
-          "endSeconds": 58.6625
+          "startSeconds": 47.6125,
+          "endSeconds": 47.949999999999996
         },
         {
           "text": "A",
-          "startSeconds": 58.6875,
-          "endSeconds": 58.75
+          "startSeconds": 47.975,
+          "endSeconds": 48.0375
         },
         {
           "text": "P",
-          "startSeconds": 58.775,
-          "endSeconds": 58.9875
+          "startSeconds": 48.0625,
+          "endSeconds": 48.275
         },
         {
           "text": "I",
-          "startSeconds": 59.0125,
-          "endSeconds": 59.125
+          "startSeconds": 48.3,
+          "endSeconds": 48.412499999999994
         },
         {
           "text": "adapter",
-          "startSeconds": 59.15,
-          "endSeconds": 59.574999999999996
+          "startSeconds": 48.4375,
+          "endSeconds": 48.8625
         },
         {
           "text": "while",
-          "startSeconds": 59.775,
-          "endSeconds": 59.975
+          "startSeconds": 49.0625,
+          "endSeconds": 49.2625
         },
         {
           "text": "reusable",
-          "startSeconds": 59.9875,
-          "endSeconds": 60.537499999999994
+          "startSeconds": 49.275,
+          "endSeconds": 49.824999999999996
         },
         {
           "text": "tools",
-          "startSeconds": 60.5625,
-          "endSeconds": 60.9
+          "startSeconds": 49.85,
+          "endSeconds": 50.1875
         },
         {
           "text": "are",
-          "startSeconds": 60.925,
-          "endSeconds": 61.037499999999994
+          "startSeconds": 50.2125,
+          "endSeconds": 50.324999999999996
         },
         {
           "text": "exposed",
-          "startSeconds": 61.05,
-          "endSeconds": 61.525
+          "startSeconds": 50.3375,
+          "endSeconds": 50.8125
         },
         {
           "text": "through",
-          "startSeconds": 61.55,
-          "endSeconds": 61.75
+          "startSeconds": 50.8375,
+          "endSeconds": 51.0375
         },
         {
           "text": "M",
-          "startSeconds": 61.775,
-          "endSeconds": 61.925
+          "startSeconds": 51.0625,
+          "endSeconds": 51.2125
         },
         {
           "text": "C",
-          "startSeconds": 61.9375,
-          "endSeconds": 62.125
+          "startSeconds": 51.225,
+          "endSeconds": 51.4125
         },
         {
           "text": "P",
-          "startSeconds": 62.15,
-          "endSeconds": 62.425
+          "startSeconds": 51.4375,
+          "endSeconds": 51.7125
         },
         {
           "text": "Start",
-          "startSeconds": 62.6,
-          "endSeconds": 62.862500000000004
+          "startSeconds": 51.8875,
+          "endSeconds": 52.150000000000006
         },
         {
           "text": "with",
-          "startSeconds": 62.8875,
-          "endSeconds": 63.0125
+          "startSeconds": 52.175,
+          "endSeconds": 52.3
         },
         {
           "text": "the",
-          "startSeconds": 63.0375,
-          "endSeconds": 63.112500000000004
+          "startSeconds": 52.325,
+          "endSeconds": 52.400000000000006
         },
         {
           "text": "requirements",
-          "startSeconds": 63.125,
-          "endSeconds": 63.7875
+          "startSeconds": 52.4125,
+          "endSeconds": 53.075
         },
         {
           "text": "not",
-          "startSeconds": 64.0,
-          "endSeconds": 64.1875
+          "startSeconds": 53.2875,
+          "endSeconds": 53.475
         },
         {
           "text": "the",
-          "startSeconds": 64.2,
-          "endSeconds": 64.3
+          "startSeconds": 53.4875,
+          "endSeconds": 53.5875
         },
         {
           "text": "popularity",
-          "startSeconds": 64.3125,
-          "endSeconds": 64.9875
+          "startSeconds": 53.6,
+          "endSeconds": 54.275
         },
         {
           "text": "of",
-          "startSeconds": 65.0125,
-          "endSeconds": 65.075
+          "startSeconds": 54.3,
+          "endSeconds": 54.3625
         },
         {
           "text": "a",
-          "startSeconds": 65.0875,
-          "endSeconds": 65.15
+          "startSeconds": 54.375,
+          "endSeconds": 54.4375
         },
         {
           "text": "protocol",
-          "startSeconds": 65.1625,
-          "endSeconds": 65.8125
+          "startSeconds": 54.45,
+          "endSeconds": 55.1
         },
         {
           "text": "The",
-          "startSeconds": 66.7,
-          "endSeconds": 66.8375
+          "startSeconds": 55.9875,
+          "endSeconds": 56.125
         },
         {
           "text": "two",
-          "startSeconds": 66.8625,
-          "endSeconds": 67.0375
+          "startSeconds": 56.15,
+          "endSeconds": 56.324999999999996
         },
         {
           "text": "approaches",
-          "startSeconds": 67.0625,
-          "endSeconds": 67.5875
+          "startSeconds": 56.35,
+          "endSeconds": 56.875
         },
         {
           "text": "are",
-          "startSeconds": 67.6125,
-          "endSeconds": 67.71249999999999
+          "startSeconds": 56.9,
+          "endSeconds": 57.0
         },
         {
           "text": "not",
-          "startSeconds": 67.7375,
-          "endSeconds": 67.975
+          "startSeconds": 57.025,
+          "endSeconds": 57.262499999999996
         },
         {
           "text": "mutually",
-          "startSeconds": 67.9875,
-          "endSeconds": 68.475
+          "startSeconds": 57.275,
+          "endSeconds": 57.762499999999996
         },
         {
           "text": "exclusive",
-          "startSeconds": 68.5,
-          "endSeconds": 69.225
+          "startSeconds": 57.7875,
+          "endSeconds": 58.5125
         }
       ]
     },

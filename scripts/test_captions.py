@@ -40,6 +40,35 @@ class YouTubeTranslationsTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             captions.validate_youtube_translations({"en": {"title": "OK", "description": "x" * 5001}}, ["en"])
 
+    def test_detects_duplicate_consecutive_narration_sentences(self):
+        dup = "Here we focus on tools; M C P also supports resources and prompts. Here we focus on tools; MCP also supports resources and prompts."
+        self.assertEqual(len(captions.find_duplicate_narration_sentences(dup)), 1)
+        with self.assertRaises(ValueError):
+            captions.assert_no_duplicate_narration_sentences(dup, "CH03-S01")
+        clean = "Here we focus on tools; MCP also supports resources and prompts. Next sentence."
+        captions.assert_no_duplicate_narration_sentences(clean, "CH03-S01")
+
+    def test_rejects_duplicate_srt_cues_and_validates_all_episode_audio_and_srts(self):
+        bad_srt = "1\n00:00:00,000 --> 00:00:01,000\nSame line.\n\n2\n00:00:01,000 --> 00:00:02,000\nSame line.\n"
+        with self.assertRaises(ValueError):
+            captions.assert_no_duplicate_srt_cues(bad_srt, "bad.srt")
+        root = pathlib.Path(__file__).resolve().parents[1]
+        for ep_dir in sorted((root / "docs").glob("qf*")):
+            if not ep_dir.is_dir():
+                continue
+            ep = ep_dir.name
+            narration_path = root / "src" / ep / "narration.sources.json"
+            if narration_path.exists():
+                sources = json.loads(narration_path.read_text(encoding="utf-8"))
+                for seg in sources.get("segments", []):
+                    captions.assert_no_duplicate_narration_sentences(seg.get("text", ""), f"{ep}/{seg.get('id')}")
+            srts = sorted(ep_dir.glob(f"{ep}.*.srt"))
+            if srts:
+                counts = set()
+                for srt in srts:
+                    counts.add(captions.assert_no_duplicate_srt_cues(srt.read_text(encoding="utf-8"), srt.name))
+                self.assertEqual(len(counts), 1, f"All {ep} SRTs must share exact cue count, got {counts}")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -123,3 +123,38 @@ def format_subtitle_upload_entries(episode, languages, translations, subtitle_di
         }
         for lang in languages
     ]
+
+
+def _normalize_sentence(text):
+    text = re.sub(r"\bM\s+C\s+P\b", "MCP", text)
+    text = re.sub(r"\bA\s+P\s+I\b", "API", text)
+    return re.sub(r"\s+", " ", text).strip().lower()
+
+
+def find_duplicate_narration_sentences(text):
+    """Return any consecutive repeated 1..4-sentence blocks (ignoring spaced-acronym TTS variants)."""
+    sents = [s.strip() for s in re.split(r"(?<=[.!?])\s+", text or "") if s.strip()]
+    normed = [_normalize_sentence(s) for s in sents]
+    dups = []
+    for width in (1, 2, 3, 4):
+        for i in range(len(normed) - 2 * width + 1):
+            if normed[i:i + width] == normed[i + width:i + 2 * width]:
+                dups.append(" ".join(sents[i:i + width]))
+    return dups
+
+
+def assert_no_duplicate_narration_sentences(text, label=""):
+    dups = find_duplicate_narration_sentences(text)
+    if dups:
+        prefix = f"{label}: " if label else ""
+        raise ValueError(f"{prefix}duplicate consecutive narration sentences: {dups[0]}")
+
+
+def assert_no_duplicate_srt_cues(srt_content, label=""):
+    blocks = [b.strip().splitlines() for b in (srt_content or "").strip().split("\n\n") if b.strip()]
+    cues = [" ".join(b[2:]).strip() for b in blocks if len(b) >= 3]
+    for i in range(len(cues) - 1):
+        if _normalize_sentence(cues[i]) == _normalize_sentence(cues[i + 1]):
+            prefix = f"{label}: " if label else ""
+            raise ValueError(f"{prefix}duplicate consecutive SRT cue #{i + 1}: {cues[i]}")
+    return len(cues)
