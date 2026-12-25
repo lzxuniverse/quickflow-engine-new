@@ -60,7 +60,7 @@ Wir sehen, wo Verbindungen wachsen, was MCP wirklich löst
 
 16
 00:00:54,833 --> 00:00:56,333
-Danach teilen wir drei Prompts für deinen Coding-Agenten.
+und wann welcher Weg am besten passt.
 
 17
 00:00:57,200 --> 00:01:00,433
@@ -68,7 +68,7 @@ Danach teilen wir drei Prompts für deinen Coding-Agenten.
 
 18
 00:01:04,833 --> 00:01:07,767
-Es verwaltet Zimmer und öffnet eine Tür für andere Software.
+Beginnen wir mit einem Hotel, das bereits ein Buchungssystem hat.
 
 19
 00:01:08,633 --> 00:01:12,767

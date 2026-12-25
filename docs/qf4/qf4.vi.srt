@@ -60,7 +60,7 @@ Ta sẽ thấy chỗ kết nối nhân lên, điều MCP thực sự giải quy�
 
 16
 00:00:54,833 --> 00:00:56,333
-Sau đó ta sẽ chia sẻ ba prompt để xây dựng cùng AI coding agent.
+và khi nào mỗi hướng phù hợp nhất.
 
 17
 00:00:57,200 --> 00:01:00,433
@@ -68,7 +68,7 @@ Sau đó ta sẽ chia sẻ ba prompt để xây dựng cùng AI coding agent.
 
 18
 00:01:04,833 --> 00:01:07,767
-Nó theo dõi phòng trống và mở một cổng để phần mềm khác đặt câu hỏi.
+Bắt đầu với một khách sạn đã có sẵn hệ thống đặt phòng.
 
 19
 00:01:08,633 --> 00:01:12,767

@@ -148,3 +148,13 @@ def assert_no_duplicate_narration_sentences(text, label=""):
     if dups:
         prefix = f"{label}: " if label else ""
         raise ValueError(f"{prefix}duplicate consecutive narration sentences: {dups[0]}")
+
+
+def assert_no_duplicate_srt_cues(srt_content, label=""):
+    blocks = [b.strip().splitlines() for b in (srt_content or "").strip().split("\n\n") if b.strip()]
+    cues = [" ".join(b[2:]).strip() for b in blocks if len(b) >= 3]
+    for i in range(len(cues) - 1):
+        if _normalize_sentence(cues[i]) == _normalize_sentence(cues[i + 1]):
+            prefix = f"{label}: " if label else ""
+            raise ValueError(f"{prefix}duplicate consecutive SRT cue #{i + 1}: {cues[i]}")
+    return len(cues)

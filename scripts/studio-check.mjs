@@ -36,8 +36,8 @@ try {
       localStorage.setItem('remotion.time-all', JSON.stringify(prev));
     }, {compId: id, f: frame});
     await page.reload({waitUntil: 'domcontentloaded', timeout: 30000});
-    await page.waitForSelector('[data-scene-id]', {timeout: 20000});
-    await page.waitForTimeout(450);
+    await page.waitForSelector('svg', {timeout: 20000});
+    await page.waitForTimeout(500);
 
     const shotPath = path.join(outDir, `${id}_frame_${frame}.png`);
     await page.screenshot({path: shotPath});

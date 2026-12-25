@@ -60,7 +60,7 @@ Veremos onde as conexões se multiplicam, o que o MCP resolve
 
 16
 00:00:54,833 --> 00:00:56,333
-Depois, compartilharemos três prompts para construir com um agente de código.
+e quando cada caminho se encaixa melhor.
 
 17
 00:00:57,200 --> 00:01:00,433
@@ -68,7 +68,7 @@ Depois, compartilharemos três prompts para construir com um agente de código.
 
 18
 00:01:04,833 --> 00:01:07,767
-Ele controla os quartos e expõe uma porta para outros softwares.
+Comece com um hotel que já possui um sistema de reservas.
 
 19
 00:01:08,633 --> 00:01:12,767
