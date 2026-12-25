@@ -7,22 +7,22 @@ TARGET
 Production ID: qf4 — "MCP vs API: Why Do We Need Both?"
 Composition ID: qf4
 Studio URL: http://localhost:3000/qf4
-Specs: 1920x1080, 30 fps, 25219 frames (840.633s)
+Specs: 1920x1080, 30 fps, 23764 frames (792.133s)
 Audio: en-US-GuyNeural standalone narration + mechanical transition SFX + packet travel cues
 
 CHAPTERS AND TIMESTAMPS
 - 00:00 (frame 0) CH00: The Starting Question (PROLOGUE)
-- 01:10 (frame 2121) CH01: How a Direct API Works (MAIN)
-- 03:10 (frame 5722) CH02: Where Connections Multiply (MAIN)
-- 04:20 (frame 7826) CH03: What MCP Changes (MAIN)
-- 06:56 (frame 12485) CH04: Nine Adapters or Six? (MAIN)
-- 09:14 (frame 16646) CH05: What MCP Cannot Fix (MAIN)
-- 10:26 (frame 18803) CH06: When Should You Use MCP? (MAIN)
-- 12:11 (frame 21957) CH07: The Answer (EPILOGUE)
-- 12:53 (frame 23214) build-it-with-ai: Build It With AI (MAIN)
-- 13:36 (frame 24495) quickflowintro: QuickFlow Intro (QUICKFLOW_INTRO)
-- 13:46 (frame 24795) thanks-for-watching: Thanks for Watching (OUTRO_THANKS)
-- 13:51 (frame 24949) CH08: End Screen (END_SCREEN)
+- 01:04 (frame 1930) CH01: How a Direct API Works (MAIN)
+- 02:55 (frame 5251) CH02: Where Connections Multiply (MAIN)
+- 04:05 (frame 7355) CH03: What MCP Changes (MAIN)
+- 06:24 (frame 11542) CH04: Nine Adapters or Six? (MAIN)
+- 08:37 (frame 15513) CH05: What MCP Cannot Fix (MAIN)
+- 09:49 (frame 17670) CH06: When Should You Use MCP? (MAIN)
+- 11:23 (frame 20502) CH07: The Answer (EPILOGUE)
+- 12:05 (frame 21759) build-it-with-ai: Build It With AI (MAIN)
+- 12:48 (frame 23040) quickflowintro: QuickFlow Intro (QUICKFLOW_INTRO)
+- 12:58 (frame 23340) thanks-for-watching: Thanks for Watching (OUTRO_THANKS)
+- 13:03 (frame 23494) CH08: End Screen (END_SCREEN)
 
 APPROVED CONTENT SUMMARY
 Compares direct API integration with Model Context Protocol (MCP) using a fictional hotel room check (Room 402, June 10; no live hotel data or booking actions). Shows how a direct custom adapter works (and OpenAPI), why 3 apps × 3 services multiplies to 9 pairwise adapters, how MCP standardizes tools/list and tools/call while keeping the existing Hotel API behind the MCP server, what 3 + 3 = 6 counts (and unit-conversion / authorization limits), what MCP cannot fix (upstream outages, per-request permissions, stale data, operational cost), when to use direct API vs MCP vs both, and concludes with three copy-ready Build It With AI prompts (TypeScript / Node.js, Python, Go).

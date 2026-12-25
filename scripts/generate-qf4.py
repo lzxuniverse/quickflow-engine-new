@@ -7,7 +7,7 @@ import os
 import sys
 from pathlib import Path
 
-from captions import captions, srt_text, normalize_token, find_phrase_occurrence
+from captions import assert_no_duplicate_narration_sentences, captions, srt_text, normalize_token, find_phrase_occurrence
 from closing_timeline import POLICY, finalize_closing_timeline
 from roadmap_timeline import assemble_roadmap
 from implementation_timeline import POLICY as IMPLEMENTATION_POLICY, sentence_captions
@@ -180,6 +180,8 @@ async def main():
     for sc in scenes:
         if sc["chapterKind"] == "END_SCREEN":
             continue
+        assert_no_duplicate_narration_sentences(sc.get("narrationText", ""), f"{sc['sceneId']}.narrationText")
+        assert_no_duplicate_narration_sentences(sc.get("ttsText", ""), f"{sc['sceneId']}.ttsText")
         source_req = {
             "id": sc["sceneId"],
             "text": sc["ttsText"],

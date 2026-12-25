@@ -94,15 +94,15 @@ const positionsForMode = (mode: SceneVisualSpec['layoutMode']): Record<ActorId, 
     case 'comparison':
       return {
         guest: {x: 40, y: 390},
-        host: {x: 80, y: 390},
-        adapter: {x: 560, y: 195},
-        client: {x: 560, y: 585},
-        server: {x: 1040, y: 585},
-        api: {x: 1520, y: 390},
-        hotel: {x: 2000, y: 390},
-        apps: {x: 80, y: 390},
-        services: {x: 1520, y: 390},
-        gate: {x: 1040, y: 195},
+        host: {x: 60, y: 390},
+        adapter: {x: 600, y: 175},
+        client: {x: 600, y: 605},
+        server: {x: 1140, y: 605},
+        api: {x: 1680, y: 390},
+        hotel: {x: 2220, y: 390},
+        apps: {x: 60, y: 390},
+        services: {x: 1680, y: 390},
+        gate: {x: 1140, y: 175},
       };
     case 'multiply':
       return {

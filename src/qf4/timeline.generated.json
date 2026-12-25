@@ -4,7 +4,7 @@
   "width": 1920,
   "height": 1080,
   "fps": 30,
-  "durationInFrames": 25219,
+  "durationInFrames": 23764,
   "voice": "en-US-GuyNeural",
   "chapters": [
     {
@@ -17,67 +17,67 @@
       "chapterId": "CH01",
       "title": "How a Direct API Works",
       "kind": "MAIN",
-      "from": 2121
+      "from": 1930
     },
     {
       "chapterId": "CH02",
       "title": "Where Connections Multiply",
       "kind": "MAIN",
-      "from": 5722
+      "from": 5251
     },
     {
       "chapterId": "CH03",
       "title": "What MCP Changes",
       "kind": "MAIN",
-      "from": 7826
+      "from": 7355
     },
     {
       "chapterId": "CH04",
       "title": "Nine Adapters or Six?",
       "kind": "MAIN",
-      "from": 12485
+      "from": 11542
     },
     {
       "chapterId": "CH05",
       "title": "What MCP Cannot Fix",
       "kind": "MAIN",
-      "from": 16646
+      "from": 15513
     },
     {
       "chapterId": "CH06",
       "title": "When Should You Use MCP?",
       "kind": "MAIN",
-      "from": 18803
+      "from": 17670
     },
     {
       "chapterId": "CH07",
       "title": "The Answer",
       "kind": "EPILOGUE",
-      "from": 21957
+      "from": 20502
     },
     {
       "chapterId": "build-it-with-ai",
       "title": "Build It With AI",
       "kind": "MAIN",
-      "from": 23214
+      "from": 21759
     },
     {
       "chapterId": "quickflowintro",
       "title": "QuickFlow Intro",
       "kind": "QUICKFLOW_INTRO",
-      "from": 24495
+      "from": 23040
     },
     {
       "chapterId": "thanks-for-watching",
       "title": "Thanks for Watching",
       "kind": "OUTRO_THANKS",
-      "from": 24795
+      "from": 23340
     },
     {
       "chapterId": "CH08",
       "title": "End Screen",
       "kind": "END_SCREEN",
-      "from": 24949
+      "from": 23494
     }
   ],
   "segments": [
@@ -128,11 +128,11 @@
       "chapterId": "CH00",
       "kind": "PROLOGUE",
       "from": 336,
-      "durationInFrames": 1228,
+      "durationInFrames": 1037,
       "audioFrom": 348,
-      "audioDurationSeconds": 40.032,
+      "audioDurationSeconds": 33.648,
       "asset": "audio/qf4/CH00-S02.mp3",
-      "sha256": "7b74ba4af5fdf8566791f67555f2d328afa0ee67bb3019c34b7b6a3e2981e689",
+      "sha256": "9c05ab096159ef9248c6f225bc6a50e0c96bb6c0e8f0b0ad1c5d19c4a0f2e2f0",
       "cues": [
         {
           "index": 0,
@@ -140,7 +140,7 @@
           "source": "host",
           "target": "hotel",
           "startFrame": 15,
-          "endFrame": 603,
+          "endFrame": 412,
           "details": "Show shared endpoint and both paths Show exact anchor: Same hotel. Hold until next beat; remove previous transient anchor."
         },
         {
@@ -148,8 +148,8 @@
           "action": "reveal or update",
           "source": "server",
           "target": "api",
-          "startFrame": 630,
-          "endFrame": 854,
+          "startFrame": 438,
+          "endFrame": 662,
           "details": "Highlight adapter versus standardized interface Show exact anchor: Different connection work. Hold until next beat; remove previous transient anchor."
         },
         {
@@ -157,8 +157,8 @@
           "action": "reveal or update",
           "source": "host",
           "target": "hotel",
-          "startFrame": 879,
-          "endFrame": 1187,
+          "startFrame": 688,
+          "endFrame": 995,
           "details": "Show fictional request card and persistent example label Show exact anchor: Room 402 • June 10. Hold until next beat; remove previous transient anchor."
         }
       ]
@@ -169,24 +169,24 @@
       "chapterId": "CH00",
       "kind": "ROADMAP",
       "durationInFrames": 557,
-      "audioFrom": 1576,
+      "audioFrom": 1385,
       "audioDurationSeconds": 15.144,
       "asset": "audio/qf4/video-roadmap.mp3",
       "sha256": "3e674569e8285075fced7a634fdd914b7d206f6b4cb7dc91f80862e9974eb07b",
       "cues": [],
-      "from": 1564
+      "from": 1373
     },
     {
       "id": "CH01-S01",
       "chapter": 1,
       "chapterId": "CH01",
       "kind": "MAIN",
-      "from": 2121,
-      "durationInFrames": 2200,
-      "audioFrom": 2133,
-      "audioDurationSeconds": 72.408,
+      "from": 1930,
+      "durationInFrames": 1920,
+      "audioFrom": 1942,
+      "audioDurationSeconds": 63.096,
       "asset": "audio/qf4/CH01-S01.mp3",
-      "sha256": "30bc8aebbb165585393dd8722d1d669e67604702747286920243d162b8b538b1",
+      "sha256": "877569e31ffe9ce3db76df524ef6f7ed407456f936aa61678669eef09f264b3c",
       "cues": [
         {
           "index": 0,
@@ -212,7 +212,7 @@
           "source": "adapter",
           "target": "api",
           "startFrame": 826,
-          "endFrame": 1774,
+          "endFrame": 1495,
           "details": "Move room and date packet through adapter to API Show exact anchor: Build request. Hold until next beat; remove previous transient anchor."
         },
         {
@@ -220,8 +220,8 @@
           "action": "reveal or update",
           "source": "hotel",
           "target": "host",
-          "startFrame": 1800,
-          "endFrame": 2158,
+          "startFrame": 1521,
+          "endFrame": 1878,
           "details": "Return violet packet with free status; show no booking action Show exact anchor: Free • not booked. Hold until next beat; remove previous transient anchor."
         }
       ]
@@ -231,9 +231,9 @@
       "chapter": 1,
       "chapterId": "CH01",
       "kind": "MAIN",
-      "from": 4321,
+      "from": 3850,
       "durationInFrames": 1401,
-      "audioFrom": 4333,
+      "audioFrom": 3862,
       "audioDurationSeconds": 45.768,
       "asset": "audio/qf4/CH01-S02.mp3",
       "sha256": "4088f59d9cf2497175e99e9bbee29f3062ba00d8bc88c439430ebdcafd648df4",
@@ -272,9 +272,9 @@
       "chapter": 2,
       "chapterId": "CH02",
       "kind": "MAIN",
-      "from": 5722,
+      "from": 5251,
       "durationInFrames": 2104,
-      "audioFrom": 5734,
+      "audioFrom": 5263,
       "audioDurationSeconds": 69.216,
       "asset": "audio/qf4/CH02-S01.mp3",
       "sha256": "695804f555fcf9f14f7221db903f875861d1da7c4bd22c0a830ba60649dc115a",
@@ -322,12 +322,12 @@
       "chapter": 3,
       "chapterId": "CH03",
       "kind": "MAIN",
-      "from": 7826,
-      "durationInFrames": 2112,
-      "audioFrom": 7838,
-      "audioDurationSeconds": 69.48,
+      "from": 7355,
+      "durationInFrames": 1961,
+      "audioFrom": 7367,
+      "audioDurationSeconds": 64.44,
       "asset": "audio/qf4/CH03-S01.mp3",
-      "sha256": "9c4f20c3e2f690a63355f0e933901e89a19e3fdaec5fcb1529f51014faf01436",
+      "sha256": "084033ca8270fb52882cbc3c69e9725cb3f0d35f88fcbdf117b4d774f5045e36",
       "cues": [
         {
           "index": 0,
@@ -335,7 +335,7 @@
           "source": "host",
           "target": "client",
           "startFrame": 15,
-          "endFrame": 775,
+          "endFrame": 623,
           "details": "Reveal MCP client inside app boundary Show exact anchor: Model Context Protocol. Hold until next beat; remove previous transient anchor."
         },
         {
@@ -343,8 +343,8 @@
           "action": "reveal or update",
           "source": "client",
           "target": "server",
-          "startFrame": 800,
-          "endFrame": 1504,
+          "startFrame": 649,
+          "endFrame": 1353,
           "details": "Reveal server and distinct downstream API link Show exact anchor: Client → Server → API. Hold until next beat; remove previous transient anchor."
         },
         {
@@ -352,8 +352,8 @@
           "action": "reveal or update",
           "source": "server",
           "target": "api",
-          "startFrame": 1530,
-          "endFrame": 2070,
+          "startFrame": 1379,
+          "endFrame": 1919,
           "details": "Highlight unchanged hotel API and show alternative local-code inset Show exact anchor: Keep the existing API. Hold until next beat; remove previous transient anchor."
         }
       ]
@@ -363,12 +363,12 @@
       "chapter": 3,
       "chapterId": "CH03",
       "kind": "MAIN",
-      "from": 9938,
-      "durationInFrames": 2547,
-      "audioFrom": 9950,
-      "audioDurationSeconds": 84.0,
+      "from": 9316,
+      "durationInFrames": 2226,
+      "audioFrom": 9328,
+      "audioDurationSeconds": 73.272,
       "asset": "audio/qf4/CH03-S02.mp3",
-      "sha256": "9b612341e7e837912a2121dd7b58e186d6f0c46dd9c5db6e9e42bf68d520f878",
+      "sha256": "81ccbd753c4e02a050ac0e2ccf20ee1947707e70b0450154d02809781cfd555d",
       "cues": [
         {
           "index": 0,
@@ -376,7 +376,7 @@
           "source": "client",
           "target": "server",
           "startFrame": 15,
-          "endFrame": 1116,
+          "endFrame": 794,
           "details": "Send discovery packet, return catalog to client Show exact anchor: tools/list. Hold until next beat; remove previous transient anchor."
         },
         {
@@ -384,8 +384,8 @@
           "action": "reveal or update",
           "source": "catalog",
           "target": "host",
-          "startFrame": 1142,
-          "endFrame": 1604,
+          "startFrame": 820,
+          "endFrame": 1282,
           "details": "Expand one catalog card; distinguish description from data Show exact anchor: Tool description + inputs. Hold until next beat; remove previous transient anchor."
         },
         {
@@ -393,8 +393,8 @@
           "action": "reveal or update",
           "source": "client",
           "target": "server",
-          "startFrame": 1630,
-          "endFrame": 2016,
+          "startFrame": 1308,
+          "endFrame": 1695,
           "details": "Show approved read-only call with exact example fields Show exact anchor: tools/call. Hold until next beat; remove previous transient anchor."
         },
         {
@@ -402,8 +402,8 @@
           "action": "reveal or update",
           "source": "server",
           "target": "api",
-          "startFrame": 2042,
-          "endFrame": 2506,
+          "startFrame": 1721,
+          "endFrame": 2184,
           "details": "Animate request to hotel via API then violet result back through server and client; reveal result card Show exact anchor: Free • not booked. Hold until next beat; remove previous transient anchor."
         }
       ]
@@ -413,12 +413,12 @@
       "chapter": 4,
       "chapterId": "CH04",
       "kind": "MAIN",
-      "from": 12485,
-      "durationInFrames": 2663,
-      "audioFrom": 12497,
-      "audioDurationSeconds": 87.84,
+      "from": 11542,
+      "durationInFrames": 2473,
+      "audioFrom": 11554,
+      "audioDurationSeconds": 81.528,
       "asset": "audio/qf4/CH04-S01.mp3",
-      "sha256": "591bd261ae7f0c7a39c64de3c307361250648780b4075879fbc806849bd67e5c",
+      "sha256": "1112d09015dd9476573e6b4c557eefec896eb622585aaf79450b50afd174271c",
       "cues": [
         {
           "index": 0,
@@ -435,7 +435,7 @@
           "source": "matrix",
           "target": "services",
           "startFrame": 513,
-          "endFrame": 1637,
+          "endFrame": 1447,
           "details": "Show 9 versus 6 count and separate dotted network overlay labeled connections not counted Show exact anchor: 3 + 3 = 6. Hold until next beat; remove previous transient anchor."
         },
         {
@@ -443,8 +443,8 @@
           "action": "reveal or update",
           "source": "services",
           "target": "server",
-          "startFrame": 1663,
-          "endFrame": 2114,
+          "startFrame": 1473,
+          "endFrame": 1924,
           "details": "Highlight price adapter only, then show optional contract change propagating Show exact anchor: Change in one adapter. Hold until next beat; remove previous transient anchor."
         },
         {
@@ -452,8 +452,8 @@
           "action": "reveal or update",
           "source": "matrix",
           "target": "apps",
-          "startFrame": 2140,
-          "endFrame": 2621,
+          "startFrame": 1950,
+          "endFrame": 2432,
           "details": "Show conditional compatibility gate and no guaranteed savings label Show exact anchor: Reuse depends on compatibility. Hold until next beat; remove previous transient anchor."
         }
       ]
@@ -463,9 +463,9 @@
       "chapter": 4,
       "chapterId": "CH04",
       "kind": "MAIN",
-      "from": 15148,
+      "from": 14015,
       "durationInFrames": 1498,
-      "audioFrom": 15160,
+      "audioFrom": 14027,
       "audioDurationSeconds": 49.008,
       "asset": "audio/qf4/CH04-S02.mp3",
       "sha256": "db42f64f4bbbbac7be1c0a7159f5de2127e2b69b4076978db396cbd01a778704",
@@ -504,9 +504,9 @@
       "chapter": 5,
       "chapterId": "CH05",
       "kind": "MAIN",
-      "from": 16646,
+      "from": 15513,
       "durationInFrames": 2157,
-      "audioFrom": 16658,
+      "audioFrom": 15525,
       "audioDurationSeconds": 70.968,
       "asset": "audio/qf4/CH05-S01.mp3",
       "sha256": "54c29675965e1dd66beff9ac9d9c6708f65b327106563781eb8853d31202e2a8",
@@ -554,12 +554,12 @@
       "chapter": 6,
       "chapterId": "CH06",
       "kind": "MAIN",
-      "from": 18803,
-      "durationInFrames": 2131,
-      "audioFrom": 18815,
-      "audioDurationSeconds": 70.128,
+      "from": 17670,
+      "durationInFrames": 1809,
+      "audioFrom": 17682,
+      "audioDurationSeconds": 59.4,
       "asset": "audio/qf4/CH06-S01.mp3",
-      "sha256": "fa553a7861e32bed8683d524729981d31697d4e5c80ab964abce5fa8f4cd5d24",
+      "sha256": "823b19d77b70a2ca7176bf2bbc0327529b7eaece1df092223246f336f4d7c932",
       "cues": [
         {
           "index": 0,
@@ -576,7 +576,7 @@
           "source": "choice",
           "target": "server",
           "startFrame": 444,
-          "endFrame": 1570,
+          "endFrame": 1248,
           "details": "Emphasize shared MCP lane Show exact anchor: Many apps: consider MCP. Hold until next beat; remove previous transient anchor."
         },
         {
@@ -584,8 +584,8 @@
           "action": "reveal or update",
           "source": "host",
           "target": "api",
-          "startFrame": 1596,
-          "endFrame": 2089,
+          "startFrame": 1274,
+          "endFrame": 1768,
           "details": "Show both paths side by side, not a replacement animation Show exact anchor: Both can coexist. Hold until next beat; remove previous transient anchor."
         }
       ]
@@ -595,9 +595,9 @@
       "chapter": 6,
       "chapterId": "CH06",
       "kind": "MAIN",
-      "from": 20934,
+      "from": 19479,
       "durationInFrames": 1023,
-      "audioFrom": 20946,
+      "audioFrom": 19491,
       "audioDurationSeconds": 33.192,
       "asset": "audio/qf4/CH06-S02.mp3",
       "sha256": "f0bb5fd8256959b4a775fb2d4172c57814d8e37ca87bfa49f9d8b6b13b65fe03",
@@ -627,9 +627,9 @@
       "chapter": 7,
       "chapterId": "CH07",
       "kind": "EPILOGUE",
-      "from": 21957,
+      "from": 20502,
       "durationInFrames": 1257,
-      "audioFrom": 21969,
+      "audioFrom": 20514,
       "audioDurationSeconds": 40.968,
       "asset": "audio/qf4/CH07-S01.mp3",
       "sha256": "c9c2730484157452794a83a088135a5892e7868d28ed36c0cc14de57c23a576f",
@@ -659,9 +659,9 @@
       "chapter": 8,
       "chapterId": "build-it-with-ai",
       "kind": "MAIN",
-      "from": 23214,
+      "from": 21759,
       "durationInFrames": 426,
-      "audioFrom": 23226,
+      "audioFrom": 21771,
       "audioDurationSeconds": 10.8,
       "asset": "audio/qf4/build-it-with-ai.typescript.mp3",
       "sha256": "5d11fb8b1525802e9ee8d03f3d70211a64b280233705cf4ef57cc445a6adcdee",
@@ -672,9 +672,9 @@
       "chapter": 8,
       "chapterId": "build-it-with-ai",
       "kind": "MAIN",
-      "from": 23640,
+      "from": 22185,
       "durationInFrames": 434,
-      "audioFrom": 23652,
+      "audioFrom": 22197,
       "audioDurationSeconds": 11.064,
       "asset": "audio/qf4/build-it-with-ai.python.mp3",
       "sha256": "5d0b9c7bbce50c7503689e391169b859393c03e406c063b2a5c571ec5de0effb",
@@ -685,9 +685,9 @@
       "chapter": 8,
       "chapterId": "build-it-with-ai",
       "kind": "MAIN",
-      "from": 24074,
+      "from": 22619,
       "durationInFrames": 421,
-      "audioFrom": 24086,
+      "audioFrom": 22631,
       "audioDurationSeconds": 10.608,
       "asset": "audio/qf4/build-it-with-ai.go.mp3",
       "sha256": "b627cb2d5aed8c6240c08b3df1226d023a58e12836ca22e2c31ae7bc669d5c92",
@@ -698,9 +698,9 @@
       "chapter": 9,
       "chapterId": "quickflowintro",
       "kind": "QUICKFLOW_INTRO",
-      "from": 24495,
+      "from": 23040,
       "durationInFrames": 300,
-      "audioFrom": 24507,
+      "audioFrom": 23052,
       "audioDurationSeconds": 4.968,
       "asset": "audio/engine/intro-narration.mp3",
       "sha256": "a05362dd7634a0d6d824d94add0f89bc4b42224a8e5e238a86bb798399d3f8cb",
@@ -711,9 +711,9 @@
       "chapter": 10,
       "chapterId": "thanks-for-watching",
       "kind": "OUTRO_THANKS",
-      "from": 24795,
+      "from": 23340,
       "durationInFrames": 154,
-      "audioFrom": 24795,
+      "audioFrom": 23340,
       "audioDurationSeconds": 4.632,
       "asset": "audio/engine/outro-thanks.mp3",
       "sha256": "6152e8f31e29b268629b936d9535659e4d884e7b2778042d39cedf70d408e7dd",
@@ -724,7 +724,7 @@
       "chapter": 11,
       "chapterId": "CH08",
       "kind": "END_SCREEN",
-      "from": 24949,
+      "from": 23494,
       "durationInFrames": 270,
       "audioFrom": null,
       "audioDurationSeconds": 0.0,
@@ -776,1272 +776,1197 @@
     },
     {
       "from": 645,
-      "to": 752,
-      "text": "We are comparing two integration designs, and the MCP design can"
-    },
-    {
-      "from": 752,
-      "to": 810,
-      "text": "still use the same API behind it."
-    },
-    {
-      "from": 836,
-      "to": 939,
+      "to": 748,
       "text": "M C P gives AI apps a common way to discover and use tools."
     },
     {
-      "from": 965,
-      "to": 1022,
+      "from": 774,
+      "to": 831,
       "text": "The A P I still does its job."
     },
     {
-      "from": 1048,
-      "to": 1135,
+      "from": 857,
+      "to": 943,
       "text": "The difference is how the app learns what it can ask for, and how"
     },
     {
-      "from": 1135,
-      "to": 1190,
+      "from": 943,
+      "to": 998,
       "text": "much connection work can be reused."
     },
     {
-      "from": 1215,
-      "to": 1322,
+      "from": 1024,
+      "to": 1130,
       "text": "Imagine a guest asking whether room four oh two is free on June ten."
     },
     {
-      "from": 1347,
-      "to": 1449,
+      "from": 1156,
+      "to": 1258,
       "text": "All the room data in this video is fictional, so we can follow the"
     },
     {
-      "from": 1449,
-      "to": 1523,
+      "from": 1258,
+      "to": 1331,
       "text": "mechanism without depending on a real hotel."
     },
     {
-      "from": 1579,
-      "to": 1684,
+      "from": 1388,
+      "to": 1493,
       "text": "Let's follow one room check through a direct A P I and an M C P"
     },
     {
-      "from": 1684,
-      "to": 1699,
+      "from": 1493,
+      "to": 1508,
       "text": "server."
     },
     {
-      "from": 1725,
-      "to": 1832,
+      "from": 1534,
+      "to": 1641,
       "text": "We'll see where connections multiply, what M C P actually solves,"
     },
     {
-      "from": 1836,
-      "to": 1881,
+      "from": 1645,
+      "to": 1690,
       "text": "and when each path fits best."
     },
     {
-      "from": 1907,
-      "to": 2004,
+      "from": 1716,
+      "to": 1813,
       "text": "Then we'll share three prompts to build it with an A I coding agent."
     },
     {
-      "from": 2136,
-      "to": 2224,
+      "from": 1945,
+      "to": 2033,
       "text": "Start with a hotel that already has a booking system."
     },
     {
-      "from": 2250,
-      "to": 2354,
+      "from": 2059,
+      "to": 2163,
       "text": "It keeps track of rooms and exposes a way for other software to ask"
     },
     {
-      "from": 2354,
-      "to": 2374,
+      "from": 2163,
+      "to": 2183,
       "text": "questions."
     },
     {
-      "from": 2399,
-      "to": 2502,
+      "from": 2208,
+      "to": 2311,
       "text": "That doorway is an application programming interface, or A P"
     },
     {
-      "from": 2502,
-      "to": 2511,
+      "from": 2311,
+      "to": 2320,
       "text": "I."
     },
     {
-      "from": 2536,
-      "to": 2634,
+      "from": 2345,
+      "to": 2443,
       "text": "A developer reads the hotel interface description and learns which"
     },
     {
-      "from": 2634,
-      "to": 2673,
+      "from": 2443,
+      "to": 2482,
       "text": "operation checks a room."
     },
     {
-      "from": 2699,
-      "to": 2800,
+      "from": 2508,
+      "to": 2609,
       "text": "In our example, the operation needs a room number and a date."
     },
     {
-      "from": 2825,
-      "to": 2921,
+      "from": 2634,
+      "to": 2730,
       "text": "The developer builds a small adapter inside the AI app."
     },
     {
-      "from": 2946,
-      "to": 3044,
+      "from": 2755,
+      "to": 2853,
       "text": "When the guest asks about room four oh two, the app extracts the"
     },
     {
-      "from": 3044,
-      "to": 3075,
+      "from": 2853,
+      "to": 2884,
       "text": "room number and date."
     },
     {
-      "from": 3100,
-      "to": 3206,
+      "from": 2909,
+      "to": 3015,
       "text": "The adapter turns those values into the particular request that this"
     },
     {
-      "from": 3206,
-      "to": 3237,
+      "from": 3015,
+      "to": 3046,
       "text": "hotel expects."
     },
     {
-      "from": 3262,
-      "to": 3362,
+      "from": 3071,
+      "to": 3171,
       "text": "The model can propose an operation with structured arguments."
     },
     {
-      "from": 3387,
-      "to": 3480,
+      "from": 3196,
+      "to": 3289,
       "text": "The app checks that proposal, and the adapter executes the"
     },
     {
-      "from": 3480,
-      "to": 3515,
+      "from": 3289,
+      "to": 3324,
       "text": "API request."
     },
     {
-      "from": 3540,
-      "to": 3640,
-      "text": "The model can propose an operation with structured arguments."
-    },
-    {
-      "from": 3665,
-      "to": 3770,
-      "text": "The app checks that proposal, and the adapter executes the A P"
-    },
-    {
-      "from": 3770,
-      "to": 3794,
-      "text": "I request."
-    },
-    {
-      "from": 3819,
-      "to": 3895,
+      "from": 3349,
+      "to": 3425,
       "text": "The model does not need to invent a web address."
     },
     {
-      "from": 3921,
-      "to": 4012,
+      "from": 3450,
+      "to": 3542,
       "text": "The hotel system looks up the room and returns a result."
     },
     {
-      "from": 4037,
-      "to": 4139,
+      "from": 3567,
+      "to": 3668,
       "text": "The adapter reads the response and gives the app a useful value."
     },
     {
-      "from": 4164,
-      "to": 4256,
+      "from": 3694,
+      "to": 3785,
       "text": "The app can then explain that the room is free, without making a"
     },
     {
-      "from": 4256,
-      "to": 4279,
+      "from": 3785,
+      "to": 3808,
       "text": "reservation."
     },
     {
-      "from": 4336,
-      "to": 4404,
+      "from": 3865,
+      "to": 3933,
       "text": "This is a perfectly reasonable design."
     },
     {
-      "from": 4430,
-      "to": 4522,
+      "from": 3959,
+      "to": 4051,
       "text": "If the app only checks rooms, the adapter can be small."
     },
     {
-      "from": 4548,
-      "to": 4640,
+      "from": 4077,
+      "to": 4169,
       "text": "The team controls exactly which operation is allowed and which"
     },
     {
-      "from": 4640,
-      "to": 4671,
+      "from": 4169,
+      "to": 4200,
       "text": "fields are returned."
     },
     {
-      "from": 4697,
-      "to": 4777,
+      "from": 4226,
+      "to": 4306,
       "text": "There is no need to expose every hotel function."
     },
     {
-      "from": 4802,
-      "to": 4899,
+      "from": 4331,
+      "to": 4428,
       "text": "The team can also use a machine readable A P I description."
     },
     {
-      "from": 4925,
-      "to": 5024,
+      "from": 4454,
+      "to": 4553,
       "text": "A standard called OpenA P I describes web operations and their"
     },
     {
-      "from": 5024,
-      "to": 5092,
+      "from": 4553,
+      "to": 4621,
       "text": "inputs in a form software can understand."
     },
     {
-      "from": 5117,
-      "to": 5218,
+      "from": 4646,
+      "to": 4747,
       "text": "An AI app can use that information to build or discover callable"
     },
     {
-      "from": 5218,
-      "to": 5248,
+      "from": 4747,
+      "to": 4777,
       "text": "operations too."
     },
     {
-      "from": 5273,
-      "to": 5378,
+      "from": 4802,
+      "to": 4907,
       "text": "So the difference is not that A P Is are for humans and M C P is for"
     },
     {
-      "from": 5378,
-      "to": 5396,
+      "from": 4907,
+      "to": 4925,
       "text": "machines."
     },
     {
-      "from": 5422,
-      "to": 5484,
+      "from": 4951,
+      "to": 5013,
       "text": "Both can serve software and AI."
     },
     {
-      "from": 5509,
-      "to": 5603,
+      "from": 5038,
+      "to": 5132,
       "text": "The real question is how much work each application must repeat to"
     },
     {
-      "from": 5603,
-      "to": 5680,
+      "from": 5132,
+      "to": 5209,
       "text": "understand and use a growing collection of services."
     },
     {
-      "from": 5737,
-      "to": 5841,
+      "from": 5266,
+      "to": 5370,
       "text": "Now imagine the hotel adds a travel assistant and a customer support"
     },
     {
-      "from": 5841,
-      "to": 5910,
+      "from": 5370,
+      "to": 5439,
       "text": "assistant alongside the original chat app."
     },
     {
-      "from": 5935,
-      "to": 6036,
+      "from": 5464,
+      "to": 5565,
       "text": "Each needs room information, prices and hotel policies."
     },
     {
-      "from": 6061,
-      "to": 6155,
+      "from": 5590,
+      "to": 5684,
       "text": "We have three apps and three services, and every app needs every"
     },
     {
-      "from": 6155,
-      "to": 6171,
+      "from": 5684,
+      "to": 5700,
       "text": "service."
     },
     {
-      "from": 6197,
-      "to": 6305,
+      "from": 5726,
+      "to": 5834,
       "text": "If each app builds its own adapter for every service, the first app"
     },
     {
-      "from": 6305,
-      "to": 6340,
+      "from": 5834,
+      "to": 5869,
       "text": "needs three adapters."
     },
     {
-      "from": 6365,
-      "to": 6424,
+      "from": 5894,
+      "to": 5953,
       "text": "The second app needs another three."
     },
     {
-      "from": 6449,
-      "to": 6503,
+      "from": 5978,
+      "to": 6032,
       "text": "The third app needs another three."
     },
     {
-      "from": 6528,
-      "to": 6635,
+      "from": 6057,
+      "to": 6164,
       "text": "Count the separate pieces of integration code, not the messages that"
     },
     {
-      "from": 6635,
-      "to": 6667,
+      "from": 6164,
+      "to": 6196,
       "text": "travel across them."
     },
     {
-      "from": 6692,
-      "to": 6778,
+      "from": 6221,
+      "to": 6307,
       "text": "Suppose the price service changes the name of a field."
     },
     {
-      "from": 6803,
-      "to": 6886,
+      "from": 6332,
+      "to": 6415,
       "text": "Each independent price adapter may need an update."
     },
     {
-      "from": 6911,
-      "to": 7007,
+      "from": 6440,
+      "to": 6536,
       "text": "The teams must coordinate their releases, and each app must still"
     },
     {
-      "from": 7007,
-      "to": 7067,
+      "from": 6536,
+      "to": 6596,
       "text": "handle errors and permissions correctly."
     },
     {
-      "from": 7093,
-      "to": 7176,
+      "from": 6622,
+      "to": 6705,
       "text": "The hotel itself has not become more complicated."
     },
     {
-      "from": 7202,
-      "to": 7249,
+      "from": 6731,
+      "to": 6778,
       "text": "The integration work has."
     },
     {
-      "from": 7275,
-      "to": 7345,
+      "from": 6804,
+      "to": 6874,
       "text": "This is a deliberately simple example."
     },
     {
-      "from": 7371,
-      "to": 7470,
+      "from": 6900,
+      "to": 6999,
       "text": "Real teams can share libraries, generate clients from A P I"
     },
     {
-      "from": 7470,
-      "to": 7552,
+      "from": 6999,
+      "to": 7081,
       "text": "descriptions or use an existing integration platform."
     },
     {
-      "from": 7577,
-      "to": 7670,
+      "from": 7106,
+      "to": 7199,
       "text": "Nine is not an unavoidable cost of using A P Is."
     },
     {
-      "from": 7696,
-      "to": 7785,
+      "from": 7225,
+      "to": 7314,
       "text": "It is the cost of the particular design we just drew."
     },
     {
-      "from": 7841,
-      "to": 7933,
+      "from": 7370,
+      "to": 7462,
       "text": "Instead of teaching each app the details of every hotel service,"
     },
     {
-      "from": 7940,
-      "to": 8022,
+      "from": 7469,
+      "to": 7551,
       "text": "imagine giving the apps a shared way to ask what tools are"
     },
     {
-      "from": 8022,
-      "to": 8040,
+      "from": 7551,
+      "to": 7569,
       "text": "available."
     },
     {
-      "from": 8065,
-      "to": 8174,
+      "from": 7594,
+      "to": 7703,
       "text": "This is the role of the Model Context Protocol, or M C P."
     },
     {
-      "from": 8200,
-      "to": 8299,
+      "from": 7729,
+      "to": 7828,
       "text": "It is a standard for exchanging context and capabilities."
     },
     {
-      "from": 8324,
-      "to": 8430,
+      "from": 7853,
+      "to": 7959,
       "text": "Here we focus on tools; M C P also supports resources"
     },
     {
-      "from": 8430,
-      "to": 8449,
+      "from": 7959,
+      "to": 7978,
       "text": "and prompts."
     },
     {
-      "from": 8474,
-      "to": 8581,
-      "text": "Here we focus on tools; MCP also supports resources"
-    },
-    {
-      "from": 8581,
-      "to": 8601,
-      "text": "and prompts."
-    },
-    {
-      "from": 8625,
-      "to": 8722,
+      "from": 8003,
+      "to": 8100,
       "text": "The AI app contains a connector called an M C P client."
     },
     {
-      "from": 8748,
-      "to": 8841,
+      "from": 8126,
+      "to": 8219,
       "text": "It communicates with an M C P server, a program that"
     },
     {
-      "from": 8841,
-      "to": 8884,
+      "from": 8219,
+      "to": 8262,
       "text": "exposes capabilities."
     },
     {
-      "from": 8910,
-      "to": 9003,
+      "from": 8288,
+      "to": 8380,
       "text": "In this example the server contains the hotel specific"
     },
     {
-      "from": 9003,
-      "to": 9020,
+      "from": 8380,
+      "to": 8398,
       "text": "adapter."
     },
     {
-      "from": 9045,
-      "to": 9134,
+      "from": 8423,
+      "to": 8512,
       "text": "It still knows how to call the existing hotel A P I."
     },
     {
-      "from": 9159,
-      "to": 9266,
+      "from": 8537,
+      "to": 8644,
       "text": "The service specific code remains, but compatible apps can reuse"
     },
     {
-      "from": 9266,
-      "to": 9330,
+      "from": 8644,
+      "to": 8708,
       "text": "a common discovery and calling interface."
     },
     {
-      "from": 9356,
-      "to": 9445,
+      "from": 8733,
+      "to": 8822,
       "text": "The hotel does not have to throw away its booking system."
     },
     {
-      "from": 9470,
-      "to": 9571,
+      "from": 8848,
+      "to": 8949,
       "text": "The new server can translate a common tool request into the request"
     },
     {
-      "from": 9571,
-      "to": 9637,
+      "from": 8949,
+      "to": 9015,
       "text": "that the old hotel A P I understands."
     },
     {
-      "from": 9663,
-      "to": 9760,
+      "from": 9041,
+      "to": 9138,
       "text": "Other M C P servers might use a database or local code"
     },
     {
-      "from": 9760,
-      "to": 9777,
+      "from": 9138,
+      "to": 9154,
       "text": "instead."
     },
     {
-      "from": 9802,
-      "to": 9896,
+      "from": 9180,
+      "to": 9274,
       "text": "An A P I wrapper is one design, not a requirement."
     },
     {
-      "from": 9953,
-      "to": 10048,
+      "from": 9331,
+      "to": 9426,
       "text": "Before choosing a tool, the app needs to know what it can use."
     },
     {
-      "from": 10073,
-      "to": 10163,
+      "from": 9451,
+      "to": 9541,
       "text": "Our app is already configured to connect to this server."
     },
     {
-      "from": 10188,
-      "to": 10292,
+      "from": 9566,
+      "to": 9670,
       "text": "Tool discovery asks that connected server what it offers; it does"
     },
     {
-      "from": 10292,
-      "to": 10370,
+      "from": 9670,
+      "to": 9748,
       "text": "not search the Internet for every M C P server."
     },
     {
-      "from": 10396,
-      "to": 10485,
-      "text": "Our app is already configured to connect to this server."
-    },
-    {
-      "from": 10511,
-      "to": 10615,
-      "text": "Tool discovery asks that connected server what it offers; it does"
-    },
-    {
-      "from": 10615,
-      "to": 10692,
-      "text": "not search the Internet for every MCP server."
-    },
-    {
-      "from": 10718,
-      "to": 10805,
+      "from": 9774,
+      "to": 9862,
       "text": "Its client asks the server for the available tools."
     },
     {
-      "from": 10831,
-      "to": 10901,
+      "from": 9887,
+      "to": 9957,
       "text": "The standard operation is called tools list."
     },
     {
-      "from": 10927,
-      "to": 11021,
+      "from": 9983,
+      "to": 10077,
       "text": "The server returns a description of each available tool and the"
     },
     {
-      "from": 11021,
-      "to": 11054,
+      "from": 10077,
+      "to": 10110,
       "text": "inputs it expects."
     },
     {
-      "from": 11079,
-      "to": 11179,
+      "from": 10135,
+      "to": 10235,
       "text": "Our fictional room checking tool describes its purpose and requires"
     },
     {
-      "from": 11179,
-      "to": 11218,
+      "from": 10235,
+      "to": 10275,
       "text": "a room number and a date."
     },
     {
-      "from": 11244,
-      "to": 11320,
+      "from": 10300,
+      "to": 10377,
       "text": "That description is not the room data itself."
     },
     {
-      "from": 11346,
-      "to": 11411,
+      "from": 10402,
+      "to": 10467,
       "text": "It tells the app how to request the data."
     },
     {
-      "from": 11436,
-      "to": 11527,
+      "from": 10493,
+      "to": 10583,
       "text": "The app can present this tool to its model when deciding how to"
     },
     {
-      "from": 11527,
-      "to": 11542,
+      "from": 10583,
+      "to": 10598,
       "text": "answer."
     },
     {
-      "from": 11567,
-      "to": 11663,
+      "from": 10624,
+      "to": 10720,
       "text": "The model proposes the room checking tool with room four oh two and"
     },
     {
-      "from": 11663,
-      "to": 11683,
+      "from": 10720,
+      "to": 10739,
       "text": "June ten."
     },
     {
-      "from": 11709,
-      "to": 11796,
+      "from": 10765,
+      "to": 10853,
       "text": "The app controls whether that proposed action is allowed."
     },
     {
-      "from": 11822,
-      "to": 11911,
+      "from": 10878,
+      "to": 10967,
       "text": "Its client sends the standard tool call to the server with the"
     },
     {
-      "from": 11911,
-      "to": 11954,
+      "from": 10967,
+      "to": 11011,
       "text": "chosen name and arguments."
     },
     {
-      "from": 11980,
-      "to": 12075,
+      "from": 11036,
+      "to": 11131,
       "text": "The server translates the arguments into the hotel A P I"
     },
     {
-      "from": 12075,
-      "to": 12093,
+      "from": 11131,
+      "to": 11149,
       "text": "request."
     },
     {
-      "from": 12119,
-      "to": 12211,
+      "from": 11175,
+      "to": 11268,
       "text": "The hotel returns the same free room result as before."
     },
     {
-      "from": 12237,
-      "to": 12338,
+      "from": 11293,
+      "to": 11394,
       "text": "The server packages that result for the client, and the app uses it"
     },
     {
-      "from": 12338,
-      "to": 12372,
+      "from": 11394,
+      "to": 11428,
       "text": "to compose an answer."
     },
     {
-      "from": 12398,
-      "to": 12444,
+      "from": 11454,
+      "to": 11500,
       "text": "The room has not been booked."
     },
     {
-      "from": 12500,
-      "to": 12573,
+      "from": 11557,
+      "to": 11630,
       "text": "Return to our three apps and three services."
     },
     {
-      "from": 12598,
-      "to": 12703,
+      "from": 11655,
+      "to": 11760,
       "text": "Assume every app supports the same M C P capabilities, and"
     },
     {
-      "from": 12703,
-      "to": 12786,
+      "from": 11760,
+      "to": 11843,
       "text": "every service exposes a compatible tool interface."
     },
     {
-      "from": 12812,
-      "to": 12902,
+      "from": 11869,
+      "to": 11959,
       "text": "We can build the common client integration once per app and the"
     },
     {
-      "from": 12902,
-      "to": 12972,
+      "from": 11959,
+      "to": 12029,
       "text": "service specific adapter once per service."
     },
     {
-      "from": 12997,
-      "to": 13101,
+      "from": 12054,
+      "to": 12158,
       "text": "That gives us three client integrations plus three service adapters."
     },
     {
-      "from": 13127,
-      "to": 13224,
+      "from": 12184,
+      "to": 12281,
       "text": "Six implementation pieces instead of nine in this simplified"
     },
     {
-      "from": 13224,
-      "to": 13248,
+      "from": 12281,
+      "to": 12305,
       "text": "counting model."
     },
     {
-      "from": 13273,
-      "to": 13382,
+      "from": 12330,
+      "to": 12439,
       "text": "These are categories of reusable integration work, not a required"
     },
     {
-      "from": 13382,
-      "to": 13456,
+      "from": 12439,
+      "to": 12513,
       "text": "number of client instances or deployed servers."
     },
     {
-      "from": 13482,
-      "to": 13583,
+      "from": 12539,
+      "to": 12640,
       "text": "Each app may still connect to each server, so the number of network"
     },
     {
-      "from": 13583,
-      "to": 13646,
+      "from": 12640,
+      "to": 12703,
       "text": "connections is not necessarily six."
     },
     {
-      "from": 13671,
-      "to": 13745,
+      "from": 12728,
+      "to": 12802,
       "text": "We are counting reusable integration work."
     },
     {
-      "from": 13770,
-      "to": 13866,
+      "from": 12827,
+      "to": 12923,
       "text": "The practical test is whether the server can keep the tool contract"
     },
     {
-      "from": 13866,
-      "to": 13932,
+      "from": 12923,
+      "to": 12989,
       "text": "stable when the underlying A P I changes."
     },
     {
-      "from": 13958,
-      "to": 14055,
-      "text": "The practical test is whether the server can keep the tool contract"
-    },
-    {
-      "from": 14055,
-      "to": 14122,
-      "text": "stable when the underlying API changes."
-    },
-    {
-      "from": 14147,
-      "to": 14253,
+      "from": 13015,
+      "to": 13121,
       "text": "If the hotel price A P I changes, the server adapter can absorb"
     },
     {
-      "from": 14253,
-      "to": 14324,
+      "from": 13121,
+      "to": 13192,
       "text": "the change while keeping the tool contract stable."
     },
     {
-      "from": 14350,
-      "to": 14402,
+      "from": 13217,
+      "to": 13270,
       "text": "The apps may not need a change."
     },
     {
-      "from": 14427,
-      "to": 14520,
+      "from": 13295,
+      "to": 13387,
       "text": "But if the meaning of the tool changes, or an app needs a special"
     },
     {
-      "from": 14520,
-      "to": 14599,
+      "from": 13387,
+      "to": 13466,
       "text": "feature, additional work may still be necessary."
     },
     {
-      "from": 14624,
-      "to": 14722,
+      "from": 13492,
+      "to": 13590,
       "text": "The advantage grows when many compatible apps reuse the same"
     },
     {
-      "from": 14722,
-      "to": 14738,
+      "from": 13590,
+      "to": 13606,
       "text": "tools."
     },
     {
-      "from": 14764,
-      "to": 14856,
+      "from": 13631,
+      "to": 13724,
       "text": "It shrinks when each app has very different needs, when permissions"
     },
     {
-      "from": 14856,
-      "to": 14962,
+      "from": 13724,
+      "to": 13830,
       "text": "differ, or when teams already share a strong integration library."
     },
     {
-      "from": 14988,
-      "to": 15088,
+      "from": 13856,
+      "to": 13956,
       "text": "The arithmetic is a mental model, not a promise of engineering"
     },
     {
-      "from": 15088,
-      "to": 15106,
+      "from": 13956,
+      "to": 13974,
       "text": "savings."
     },
     {
-      "from": 15163,
-      "to": 15215,
+      "from": 14030,
+      "to": 14082,
       "text": "Consider a specific change."
     },
     {
-      "from": 15241,
-      "to": 15334,
+      "from": 14108,
+      "to": 14201,
       "text": "The price service used to return an amount in dollars, but a new"
     },
     {
-      "from": 15334,
-      "to": 15390,
+      "from": 14201,
+      "to": 14257,
       "text": "version returns an amount in cents."
     },
     {
-      "from": 15416,
-      "to": 15514,
+      "from": 14283,
+      "to": 14381,
       "text": "If the server adapter converts the new value correctly and keeps its"
     },
     {
-      "from": 15514,
-      "to": 15617,
+      "from": 14381,
+      "to": 14484,
       "text": "public tool result in dollars, all three apps can keep using the"
     },
     {
-      "from": 15617,
-      "to": 15644,
+      "from": 14484,
+      "to": 14511,
       "text": "same contract."
     },
     {
-      "from": 15669,
-      "to": 15776,
+      "from": 14536,
+      "to": 14643,
       "text": "If the adapter forgets to convert the value, every app may receive"
     },
     {
-      "from": 15776,
-      "to": 15803,
+      "from": 14643,
+      "to": 14670,
       "text": "the wrong price."
     },
     {
-      "from": 15828,
-      "to": 15932,
+      "from": 14695,
+      "to": 14799,
       "text": "Reuse reduces duplicated work, but it also concentrates"
     },
     {
-      "from": 15932,
-      "to": 15963,
+      "from": 14799,
+      "to": 14830,
       "text": "responsibility."
     },
     {
-      "from": 15988,
-      "to": 16082,
+      "from": 14855,
+      "to": 14949,
       "text": "A shared adapter needs tests that check the meaning of its results,"
     },
     {
-      "from": 16089,
-      "to": 16142,
+      "from": 14956,
+      "to": 15009,
       "text": "not just whether a message arrived."
     },
     {
-      "from": 16167,
-      "to": 16249,
+      "from": 15034,
+      "to": 15116,
       "text": "Now suppose the hotel adds a cancellation tool."
     },
     {
-      "from": 16274,
-      "to": 16368,
+      "from": 15141,
+      "to": 15235,
       "text": "A compatible app can discover the new tool when it refreshes the"
     },
     {
-      "from": 16368,
-      "to": 16465,
+      "from": 15235,
+      "to": 15332,
       "text": "list, but discovery alone does not grant permission to cancel a"
     },
     {
-      "from": 16465,
-      "to": 16479,
+      "from": 15332,
+      "to": 15346,
       "text": "booking."
     },
     {
-      "from": 16504,
-      "to": 16604,
+      "from": 15371,
+      "to": 15471,
       "text": "The app and server still need to decide who may perform that action."
     },
     {
-      "from": 16661,
-      "to": 16759,
+      "from": 15528,
+      "to": 15626,
       "text": "Imagine the hotel A P I is temporarily unavailable."
     },
     {
-      "from": 16784,
-      "to": 16890,
+      "from": 15651,
+      "to": 15757,
       "text": "The M C P server can report a tool execution error, and the"
     },
     {
-      "from": 16890,
-      "to": 16954,
+      "from": 15757,
+      "to": 15821,
       "text": "app can explain that it could not check the room."
     },
     {
-      "from": 16980,
-      "to": 17068,
+      "from": 15847,
+      "to": 15935,
       "text": "The common protocol has not repaired the hotel system."
     },
     {
-      "from": 17094,
-      "to": 17186,
+      "from": 15961,
+      "to": 16053,
       "text": "A failed check must not become a confident answer that the room is"
     },
     {
-      "from": 17186,
-      "to": 17200,
+      "from": 16053,
+      "to": 16067,
       "text": "free."
     },
     {
-      "from": 17226,
-      "to": 17329,
+      "from": 16093,
+      "to": 16196,
       "text": "Now imagine the app requests a room that the user is not allowed to"
     },
     {
-      "from": 17329,
-      "to": 17346,
+      "from": 16196,
+      "to": 16213,
       "text": "inspect."
     },
     {
-      "from": 17372,
-      "to": 17477,
+      "from": 16239,
+      "to": 16344,
       "text": "The server must enforce access controls and validate the request."
     },
     {
-      "from": 17502,
-      "to": 17599,
+      "from": 16369,
+      "to": 16466,
       "text": "The app should also make sensitive actions visible to the user."
     },
     {
-      "from": 17625,
-      "to": 17723,
+      "from": 16492,
+      "to": 16590,
       "text": "A common protocol is not a substitute for permission checks."
     },
     {
-      "from": 17749,
-      "to": 17854,
+      "from": 16616,
+      "to": 16721,
       "text": "Even a successful result only tells us what the source returned."
     },
     {
-      "from": 17880,
-      "to": 17952,
+      "from": 16747,
+      "to": 16819,
       "text": "The source could contain outdated information."
     },
     {
-      "from": 17978,
-      "to": 18069,
+      "from": 16845,
+      "to": 16936,
       "text": "A free room might be booked by another guest a moment later."
     },
     {
-      "from": 18095,
-      "to": 18196,
+      "from": 16962,
+      "to": 17063,
       "text": "Checking and reserving are different operations, and a reservation"
     },
     {
-      "from": 18196,
-      "to": 18239,
+      "from": 17063,
+      "to": 17106,
       "text": "would need its own safeguards."
     },
     {
-      "from": 18264,
-      "to": 18326,
+      "from": 17131,
+      "to": 17193,
       "text": "There is also an operational cost."
     },
     {
-      "from": 18352,
-      "to": 18445,
+      "from": 17219,
+      "to": 17312,
       "text": "The server is another component to maintain, secure and"
     },
     {
-      "from": 18445,
-      "to": 18463,
+      "from": 17312,
+      "to": 17330,
       "text": "monitor."
     },
     {
-      "from": 18488,
-      "to": 18589,
+      "from": 17355,
+      "to": 17456,
       "text": "It may introduce additional processing or network work depending on"
     },
     {
-      "from": 18589,
-      "to": 18608,
+      "from": 17456,
+      "to": 17475,
       "text": "deployment."
     },
     {
-      "from": 18634,
-      "to": 18732,
+      "from": 17501,
+      "to": 17599,
       "text": "We cannot say how much slower or faster it is without measuring the"
     },
     {
-      "from": 18732,
-      "to": 18761,
+      "from": 17599,
+      "to": 17628,
       "text": "actual system."
     },
     {
-      "from": 18818,
-      "to": 18917,
+      "from": 17685,
+      "to": 17784,
       "text": "For one internal app that calls one stable A P I, a direct"
     },
     {
-      "from": 18917,
-      "to": 18970,
+      "from": 17784,
+      "to": 17837,
       "text": "adapter may be the simplest choice."
     },
     {
-      "from": 18996,
-      "to": 19095,
+      "from": 17863,
+      "to": 17962,
       "text": "If the team already knows the operation, controls the app and rarely"
     },
     {
-      "from": 19095,
-      "to": 19190,
+      "from": 17962,
+      "to": 18057,
       "text": "changes the integration, adding a new protocol might not solve a"
     },
     {
-      "from": 19190,
-      "to": 19221,
+      "from": 18057,
+      "to": 18088,
       "text": "problem worth solving."
     },
     {
-      "from": 19247,
-      "to": 19354,
+      "from": 18114,
+      "to": 18221,
       "text": "For several AI apps that need a growing set of shared tools, M C"
     },
     {
-      "from": 19354,
-      "to": 19398,
+      "from": 18221,
+      "to": 18265,
       "text": "P becomes more attractive."
     },
     {
-      "from": 19424,
-      "to": 19521,
+      "from": 18291,
+      "to": 18388,
       "text": "A standard discovery and calling interface can help separate app"
     },
     {
-      "from": 19521,
-      "to": 19584,
+      "from": 18388,
+      "to": 18451,
       "text": "integration from service implementation."
     },
     {
-      "from": 19610,
-      "to": 19710,
+      "from": 18477,
+      "to": 18577,
       "text": "The value is greatest when the tools can actually be reused across"
     },
     {
-      "from": 19710,
-      "to": 19730,
+      "from": 18577,
+      "to": 18597,
       "text": "those apps."
     },
     {
-      "from": 19756,
-      "to": 19860,
+      "from": 18623,
+      "to": 18727,
       "text": "Check whether the target apps already support M C P, whether they"
     },
     {
-      "from": 19860,
-      "to": 19957,
+      "from": 18727,
+      "to": 18824,
       "text": "can share the same tool contract, and who will operate the server."
     },
     {
-      "from": 19983,
-      "to": 20051,
+      "from": 18850,
+      "to": 18918,
       "text": "App count alone does not decide the answer."
     },
     {
-      "from": 20077,
-      "to": 20181,
-      "text": "Check whether the target apps already support MCP, whether they"
-    },
-    {
-      "from": 20181,
-      "to": 20279,
-      "text": "can share the same tool contract, and who will operate the server."
-    },
-    {
-      "from": 20304,
-      "to": 20373,
-      "text": "App count alone does not decide the answer."
-    },
-    {
-      "from": 20398,
-      "to": 20479,
+      "from": 18944,
+      "to": 19025,
       "text": "You can also use both approaches in one product."
     },
     {
-      "from": 20505,
-      "to": 20603,
+      "from": 19050,
+      "to": 19148,
       "text": "A fixed internal operation can keep its direct A P I adapter,"
     },
     {
-      "from": 20608,
-      "to": 20688,
+      "from": 19153,
+      "to": 19234,
       "text": "while reusable tools are exposed through M C P."
     },
     {
-      "from": 20693,
-      "to": 20790,
+      "from": 19238,
+      "to": 19335,
       "text": "Start with the requirements, not the popularity of a protocol."
     },
     {
-      "from": 20816,
-      "to": 20892,
+      "from": 19361,
+      "to": 19438,
       "text": "The two approaches are not mutually exclusive."
     },
     {
-      "from": 20949,
-      "to": 21050,
+      "from": 19494,
+      "to": 19595,
       "text": "If you are building an AI app, you can test this decision on your"
     },
     {
-      "from": 21050,
-      "to": 21073,
+      "from": 19595,
+      "to": 19618,
       "text": "own project."
     },
     {
-      "from": 21099,
-      "to": 21193,
+      "from": 19644,
+      "to": 19738,
       "text": "The implementation prompt in the video description asks your coding"
     },
     {
-      "from": 21193,
-      "to": 21300,
+      "from": 19738,
+      "to": 19845,
       "text": "assistant to inspect your existing A P I integration, compare both"
     },
     {
-      "from": 21300,
-      "to": 21401,
+      "from": 19845,
+      "to": 19946,
       "text": "designs and build a small read only example only if M C P is"
     },
     {
-      "from": 21401,
-      "to": 21423,
+      "from": 19946,
+      "to": 19968,
       "text": "justified."
     },
     {
-      "from": 21448,
-      "to": 21541,
+      "from": 19993,
+      "to": 20086,
       "text": "Use a test environment and compare the same request through both"
     },
     {
-      "from": 21541,
-      "to": 21557,
+      "from": 20086,
+      "to": 20102,
       "text": "paths."
     },
     {
-      "from": 21582,
-      "to": 21688,
+      "from": 20127,
+      "to": 20233,
       "text": "Check the results, permissions and failure behavior before deciding"
     },
     {
-      "from": 21688,
-      "to": 21721,
+      "from": 20233,
+      "to": 20266,
       "text": "which design to keep."
     },
     {
-      "from": 21747,
-      "to": 21819,
+      "from": 20292,
+      "to": 20364,
       "text": "The goal is not to add M C P everywhere."
     },
     {
-      "from": 21845,
-      "to": 21916,
+      "from": 20390,
+      "to": 20461,
       "text": "It is to choose the connection that fits the job."
     },
     {
-      "from": 21972,
-      "to": 22048,
+      "from": 20517,
+      "to": 20593,
       "text": "Our guest asked whether room four oh two was free."
     },
     {
-      "from": 22074,
-      "to": 22164,
+      "from": 20619,
+      "to": 20709,
       "text": "Both designs could answer using the same hotel system."
     },
     {
-      "from": 22189,
-      "to": 22281,
+      "from": 20734,
+      "to": 20826,
       "text": "The direct A P I adapter knew the operation in advance."
     },
     {
-      "from": 22306,
-      "to": 22407,
+      "from": 20851,
+      "to": 20952,
       "text": "The M C P path offered a standard way to discover and call a tool"
     },
     {
-      "from": 22407,
-      "to": 22457,
+      "from": 20952,
+      "to": 21002,
       "text": "that could use that same A P I."
     },
     {
-      "from": 22483,
-      "to": 22531,
+      "from": 21028,
+      "to": 21076,
       "text": "So what does MCP add?"
     },
     {
-      "from": 22557,
-      "to": 22626,
+      "from": 21102,
+      "to": 21171,
       "text": "A P Is expose what systems can do."
     },
     {
-      "from": 22651,
-      "to": 22759,
+      "from": 21196,
+      "to": 21304,
       "text": "M C P can make those capabilities easier to share with compatible"
     },
     {
-      "from": 22759,
-      "to": 22795,
+      "from": 21304,
+      "to": 21340,
       "text": "AI applications."
     },
     {
-      "from": 22821,
-      "to": 22905,
+      "from": 21366,
+      "to": 21450,
       "text": "A direct API integration may already be enough."
     },
     {
-      "from": 22931,
-      "to": 23029,
+      "from": 21476,
+      "to": 21574,
       "text": "Add MCP when compatible apps benefit from a shared tool"
     },
     {
-      "from": 23029,
-      "to": 23049,
+      "from": 21574,
+      "to": 21594,
       "text": "interface."
     },
     {
-      "from": 23075,
-      "to": 23171,
+      "from": 21620,
+      "to": 21716,
       "text": "Understanding that difference is more useful than choosing a winner."
     },
     {
-      "from": 23229,
-      "to": 23304,
+      "from": 21774,
+      "to": 21849,
       "text": "Let's compare both integration paths in code."
     },
     {
-      "from": 23330,
-      "to": 23396,
+      "from": 21875,
+      "to": 21941,
       "text": "Choose TypeScript for the Node ecosystem."
     },
     {
-      "from": 23422,
-      "to": 23524,
+      "from": 21967,
+      "to": 22069,
       "text": "Pause to copy this complete prompt into your AI coding agent."
     },
     {
-      "from": 23655,
-      "to": 23710,
+      "from": 22200,
+      "to": 22255,
       "text": "For Python, use this version."
     },
     {
-      "from": 23735,
-      "to": 23840,
+      "from": 22280,
+      "to": 22385,
       "text": "Ask the agent to inspect your API and compare both designs."
     },
     {
-      "from": 23865,
-      "to": 23958,
+      "from": 22410,
+      "to": 22503,
       "text": "The test suite uses mock data, not live credentials."
     },
     {
-      "from": 24089,
-      "to": 24126,
+      "from": 22634,
+      "to": 22671,
       "text": "Here is the Go version."
     },
     {
-      "from": 24152,
-      "to": 24262,
+      "from": 22697,
+      "to": 22807,
       "text": "Each prompt checks discovery, permissions, and failure behavior."
     },
     {
-      "from": 24287,
-      "to": 24379,
+      "from": 22832,
+      "to": 22924,
       "text": "Pick one language, then let the agent test both paths."
     },
     {
-      "from": 24510,
-      "to": 24610,
+      "from": 23055,
+      "to": 23155,
       "text": "QuickFlow makes technology easier to understand through visual"
     },
     {
-      "from": 24610,
-      "to": 24630,
+      "from": 23155,
+      "to": 23175,
       "text": "workflows."
     },
     {
-      "from": 24798,
-      "to": 24831,
+      "from": 23343,
+      "to": 23376,
       "text": "Thanks for watching."
     },
     {
-      "from": 24856,
-      "to": 24908,
+      "from": 23401,
+      "to": 23453,
       "text": "Subscribe for more QuickFlow."
     }
   ],
@@ -2050,57 +1975,57 @@
       "id": "CH01",
       "title": "How a Direct API Works",
       "outcome": "How a direct API adapter builds a request",
-      "from": 2121,
-      "to": 5722
+      "from": 1930,
+      "to": 5251
     },
     {
       "id": "CH02",
       "title": "Where Connections Multiply",
       "outcome": "Why pairwise app-to-service adapters multiply",
-      "from": 5722,
-      "to": 7826
+      "from": 5251,
+      "to": 7355
     },
     {
       "id": "CH03",
       "title": "What MCP Changes",
       "outcome": "How MCP standardizes tool discovery and calls",
-      "from": 7826,
-      "to": 12485
+      "from": 7355,
+      "to": 11542
     },
     {
       "id": "CH04",
       "title": "Nine Adapters or Six?",
       "outcome": "What nine versus six adapters really counts",
-      "from": 12485,
-      "to": 16646
+      "from": 11542,
+      "to": 15513
     },
     {
       "id": "CH05",
       "title": "What MCP Cannot Fix",
       "outcome": "Why permissions, errors, and stale data remain",
-      "from": 16646,
-      "to": 18803
+      "from": 15513,
+      "to": 17670
     },
     {
       "id": "CH06",
       "title": "When Should You Use MCP?",
       "outcome": "When to use direct APIs, MCP, or both",
-      "from": 18803,
-      "to": 21957
+      "from": 17670,
+      "to": 20502
     },
     {
       "id": "CH07",
       "title": "The Answer",
       "outcome": "How both paths answer the same question",
-      "from": 21957,
-      "to": 23214
+      "from": 20502,
+      "to": 21759
     },
     {
       "id": "build-it-with-ai",
       "title": "Build It With AI",
       "outcome": "Compare both paths in a working local demo",
-      "from": 23214,
-      "to": 24495
+      "from": 21759,
+      "to": 23040
     }
   ],
   "roadmap": {
@@ -2116,6 +2041,6 @@
       333,
       386
     ],
-    "from": 1564
+    "from": 1373
   }
 }

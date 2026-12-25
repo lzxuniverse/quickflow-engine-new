@@ -1,5 +1,5 @@
 {
-  "sourceEnglishSha256": "8b54672ee49b292998fece915d4c182c875e4d067f1c35aba5e9636327b262bf",
+  "sourceEnglishSha256": "00c342d055a512a5bbafaca2a21a00b982da328b4a87174b74eb0881a8ca938f",
   "cues": [
     {
       "fromMs": 500,
@@ -39,1309 +39,1231 @@
     },
     {
       "fromMs": 21500,
-      "toMs": 25067,
-      "en": "We are comparing two integration designs, and the MCP design can",
-      "vi": "Ta đang so sánh hai thiết kế tích hợp; hướng MCP có thể"
-    },
-    {
-      "fromMs": 25067,
-      "toMs": 27000,
-      "en": "still use the same API behind it.",
-      "vi": "vẫn sử dụng cùng một API đằng sau nó."
-    },
-    {
-      "fromMs": 27867,
-      "toMs": 31300,
+      "toMs": 24933,
       "en": "MCP gives AI apps a common way to discover and use tools.",
       "vi": "MCP mang lại cho ứng dụng AI cách chung để khám phá và dùng công cụ."
     },
     {
-      "fromMs": 32167,
-      "toMs": 34067,
+      "fromMs": 25800,
+      "toMs": 27700,
       "en": "The API still does its job.",
       "vi": "API vẫn làm đúng công việc của nó."
     },
     {
-      "fromMs": 34933,
-      "toMs": 37833,
+      "fromMs": 28567,
+      "toMs": 31433,
       "en": "The difference is how the app learns what it can ask for, and how",
       "vi": "Điểm khác biệt là cách ứng dụng biết mình có thể hỏi gì, và"
     },
     {
-      "fromMs": 37833,
-      "toMs": 39667,
+      "fromMs": 31433,
+      "toMs": 33267,
       "en": "much connection work can be reused.",
       "vi": "bao nhiêu công sức kết nối có thể tái sử dụng."
     },
     {
-      "fromMs": 40500,
-      "toMs": 44067,
+      "fromMs": 34133,
+      "toMs": 37667,
       "en": "Imagine a guest asking whether room 402 is free on June 10.",
       "vi": "Hãy tưởng tượng một vị khách hỏi phòng 402 có trống ngày 10 tháng 6 không."
     },
     {
-      "fromMs": 44900,
-      "toMs": 48300,
+      "fromMs": 38533,
+      "toMs": 41933,
       "en": "All the room data in this video is fictional, so we can follow the",
       "vi": "Mọi dữ liệu phòng trong video này đều là giả lập, nên ta có thể theo dõi"
     },
     {
-      "fromMs": 48300,
-      "toMs": 50767,
+      "fromMs": 41933,
+      "toMs": 44367,
       "en": "mechanism without depending on a real hotel.",
       "vi": "cơ chế mà không phụ thuộc vào khách sạn thật."
     },
     {
-      "fromMs": 52633,
-      "toMs": 56633,
+      "fromMs": 46267,
+      "toMs": 50267,
       "en": "Let's follow one room check through a direct API and an MCP server.",
       "vi": "Hãy theo một lượt kiểm tra phòng qua API trực tiếp và máy chủ MCP."
     },
     {
-      "fromMs": 57500,
-      "toMs": 61067,
+      "fromMs": 51133,
+      "toMs": 54700,
       "en": "We'll see where connections multiply, what MCP actually solves,",
       "vi": "Ta sẽ thấy chỗ kết nối nhân lên, điều MCP thực sự giải quyết,"
     },
     {
-      "fromMs": 61200,
-      "toMs": 62700,
+      "fromMs": 54833,
+      "toMs": 56333,
       "en": "and when each path fits best.",
-      "vi": "và khi nào mỗi hướng phù hợp nhất."
+      "vi": "Sau đó ta sẽ chia sẻ ba prompt để xây dựng cùng AI coding agent."
     },
     {
-      "fromMs": 63567,
-      "toMs": 66800,
+      "fromMs": 57200,
+      "toMs": 60433,
       "en": "Then we'll share three prompts to build it with an AI coding agent.",
       "vi": "Sau đó ta sẽ chia sẻ ba prompt để xây dựng cùng AI coding agent."
     },
     {
-      "fromMs": 71200,
-      "toMs": 74133,
+      "fromMs": 64833,
+      "toMs": 67767,
       "en": "Start with a hotel that already has a booking system.",
-      "vi": "Bắt đầu với một khách sạn đã có sẵn hệ thống đặt phòng."
+      "vi": "Nó theo dõi phòng trống và mở một cổng để phần mềm khác đặt câu hỏi."
     },
     {
-      "fromMs": 75000,
-      "toMs": 79133,
+      "fromMs": 68633,
+      "toMs": 72767,
       "en": "It keeps track of rooms and exposes a way for other software to ask questions.",
       "vi": "Nó theo dõi phòng trống và mở một cổng để phần mềm khác đặt câu hỏi."
     },
     {
-      "fromMs": 79967,
-      "toMs": 83700,
+      "fromMs": 73600,
+      "toMs": 77333,
       "en": "That doorway is an application programming interface, or API.",
       "vi": "Cánh cửa đó là giao diện lập trình ứng dụng hoặc API."
     },
     {
-      "fromMs": 84533,
-      "toMs": 87800,
+      "fromMs": 78167,
+      "toMs": 81433,
       "en": "A developer reads the hotel interface description and learns which",
-      "vi": "Lập trình viên đọc mô tả giao diện của khách sạn và biết"
-    },
-    {
-      "fromMs": 87800,
-      "toMs": 89100,
-      "en": "operation checks a room.",
-      "vi": "thao tác nào dùng để kiểm tra phòng."
-    },
-    {
-      "fromMs": 89967,
-      "toMs": 93333,
-      "en": "In our example, the operation needs a room number and a date.",
-      "vi": "Trong ví dụ này, thao tác cần số phòng và ngày."
-    },
-    {
-      "fromMs": 94167,
-      "toMs": 97367,
-      "en": "The developer builds a small adapter inside the AI app.",
       "vi": "Lập trình viên xây dựng một bộ chuyển đổi nhỏ bên trong ứng dụng AI."
     },
     {
-      "fromMs": 98200,
-      "toMs": 101467,
+      "fromMs": 81433,
+      "toMs": 82733,
+      "en": "operation checks a room.",
+      "vi": "Khi khách hỏi về phòng 402, ứng dụng trích xuất"
+    },
+    {
+      "fromMs": 83600,
+      "toMs": 86967,
+      "en": "In our example, the operation needs a room number and a date.",
+      "vi": "số phòng và ngày."
+    },
+    {
+      "fromMs": 87800,
+      "toMs": 91000,
+      "en": "The developer builds a small adapter inside the AI app.",
+      "vi": "Bộ chuyển đổi biến các giá trị đó thành yêu cầu cụ thể mà"
+    },
+    {
+      "fromMs": 91833,
+      "toMs": 95100,
       "en": "When the guest asks about room 402, the app extracts the",
       "vi": "Khi khách hỏi về phòng 402, ứng dụng trích xuất"
     },
     {
-      "fromMs": 101467,
-      "toMs": 102500,
+      "fromMs": 95100,
+      "toMs": 96133,
       "en": "room number and date.",
-      "vi": "số phòng và ngày."
+      "vi": "Mô hình có thể đề xuất một thao tác với các đối số có cấu trúc."
     },
     {
-      "fromMs": 103333,
-      "toMs": 106867,
+      "fromMs": 96967,
+      "toMs": 100500,
       "en": "The adapter turns those values into the particular request that this",
-      "vi": "Bộ chuyển đổi biến các giá trị đó thành yêu cầu cụ thể mà"
+      "vi": "Ứng dụng sẽ kiểm tra đề xuất đó và bộ điều hợp sẽ thực thi yêu cầu API."
     },
     {
-      "fromMs": 106867,
-      "toMs": 107900,
+      "fromMs": 100500,
+      "toMs": 101533,
       "en": "hotel expects.",
-      "vi": "khách sạn mong đợi."
-    },
-    {
-      "fromMs": 108733,
-      "toMs": 112067,
-      "en": "The model can propose an operation with structured arguments.",
       "vi": "Mô hình có thể đề xuất một thao tác với các đối số có cấu trúc."
     },
     {
-      "fromMs": 112900,
-      "toMs": 117167,
-      "en": "The app checks that proposal, and the adapter executes the API request.",
-      "vi": "Ứng dụng sẽ kiểm tra đề xuất đó và bộ điều hợp sẽ thực thi yêu cầu API."
-    },
-    {
-      "fromMs": 118000,
-      "toMs": 121333,
+      "fromMs": 102367,
+      "toMs": 105700,
       "en": "The model can propose an operation with structured arguments.",
-      "vi": "Mô hình có thể đề xuất một thao tác với các đối số có cấu trúc."
-    },
-    {
-      "fromMs": 122167,
-      "toMs": 126467,
-      "en": "The app checks that proposal, and the adapter executes the API request.",
-      "vi": "Ứng dụng sẽ kiểm tra đề xuất đó và bộ điều hợp sẽ thực thi yêu cầu API."
-    },
-    {
-      "fromMs": 127300,
-      "toMs": 129833,
-      "en": "The model does not need to invent a web address.",
-      "vi": "Mô hình không cần phải tự bịa ra một địa chỉ web."
-    },
-    {
-      "fromMs": 130700,
-      "toMs": 133733,
-      "en": "The hotel system looks up the room and returns a result.",
-      "vi": "Hệ thống khách sạn tra cứu phòng và trả về kết quả."
-    },
-    {
-      "fromMs": 134567,
-      "toMs": 137967,
-      "en": "The adapter reads the response and gives the app a useful value.",
       "vi": "Bộ chuyển đổi đọc phản hồi và đưa cho ứng dụng giá trị hữu ích."
     },
     {
-      "fromMs": 138800,
-      "toMs": 142633,
+      "fromMs": 106533,
+      "toMs": 110800,
+      "en": "The app checks that proposal, and the adapter executes the API request.",
+      "vi": "Ứng dụng sẽ kiểm tra đề xuất đó và bộ điều hợp sẽ thực thi yêu cầu API."
+    },
+    {
+      "fromMs": 111633,
+      "toMs": 114167,
+      "en": "The model does not need to invent a web address.",
+      "vi": "Nếu ứng dụng chỉ kiểm tra phòng, bộ chuyển đổi có thể rất nhỏ."
+    },
+    {
+      "fromMs": 115000,
+      "toMs": 118067,
+      "en": "The hotel system looks up the room and returns a result.",
+      "vi": "Đội ngũ kiểm soát chính xác thao tác nào được phép và"
+    },
+    {
+      "fromMs": 118900,
+      "toMs": 122267,
+      "en": "The adapter reads the response and gives the app a useful value.",
+      "vi": "trường dữ liệu nào được trả về."
+    },
+    {
+      "fromMs": 123133,
+      "toMs": 126933,
       "en": "The app can then explain that the room is free, without making a reservation.",
       "vi": "Ứng dụng sau đó giải thích rằng phòng đang trống, mà không đặt phòng."
     },
     {
-      "fromMs": 144533,
-      "toMs": 146800,
+      "fromMs": 128833,
+      "toMs": 131100,
       "en": "This is a perfectly reasonable design.",
-      "vi": "Đây là một thiết kế hoàn toàn hợp lý."
+      "vi": "Một chuẩn gọi là OpenAPI mô tả các thao tác web và"
     },
     {
-      "fromMs": 147667,
-      "toMs": 150733,
+      "fromMs": 131967,
+      "toMs": 135033,
       "en": "If the app only checks rooms, the adapter can be small.",
-      "vi": "Nếu ứng dụng chỉ kiểm tra phòng, bộ chuyển đổi có thể rất nhỏ."
+      "vi": "đầu vào theo dạng phần mềm có thể hiểu."
     },
     {
-      "fromMs": 151600,
-      "toMs": 154667,
+      "fromMs": 135900,
+      "toMs": 138967,
       "en": "The team controls exactly which operation is allowed and which",
-      "vi": "Đội ngũ kiểm soát chính xác thao tác nào được phép và"
+      "vi": "Ứng dụng AI cũng có thể dùng thông tin đó để tạo hoặc khám phá thao tác."
     },
     {
-      "fromMs": 154667,
-      "toMs": 155700,
+      "fromMs": 138967,
+      "toMs": 140000,
       "en": "fields are returned.",
-      "vi": "trường dữ liệu nào được trả về."
+      "vi": "Vậy điểm khác biệt không phải là API cho người còn MCP cho máy."
     },
     {
-      "fromMs": 156567,
-      "toMs": 159233,
+      "fromMs": 140867,
+      "toMs": 143533,
       "en": "There is no need to expose every hotel function.",
-      "vi": "Không cần phải phơi bày mọi chức năng của khách sạn."
+      "vi": "Cả hai đều có thể phục vụ phần mềm và AI."
     },
     {
-      "fromMs": 160067,
-      "toMs": 163300,
+      "fromMs": 144367,
+      "toMs": 147600,
       "en": "The team can also use a machine readable API description.",
       "vi": "Đội ngũ cũng có thể dùng mô tả API mà máy đọc được."
     },
     {
-      "fromMs": 164167,
-      "toMs": 167467,
+      "fromMs": 148467,
+      "toMs": 151767,
       "en": "A standard called OpenAPI describes web operations and their",
       "vi": "Một chuẩn gọi là OpenAPI mô tả các thao tác web và"
     },
     {
-      "fromMs": 167467,
-      "toMs": 169733,
+      "fromMs": 151767,
+      "toMs": 154033,
       "en": "inputs in a form software can understand.",
-      "vi": "đầu vào theo dạng phần mềm có thể hiểu."
+      "vi": "Giờ hãy tưởng tượng khách sạn thêm trợ lý du lịch và trợ lý"
     },
     {
-      "fromMs": 170567,
-      "toMs": 174933,
+      "fromMs": 154867,
+      "toMs": 159233,
       "en": "An AI app can use that information to build or discover callable operations too.",
       "vi": "Ứng dụng AI cũng có thể dùng thông tin đó để tạo hoặc khám phá thao tác."
     },
     {
-      "fromMs": 175767,
-      "toMs": 179867,
+      "fromMs": 160067,
+      "toMs": 164167,
       "en": "So the difference is not that APIs are for humans and MCP is for machines.",
       "vi": "Vậy điểm khác biệt không phải là API cho người còn MCP cho máy."
     },
     {
-      "fromMs": 180733,
-      "toMs": 182800,
+      "fromMs": 165033,
+      "toMs": 167100,
       "en": "Both can serve software and AI.",
-      "vi": "Cả hai đều có thể phục vụ phần mềm và AI."
+      "vi": "cần ba bộ chuyển đổi."
     },
     {
-      "fromMs": 183633,
-      "toMs": 186767,
+      "fromMs": 167933,
+      "toMs": 171067,
       "en": "The real question is how much work each application must repeat to",
-      "vi": "Câu hỏi thực sự là mỗi ứng dụng phải lặp lại bao nhiêu công sức để"
+      "vi": "Ứng dụng thứ hai cần thêm ba bộ nữa."
     },
     {
-      "fromMs": 186767,
-      "toMs": 189333,
+      "fromMs": 171067,
+      "toMs": 173633,
       "en": "understand and use a growing collection of services.",
-      "vi": "hiểu và sử dụng một tập hợp dịch vụ ngày càng tăng."
+      "vi": "Ứng dụng thứ ba cũng cần thêm ba bộ nữa."
     },
     {
-      "fromMs": 191233,
-      "toMs": 194700,
+      "fromMs": 175533,
+      "toMs": 179000,
       "en": "Now imagine the hotel adds a travel assistant and a customer support",
-      "vi": "Giờ hãy tưởng tượng khách sạn thêm trợ lý du lịch và trợ lý"
+      "vi": "Hãy đếm số mảnh mã tích hợp riêng lẻ, không phải số thông điệp"
     },
     {
-      "fromMs": 194700,
-      "toMs": 197000,
+      "fromMs": 179000,
+      "toMs": 181300,
       "en": "assistant alongside the original chat app.",
-      "vi": "hỗ trợ khách hàng bên cạnh ứng dụng chat ban đầu."
+      "vi": "đi qua chúng."
     },
     {
-      "fromMs": 197833,
-      "toMs": 201200,
+      "fromMs": 182133,
+      "toMs": 185500,
       "en": "Each needs room information, prices and hotel policies.",
-      "vi": "Mỗi ứng dụng đều cần thông tin phòng, giá cả và chính sách khách sạn."
+      "vi": "Giả sử dịch vụ giá đổi tên một trường dữ liệu."
     },
     {
-      "fromMs": 202033,
-      "toMs": 205700,
+      "fromMs": 186333,
+      "toMs": 190000,
       "en": "We have three apps and three services, and every app needs every service.",
       "vi": "Ta có ba ứng dụng và ba dịch vụ, và mọi ứng dụng đều cần mọi dịch vụ."
     },
     {
-      "fromMs": 206567,
-      "toMs": 210167,
+      "fromMs": 190867,
+      "toMs": 194467,
       "en": "If each app builds its own adapter for every service, the first app",
-      "vi": "Nếu mỗi ứng dụng tự xây bộ chuyển đổi cho từng dịch vụ, ứng dụng đầu"
-    },
-    {
-      "fromMs": 210167,
-      "toMs": 211333,
-      "en": "needs three adapters.",
-      "vi": "cần ba bộ chuyển đổi."
-    },
-    {
-      "fromMs": 212167,
-      "toMs": 214133,
-      "en": "The second app needs another three.",
-      "vi": "Ứng dụng thứ hai cần thêm ba bộ nữa."
-    },
-    {
-      "fromMs": 214967,
-      "toMs": 216767,
-      "en": "The third app needs another three.",
-      "vi": "Ứng dụng thứ ba cũng cần thêm ba bộ nữa."
-    },
-    {
-      "fromMs": 217600,
-      "toMs": 221167,
-      "en": "Count the separate pieces of integration code, not the messages that",
-      "vi": "Hãy đếm số mảnh mã tích hợp riêng lẻ, không phải số thông điệp"
-    },
-    {
-      "fromMs": 221167,
-      "toMs": 222233,
-      "en": "travel across them.",
-      "vi": "đi qua chúng."
-    },
-    {
-      "fromMs": 223067,
-      "toMs": 225933,
-      "en": "Suppose the price service changes the name of a field.",
-      "vi": "Giả sử dịch vụ giá đổi tên một trường dữ liệu."
-    },
-    {
-      "fromMs": 226767,
-      "toMs": 229533,
-      "en": "Each independent price adapter may need an update.",
-      "vi": "Mỗi bộ chuyển đổi giá độc lập có thể phải cập nhật."
-    },
-    {
-      "fromMs": 230367,
-      "toMs": 233567,
-      "en": "The teams must coordinate their releases, and each app must still",
-      "vi": "Các nhóm phải phối hợp phát hành, và từng ứng dụng vẫn phải"
-    },
-    {
-      "fromMs": 233567,
-      "toMs": 235567,
-      "en": "handle errors and permissions correctly.",
       "vi": "xử lý lỗi và quyền hạn đúng cách."
     },
     {
-      "fromMs": 236433,
-      "toMs": 239200,
-      "en": "The hotel itself has not become more complicated.",
+      "fromMs": 194467,
+      "toMs": 195633,
+      "en": "needs three adapters.",
       "vi": "Bản thân khách sạn không hề trở nên phức tạp hơn."
     },
     {
-      "fromMs": 240067,
-      "toMs": 241633,
-      "en": "The integration work has.",
+      "fromMs": 196467,
+      "toMs": 198433,
+      "en": "The second app needs another three.",
       "vi": "Công việc tích hợp mới là thứ phức tạp lên."
     },
     {
-      "fromMs": 242500,
-      "toMs": 244833,
-      "en": "This is a deliberately simple example.",
+      "fromMs": 199267,
+      "toMs": 201067,
+      "en": "The third app needs another three.",
       "vi": "Đây là một ví dụ cố tình đơn giản hóa."
     },
     {
-      "fromMs": 245700,
-      "toMs": 249000,
+      "fromMs": 201900,
+      "toMs": 205467,
+      "en": "Count the separate pieces of integration code, not the messages that",
+      "vi": "Các đội ngũ thực tế có thể dùng chung thư viện, sinh client từ mô tả API"
+    },
+    {
+      "fromMs": 205467,
+      "toMs": 206533,
+      "en": "travel across them.",
+      "vi": "hoặc dùng nền tảng tích hợp sẵn có."
+    },
+    {
+      "fromMs": 207367,
+      "toMs": 210233,
+      "en": "Suppose the price service changes the name of a field.",
+      "vi": "Con số chín không phải chi phí bắt buộc khi dùng API."
+    },
+    {
+      "fromMs": 211067,
+      "toMs": 213833,
+      "en": "Each independent price adapter may need an update.",
+      "vi": "Đó là chi phí của chính thiết kế ta vừa vẽ."
+    },
+    {
+      "fromMs": 214667,
+      "toMs": 217867,
+      "en": "The teams must coordinate their releases, and each app must still",
+      "vi": "Thay vì dạy từng ứng dụng chi tiết của mọi dịch vụ khách sạn,"
+    },
+    {
+      "fromMs": 217867,
+      "toMs": 219867,
+      "en": "handle errors and permissions correctly.",
+      "vi": "hãy cho các ứng dụng một cách chung để hỏi xem có công cụ nào."
+    },
+    {
+      "fromMs": 220733,
+      "toMs": 223500,
+      "en": "The hotel itself has not become more complicated.",
+      "vi": "Đó là vai trò của Model Context Protocol, viết tắt là MCP."
+    },
+    {
+      "fromMs": 224367,
+      "toMs": 225933,
+      "en": "The integration work has.",
+      "vi": "Nó là một chuẩn để trao đổi ngữ cảnh và năng lực."
+    },
+    {
+      "fromMs": 226800,
+      "toMs": 229133,
+      "en": "This is a deliberately simple example.",
+      "vi": "Ở đây ta tập trung vào tools; MCP còn hỗ trợ resources và prompts."
+    },
+    {
+      "fromMs": 230000,
+      "toMs": 233300,
       "en": "Real teams can share libraries, generate clients from API",
       "vi": "Các đội ngũ thực tế có thể dùng chung thư viện, sinh client từ mô tả API"
     },
     {
-      "fromMs": 249000,
-      "toMs": 251733,
+      "fromMs": 233300,
+      "toMs": 236033,
       "en": "descriptions or use an existing integration platform.",
-      "vi": "hoặc dùng nền tảng tích hợp sẵn có."
+      "vi": "Ứng dụng AI chứa một trình kết nối gọi là MCP client."
     },
     {
-      "fromMs": 252567,
-      "toMs": 255667,
+      "fromMs": 236867,
+      "toMs": 239967,
       "en": "Nine is not an unavoidable cost of using APIs.",
       "vi": "Con số chín không phải chi phí bắt buộc khi dùng API."
     },
     {
-      "fromMs": 256533,
-      "toMs": 259500,
+      "fromMs": 240833,
+      "toMs": 243800,
       "en": "It is the cost of the particular design we just drew.",
-      "vi": "Đó là chi phí của chính thiết kế ta vừa vẽ."
+      "vi": "Trong ví dụ này, server chứa bộ chuyển đổi riêng của khách sạn."
     },
     {
-      "fromMs": 261367,
-      "toMs": 264433,
+      "fromMs": 245667,
+      "toMs": 248733,
       "en": "Instead of teaching each app the details of every hotel service,",
-      "vi": "Thay vì dạy từng ứng dụng chi tiết của mọi dịch vụ khách sạn,"
+      "vi": "Nó vẫn biết cách gọi API khách sạn hiện có."
     },
     {
-      "fromMs": 264667,
-      "toMs": 268000,
+      "fromMs": 248967,
+      "toMs": 252300,
       "en": "imagine giving the apps a shared way to ask what tools are available.",
       "vi": "hãy cho các ứng dụng một cách chung để hỏi xem có công cụ nào."
     },
     {
-      "fromMs": 268833,
-      "toMs": 272467,
+      "fromMs": 253133,
+      "toMs": 256767,
       "en": "This is the role of the Model Context Protocol, or MCP.",
       "vi": "Đó là vai trò của Model Context Protocol, viết tắt là MCP."
     },
     {
-      "fromMs": 273333,
-      "toMs": 276633,
+      "fromMs": 257633,
+      "toMs": 260933,
       "en": "It is a standard for exchanging context and capabilities.",
-      "vi": "Nó là một chuẩn để trao đổi ngữ cảnh và năng lực."
+      "vi": "Server mới có thể dịch yêu cầu công cụ chung thành yêu cầu"
     },
     {
-      "fromMs": 277467,
-      "toMs": 281633,
+      "fromMs": 261767,
+      "toMs": 265933,
       "en": "Here we focus on tools; MCP also supports resources and prompts.",
       "vi": "Ở đây ta tập trung vào tools; MCP còn hỗ trợ resources và prompts."
     },
     {
-      "fromMs": 282467,
-      "toMs": 286700,
-      "en": "Here we focus on tools; MCP also supports resources and prompts.",
-      "vi": "Ở đây ta tập trung vào tools; MCP còn hỗ trợ resources và prompts."
-    },
-    {
-      "fromMs": 287500,
-      "toMs": 290733,
+      "fromMs": 266767,
+      "toMs": 270000,
       "en": "The AI app contains a connector called an MCP client.",
       "vi": "Ứng dụng AI chứa một trình kết nối gọi là MCP client."
     },
     {
-      "fromMs": 291600,
-      "toMs": 296133,
+      "fromMs": 270867,
+      "toMs": 275400,
       "en": "It communicates with an MCP server, a program that exposes capabilities.",
       "vi": "Nó giao tiếp với MCP server, chương trình cung cấp các năng lực."
     },
     {
-      "fromMs": 297000,
-      "toMs": 300667,
+      "fromMs": 276267,
+      "toMs": 279933,
       "en": "In this example the server contains the hotel specific adapter.",
       "vi": "Trong ví dụ này, server chứa bộ chuyển đổi riêng của khách sạn."
     },
     {
-      "fromMs": 301500,
-      "toMs": 304467,
+      "fromMs": 280767,
+      "toMs": 283733,
       "en": "It still knows how to call the existing hotel API.",
       "vi": "Nó vẫn biết cách gọi API khách sạn hiện có."
     },
     {
-      "fromMs": 305300,
-      "toMs": 308867,
+      "fromMs": 284567,
+      "toMs": 288133,
       "en": "The service specific code remains, but compatible apps can reuse",
-      "vi": "Mã cụ thể của dịch vụ vẫn còn nhưng các ứng dụng tương thích có thể sử dụng lại"
+      "vi": "Client của nó hỏi server danh sách công cụ khả dụng."
     },
     {
-      "fromMs": 308867,
-      "toMs": 311000,
+      "fromMs": 288133,
+      "toMs": 290267,
       "en": "a common discovery and calling interface.",
-      "vi": "một giao diện khám phá và gọi chung."
+      "vi": "Thao tác chuẩn đó gọi là tools/list."
     },
     {
-      "fromMs": 311867,
-      "toMs": 314833,
+      "fromMs": 291100,
+      "toMs": 294067,
       "en": "The hotel does not have to throw away its booking system.",
-      "vi": "Khách sạn không phải vứt bỏ hệ thống đặt phòng của mình."
+      "vi": "Server trả về mô tả từng công cụ khả dụng và"
     },
     {
-      "fromMs": 315667,
-      "toMs": 319033,
+      "fromMs": 294933,
+      "toMs": 298300,
       "en": "The new server can translate a common tool request into the request",
-      "vi": "Server mới có thể dịch yêu cầu công cụ chung thành yêu cầu"
+      "vi": "các đầu vào mà nó yêu cầu."
     },
     {
-      "fromMs": 319033,
-      "toMs": 321233,
+      "fromMs": 298300,
+      "toMs": 300500,
       "en": "that the old hotel API understands.",
       "vi": "mà API khách sạn cũ hiểu được."
     },
     {
-      "fromMs": 322100,
-      "toMs": 325900,
+      "fromMs": 301367,
+      "toMs": 305133,
       "en": "Other MCP servers might use a database or local code instead.",
       "vi": "Các MCP server khác có thể dùng cơ sở dữ liệu hoặc mã cục bộ."
     },
     {
-      "fromMs": 326733,
-      "toMs": 329867,
+      "fromMs": 306000,
+      "toMs": 309133,
       "en": "An API wrapper is one design, not a requirement.",
       "vi": "Bọc quanh API chỉ là một cách thiết kế, không phải bắt buộc."
     },
     {
-      "fromMs": 331767,
-      "toMs": 334933,
+      "fromMs": 311033,
+      "toMs": 314200,
       "en": "Before choosing a tool, the app needs to know what it can use.",
-      "vi": "Trước khi chọn công cụ, ứng dụng cần biết mình có thể dùng gì."
+      "vi": "Ứng dụng có thể đưa công cụ này cho mô hình khi quyết định cách trả lời."
     },
     {
-      "fromMs": 335767,
-      "toMs": 338767,
+      "fromMs": 315033,
+      "toMs": 318033,
       "en": "Our app is already configured to connect to this server.",
-      "vi": "Ứng dụng đã được cấu hình để kết nối với máy chủ này."
+      "vi": "tên và tham số đã chọn."
     },
     {
-      "fromMs": 339600,
-      "toMs": 343067,
+      "fromMs": 318867,
+      "toMs": 322333,
       "en": "Tool discovery asks that connected server what it offers; it does",
-      "vi": "Discovery hỏi máy chủ đã kết nối cung cấp công cụ nào;"
+      "vi": "Server dịch các tham số thành yêu cầu API khách sạn."
     },
     {
-      "fromMs": 343067,
-      "toMs": 345667,
+      "fromMs": 322333,
+      "toMs": 324933,
       "en": "not search the Internet for every MCP server.",
-      "vi": "nó không tìm mọi máy chủ MCP trên Internet."
+      "vi": "Khách sạn trả về cùng kết quả phòng trống như trước."
     },
     {
-      "fromMs": 346533,
-      "toMs": 349500,
-      "en": "Our app is already configured to connect to this server.",
-      "vi": "Ứng dụng đã được cấu hình để kết nối với máy chủ này."
-    },
-    {
-      "fromMs": 350367,
-      "toMs": 353833,
-      "en": "Tool discovery asks that connected server what it offers; it does",
-      "vi": "Discovery hỏi máy chủ đã kết nối cung cấp công cụ nào;"
-    },
-    {
-      "fromMs": 353833,
-      "toMs": 356400,
-      "en": "not search the Internet for every MCP server.",
-      "vi": "nó không tìm mọi máy chủ MCP trên Internet."
-    },
-    {
-      "fromMs": 357267,
-      "toMs": 360167,
+      "fromMs": 325800,
+      "toMs": 328733,
       "en": "Its client asks the server for the available tools.",
-      "vi": "Client của nó hỏi server danh sách công cụ khả dụng."
+      "vi": "Server đóng gói kết quả cho client, và ứng dụng dùng nó"
     },
     {
-      "fromMs": 361033,
-      "toMs": 363367,
+      "fromMs": 329567,
+      "toMs": 331900,
       "en": "The standard operation is called tools list.",
-      "vi": "Thao tác chuẩn đó gọi là tools/list."
+      "vi": "để soạn câu trả lời."
     },
     {
-      "fromMs": 364233,
-      "toMs": 367367,
+      "fromMs": 332767,
+      "toMs": 335900,
       "en": "The server returns a description of each available tool and the",
-      "vi": "Server trả về mô tả từng công cụ khả dụng và"
+      "vi": "Phòng vẫn chưa hề được đặt."
     },
     {
-      "fromMs": 367367,
-      "toMs": 368467,
+      "fromMs": 335900,
+      "toMs": 337000,
       "en": "inputs it expects.",
-      "vi": "các đầu vào mà nó yêu cầu."
+      "vi": "Quay lại ví dụ ba ứng dụng và ba dịch vụ."
     },
     {
-      "fromMs": 369300,
-      "toMs": 372633,
+      "fromMs": 337833,
+      "toMs": 341167,
       "en": "Our fictional room checking tool describes its purpose and requires",
-      "vi": "Công cụ kiểm tra phòng giả lập mô tả mục đích và yêu cầu"
+      "vi": "Giả sử mọi ứng dụng đều hỗ trợ cùng năng lực MCP, và"
     },
     {
-      "fromMs": 372633,
-      "toMs": 373933,
+      "fromMs": 341167,
+      "toMs": 342500,
       "en": "a room number and a date.",
-      "vi": "số phòng cùng ngày."
+      "vi": "mọi dịch vụ đều mở giao diện công cụ tương thích."
     },
     {
-      "fromMs": 374800,
-      "toMs": 377333,
+      "fromMs": 343333,
+      "toMs": 345900,
       "en": "That description is not the room data itself.",
-      "vi": "Mô tả đó không phải bản thân dữ liệu phòng."
+      "vi": "Ta có thể xây tích hợp client chung một lần mỗi ứng dụng và"
     },
     {
-      "fromMs": 378200,
-      "toMs": 380367,
+      "fromMs": 346733,
+      "toMs": 348900,
       "en": "It tells the app how to request the data.",
-      "vi": "Nó cho ứng dụng biết cách yêu cầu dữ liệu."
+      "vi": "bộ chuyển đổi dịch vụ một lần mỗi dịch vụ."
     },
     {
-      "fromMs": 381200,
-      "toMs": 384733,
+      "fromMs": 349767,
+      "toMs": 353267,
       "en": "The app can present this tool to its model when deciding how to answer.",
       "vi": "Ứng dụng có thể đưa công cụ này cho mô hình khi quyết định cách trả lời."
     },
     {
-      "fromMs": 385567,
-      "toMs": 389433,
+      "fromMs": 354133,
+      "toMs": 357967,
       "en": "The model proposes the room checking tool with room 402 and June 10.",
       "vi": "Mô hình đề xuất công cụ kiểm tra phòng với phòng 402 và ngày 10 tháng 6."
     },
     {
-      "fromMs": 390300,
-      "toMs": 393200,
+      "fromMs": 358833,
+      "toMs": 361767,
       "en": "The app controls whether that proposed action is allowed.",
-      "vi": "Ứng dụng kiểm soát xem hành động đề xuất đó có được phép không."
+      "vi": "Mỗi ứng dụng vẫn có thể kết nối tới từng server, nên số kết nối mạng"
     },
     {
-      "fromMs": 394067,
-      "toMs": 397033,
+      "fromMs": 362600,
+      "toMs": 365567,
       "en": "Its client sends the standard tool call to the server with the",
-      "vi": "Client gửi lời gọi công cụ chuẩn tới server kèm"
+      "vi": "không nhất thiết là sáu."
     },
     {
-      "fromMs": 397033,
-      "toMs": 398467,
+      "fromMs": 365567,
+      "toMs": 367033,
       "en": "chosen name and arguments.",
-      "vi": "tên và tham số đã chọn."
+      "vi": "Ta đang đếm công sức tích hợp có thể tái sử dụng."
     },
     {
-      "fromMs": 399333,
-      "toMs": 403100,
+      "fromMs": 367867,
+      "toMs": 371633,
       "en": "The server translates the arguments into the hotel API request.",
       "vi": "Server dịch các tham số thành yêu cầu API khách sạn."
     },
     {
-      "fromMs": 403967,
-      "toMs": 407033,
+      "fromMs": 372500,
+      "toMs": 375600,
       "en": "The hotel returns the same free room result as before.",
-      "vi": "Khách sạn trả về cùng kết quả phòng trống như trước."
+      "vi": "Điều cần kiểm chứng là server có giữ được giao diện tool"
     },
     {
-      "fromMs": 407900,
-      "toMs": 411267,
+      "fromMs": 376433,
+      "toMs": 379800,
       "en": "The server packages that result for the client, and the app uses it",
-      "vi": "Server đóng gói kết quả cho client, và ứng dụng dùng nó"
+      "vi": "ổn định khi API phía sau thay đổi hay không."
     },
     {
-      "fromMs": 411267,
-      "toMs": 412400,
+      "fromMs": 379800,
+      "toMs": 380933,
       "en": "to compose an answer.",
-      "vi": "để soạn câu trả lời."
+      "vi": "Nếu API giá khách sạn thay đổi, bộ chuyển đổi trên server có thể hấp thụ"
     },
     {
-      "fromMs": 413267,
-      "toMs": 414800,
+      "fromMs": 381800,
+      "toMs": 383333,
       "en": "The room has not been booked.",
-      "vi": "Phòng vẫn chưa hề được đặt."
+      "vi": "thay đổi đó mà vẫn giữ hợp đồng công cụ ổn định."
     },
     {
-      "fromMs": 416667,
-      "toMs": 419100,
+      "fromMs": 385233,
+      "toMs": 387667,
       "en": "Return to our three apps and three services.",
-      "vi": "Quay lại ví dụ ba ứng dụng và ba dịch vụ."
+      "vi": "Các ứng dụng có thể không cần sửa gì."
     },
     {
-      "fromMs": 419933,
-      "toMs": 423433,
+      "fromMs": 388500,
+      "toMs": 392000,
       "en": "Assume every app supports the same MCP capabilities, and",
       "vi": "Giả sử mọi ứng dụng đều hỗ trợ cùng năng lực MCP, và"
     },
     {
-      "fromMs": 423433,
-      "toMs": 426200,
+      "fromMs": 392000,
+      "toMs": 394767,
       "en": "every service exposes a compatible tool interface.",
-      "vi": "mọi dịch vụ đều mở giao diện công cụ tương thích."
+      "vi": "vẫn có thể cần thêm công sức."
     },
     {
-      "fromMs": 427067,
-      "toMs": 430067,
+      "fromMs": 395633,
+      "toMs": 398633,
       "en": "We can build the common client integration once per app and the",
-      "vi": "Ta có thể xây tích hợp client chung một lần mỗi ứng dụng và"
+      "vi": "Lợi thế tăng lên khi nhiều ứng dụng tương thích dùng chung công cụ."
     },
     {
-      "fromMs": 430067,
-      "toMs": 432400,
+      "fromMs": 398633,
+      "toMs": 400967,
       "en": "service specific adapter once per service.",
-      "vi": "bộ chuyển đổi dịch vụ một lần mỗi dịch vụ."
+      "vi": "Nó thu hẹp khi mỗi ứng dụng có nhu cầu rất khác, quyền hạn"
     },
     {
-      "fromMs": 433233,
-      "toMs": 436700,
+      "fromMs": 401800,
+      "toMs": 405267,
       "en": "That gives us three client integrations plus three service adapters.",
-      "vi": "Điều đó cho ta ba tích hợp client cộng ba bộ chuyển đổi dịch vụ."
+      "vi": "khác nhau, hoặc nhóm đã có sẵn thư viện tích hợp mạnh."
     },
     {
-      "fromMs": 437567,
-      "toMs": 441600,
+      "fromMs": 406133,
+      "toMs": 410167,
       "en": "Six implementation pieces instead of nine in this simplified counting model.",
       "vi": "Sáu phần triển khai thay vì chín phần trong mô hình đếm đơn giản hóa này."
     },
     {
-      "fromMs": 442433,
-      "toMs": 446067,
+      "fromMs": 411000,
+      "toMs": 414633,
       "en": "These are categories of reusable integration work, not a required",
-      "vi": "Đây là những danh mục công việc tích hợp có thể tái sử dụng, không bắt buộc"
+      "vi": "Dịch vụ giá từng trả về số tiền theo đô la, nhưng phiên bản mới"
     },
     {
-      "fromMs": 446067,
-      "toMs": 448533,
+      "fromMs": 414633,
+      "toMs": 417100,
       "en": "number of client instances or deployed servers.",
-      "vi": "số lượng phiên bản máy khách hoặc máy chủ được triển khai."
+      "vi": "lại trả về số tiền theo xu."
     },
     {
-      "fromMs": 449400,
-      "toMs": 452767,
+      "fromMs": 417967,
+      "toMs": 421333,
       "en": "Each app may still connect to each server, so the number of network",
-      "vi": "Mỗi ứng dụng vẫn có thể kết nối tới từng server, nên số kết nối mạng"
+      "vi": "Nếu bộ chuyển đổi trên server đổi giá trị đúng và giữ"
     },
     {
-      "fromMs": 452767,
-      "toMs": 454867,
+      "fromMs": 421333,
+      "toMs": 423433,
       "en": "connections is not necessarily six.",
-      "vi": "không nhất thiết là sáu."
+      "vi": "kết quả công khai theo đô la, cả ba ứng dụng vẫn dùng chung hợp đồng."
     },
     {
-      "fromMs": 455700,
-      "toMs": 458167,
+      "fromMs": 424267,
+      "toMs": 426733,
       "en": "We are counting reusable integration work.",
-      "vi": "Ta đang đếm công sức tích hợp có thể tái sử dụng."
+      "vi": "Nếu bộ chuyển đổi quên quy đổi giá trị, mọi ứng dụng đều có thể nhận"
     },
     {
-      "fromMs": 459000,
-      "toMs": 462200,
+      "fromMs": 427567,
+      "toMs": 430767,
       "en": "The practical test is whether the server can keep the tool contract",
-      "vi": "Điều cần kiểm chứng là server có giữ được giao diện tool"
+      "vi": "Bộ chuyển đổi dùng chung cần bài kiểm thử kiểm tra ý nghĩa kết quả,"
     },
     {
-      "fromMs": 462200,
-      "toMs": 464400,
+      "fromMs": 430767,
+      "toMs": 432967,
       "en": "stable when the underlying API changes.",
-      "vi": "ổn định khi API phía sau thay đổi hay không."
+      "vi": "chứ không chỉ kiểm tra xem thông điệp có đến nơi không."
     },
     {
-      "fromMs": 465267,
-      "toMs": 468500,
-      "en": "The practical test is whether the server can keep the tool contract",
-      "vi": "Điều cần kiểm chứng là server có giữ được giao diện tool"
-    },
-    {
-      "fromMs": 468500,
-      "toMs": 470733,
-      "en": "stable when the underlying API changes.",
-      "vi": "ổn định khi API phía sau thay đổi hay không."
-    },
-    {
-      "fromMs": 471567,
-      "toMs": 475100,
+      "fromMs": 433833,
+      "toMs": 437367,
       "en": "If the hotel price API changes, the server adapter can absorb",
       "vi": "Nếu API giá khách sạn thay đổi, bộ chuyển đổi trên server có thể hấp thụ"
     },
     {
-      "fromMs": 475100,
-      "toMs": 477467,
+      "fromMs": 437367,
+      "toMs": 439733,
       "en": "the change while keeping the tool contract stable.",
-      "vi": "thay đổi đó mà vẫn giữ hợp đồng công cụ ổn định."
+      "vi": "Ứng dụng tương thích có thể khám phá công cụ mới khi làm mới"
     },
     {
-      "fromMs": 478333,
-      "toMs": 480067,
+      "fromMs": 440567,
+      "toMs": 442333,
       "en": "The apps may not need a change.",
-      "vi": "Các ứng dụng có thể không cần sửa gì."
+      "vi": "danh sách, nhưng chỉ khám phá thôi không cấp quyền hủy đặt phòng."
     },
     {
-      "fromMs": 480900,
-      "toMs": 484000,
+      "fromMs": 443167,
+      "toMs": 446233,
       "en": "But if the meaning of the tool changes, or an app needs a special",
-      "vi": "Nhưng nếu ý nghĩa công cụ đổi, hoặc một ứng dụng cần tính năng riêng,"
+      "vi": "Ứng dụng và server vẫn phải quyết định ai được phép thực hiện thao tác đó."
     },
     {
-      "fromMs": 484000,
-      "toMs": 486633,
+      "fromMs": 446233,
+      "toMs": 448867,
       "en": "feature, additional work may still be necessary.",
-      "vi": "vẫn có thể cần thêm công sức."
+      "vi": "Hãy tưởng tượng API khách sạn tạm thời không khả dụng."
     },
     {
-      "fromMs": 487467,
-      "toMs": 491267,
+      "fromMs": 449733,
+      "toMs": 453533,
       "en": "The advantage grows when many compatible apps reuse the same tools.",
       "vi": "Lợi thế tăng lên khi nhiều ứng dụng tương thích dùng chung công cụ."
     },
     {
-      "fromMs": 492133,
-      "toMs": 495200,
+      "fromMs": 454367,
+      "toMs": 457467,
       "en": "It shrinks when each app has very different needs, when permissions",
-      "vi": "Nó thu hẹp khi mỗi ứng dụng có nhu cầu rất khác, quyền hạn"
+      "vi": "Giao thức chung không sửa chữa được hệ thống khách sạn."
     },
     {
-      "fromMs": 495200,
-      "toMs": 498733,
+      "fromMs": 457467,
+      "toMs": 461000,
       "en": "differ, or when teams already share a strong integration library.",
-      "vi": "khác nhau, hoặc nhóm đã có sẵn thư viện tích hợp mạnh."
+      "vi": "Lượt kiểm tra thất bại không được biến thành câu trả lời chắc nịch rằng phòng trống."
     },
     {
-      "fromMs": 499600,
-      "toMs": 503533,
+      "fromMs": 461867,
+      "toMs": 465800,
       "en": "The arithmetic is a mental model, not a promise of engineering savings.",
       "vi": "Phép tính này là mô hình tư duy, không phải lời hứa tiết kiệm chi phí."
     },
     {
-      "fromMs": 505433,
-      "toMs": 507167,
+      "fromMs": 467667,
+      "toMs": 469400,
       "en": "Consider a specific change.",
-      "vi": "Hãy xét một thay đổi cụ thể."
+      "vi": "Ứng dụng cũng nên hiển thị rõ các hành động nhạy cảm cho người dùng."
     },
     {
-      "fromMs": 508033,
-      "toMs": 511133,
+      "fromMs": 470267,
+      "toMs": 473367,
       "en": "The price service used to return an amount in dollars, but a new",
-      "vi": "Dịch vụ giá từng trả về số tiền theo đô la, nhưng phiên bản mới"
+      "vi": "Giao thức chung không thể thay thế việc kiểm tra quyền."
     },
     {
-      "fromMs": 511133,
-      "toMs": 513000,
+      "fromMs": 473367,
+      "toMs": 475233,
       "en": "version returns an amount in cents.",
-      "vi": "lại trả về số tiền theo xu."
+      "vi": "Ngay cả kết quả thành công cũng chỉ cho biết nguồn đã trả về gì."
     },
     {
-      "fromMs": 513867,
-      "toMs": 517133,
+      "fromMs": 476100,
+      "toMs": 479367,
       "en": "If the server adapter converts the new value correctly and keeps its",
-      "vi": "Nếu bộ chuyển đổi trên server đổi giá trị đúng và giữ"
+      "vi": "Nguồn dữ liệu có thể chứa thông tin đã cũ."
     },
     {
-      "fromMs": 517133,
-      "toMs": 521467,
+      "fromMs": 479367,
+      "toMs": 483700,
       "en": "public tool result in dollars, all three apps can keep using the same contract.",
       "vi": "kết quả công khai theo đô la, cả ba ứng dụng vẫn dùng chung hợp đồng."
     },
     {
-      "fromMs": 522300,
-      "toMs": 525867,
+      "fromMs": 484533,
+      "toMs": 488100,
       "en": "If the adapter forgets to convert the value, every app may receive",
-      "vi": "Nếu bộ chuyển đổi quên quy đổi giá trị, mọi ứng dụng đều có thể nhận"
+      "vi": "sẽ cần các biện pháp bảo vệ riêng."
     },
     {
-      "fromMs": 525867,
-      "toMs": 526767,
+      "fromMs": 488100,
+      "toMs": 489000,
       "en": "the wrong price.",
-      "vi": "sai giá."
+      "vi": "Ngoài ra còn có chi phí vận hành."
     },
     {
-      "fromMs": 527600,
-      "toMs": 532100,
+      "fromMs": 489833,
+      "toMs": 494333,
       "en": "Reuse reduces duplicated work, but it also concentrates responsibility.",
       "vi": "Tái sử dụng giảm việc lặp lại, nhưng cũng tập trung trách nhiệm."
     },
     {
-      "fromMs": 532933,
-      "toMs": 536067,
+      "fromMs": 495167,
+      "toMs": 498300,
       "en": "A shared adapter needs tests that check the meaning of its results,",
-      "vi": "Bộ chuyển đổi dùng chung cần bài kiểm thử kiểm tra ý nghĩa kết quả,"
+      "vi": "Ta không thể nói nó chậm hay nhanh hơn bao nhiêu nếu chưa đo hệ thống thật."
     },
     {
-      "fromMs": 536300,
-      "toMs": 538067,
+      "fromMs": 498533,
+      "toMs": 500300,
       "en": "not just whether a message arrived.",
-      "vi": "chứ không chỉ kiểm tra xem thông điệp có đến nơi không."
+      "vi": "Với một ứng dụng nội bộ gọi một API ổn định, bộ chuyển đổi trực tiếp"
     },
     {
-      "fromMs": 538900,
-      "toMs": 541633,
+      "fromMs": 501133,
+      "toMs": 503867,
       "en": "Now suppose the hotel adds a cancellation tool.",
-      "vi": "Giờ giả sử khách sạn thêm công cụ hủy đặt phòng."
+      "vi": "có thể là lựa chọn đơn giản nhất."
     },
     {
-      "fromMs": 542467,
-      "toMs": 545600,
+      "fromMs": 504700,
+      "toMs": 507833,
       "en": "A compatible app can discover the new tool when it refreshes the",
-      "vi": "Ứng dụng tương thích có thể khám phá công cụ mới khi làm mới"
+      "vi": "Nếu đội ngũ đã rõ thao tác, kiểm soát ứng dụng và ít khi"
     },
     {
-      "fromMs": 545600,
-      "toMs": 549300,
+      "fromMs": 507833,
+      "toMs": 511533,
       "en": "list, but discovery alone does not grant permission to cancel a booking.",
       "vi": "danh sách, nhưng chỉ khám phá thôi không cấp quyền hủy đặt phòng."
     },
     {
-      "fromMs": 550133,
-      "toMs": 553467,
+      "fromMs": 512367,
+      "toMs": 515700,
       "en": "The app and server still need to decide who may perform that action.",
-      "vi": "Ứng dụng và server vẫn phải quyết định ai được phép thực hiện thao tác đó."
+      "vi": "Với nhiều ứng dụng AI cần tập công cụ dùng chung ngày càng lớn,"
     },
     {
-      "fromMs": 555367,
-      "toMs": 558633,
+      "fromMs": 517600,
+      "toMs": 520867,
       "en": "Imagine the hotel API is temporarily unavailable.",
       "vi": "Hãy tưởng tượng API khách sạn tạm thời không khả dụng."
     },
     {
-      "fromMs": 559467,
-      "toMs": 563000,
+      "fromMs": 521700,
+      "toMs": 525233,
       "en": "The MCP server can report a tool execution error, and the",
       "vi": "MCP server có thể báo lỗi thực thi công cụ, và"
     },
     {
-      "fromMs": 563000,
-      "toMs": 565133,
+      "fromMs": 525233,
+      "toMs": 527367,
       "en": "app can explain that it could not check the room.",
-      "vi": "ứng dụng có thể giải thích rằng nó không thể kiểm tra phòng."
+      "vi": "khỏi phần triển khai dịch vụ."
     },
     {
-      "fromMs": 566000,
-      "toMs": 568933,
+      "fromMs": 528233,
+      "toMs": 531167,
       "en": "The common protocol has not repaired the hotel system.",
-      "vi": "Giao thức chung không sửa chữa được hệ thống khách sạn."
+      "vi": "Giá trị lớn nhất khi công cụ thực sự được tái sử dụng qua các ứng dụng."
     },
     {
-      "fromMs": 569800,
-      "toMs": 573333,
+      "fromMs": 532033,
+      "toMs": 535567,
       "en": "A failed check must not become a confident answer that the room is free.",
       "vi": "Lượt kiểm tra thất bại không được biến thành câu trả lời chắc nịch rằng phòng trống."
     },
     {
-      "fromMs": 574200,
-      "toMs": 578200,
+      "fromMs": 536433,
+      "toMs": 540433,
       "en": "Now imagine the app requests a room that the user is not allowed to inspect.",
       "vi": "Giờ tưởng tượng ứng dụng yêu cầu phòng mà người dùng không được phép xem."
     },
     {
-      "fromMs": 579067,
-      "toMs": 582567,
+      "fromMs": 541300,
+      "toMs": 544800,
       "en": "The server must enforce access controls and validate the request.",
-      "vi": "Server phải thực thi kiểm soát truy cập và xác thực yêu cầu."
+      "vi": "dùng chung giao diện tool được không, và ai vận hành server."
     },
     {
-      "fromMs": 583400,
-      "toMs": 586633,
+      "fromMs": 545633,
+      "toMs": 548867,
       "en": "The app should also make sensitive actions visible to the user.",
-      "vi": "Ứng dụng cũng nên hiển thị rõ các hành động nhạy cảm cho người dùng."
+      "vi": "Chỉ số lượng ứng dụng không quyết định câu trả lời."
     },
     {
-      "fromMs": 587500,
-      "toMs": 590767,
+      "fromMs": 549733,
+      "toMs": 553000,
       "en": "A common protocol is not a substitute for permission checks.",
-      "vi": "Giao thức chung không thể thay thế việc kiểm tra quyền."
+      "vi": "Bạn cũng có thể kết hợp cả hai hướng trong một sản phẩm."
     },
     {
-      "fromMs": 591633,
-      "toMs": 595133,
+      "fromMs": 553867,
+      "toMs": 557367,
       "en": "Even a successful result only tells us what the source returned.",
-      "vi": "Ngay cả kết quả thành công cũng chỉ cho biết nguồn đã trả về gì."
+      "vi": "Thao tác nội bộ cố định có thể giữ bộ chuyển đổi API trực tiếp,"
     },
     {
-      "fromMs": 596000,
-      "toMs": 598400,
+      "fromMs": 558233,
+      "toMs": 560633,
       "en": "The source could contain outdated information.",
-      "vi": "Nguồn dữ liệu có thể chứa thông tin đã cũ."
+      "vi": "trong khi công cụ dùng chung được mở qua MCP."
     },
     {
-      "fromMs": 599267,
-      "toMs": 602300,
+      "fromMs": 561500,
+      "toMs": 564533,
       "en": "A free room might be booked by another guest a moment later.",
-      "vi": "Một phòng trống có thể bị khách khác đặt ngay sau đó một lát."
+      "vi": "Hãy bắt đầu từ yêu cầu, đừng từ độ phổ biến của giao thức."
     },
     {
-      "fromMs": 603167,
-      "toMs": 606533,
+      "fromMs": 565400,
+      "toMs": 568767,
       "en": "Checking and reserving are different operations, and a reservation",
-      "vi": "Kiểm tra và đặt phòng là hai thao tác khác nhau, và việc đặt phòng"
+      "vi": "Hai hướng tiếp cận không hề loại trừ lẫn nhau."
     },
     {
-      "fromMs": 606533,
-      "toMs": 607967,
+      "fromMs": 568767,
+      "toMs": 570200,
       "en": "would need its own safeguards.",
-      "vi": "sẽ cần các biện pháp bảo vệ riêng."
+      "vi": "Nếu bạn đang xây ứng dụng AI, bạn có thể thử quyết định này trên dự án của mình."
     },
     {
-      "fromMs": 608800,
-      "toMs": 610867,
+      "fromMs": 571033,
+      "toMs": 573100,
       "en": "There is also an operational cost.",
-      "vi": "Ngoài ra còn có chi phí vận hành."
+      "vi": "Prompt triển khai trong phần mô tả video yêu cầu trợ lý lập trình"
     },
     {
-      "fromMs": 611733,
-      "toMs": 615433,
+      "fromMs": 573967,
+      "toMs": 577667,
       "en": "The server is another component to maintain, secure and monitor.",
       "vi": "Server là thêm một thành phần phải duy trì, bảo mật và giám sát."
     },
     {
-      "fromMs": 616267,
-      "toMs": 620267,
+      "fromMs": 578500,
+      "toMs": 582500,
       "en": "It may introduce additional processing or network work depending on deployment.",
       "vi": "Nó có thể thêm công việc xử lý hoặc mạng tùy theo cách triển khai."
     },
     {
-      "fromMs": 621133,
-      "toMs": 625367,
+      "fromMs": 583367,
+      "toMs": 587600,
       "en": "We cannot say how much slower or faster it is without measuring the actual system.",
       "vi": "Ta không thể nói nó chậm hay nhanh hơn bao nhiêu nếu chưa đo hệ thống thật."
     },
     {
-      "fromMs": 627267,
-      "toMs": 630567,
+      "fromMs": 589500,
+      "toMs": 592800,
       "en": "For one internal app that calls one stable API, a direct",
       "vi": "Với một ứng dụng nội bộ gọi một API ổn định, bộ chuyển đổi trực tiếp"
     },
     {
-      "fromMs": 630567,
-      "toMs": 632333,
+      "fromMs": 592800,
+      "toMs": 594567,
       "en": "adapter may be the simplest choice.",
-      "vi": "có thể là lựa chọn đơn giản nhất."
+      "vi": "Vị khách của chúng ta đã hỏi phòng 402 có trống không."
     },
     {
-      "fromMs": 633200,
-      "toMs": 636500,
+      "fromMs": 595433,
+      "toMs": 598733,
       "en": "If the team already knows the operation, controls the app and rarely",
-      "vi": "Nếu đội ngũ đã rõ thao tác, kiểm soát ứng dụng và ít khi"
+      "vi": "Cả hai thiết kế đều có thể trả lời bằng cùng hệ thống khách sạn."
     },
     {
-      "fromMs": 636500,
-      "toMs": 639667,
+      "fromMs": 598733,
+      "toMs": 601900,
       "en": "changes the integration, adding a new protocol might not solve a",
-      "vi": "đổi tích hợp, thêm giao thức mới có thể không giải quyết"
+      "vi": "Bộ chuyển đổi API trực tiếp biết trước thao tác từ đầu."
     },
     {
-      "fromMs": 639667,
-      "toMs": 640700,
+      "fromMs": 601900,
+      "toMs": 602933,
       "en": "problem worth solving.",
-      "vi": "vấn đề đáng giải quyết."
+      "vi": "Hướng MCP mang lại cách chuẩn để khám phá và gọi công cụ"
     },
     {
-      "fromMs": 641567,
-      "toMs": 645133,
+      "fromMs": 603800,
+      "toMs": 607367,
       "en": "For several AI apps that need a growing set of shared tools, M C",
-      "vi": "Với nhiều ứng dụng AI cần tập công cụ dùng chung ngày càng lớn,"
+      "vi": "có thể dùng chính API đó."
     },
     {
-      "fromMs": 645133,
-      "toMs": 646600,
+      "fromMs": 607367,
+      "toMs": 608833,
       "en": "P becomes more attractive.",
-      "vi": "MCP trở nên hấp dẫn hơn."
+      "vi": "Vậy MCP bổ sung thêm những gì?"
     },
     {
-      "fromMs": 647467,
-      "toMs": 650700,
+      "fromMs": 609700,
+      "toMs": 612933,
       "en": "A standard discovery and calling interface can help separate app",
-      "vi": "Giao diện khám phá và gọi chuẩn giúp tách phần tích hợp ứng dụng"
+      "vi": "API phơi bày những gì hệ thống có thể làm."
     },
     {
-      "fromMs": 650700,
-      "toMs": 652800,
+      "fromMs": 612933,
+      "toMs": 615033,
       "en": "integration from service implementation.",
-      "vi": "khỏi phần triển khai dịch vụ."
+      "vi": "MCP giúp chia sẻ các năng lực đó dễ dàng hơn với ứng dụng AI tương thích."
     },
     {
-      "fromMs": 653667,
-      "toMs": 657667,
+      "fromMs": 615900,
+      "toMs": 619900,
       "en": "The value is greatest when the tools can actually be reused across those apps.",
       "vi": "Giá trị lớn nhất khi công cụ thực sự được tái sử dụng qua các ứng dụng."
     },
     {
-      "fromMs": 658533,
-      "toMs": 662000,
+      "fromMs": 620767,
+      "toMs": 624233,
       "en": "Check whether the target apps already support MCP, whether they",
-      "vi": "Kiểm tra các app mục tiêu đã hỗ trợ MCP chưa, chúng có"
+      "vi": "Hãy tạm dừng để chép prompt đầy đủ này vào AI coding agent."
     },
     {
-      "fromMs": 662000,
-      "toMs": 665233,
+      "fromMs": 624233,
+      "toMs": 627467,
       "en": "can share the same tool contract, and who will operate the server.",
-      "vi": "dùng chung giao diện tool được không, và ai vận hành server."
+      "vi": "Với Python, hãy dùng phiên bản này."
     },
     {
-      "fromMs": 666100,
-      "toMs": 668367,
+      "fromMs": 628333,
+      "toMs": 630600,
       "en": "App count alone does not decide the answer.",
-      "vi": "Chỉ số lượng ứng dụng không quyết định câu trả lời."
+      "vi": "Yêu cầu agent kiểm tra API và so sánh cả hai thiết kế."
     },
     {
-      "fromMs": 669233,
-      "toMs": 672700,
-      "en": "Check whether the target apps already support MCP, whether they",
-      "vi": "Kiểm tra các app mục tiêu đã hỗ trợ MCP chưa, chúng có"
-    },
-    {
-      "fromMs": 672700,
-      "toMs": 675967,
-      "en": "can share the same tool contract, and who will operate the server.",
-      "vi": "dùng chung giao diện tool được không, và ai vận hành server."
-    },
-    {
-      "fromMs": 676800,
-      "toMs": 679100,
-      "en": "App count alone does not decide the answer.",
-      "vi": "Chỉ số lượng ứng dụng không quyết định câu trả lời."
-    },
-    {
-      "fromMs": 679933,
-      "toMs": 682633,
+      "fromMs": 631467,
+      "toMs": 634167,
       "en": "You can also use both approaches in one product.",
-      "vi": "Bạn cũng có thể kết hợp cả hai hướng trong một sản phẩm."
+      "vi": "Bộ kiểm thử dùng dữ liệu giả lập, không dùng thông tin xác thực thật."
     },
     {
-      "fromMs": 683500,
-      "toMs": 686767,
+      "fromMs": 635000,
+      "toMs": 638267,
       "en": "A fixed internal operation can keep its direct API adapter,",
       "vi": "Thao tác nội bộ cố định có thể giữ bộ chuyển đổi API trực tiếp,"
     },
     {
-      "fromMs": 686933,
-      "toMs": 689600,
+      "fromMs": 638433,
+      "toMs": 641133,
       "en": "while reusable tools are exposed through MCP.",
       "vi": "trong khi công cụ dùng chung được mở qua MCP."
     },
     {
-      "fromMs": 689767,
-      "toMs": 693000,
+      "fromMs": 641267,
+      "toMs": 644500,
       "en": "Start with the requirements, not the popularity of a protocol.",
-      "vi": "Hãy bắt đầu từ yêu cầu, đừng từ độ phổ biến của giao thức."
+      "vi": "Chọn một ngôn ngữ rồi để agent kiểm thử cả hai hướng."
     },
     {
-      "fromMs": 693867,
-      "toMs": 696400,
+      "fromMs": 645367,
+      "toMs": 647933,
       "en": "The two approaches are not mutually exclusive.",
-      "vi": "Hai hướng tiếp cận không hề loại trừ lẫn nhau."
+      "vi": "QuickFlow giúp công nghệ dễ hiểu hơn qua các quy trình trực quan."
     },
     {
-      "fromMs": 698300,
-      "toMs": 702433,
+      "fromMs": 649800,
+      "toMs": 653933,
       "en": "If you are building an AI app, you can test this decision on your own project.",
       "vi": "Nếu bạn đang xây ứng dụng AI, bạn có thể thử quyết định này trên dự án của mình."
     },
     {
-      "fromMs": 703300,
-      "toMs": 706433,
+      "fromMs": 654800,
+      "toMs": 657933,
       "en": "The implementation prompt in the video description asks your coding",
       "vi": "Prompt triển khai trong phần mô tả video yêu cầu trợ lý lập trình"
     },
     {
-      "fromMs": 706433,
-      "toMs": 710000,
+      "fromMs": 657933,
+      "toMs": 661500,
       "en": "assistant to inspect your existing API integration, compare both",
       "vi": "kiểm tra tích hợp API sẵn có, so sánh cả hai thiết kế"
     },
     {
-      "fromMs": 710000,
-      "toMs": 714100,
+      "fromMs": 661500,
+      "toMs": 665600,
       "en": "designs and build a small read only example only if MCP is justified.",
       "vi": "và chỉ dựng ví dụ chỉ đọc nhỏ nếu MCP thực sự hợp lý."
     },
     {
-      "fromMs": 714933,
-      "toMs": 718567,
+      "fromMs": 666433,
+      "toMs": 670067,
       "en": "Use a test environment and compare the same request through both paths.",
       "vi": "Hãy dùng môi trường thử nghiệm và so sánh cùng một yêu cầu qua cả hai hướng."
     },
     {
-      "fromMs": 719400,
-      "toMs": 722933,
+      "fromMs": 670900,
+      "toMs": 674433,
       "en": "Check the results, permissions and failure behavior before deciding",
       "vi": "Kiểm tra kết quả, quyền hạn và hành vi lỗi trước khi quyết định"
     },
     {
-      "fromMs": 722933,
-      "toMs": 724033,
+      "fromMs": 674433,
+      "toMs": 675533,
       "en": "which design to keep.",
       "vi": "giữ thiết kế nào."
     },
     {
-      "fromMs": 724900,
-      "toMs": 727300,
+      "fromMs": 676400,
+      "toMs": 678800,
       "en": "The goal is not to add MCP everywhere.",
       "vi": "Mục tiêu không phải là gắn MCP ở khắp mọi nơi."
     },
     {
-      "fromMs": 728167,
-      "toMs": 730533,
+      "fromMs": 679667,
+      "toMs": 682033,
       "en": "It is to choose the connection that fits the job.",
       "vi": "Mà là chọn kết nối phù hợp với công việc."
     },
     {
-      "fromMs": 732400,
-      "toMs": 734933,
+      "fromMs": 683900,
+      "toMs": 686433,
       "en": "Our guest asked whether room 402 was free.",
       "vi": "Vị khách của chúng ta đã hỏi phòng 402 có trống không."
     },
     {
-      "fromMs": 735800,
-      "toMs": 738800,
+      "fromMs": 687300,
+      "toMs": 690300,
       "en": "Both designs could answer using the same hotel system.",
       "vi": "Cả hai thiết kế đều có thể trả lời bằng cùng hệ thống khách sạn."
     },
     {
-      "fromMs": 739633,
-      "toMs": 742700,
+      "fromMs": 691133,
+      "toMs": 694200,
       "en": "The direct API adapter knew the operation in advance.",
       "vi": "Bộ chuyển đổi API trực tiếp biết trước thao tác từ đầu."
     },
     {
-      "fromMs": 743533,
-      "toMs": 746900,
+      "fromMs": 695033,
+      "toMs": 698400,
       "en": "The MCP path offered a standard way to discover and call a tool",
       "vi": "Hướng MCP mang lại cách chuẩn để khám phá và gọi công cụ"
     },
     {
-      "fromMs": 746900,
-      "toMs": 748567,
+      "fromMs": 698400,
+      "toMs": 700067,
       "en": "that could use that same API.",
       "vi": "có thể dùng chính API đó."
     },
     {
-      "fromMs": 749433,
-      "toMs": 751033,
+      "fromMs": 700933,
+      "toMs": 702533,
       "en": "So what does MCP add?",
       "vi": "Vậy MCP bổ sung thêm những gì?"
     },
     {
-      "fromMs": 751900,
-      "toMs": 754200,
+      "fromMs": 703400,
+      "toMs": 705700,
       "en": "APIs expose what systems can do.",
       "vi": "API phơi bày những gì hệ thống có thể làm."
     },
     {
-      "fromMs": 755033,
-      "toMs": 759833,
+      "fromMs": 706533,
+      "toMs": 711333,
       "en": "MCP can make those capabilities easier to share with compatible AI applications.",
       "vi": "MCP giúp chia sẻ các năng lực đó dễ dàng hơn với ứng dụng AI tương thích."
     },
     {
-      "fromMs": 760700,
-      "toMs": 763500,
+      "fromMs": 712200,
+      "toMs": 715000,
       "en": "A direct API integration may already be enough.",
       "vi": "Tích hợp API trực tiếp có thể đã đủ."
     },
     {
-      "fromMs": 764367,
-      "toMs": 768300,
+      "fromMs": 715867,
+      "toMs": 719800,
       "en": "Add MCP when compatible apps benefit from a shared tool interface.",
       "vi": "Thêm MCP khi các ứng dụng tương thích được hưởng lợi từ giao diện công cụ dùng chung."
     },
     {
-      "fromMs": 769167,
-      "toMs": 772367,
+      "fromMs": 720667,
+      "toMs": 723867,
       "en": "Understanding that difference is more useful than choosing a winner.",
       "vi": "Hiểu rõ sự khác biệt đó hữu ích hơn việc chọn một bên thắng cuộc."
     },
     {
-      "fromMs": 774300,
-      "toMs": 776800,
+      "fromMs": 725800,
+      "toMs": 728300,
       "en": "Let's compare both integration paths in code.",
       "vi": "Hãy so sánh cả hai hướng tích hợp bằng mã nguồn."
     },
     {
-      "fromMs": 777667,
-      "toMs": 779867,
+      "fromMs": 729167,
+      "toMs": 731367,
       "en": "Choose TypeScript for the Node ecosystem.",
       "vi": "Chọn TypeScript cho hệ sinh thái Node."
     },
     {
-      "fromMs": 780733,
-      "toMs": 784133,
+      "fromMs": 732233,
+      "toMs": 735633,
       "en": "Pause to copy this complete prompt into your AI coding agent.",
       "vi": "Hãy tạm dừng để chép prompt đầy đủ này vào AI coding agent."
     },
     {
-      "fromMs": 788500,
-      "toMs": 790333,
+      "fromMs": 740000,
+      "toMs": 741833,
       "en": "For Python, use this version.",
       "vi": "Với Python, hãy dùng phiên bản này."
     },
     {
-      "fromMs": 791167,
-      "toMs": 794667,
+      "fromMs": 742667,
+      "toMs": 746167,
       "en": "Ask the agent to inspect your API and compare both designs.",
       "vi": "Yêu cầu agent kiểm tra API và so sánh cả hai thiết kế."
     },
     {
-      "fromMs": 795500,
-      "toMs": 798600,
+      "fromMs": 747000,
+      "toMs": 750100,
       "en": "The test suite uses mock data, not live credentials.",
       "vi": "Bộ kiểm thử dùng dữ liệu giả lập, không dùng thông tin xác thực thật."
     },
     {
-      "fromMs": 802967,
-      "toMs": 804200,
+      "fromMs": 754467,
+      "toMs": 755700,
       "en": "Here is the Go version.",
       "vi": "Đây là phiên bản Go."
     },
     {
-      "fromMs": 805067,
-      "toMs": 808733,
+      "fromMs": 756567,
+      "toMs": 760233,
       "en": "Each prompt checks discovery, permissions, and failure behavior.",
       "vi": "Mỗi prompt đều kiểm tra khám phá công cụ, quyền hạn và hành vi lỗi."
     },
     {
-      "fromMs": 809567,
-      "toMs": 812633,
+      "fromMs": 761067,
+      "toMs": 764133,
       "en": "Pick one language, then let the agent test both paths.",
       "vi": "Chọn một ngôn ngữ rồi để agent kiểm thử cả hai hướng."
     },
     {
-      "fromMs": 817000,
-      "toMs": 821000,
+      "fromMs": 768500,
+      "toMs": 772500,
       "en": "QuickFlow makes technology easier to understand through visual workflows.",
       "vi": "QuickFlow giúp công nghệ dễ hiểu hơn qua các quy trình trực quan."
     },
     {
-      "fromMs": 826600,
-      "toMs": 827700,
+      "fromMs": 778100,
+      "toMs": 779200,
       "en": "Thanks for watching.",
       "vi": "Cảm ơn bạn đã theo dõi."
     },
     {
-      "fromMs": 828533,
-      "toMs": 830267,
+      "fromMs": 780033,
+      "toMs": 781767,
       "en": "Subscribe for more QuickFlow.",
       "vi": "Đăng ký kênh để xem thêm từ QuickFlow."
     }

@@ -40,6 +40,14 @@ class YouTubeTranslationsTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             captions.validate_youtube_translations({"en": {"title": "OK", "description": "x" * 5001}}, ["en"])
 
+    def test_detects_duplicate_consecutive_narration_sentences(self):
+        dup = "Here we focus on tools; M C P also supports resources and prompts. Here we focus on tools; MCP also supports resources and prompts."
+        self.assertEqual(len(captions.find_duplicate_narration_sentences(dup)), 1)
+        with self.assertRaises(ValueError):
+            captions.assert_no_duplicate_narration_sentences(dup, "CH03-S01")
+        clean = "Here we focus on tools; MCP also supports resources and prompts. Next sentence."
+        captions.assert_no_duplicate_narration_sentences(clean, "CH03-S01")
+
 
 if __name__ == "__main__":
     unittest.main()
